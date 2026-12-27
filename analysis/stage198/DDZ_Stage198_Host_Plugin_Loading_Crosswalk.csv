@@ -1,0 +1,4 @@
+module_id,role,input,config_lookup,alias_key,provider_value,contexts,entry,missing
+18870,provider proxy prewarmer,runtime onReady,appConfig.plugins || appConfig.gamePlugins,all configured aliases,each config entry.provider,not used in prewarm,call module82074.u() / Ke(),
+87033,requirePlugin alias resolver,alias/path + options + subContext,appConfig.plugins || appConfig.gamePlugins,map key = alias,map[alias].provider,map[alias].contexts,__plugin__/{provider}/{path},throws Plugin <alias> has not registered
+82074,provider host API proxy,provider + enableRequireHostModule + customEnv + subContext,provider permission map and SDK API table,already resolved,provider from module87033,subContext chooses Game/OpenData host require,proxy.requireHostModule = contextGlobal.__require when enabled,
