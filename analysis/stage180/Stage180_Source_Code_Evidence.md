@@ -1,10 +1,9 @@
 # Stage180 源码证据
 
-- `OutGameUI/game.js` 中 QuickChatVoiceCfg 的生成式 Protobuf decoder：field 2 -> j7b；xc / Text / Q_d / Qgd / gwd / Zib / wa / nU / pZd / iTd；field 3 -> uTd；a_d / GAc / iK / wa / nU。
-- `GameBase/game.js` 的 `s0a` 以 xc 查 QuickChat；`Q1a` 构造 Chat_N key，Qgd 为空回退 xc。
-- `Q1a` 从本地偏好键选择 Man/Woman；`g.U1a` -> `g.F8a` 先尝试方言包，失败后回退 `g.G8a`。
-- `g.G8a` 将 Chat_N 映射为 `BundleGameCommon://sound/{Man|Woman}/...`。
-- `uTd.iK` 是 chat ID 列表，`uTd.GAc` 是 dialect item ID 候选列表；`Q1a` 只选择 ItemInfo 配置中 At===49 的候选。
-- 方言播放读取 PackageFileName / DownloadUrl，目标缓存路径为 engine-cache/{PackageFileName}/{Man|Woman}/Chat_N.mp3。
-- `g.t0a` 过滤 gwd===true。
-- 以上为静态源码证据，未声称所有方言 CDN 音频均已下载或运行时行为已执行验证。
+- OutGameUI/game.js 的 Protobuf decoder 与 Stage135 schema 对照：field 1 CQuickChatTag；2 CQuickChatDetail；3 CQuickChatDisplay；4–9 依次为 CShopQuickChat、CAvatarGameActionQuickChat、CSpecialSceneQuickChatDisplay、CPartyQuickChatDisplay、CClassicQuickChatDisplay、CFarmQuickChat。
+- CQuickChatDetail：xc=ID、Text、Q_d=TextPc、Qgd=SoundID、Zib=TagName、wa/nU=versionRanges/versionRangesPc、pZd=SceneLimited、gwd=isAudition、iTd=CDNDownloadPath。
+- CQuickChatDisplay：a_d=SituationID、GAc=Items（Dialect Item ID 列表）、iK=QuickChatIDs；已导出 3,009 个候选关联。
+- GameBase 的 s0a/Q1a 是 UI/预览路径：SoundID -> Chat_N -> G8a 的 BundleGameCommon MP3 URI。
+- 真实局内播放另见 Stage134：ModuleInGameBase.PlayChatVoiceByChatID -> ResolveDialectItemIDByPlayer -> FindVoicePackByTalkID -> ResolveSoundID -> DownloadDialect / PlayEffectWithItemID。
+- Stage134 确认 OGG ZIP 方言路径和 Mina/MP3 engine-cache 分支并存；播放前检查 loose path、FullPackages 和 Addressables。
+- 静态源码证据；未声称所有 CDN 音频已下载或运行时执行验证。
