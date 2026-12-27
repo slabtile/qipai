@@ -1,0 +1,70 @@
+[
+  {
+    "source": "mini_game/framework/game.js",
+    "method": "_WXChatShow",
+    "parameters": [
+      "option"
+    ],
+    "body": "window.WXWASMSDK.WXChatShow(_WXPointer_stringify_adaptor(option));"
+  },
+  {
+    "source": "mini_game/framework/game.js",
+    "method": "_WXChatSetTabs",
+    "parameters": [
+      "pageKeys"
+    ],
+    "body": "window.WXWASMSDK.WXChatSetTabs(_WXPointer_stringify_adaptor(pageKeys));"
+  },
+  {
+    "source": "mini_game/framework/game.js",
+    "method": "_WXChatSetSignature",
+    "parameters": [
+      "signature"
+    ],
+    "body": "window.WXWASMSDK.WXChatSetSignature(_WXPointer_stringify_adaptor(signature));"
+  },
+  {
+    "source": "mini_game/framework/game.js",
+    "method": "_WXChatOpen",
+    "parameters": [
+      "pageKey"
+    ],
+    "body": "window.WXWASMSDK.WXChatOpen(_WXPointer_stringify_adaptor(pageKey));"
+  },
+  {
+    "source": "mini_game/framework/game.js",
+    "method": "_WXChatOn",
+    "parameters": [
+      "eventType"
+    ],
+    "body": "window.WXWASMSDK.WXChatOn(_WXPointer_stringify_adaptor(eventType));"
+  },
+  {
+    "source": "mini_game/framework/game.js",
+    "method": "_WXChatOff",
+    "parameters": [
+      "eventType"
+    ],
+    "body": "window.WXWASMSDK.WXChatOff(_WXPointer_stringify_adaptor(eventType));"
+  },
+  {
+    "source": "mini_game/framework/game.js",
+    "method": "_WXChatHide",
+    "parameters": [],
+    "body": "window.WXWASMSDK.WXChatHide();"
+  },
+  {
+    "source": "mini_game/framework/game.js",
+    "method": "_WXChatCreate",
+    "parameters": [
+      "option"
+    ],
+    "body": "var returnStr=window.WXWASMSDK.WXChatCreate(_WXPointer_stringify_adaptor(option));\nvar bufferSize=lengthBytesUTF8(returnStr||'')+1;\nvar buffer=_malloc(bufferSize);\nstringToUTF8(returnStr,buffer,bufferSize);\nreturn buffer;"
+  },
+  {
+    "source": "mini_game/framework/game.js",
+    "method": "_WXChatClose",
+    "parameters": [],
+    "body": "window.WXWASMSDK.WXChatClose();"
+  }
+]
