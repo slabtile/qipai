@@ -55,3 +55,4 @@ ModuleCardAlgorithmBase,o,ResetWildChange,false,,81,1,this.m_arrCards[].ResetWil
 ModuleCardAlgorithmBase,o,SetCardTypeAndMaxLevel,false,"t,r,e",107,0,
 ModuleCardAlgorithmBase,o,SortByLevel,false,t,196,3,this.m_arrCards[].bigger;this.swap
 ModuleCardAlgorithmBase,o,UpdateLevel,false,t,79,1,this.m_arrCards[].UpdateLevel
+ModuleCardAlgorithmBase,o,WildCheck,false,"t,r,e",131,1,this.m_arrCards[].WildCheck
