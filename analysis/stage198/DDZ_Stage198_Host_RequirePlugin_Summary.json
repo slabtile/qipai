@@ -1,0 +1,23 @@
+{
+  "stage":198,
+  "source":{"file":"WAGame.js","bytes":2707739,"sha256":"cb45f76a291a1399dfcb033c4a7dbb82162eb12d275938ae19bced815bb2315d"},
+  "modules":[
+    {"module_id":18870,"offset":994863,"bytes":315,"role":"prewarm plugin provider proxies"},
+    {"module_id":87033,"offset":2503138,"bytes":1163,"role":"host requirePlugin resolver"},
+    {"module_id":82074,"offset":2504301,"bytes":11017,"role":"provider host API proxy and requireHostModule"}
+  ],
+  "requirePlugin":{"lookup":"appConfig.plugins || appConfig.gamePlugins","alias":"map key must equal requested alias","provider":"map[alias].provider","contexts":"map[alias].contexts","missing":"throws Plugin <alias> has not registered","entry_path":"__plugin__/{provider}/{optional path}"},
+  "context_dispatch":{
+    "isolatedContext":"module82074._ builds provider environment then createIsolatedGamePlugin",
+    "gameContext":"GameContext.contextGlobal.__require",
+    "openDataContext":"GameOpenDataContext.contextGlobal.__require"
+  },
+  "enableRequireHostModule":{"implementation":"module82074.qe","effect":"when truthy, adds pluginEnv.requireHostModule = selected context.contextGlobal.__require","condition":"effective only in isolatedContext branch which calls module82074._","customEnv":"assigned to provider environment as env.customEnv"},
+  "provider_api_proxy":{"host_methods":["openChannelsLive","insertWebRTCRendererView","updateWebRTCRendererView","removeWebRTCRendererview","isOpenSR","isSupportSR","requestSRFile","operateWebRTCVoiceRecord"],"host_proxy":"provider-scoped wrappers route API names through the SDK host dispatcher"},
+  "prewarm":{"module18870":"onReady callback calls module82074.u()/Ke() when environment predicate Zl() is true","module82074_Ke":"loops appConfig.plugins || appConfig.gamePlugins and calls ze(provider)"},
+  "MiniGameChat":{"game_adapter_alias":"MiniGameChat","present_in_stage123_gamePlugins":false,"present_in_stage123_plugins_static_field":false,"present_in_commLib_strings":false,"runtime_lookup_requires_alias_registered":true,"provider_appid":null,"plugin_js":null,"status":"unresolved"},
+  "adapter_failure":{"createMiniGameChat_catch":"catches thrown requirePlugin errors, logs, and returns empty string; missing chat plugin does not necessarily crash the overall game"},
+  "remaining_targets":{"commLib_packages":2,"firstParty_packages":67},
+  "overall_progress_estimate_percent":96,
+  "overall_progress_note":"Engineering-scope weighted estimate only; not runtime equivalence, original author-source fidelity, or final delivery completion."
+}
