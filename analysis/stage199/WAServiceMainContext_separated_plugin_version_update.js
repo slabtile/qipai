@@ -1,0 +1,1 @@
+sK=e=>{var t=jH[e.plugin_id];if(t&&e.custom_version){var r,a=rb(e.custom_version);if(!(a<0))FH("update plugin "+e.plugin_id+" version to "+e.inner_version+"("+a+")"),t.customVersion=a,t.version=e.inner_version,t.separated=!0,r=e.plugin_id,[lb,cb].includes(r)&&BH(e.plugin_id)}}
