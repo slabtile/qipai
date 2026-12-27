@@ -1,0 +1,4 @@
+module,meaning,evidence
+unity-sdk/module-helper.js,"send(method,str) calls GameGlobal.Module.SendMessage(MODULE_NAME,method,str)","exact bundled module definition"
+unity-sdk/conf.js,"MODULE_NAME='WXSDKManagerHandler'","exact bundled module definition"
+unity-sdk/utils.js,"uid() generates a 20-char alphanumeric ID; formatJsonStr parses JSON, removes null fields, returns original input on parse error","exact bundled module definition"
