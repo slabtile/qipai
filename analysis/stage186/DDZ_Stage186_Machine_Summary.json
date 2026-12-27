@@ -1,0 +1,63 @@
+{
+  "outer_module_records": 307,
+  "plugin_outer_module_records": 110,
+  "ordinary_outer_module_records": 197,
+  "ordinary_source_files": 197,
+  "webpack_tables": 15,
+  "webpack_module_functions": 2254,
+  "unique_package_module_ids": 2254,
+  "module_id_collisions": [
+    {
+      "module_id": "75564",
+      "owners": [
+        {"package": "_-1246739020_481.wxapkg", "source_bundle": "src/Unity/Framework/game.js"},
+        {"package": "_436591330_481.wxapkg", "source_bundle": "src/Unity/GVoiceSDKWX/game.js"},
+        {"package": "_468376753_481.wxapkg", "source_bundle": "src/Unity/Bootstrap.js"}
+      ]
+    },
+    {
+      "module_id": "81817",
+      "owners": [
+        {"package": "_-1246739020_481.wxapkg", "source_bundle": "src/Unity/Framework/game.js"},
+        {"package": "_436591330_481.wxapkg", "source_bundle": "src/Unity/GVoiceSDKWX/game.js"},
+        {"package": "_468376753_481.wxapkg", "source_bundle": "src/Unity/Bootstrap.js"}
+      ]
+    },
+    {
+      "module_id": "17944",
+      "owners": [
+        {"package": "_-1246739020_481.wxapkg", "source_bundle": "src/Unity/Framework/game.js"},
+        {"package": "_436591330_481.wxapkg", "source_bundle": "src/Unity/GVoiceSDKWX/game.js"},
+        {"package": "_468376753_481.wxapkg", "source_bundle": "src/Unity/Bootstrap.js"}
+      ]
+    }
+  ],
+  "numeric_require_edges": 18977,
+  "numeric_require_resolved": 18937,
+  "same_bundle_edges": 8401,
+  "cross_bundle_edges": 10536,
+  "ambiguous_edges": 40,
+  "numeric_require_resolution_percent": 99.79,
+  "modules_with_dynamic_numeric_alias_calls": 0,
+  "extraction_errors": [],
+  "note": "Webpack function extracts preserve bundled function expressions; they are not original authoring source files. Plugin module tables are excluded because Stage182/183 already cover them.",
+  "extracted_function_source_bytes": 14126625,
+  "nonplugin_require_graph_compact_json_bytes": 738512,
+  "syntax_check": {
+    "extracted_function_count": 2254,
+    "combined_probe_bytes": 14197712,
+    "node_version": "v22.16.0",
+    "node_check": "passed",
+    "syntax_errors": 0,
+    "validation_method": "All extracted function expressions concatenated as const initializers in one JS source and verified with node --check."
+  },
+  "interpretation": {
+    "missing_target_module_ids": 0,
+    "ambiguous_edges": 40,
+    "ambiguous_module_ids": ["17944", "75564", "81817"],
+    "ambiguous_reason": "Each of three module IDs is present in three distinct Webpack chunks (Framework, GVoiceSDKWX, Bootstrap) with different function hashes. Their 40 inbound edges cannot be assigned to a unique owner using static ID lookup alone."
+  },
+  "numeric_require_not_uniquely_resolved": 40,
+  "numeric_require_ambiguous": 40,
+  "numeric_require_missing": 0
+}
