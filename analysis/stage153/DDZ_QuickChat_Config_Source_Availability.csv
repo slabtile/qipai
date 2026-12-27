@@ -1,0 +1,4 @@
+config,device_path,listing_evidence,binary_in_library,status
+QuickChatVoiceCfg.pbbin.mina,/storage/emulated/0/Android/data/com.tencent.mm/MicroMsg/wxanewfiles/f285624141385ff6b6ffeb55271412c9/cfg_mina/cfgs/QuickChatVoiceCfg.pbbin.mina,输出.txt line 62,not found,device listing confirms path; actual binary still needed
+UIGameDecorationCfg3D.pbbin.app3d,/storage/emulated/0/Android/data/com.tencent.mm/MicroMsg/wxanewfiles/f285624141385ff6b6ffeb55271412c9/cfg3d/UIGameDecorationCfg3D.pbbin.app3d,输出.txt line 105-106,not found,device listing confirms path; actual binary still needed
+UIGameDecorationCfg3D.pbbin.app3d.md5,/storage/emulated/0/Android/data/com.tencent.mm/MicroMsg/wxanewfiles/f285624141385ff6b6ffeb55271412c9/cfg3d/UIGameDecorationCfg3D.pbbin.app3d.md5,输出.txt line 105-106,not found,checksum sidecar listed; content not uploaded
