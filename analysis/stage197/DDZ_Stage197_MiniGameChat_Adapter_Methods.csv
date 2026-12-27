@@ -1,0 +1,10 @@
+source,module,method,parameters
+mini_game/game.js,unity-sdk/chat.js,WXChatCreate,optionsStr
+mini_game/game.js,unity-sdk/chat.js,WXChatHide,
+mini_game/game.js,unity-sdk/chat.js,WXChatShow,optionsStr
+mini_game/game.js,unity-sdk/chat.js,WXChatClose,
+mini_game/game.js,unity-sdk/chat.js,WXChatOpen,key
+mini_game/game.js,unity-sdk/chat.js,WXChatSetTabs,keysStr
+mini_game/game.js,unity-sdk/chat.js,WXChatOff,eventType
+mini_game/game.js,unity-sdk/chat.js,WXChatOn,eventType
+mini_game/game.js,unity-sdk/chat.js,WXChatSetSignature,signature
