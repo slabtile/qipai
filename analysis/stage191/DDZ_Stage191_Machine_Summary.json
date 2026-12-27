@@ -1,0 +1,34 @@
+{
+  "stage":191,
+  "registered_algorithms":58,
+  "effective_checkcardtype_implementations":58,
+  "own_checkcardtype_implementations":53,
+  "inherited_checkcardtype_implementations":5,
+  "own_cardcountvalidy_rules":53,
+  "inherited_cardcountvalidy_rules":5,
+  "missing_checkcardtype":0,
+  "if_conditions":261,
+  "call_expressions":2160,
+  "playing_method_algorithm_crosswalk_rows":368,
+  "playing_methods_with_algorithms":25,
+  "empty_playing_method_19":true,
+  "card_type_enum_entries":52,
+  "inherited_minimum_card_counts":{"eAlgorithmContinueSingle3":3,"eAlgorithmContinueSingle4":4,"eAlgorithmContinueSingle5":5,"eAlgorithmContinueTuple2":4,"eAlgorithmContinueTuple3":6},
+  "shared_helper":{"name":"CheckCardsBombCardPossible","parameters":["e","t","c"],"body_bytes":2006,"users":"eAlgorithmBombcard_Bomb1 through eAlgorithmBombcard_Bomb8"},
+  "key_findings":{
+    "bombcard_algorithms":"Algorithms 34-41 share a helper which selects output card type dynamically from CCardTypeFactory.GetAllBombCardType(); it contains special handling for PlayingMethod 9 and 12.",
+    "five_ten_k":"eAlgorithmFiveTenK accepts exactly three cards with levels 5,10,K; emits true or fake FiveTenK based on whether suits match.",
+    "inherited_sequences":"Algorithms 2-4 inherit consecutive-single logic; algorithms 7-8 inherit consecutive-pair logic.",
+    "special_types":"Algorithm 16 emits card type -1; algorithm 17 emits -2."
+  },
+  "validation":{
+    "algorithm_rows":58,
+    "effective_methods":58,
+    "unresolved_inherited_min_count":0,
+    "mode_crosswalk_rows":368,
+    "parser_syntax":"node --check passed",
+    "source_kind":"Bundled mini-game JavaScript; not original C++ author source and not runtime-equivalence proof."
+  },
+  "overall_progress_estimate_percent":96,
+  "overall_progress_note":"工程范围加权估算，不是运行时等价率、原始源码保真率或最终交付完成率。"
+}
