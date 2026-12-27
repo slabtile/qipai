@@ -1,0 +1,17 @@
+catalog_offset,raw_value,classification,interpretation
+447723,UnityEngine.ResourceManagement.ResourceProviders.WXAssetBundleProvider,provider_type_full_name,Unity/WeChat custom AssetBundle Provider type registry string
+447772,WXAssetBundleProvider,provider_type_short_name,Simple type name; followed by assembly identity text
+447943,UnityEngine.ResourceManagement.ResourceProviders.WXBundledAssetProvider,provider_type_full_name,WeChat custom BundledAsset Provider type registry string
+447992,WXBundledAssetProvider,provider_type_short_name,Simple type name
+448222,{UnityEngine.AddressableAssets.Addressables.RuntimePath},runtime_path_token,Runtime path placeholder string
+448278,8,length_prefix,Little-endian length prefix for MiniGame|
+448282,MiniGame|,internal_id_prefix_candidate,String immediately followed by serialized references
+448290,448124,offset_reference,Points to first BundleName string offset in the name table
+448330,32,length_prefix,Little-endian length prefix for following 32-character token
+448334,6bcbf2d7c4c3567fb99b38ce6835d17c,32hex_token_candidate,Meaning unconfirmed; appears in shared routing block
+448366,2097152,numeric_field,2 MiB numeric value; field semantics unconfirmed
+448394,25,length_prefix,Little-endian length prefix for AssetBundleRequestOptions
+448398,AssetBundleRequestOptions,provider_data_type,Provider data type string
+448423,448398,offset_reference,Points back to AssetBundleRequestOptions type string
+448471,20,length_prefix,Little-endian length prefix for IAssetBundleResource
+448475,IAssetBundleResource,provider_resource_type,Provider resource interface string
