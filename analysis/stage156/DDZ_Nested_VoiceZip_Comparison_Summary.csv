@@ -1,0 +1,10 @@
+metric,value
+nested female OGG,14
+nested male OGG,14
+nested total OGG,28
+Catalog exact path matches,28
+computed CRC32 validated,28
+same basename in separate 95-OGG packages,14
+same content CRC as separate package,0
+same basename but different content,14
+absent from separate packages,14
