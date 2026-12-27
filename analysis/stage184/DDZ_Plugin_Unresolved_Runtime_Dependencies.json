@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "name": "MiniGameChat",
+      "evidence": "literal requirePlugin call in embedded unity-sdk/chat.js",
+      "not_in_gamePlugins": true,
+      "no_matching_wxapkg_provider": true,
+      "cause": "unknown",
+      "next": "inspect WeChat runtime/plugin registry or device runtime logs"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "configured_plugins": [
+    {
+      "name": "UnityPlugin",
+      "provider": "wxe5a48f1ed5f544b7",
+      "version": "1.2.79",
+      "context": "isolatedContext",
+      "package": "_658309929_301.wxapkg",
+      "callsite": {
+        "file": "mini_game/game.js",
+        "offset": 57747
+      },
+      "customEnv": [
+        "wx",
+        "unityNamespace",
+        "document",
+        "canvas",
+        "events",
+        "WXWASMSDK"
+      ],
+      "used": [
+        "default constructor",
+        "onLaunchProgress",
+        "onModulePrepared",
+        "onLogError",
+        "startGame"
+      ],
+      "global": [
+        "GameGlobal.unityManager",
+        "GameGlobal.manager"
+      ]
+    },
+    {
+      "name": "MiniGamePCHighPerformance",
+      "provider": "wxda43d86614939198",
+      "version": "0.0.27",
+      "context": "isolatedContext",
+      "package": "_706558719_27.wxapkg",
+      "callsite": {
+        "file": "mini_game/game.js",
+        "offset": 63687
+      },
+      "customEnv": [
+        "wx"
+      ],
+      "init": "createPCHP({controlled:true})",
+      "global": "GameGlobal.pchp",
+      "used": [
+        "getLocalPackageInfo",
+        "launch",
+        "download",
+        "showReadyPanel",
+        "callWX"
+      ],
+      "gates": [
+        "Windows only",
+        "SDKVersion >= 3.17.6",
+        "wx.env.isSupportPCHP",
+        "skip PCKernelVersion >=2.6.0 and <2.7.0"
+      ],
+      "timeout_ms": 45000,
+      "secondary_consumer": "mini_game/src/GameBase/game.js"
+    },
+    {
+      "name": "qq-wxa-plugin",
+      "provider": "wxa804f88ab7500362",
+      "version": "1.0.8",
+      "package": "_-619296386_9.wxapkg",
+      "callsite": {
+        "file": "mini_game/game.js",
+        "offset": 1421831
+      },
+      "init": "plugin.initPlugin(wx)",
+      "global": "globalThis.qqPlugin",
+      "used": [
+        "isQQEnv",
+        "isUpgradeWx"
+      ],
+      "native_api_mapping": [
+        "login",
+        "fastLogin",
+        "checkSession",
+        "getUserInfo",
+        "openUrl",
+        "openScheme",
+        "authorize",
+        "getSetting",
+        "getOpenInfo",
+        "authUserInfo",
+        "authUserInfoAndFriendInfo",
+        "invokeNativePlugin",
+        "shareAppMessage",
+        "shareGamePicture",
+        "showQQLoginDialog",
+        "showUpgradeWXDialog",
+        "showGameAuthorizeQQDialog",
+        "getQQSystemInfo",
+        "reportEvent"
+      ],
+      "internal_plugin_version": "1.0.5"
+    },
+    {
+      "name": "MiniGameCommon",
+      "provider": "wxaed5ace05d92b218",
+      "version": "latest",
+      "context": "isolatedContext",
+      "package": "_953756674_67.wxapkg",
+      "callsite": {
+        "file": "mini_game/src/GameBase/game.js",
+        "offset": 1007469
+      },
+      "customEnv": [
+        "wx"
+      ],
+      "init": "default export factory invoked with no arguments",
+      "checks": [
+        "canIUse"
+      ],
+      "used": [
+        "getUserLabel"
+      ],
+      "usage": {
+        "file": "mini_game/src/GameBase/game.js",
+        "offset": 651837,
+        "labelId": "iaa_feature_v2",
+        "reportData": "游戏页/解锁槽位1/value=1/success=0",
+        "retry_delays_ms": [
+          30000,
+          60000,
+          90000
+        ]
+      }
+    }
+  ],
+  "runtime_plugin_without_config": {
+    "name": "MiniGameChat",
+    "callsite": {
+      "file": "mini_game/game.js",
+      "module": "unity-sdk/chat.js",
+      "offset": 1205720
+    },
+    "customEnv": [
+      "wx"
+    ],
+    "used": [
+      "WXChatCreate",
+      "WXChatHide",
+      "WXChatShow",
+      "WXChatClose",
+      "WXChatOpen",
+      "WXChatSetTabs",
+      "WXChatOff",
+      "WXChatOn",
+      "WXChatSetSignature"
+    ],
+    "status": "not in app-config.gamePlugins; no matching independent provider in the 51 WXAPKG inventory",
+    "cause": "unknown; host-provided plugin is only a hypothesis"
+  },
+  "totals": {
+    "configured_provider_count": 4,
+    "provider_matches": 4,
+    "literal_requirePlugin_names": 5,
+    "unmapped_names": 1
+  }
+}
