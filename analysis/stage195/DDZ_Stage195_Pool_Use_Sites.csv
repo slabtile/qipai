@@ -1,0 +1,12 @@
+pool,method,borrow_cardset,return_cardset,borrow_card,return_card,balance,details
+Algorithm_CardPool,CNewCardSet.GetCards,2,2,0,0,balanced,"source clone and result set; both returned after result copied to destination"
+Algorithm_CardPool,CNewCardSet.GetCardsByNumber,2,2,0,0,balanced,"temporary source and result sets"
+Algorithm_CardPool,CNewCardSet.AddBuffChangeLevel,0,0,1,1,balanced,"temporary CNewCard copied from character and optionally level-changed"
+Algorithm_CardPool,CNewCardSet.GetMaxPoint,0,0,1,1,balanced,"one temporary card reused while scanning current set"
+Algorithm_CardPool,CNewCardSet.IsSubSet,1,2,0,0,branch-balanced,"one set is returned in mutually exclusive true/false branches; not two returns per execution"
+Algorithm_CardPool,CNewCardSet.SortByTuple,1,1,0,0,balanced,"temporary set receives grouped cards"
+Algorithm_CardPool,CNewCardSet.SortByContinue3,2,2,0,0,balanced,"two sets partition continuous triple core and attachments"
+Algorithm_CardPool,CNewCardSet.SortByBombCard,2,2,0,0,balanced,"two sets separate BombCard cards from remaining cards"
+Algorithm_CardPool,CNewCardSet.SortByTuple4,2,2,0,0,balanced,"two sets separate four-card core and remainder"
+Algorithm_CardPool,CNewCardSet.swap,0,0,1,1,balanced,"temporary card holds one side while swapping"
+Algorithm_CardPool,CNewCardSet.SortByJoker,0,0,1,1,balanced,"temporary card built from joker character for membership check"
