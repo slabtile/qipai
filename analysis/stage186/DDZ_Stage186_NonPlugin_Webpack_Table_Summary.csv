@@ -1,0 +1,16 @@
+package,source_bundle,outer_module_id,table_index,module_count,unique_module_id_count,duplicate_module_ids,source_bytes
+_-1081621921_481.wxapkg,src/Unity/ModuleCardAlgorithm/game.js,src/Unity/ModuleCardAlgorithm/game.js,0,2,2,0,523559
+_-1246739020_481.wxapkg,src/Unity/Framework/game.js,src/Unity/Framework/game.js,0,115,115,0,460657
+_-1565087784_481.wxapkg,src/Unity/ModuleInGameBase/game.js,src/Unity/ModuleInGameBase/game.js,0,566,566,0,4339883
+_-176048744_481.wxapkg,src/Unity/ModuleJSMinaLiteRoot/game.js,src/Unity/ModuleJSMinaLiteRoot/game.js,0,1,1,0,23027
+_-2012656767_481.wxapkg,src/Unity/ModuleCPGame/game.js,src/Unity/ModuleCPGame/game.js,0,16,16,0,53433
+_-2103025393_481.wxapkg,src/Unity/ModuleBase/game.js,src/Unity/ModuleBase/game.js,0,835,835,0,4086442
+_-540842315_481.wxapkg,src/Unity/ModuleBaseDDZ/game.js,src/Unity/ModuleBaseDDZ/game.js,0,84,84,0,873239
+_1212887198_481.wxapkg,src/Unity/ModuleOutGame/game.js,src/Unity/ModuleOutGame/game.js,0,591,591,0,3280243
+_1481313678_481.wxapkg,src/Unity/ModuleCardAlgorithmBase/game.js,src/Unity/ModuleCardAlgorithmBase/game.js,0,2,2,0,83881
+_1534791206_481.wxapkg,src/Unity/ModuleJSMinaRoot/game.js,src/Unity/ModuleJSMinaRoot/game.js,0,8,8,0,14457
+_1622847350_481.wxapkg,src/Unity/ModuleGameUpdateMina/game.js,src/Unity/ModuleGameUpdateMina/game.js,0,3,3,0,2361
+_202536007_481.wxapkg,src/Unity/ModuleActivityIconBase/game.js,src/Unity/ModuleActivityIconBase/game.js,0,10,10,0,42125
+_436591330_481.wxapkg,src/Unity/GVoiceSDKWX/game.js,src/Unity/GVoiceSDKWX/game.js,0,6,6,0,181709
+_468376753_481.wxapkg,src/Unity/Bootstrap.js,src/Unity/Bootstrap.js,0,14,14,0,186281
+_468376753_481.wxapkg,src/Unity/ModuleJSAppRoot.js,src/Unity/ModuleJSAppRoot.js,0,1,1,0,7193
