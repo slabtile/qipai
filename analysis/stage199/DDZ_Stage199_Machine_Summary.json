@@ -1,0 +1,27 @@
+{
+  "stage":199,
+  "source_files":[
+    {"file":"WAServiceMainContext.js","bytes":3337559,"sha256":"649b4e6882ab1a39c166ed130a26ec84eb3e3dcdce6c8a467c8dfd03e8cf8347","ast_parse_errors":0},
+    {"file":"WAGame.js","bytes":2707739,"sha256":"cb45f76a291a1399dfcb033c4a7dbb82162eb12d275938ae19bced815bb2315d","ast_parse_errors":0}
+  ],
+  "extracted_nodes":9,
+  "provider_metadata_fields":["plugin_id","inner_version","plugin_version","glass_easel_compatible"],
+  "provider_metadata_map":"jH[plugin_id] / p_[plugin_id]",
+  "specified_version_source":"WXConfig.plugins values matched by provider; fallback to unknown",
+  "backend_api":"verifyPlugin",
+  "backend_request":"[{provider,inner_version}]",
+  "backend_response_fields":["plugin_id","banning","running_flag_info","noncestr","timestamp","host_sign","request_domain","upload_domain","download_domain","wsrequest_domain"],
+  "separated_plugins_fields":["plugin_id","custom_version","inner_version","prefix_path"],
+  "separated_flag_update":"jH[plugin_id].separated=true",
+  "WAGame_contact_enrichment":"batchGetContact(provider IDs) writes RequestDomain,UploadDomain,DownloadDomain,WsRequestDomain,TCPDomain",
+  "configuration_precedence":{
+    "WAGame_requirePlugin":"plugins || gamePlugins",
+    "WAService_metadata_fallback":"plugins || {}",
+    "WAService_plugin_preload":"gamePlugins || plugins || {}"
+  },
+  "MiniGameChat":{"alias":"MiniGameChat","provider_id":null,"runtime_call_plugin_info_values_available":false,"runtime_separatedPlugins_values_available":false,"provider_resolved":false},
+  "remaining_appbrand_packages":{"commLib":2,"firstParty":67},
+  "validation":{"ast_parse_errors":0,"source_nodes_extracted":9},
+  "overall_project_progress_estimate_percent":96,
+  "overall_progress_note":"Engineering-scope weighted estimate, not runtime equivalence, original-source fidelity or final delivery completion."
+}
