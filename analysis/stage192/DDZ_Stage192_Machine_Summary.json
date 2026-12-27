@@ -1,0 +1,35 @@
+{
+  "stage": 192,
+  "shared_helper_methods": 57,
+  "module_card_algorithm_methods": 26,
+  "module_card_algorithm_base_methods": 31,
+  "algorithm_helper_usage_relationships": 160,
+  "direct_usage_counts": {
+    "SetCardTypeAndMaxLevel": 135,
+    "GetWildCardCount": 37,
+    "NumberToLevel": 36,
+    "GetLevelTuple": 25,
+    "GetBombCardCount": 15,
+    "CheckCardsJokerPossible": 9,
+    "SortByLevel": 10,
+    "IsFlush": 4,
+    "CheckContinue3Tuple": 4,
+    "CheckContinueBomb": 1
+  },
+  "key_behaviors": {
+    "GetLevelTuple": "counts non-empty level buckets; nNumCountWithoutChange excludes special bucket S when occupied",
+    "CheckCardsJokerPossible": "true when either of two joker buckets r.L$ or r.SP is nonzero",
+    "CheckContinue3Tuple": "checks consecutive rank buckets have at least three cards after wildcard budget; returns remaining wildcards through a ref object",
+    "CheckContinueBomb": "checks consecutive rank buckets each equal exactly four, scanning down from supplied max level",
+    "SetCardTypeAndMaxLevel": "writes m_eCardType, m_cMaxLevel and m_cMaxPoint (defaults zero)",
+    "IsFlush": "ignores wild cards and compares Shape of all remaining cards",
+    "GetAllBombCardType": [30,31,32,33,34,40,41,42,43],
+    "FindBooms": "dispatches to specialized 4P, 5P, 2v2, BombCard, Despair, GuanDan or base finder by PlayingMethod",
+    "ExecuteCardTypeCheck": "when m_eRule==1 and bypass=false skips algorithm IDs 12,15,20; otherwise dispatches to registered CheckCardType"
+  },
+  "key_helper_bodies_saved": 25,
+  "full_helper_body_file_regenerable": true,
+  "limitations": ["Static packaged JavaScript analysis only","No live WeChat game test or runtime execution","No original source map/C++ source recovery"],
+  "overall_progress_estimate_percent": 96,
+  "overall_progress_note": "Engineering-scope weighted estimate, not runtime equivalence or original source fidelity."
+}
