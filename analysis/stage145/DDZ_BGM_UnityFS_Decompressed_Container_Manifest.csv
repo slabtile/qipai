@@ -1,0 +1,3 @@
+directory_name,raw_offset,directory_size,directory_flags,classification,observations
+CAB-71a1d0c5f5a66196991e6a7f0696dd30,0,25520,4,SerializedFile candidate,"version 22; 64-bit extended header fields: metadataSize 2797, fileSize 25520, dataOffset 2848"
+CAB-71a1d0c5f5a66196991e6a7f0696dd30.resource,25520,2988726,0,resource data file,raw resource sidecar; exact serialized asset-object mapping not yet parsed
