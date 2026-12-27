@@ -1,0 +1,5 @@
+catalog_split_chat_bundle,candidate_internal_name,audio_download_report_token_hits,audio_downloader_log_token_hits,bundle_url_task_found,repository_bundle_binary_found,status
+sound_split_chat_man_1_group_assets_all_53a2207be19bcf53c2cdd5467277e9d7.bundle,45fc0991b0c7af5fb0ec411d6556a9f4.bundle,0,0,no,no,missing source; do not retry cached 194 URL tasks
+sound_split_chat_man_2_group_assets_all_09f6497cfe6e6bd01353713a6868867e.bundle,c7ddb40d84b64a36cd8ab9acbb9fc8f6.bundle,0,0,no,no,missing source; do not retry cached 194 URL tasks
+sound_split_chat_woman_1_group_assets_all_9b0e17a82485ac164935cebcc96c5e2b.bundle,893bcabc55b95df23aa275c3d1d5843e.bundle,0,0,no,no,missing source; do not retry cached 194 URL tasks
+sound_split_chat_woman_2_group_assets_all_835e79ec1da4304f2a913de33e5048ef.bundle,07a17e597e30464225d626a2f5b31d11.bundle,0,0,no,no,missing source; do not retry cached 194 URL tasks
