@@ -1,0 +1,8 @@
+bundle_key,dependency_indices,dependency_modules,dependency_count,catalog_split_chat_relation
+commonui_chat_group,3;0,ModuleInGameBase;ModuleOutGame,2,no exact key match; semantic group only; requires runtime/catalog crosswalk
+ingamechat_group,0;1,ModuleOutGame;ModuleBaseDDZ,2,no exact key match; semantic group only; requires runtime/catalog crosswalk
+ingamechat_commonuigroup_group,0;1,ModuleOutGame;ModuleBaseDDZ,2,no exact key match; semantic group only; requires runtime/catalog crosswalk
+playingdlc_subcommon_ui_playerchatbubbles_group,3;0;1,ModuleInGameBase;ModuleOutGame;ModuleBaseDDZ,3,no exact key match; semantic group only; requires runtime/catalog crosswalk
+snschat_group,0;1,ModuleOutGame;ModuleBaseDDZ,2,no exact key match; semantic group only; requires runtime/catalog crosswalk
+snschat_commonuigroup_group,0;1,ModuleOutGame;ModuleBaseDDZ,2,no exact key match; semantic group only; requires runtime/catalog crosswalk
+playlab_autochess_common_autochesschatcommon_group,0;1;53,ModuleOutGame;ModuleBaseDDZ;ModuleAutoChess,3,no exact key match; semantic group only; requires runtime/catalog crosswalk
