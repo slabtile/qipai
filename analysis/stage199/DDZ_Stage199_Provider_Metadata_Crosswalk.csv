@@ -1,0 +1,8 @@
+layer,source,input,fields,output,relation,value_available
+runtime_alias_to_provider,WAGame module87033,requirePlugin(alias/path),WXConfig.plugins || WXConfig.gamePlugins,provider;contexts,config alias key -> provider,live map not included in archive
+provider_metadata,WAServiceMainContext plugin_metadata_bootstrap,appContactInfo.call_plugin_info[],plugin_id;inner_version;plugin_version;glass_easel_compatible,jH[plugin_id],provider IDs are keyed independently of alias,field contract only; runtime values absent
+provider_metadata_fallback,WAServiceMainContext plugin_metadata_bootstrap,WXConfig.plugins values,provider;version,jH[provider],fallback when call_plugin_info is not an array,live map not included in archive
+backend_verification,WAServiceMainContext invoke_verify_plugin,"[{provider,inner_version}]",provider;inner_version,runningFlag;banning;hostSign;request/upload/download/wsrequest domains,verifyPlugin response is keyed by plugin_id,backend response absent
+separated_plugin_metadata,WAServiceMainContext oK/sK,WXConfig.separatedPlugins[],plugin_id;custom_version;inner_version;prefix_path,jH[plugin_id].separated=true and version updated,plugin_id is provider ID not alias,live list not included in archive
+plugin_entry_and_subpackage,WAAgentAppMainContext CodeManager,separatedPlugins + subpackages[].plugins,plugin_id;prefix_path;provider;subpackage root,__plugin__/{provider}/plugin.js or __extended__/{provider}/,provider maps to app/subpackage root,live config not included in archive
+plugin_runtime_load,WAGame module87033 / Stage196 modules106/619,provider + contexts,isolatedContext/gameContext/openDataContext,context __require loads __plugin__/{provider}/plugin.js,selected context loads the provider's plugin entry,provider remains unresolved
