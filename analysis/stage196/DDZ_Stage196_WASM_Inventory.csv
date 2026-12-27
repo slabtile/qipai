@@ -1,0 +1,4 @@
+file,bytes,sha256,compile,imports,import_modules,exports,export_names_readable,role_evidence
+WAFlexLayout.wasm,73085,7b265088cc0ed003be22ddcf61b7c30e9ef572b17e1a14804ac3d07c11108970,passed,9,a,370,"no; compressed symbols","Flex layout runtime; symbols are short/minified"
+WASclBackend.wasm,1584083,e50899d07f11353a6f39f3dec13ade06b3d508e6696f0c76c4eb888831fbb597,passed,49,./exparser_scl_backend_bg.js,101,"yes; element_* API","Exparser/SCL backend; element DOM/layout bridge exports"
+WAGfxEmsc.wasm,118578,dd35f89d9ae679a134b84731fa798f05daf8e499a7d04cfdcd26b0e800f8a87c,passed,118,env,46,"no; compressed symbols","WAGfxEmsc.js glue-backed runtime module"
