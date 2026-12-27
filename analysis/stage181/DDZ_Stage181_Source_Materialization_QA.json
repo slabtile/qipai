@@ -1,0 +1,32 @@
+{
+  "stage": 181,
+  "source_archive": "ddz.zip",
+  "packages": 51,
+  "packages_parsed": 51,
+  "package_sha256_matches_stage123_original_packages": 51,
+  "package_parse_errors": 0,
+  "members": 147,
+  "members_sha256_matched_to_stage123_mini_game": 138,
+  "members_absent_from_stage123_mini_game": 9,
+  "missing_member_types": {
+    "plugin.json": 4,
+    "plugin.js": 4,
+    "index.js.LICENSE.txt": 1
+  },
+  "plugin_ids": [
+    "wxa804f88ab7500362",
+    "wxe5a48f1ed5f544b7",
+    "wxda43d86614939198",
+    "wxaed5ace05d92b218"
+  ],
+  "plugin_define_module_counts": {
+    "wxa804f88ab7500362": 4,
+    "wxe5a48f1ed5f544b7": 31,
+    "wxda43d86614939198": 36,
+    "wxaed5ace05d92b218": 39
+  },
+  "plugin_define_module_total": 110,
+  "working_copy_files_added": 9,
+  "overall_progress_estimate_percent": 96,
+  "overall_progress_note": "工程范围加权估算；不是运行时等价率或最终交付完成率"
+}
