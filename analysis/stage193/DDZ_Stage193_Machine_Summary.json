@@ -1,0 +1,24 @@
+{
+  "stage":193,
+  "selected_methods":54,
+  "module_card_algorithm_methods":26,
+  "module_card_algorithm_base_methods":28,
+  "comparison_dispatches":8,
+  "comparison_modes":["base/default","3 2v2","9 BombCard","12 BombCard2","10/22 Despair","13 GuanDan","21 BigTwo","23 BaoHuang"],
+  "type_rank_override_rows":72,
+  "selection_rules":8,
+  "parse_errors":0,
+  "key_findings":{
+    "GetCards":"three passes: matching bottom nonwild, matching nonwild, then already-changed wild matching NumberToLevel(requested Number)",
+    "GetCardsByNumber":"selects by printed Number only; no explicit wildcard substitution or bottom-card preference",
+    "GetCard":"when shape=0 prefers matching bottom card; otherwise selects greatest Shape; exact Number+Shape fallback",
+    "DelCard":"customData exact match first; fallback prefers customData-null card, then any same character",
+    "CheckCardsType":"re-enumerates candidate under current CPlayMethodRule and requires exact CardType and MaxLevel match",
+    "BigTwo":"equal card count required; 5-card category order is cardType2,47,8,48,44; straight types 2 and44 compare after UpdateLevel(true)",
+    "GuanDan":"same type and size compare MaxGDLevel; long bomb CardType26 uses size-specific rank map",
+    "BaoHuang":"legal candidate, equal card count and special joker-level bucket constraints before MaxLevel comparison"
+  },
+  "limitations":["Static packaged JavaScript analysis only","No live WeChat game comparison tests","Helper r.XB remains opaque and is not guessed"],
+  "overall_progress_estimate_percent":96,
+  "overall_progress_note":"Engineering-scope weighted estimate, not runtime equivalence, original-source fidelity, or delivery completion."
+}
