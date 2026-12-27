@@ -1,0 +1,33 @@
+{
+  "functions_seen": 2254,
+  "functions_parsed": 2254,
+  "parse_errors": 0,
+  "modules_with_exports": 2147,
+  "total_export_names": 6610,
+  "export_binding_rows": 6610,
+  "import_calls": 19017,
+  "unique_import_ids": 2167,
+  "unique_import_targets": 18977,
+  "ambiguous_import_targets": 40,
+  "missing_import_targets": 0,
+  "modules_with_property_reads": 17175,
+  "imports_with_export_name_intersections": 16662,
+  "unique_module_dependency_edges_stage186": 18977,
+  "raw_require_call_occurrences_stage187": 19017,
+  "deduplicated_module_target_edges": 18977,
+  "dependency_resolution_percent": 99.79,
+  "card_algorithm_base_module_12432_exports": 76,
+  "card_algorithm_base_key_exports": ["CARD_LEVEL_10","CARD_LEVEL_2","CARD_LEVEL_3","CARD_LEVEL_4","CARD_LEVEL_5","CARD_LEVEL_6","CARD_LEVEL_9","CARD_LEVEL_A","CARD_LEVEL_BIGJOKER","CARD_LEVEL_K","CARD_LEVEL_LEVEL_CAARD","CARD_LEVEL_Q","CARD_LEVEL_SMALLJOKER","CARD_LEVEL_WILDCARD","CARD_NUMBER_BIGJOKER","CARD_NUMBER_SMALLJOKER","CARD_POOL_SIZE","CARD_SET_POOL_SIZE","CNewCard","CNewCardReadOnly","CNewCardSet","CNewCardSetReadOnly","CNewCardSetSortDef","COPY_CARD_CHAR","COPY_CARD_NUMBER","CardPool","ECardAssociateDiretion","ECardWidgetShowStyle","EClientMultyType","EHandSortType","EMahjongWinEvent","EMahjongWinType","ENewCardType","ENewViewChair","EPlayMethod","EViewChair3V3","LEVEL_NUMBER","LevelTuple","MAHJONG_WILD_CARD_1","MAHJONG_WILD_CARD_2","MAHJONG_WILD_CARD_3","MAHJONG_WILD_CARD_4","MAX_CARDS_NUMBER","TianPaiCharBegin","TianPaiCharEnd","_Rb_tree_const_iterator","_Rb_tree_iterator","__map_const_iterator","__map_iterator","__normal_iterator","__wrap_iter","eViewChair","enumCardRuleType","enumNewCardType","is2Joker","isBomb","isJoker","isLianDui","isPlane","isShunZi","isSuperBomb","js_assert","js_iterator","js_list","js_map","js_map_ptrVal","js_std","js_stdlib","js_string","js_stringstream","js_vector","js_vector_ptrElm","make_pair","std","strlen","tagLevelTuple"],
+  "duplicate_module_ids": [
+    {"module_id":"17944","owners":["src/Unity/Framework/game.js","src/Unity/GVoiceSDKWX/game.js","src/Unity/Bootstrap.js"]},
+    {"module_id":"75564","owners":["src/Unity/Framework/game.js","src/Unity/GVoiceSDKWX/game.js","src/Unity/Bootstrap.js"]},
+    {"module_id":"81817","owners":["src/Unity/Framework/game.js","src/Unity/GVoiceSDKWX/game.js","src/Unity/Bootstrap.js"]}
+  ],
+  "methodology_notes": [
+    "All 2,254 recovered functions were parsed with TypeScript AST after unwrapping the parser ParenthesizedExpression node.",
+    "Export names are keys from Webpack export getters. Many are minified identifiers; original developer symbol names are not reconstructed.",
+    "Import property-reference scanning tracks direct identifier property reads in a function body; same-name nested-scope shadowing, re-export chains, destructured aliases and dynamic property access may cause false negatives or overcounting.",
+    "The 40 ambiguous module-target edges remain ambiguous because each of module IDs 17944, 75564 and 81817 occurs in three chunk tables with different implementations. Their export key sets are identical, so export-name matching alone cannot disambiguate."
+  ],
+  "note": "Engineering evidence only; not runtime-equivalence or original-source recovery percentage."
+}
