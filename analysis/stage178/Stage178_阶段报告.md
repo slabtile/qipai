@@ -37,3 +37,14 @@
 
 ## 下一阶段
 Stage179：解析 AppBrand 包索引、小游戏 AppID 和缓存文件格式，按证据确认斗地主小游戏包归属。
+
+
+## 用户补充确认（2026-12-27）
+用户明确确认：手机路径 `/data/data/com.tencent.mm/MicroMsg/appbrand/pkg/general` 保存的就是资料库中的原始 `ddz.zip` 压缩包。因此该目录应视为已确认的斗地主原始包采集位置，而不是普通未知 AppBrand 缓存目录。
+
+已回查资料库原始文件 `/DDZ_深度还原项目/00_原始资料/ddz.zip`：
+- 文件大小：10,315,893 bytes。
+- ZIP 内含 `general/` 目录及 51 个 `.wxapkg` 文件。
+- 当前阶段仅确认归档结构与文件数量；51 个包中各自的小游戏 AppID、包版本、目标斗地主主包/分包关系仍需逐包解析确认。
+
+Stage178 采集脚本已将 `/data/data/com.tencent.mm/MicroMsg/appbrand/pkg` 设为完整采集目录（`pull=$true`），因此会拉取其中 general 下的原始包文件；无需再把 general 当作待猜测的目录。
