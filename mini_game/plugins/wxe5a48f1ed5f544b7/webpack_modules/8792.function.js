@@ -1,0 +1,1 @@
+function(e,t){var n;Object.defineProperty(t,"__esModule",{value:!0}),t.ReportStatusType=void 0,function(e){e[e.start=0]="start",e[e.end=1]="end",e[e.checkPoint=2]="checkPoint",e[e.checkPointCount=3]="checkPointCount"}(n||(t.ReportStatusType=n={}))}

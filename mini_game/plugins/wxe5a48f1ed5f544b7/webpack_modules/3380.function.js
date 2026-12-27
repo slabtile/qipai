@@ -1,0 +1,1 @@
+function(e,t){var n;Object.defineProperty(t,"__esModule",{value:!0}),t.OperaDataType=void 0,function(e){e[e.Frame=0]="Frame",e[e.StoryLine=1]="StoryLine"}(n||(t.OperaDataType=n={}))}

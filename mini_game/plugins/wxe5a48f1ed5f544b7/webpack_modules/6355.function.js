@@ -1,0 +1,1 @@
+function(e,t,n){Object.defineProperty(t,"__esModule",{value:!0}),t.screenHeight=t.screenWidth=void 0;var i=n(2327).env.systemInfo,a=i.screenWidth,r=i.screenHeight;t.screenWidth=a,t.screenHeight=r}

@@ -1,0 +1,1 @@
+function(e,n,t){Object.defineProperty(n,"__esModule",{value:!0}),n.reportPluginInit=function(e){e&&function(e){return null==i&&(i=e.isQQVersionSupport("9.2.30")),i}(e)&&e.reportEvent("plugin_sdk_init",{pluginVersion:o.PLUGIN_VERSION})};var o=t(34),i=void 0}

@@ -1,0 +1,1 @@
+function(e,t){Object.defineProperty(t,"__esModule",{value:!0}),t.isValidClick=void 0,t.isValidClick=function(e){var t=e.absoluteX,n=e.absoluteY,i=e.absoluteEndX,a=e.absoluteEndY,r=e.pressInterval,o=!1;return Math.abs(a-n)<30&&Math.abs(i-t)<30&&r<300&&(o=!0),o}}

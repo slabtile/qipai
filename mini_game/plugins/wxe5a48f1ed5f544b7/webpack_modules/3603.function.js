@@ -1,0 +1,1 @@
+function(e,t){var n,i;Object.defineProperty(t,"__esModule",{value:!0}),t.RunningType=t.LoggerType=void 0,function(e){e[e.BaseInfo=0]="BaseInfo",e[e.ViewAction=2]="ViewAction",e[e.GlobalVarAction=3]="GlobalVarAction"}(n||(t.LoggerType=n={})),function(e){e[e.Record=0]="Record",e[e.Execute=1]="Execute"}(i||(t.RunningType=i={}))}

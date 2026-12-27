@@ -1,0 +1,1 @@
+function(e,t){var n,a;Object.defineProperty(t,"__esModule",{value:!0}),t.WeakTimeoutMap=t.WeakNetWorkLevel=void 0,function(e){e[e.normal=0]="normal",e[e.slight=1]="slight",e[e.serious=2]="serious"}(a||(t.WeakNetWorkLevel=a={})),t.WeakTimeoutMap=(i(n={},a.normal,0),i(n,a.slight,2500),i(n,a.serious,6e3),n)}

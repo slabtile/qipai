@@ -1,0 +1,1 @@
+function(e,t,n){var i=this&&this.__importDefault||function(e){return e&&e.__esModule?e:{default:e}};Object.defineProperty(t,"__esModule",{value:!0});var a=function(e){u(n,e);var t=c(n);function n(e){return l(this,n),t.call(this,e,n.ParamsStruct,n.EventsStruct)}return h(n)}(i(n(5483)).default);a.ParamsStruct={},a.EventsStruct={},t.default=a}

@@ -1,0 +1,1 @@
+function(e,t){Object.defineProperty(t,"__esModule",{value:!0}),t.mergeEventsStructA2B=void 0,t.mergeEventsStructA2B=function(e,t){var n=Object.keys(e);Object.keys(t).forEach((function(i){n.indexOf(i)<0&&(e[i]=t[i])}))}}

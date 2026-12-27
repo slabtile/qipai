@@ -1,0 +1,1 @@
+function(e,t){var n;Object.defineProperty(t,"__esModule",{value:!0}),t.DOMElementType=void 0,function(e){e[e.video=0]="video",e[e.image=1]="image",e[e.view=2]="view"}(n||(t.DOMElementType=n={}))}
