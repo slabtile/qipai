@@ -1,0 +1,45 @@
+{
+  "stage": 201,
+  "baseline_stage": 200,
+  "inputs": {
+    "audio_resource_master_index": "analysis/stage164/DDZ_Audio_Resource_Master_Index.csv",
+    "bgm_audioclip_catalog_crosswalk": "analysis/stage163/DDZ_BGM_AudioClip_CatalogVoicePath_Basename_Crosswalk.csv"
+  },
+  "source_counts": {
+    "chat_n_audioclip_records": 96,
+    "unique_chat_n_names": 17,
+    "extracted_dialect_ogg_files": 218,
+    "unique_ogg_basenames": 102
+  },
+  "crosswalk": {
+    "candidate_relations": 276,
+    "clip_records_with_any_same_basename_ogg_candidate": 96,
+    "clip_records_with_exact_catalog_path_candidate": 84,
+    "clip_records_with_basename_only_candidates": 12,
+    "clip_records_without_any_ogg_candidate": 0,
+    "relation_types": {
+      "exact_catalog_path_candidate": 168,
+      "basename_only_candidate": 108
+    },
+    "candidate_relations_by_archive": {
+      "语音.zip::HumanFemale_Dialect_Package.zip": 84,
+      "语音.zip::HumanMale_Dialect_Package.zip": 84,
+      "manhuangyouxinan_Dialect_Package.zip": 54,
+      "manhuangyouxinv_Dialect_Package.zip": 54
+    },
+    "basename_only_clip_record_names": [
+      "Chat_3",
+      "Chat_4",
+      "Chat_5"
+    ]
+  },
+  "validation": {
+    "ogg_entries_with_sha256": 218,
+    "ogg_entries_with_size": 218,
+    "ogg_entries_with_duration_metadata": 0,
+    "binary_equality_verified": false,
+    "reason": "The existing crosswalk contains asset names, Catalog path references and OGG hashes, but does not contain extracted AudioClip payload bytes or a content hash comparison."
+  },
+  "overall_project_progress_estimate_percent": 96,
+  "overall_progress_note": "Engineering-scope weighted estimate; not runtime equivalence, original-source fidelity or final delivery completion."
+}
