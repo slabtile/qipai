@@ -1,0 +1,4 @@
+category,expected_count,confirmed_present_count,missing_count,known_package_names,status,evidence_source
+commLib,3,1,2,"_1123949441_1697.wxapkg",partial,"Stage196 and Stage199 reports; root commLib.zip"
+commLib,0,0,0,"_1123949441_1688.wxapkg;_1123949441_1694.wxapkg",missing,"Stage196 and Stage199 reports"
+firstParty,67,0,67,"",not_collected,"Stage179 and Stage185 reports; exact path inventory absent from current repo"
