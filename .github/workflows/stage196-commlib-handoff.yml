@@ -1,0 +1,75 @@
+name: Stage196 commLib source handoff
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage196-commlib-handoff.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact pushed revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Verify and inventory commLib.zip
+        run: |
+          python - <<'PY'
+          import csv, hashlib, json, pathlib, zipfile
+          src = pathlib.Path("commLib.zip")
+          if not src.is_file():
+              raise SystemExit("commLib.zip missing at checked-out revision")
+          raw = src.read_bytes()
+          with zipfile.ZipFile(src) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC failure: {bad}")
+              items = []
+              total = 0
+              for i in z.infolist():
+                  if i.is_dir():
+                      continue
+                  total += i.file_size
+                  items.append({
+                      "path": i.filename,
+                      "compressed_bytes": i.compress_size,
+                      "uncompressed_bytes": i.file_size,
+                      "crc32": f"{i.CRC:08x}",
+                      "is_encrypted": bool(i.flag_bits & 1),
+                  })
+          out = pathlib.Path("handoff")
+          out.mkdir(exist_ok=True)
+          (out / "commLib.zip").write_bytes(raw)
+          with (out / "commLib_file_inventory.csv").open("w", newline="", encoding="utf-8-sig") as f:
+              w = csv.DictWriter(f, fieldnames=list(items[0]) if items else ["path"])
+              w.writeheader()
+              w.writerows(items)
+          summary = {
+              "source_path": "commLib.zip",
+              "source_commit": "${{ github.sha }}",
+              "archive_bytes": len(raw),
+              "sha256": hashlib.sha256(raw).hexdigest(),
+              "zip_entries": len(items),
+              "uncompressed_bytes": total,
+              "crc_test": "passed",
+              "encrypted_entries": sum(x["is_encrypted"] for x in items),
+              "top_level_roots": sorted({x["path"].split("/", 1)[0] for x in items}),
+          }
+          (out / "commLib_archive_summary.json").write_text(
+              json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(summary, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Publish original archive and inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage196-commlib-source
+          path: handoff/
+          if-no-files-found: error
+          retention-days: 1
