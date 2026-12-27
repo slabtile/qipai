@@ -1,0 +1,79 @@
+[
+  {
+    "source": "mini_game/game.js",
+    "module": "unity-sdk/chat.js",
+    "method": "WXChatCreate",
+    "parameters": [
+      "optionsStr"
+    ],
+    "body": "function WXChatCreate(optionsStr) {\n    var options = (0, _utils.formatJsonStr)(optionsStr);\n    return createMiniGameChat({\n      x: options.x,\n      y: options.y,\n      autoShow: !1,\n      logoUrl: options.logoUrl || '',\n      movable: options.movable,\n      enableSnap: options.enableSnap,\n      scale: options.scale\n    }, function (instance) {\n      instance.on('error', function (err) {\n        console.error('error', err);\n      });\n    });\n  }"
+  },
+  {
+    "source": "mini_game/game.js",
+    "module": "unity-sdk/chat.js",
+    "method": "WXChatHide",
+    "parameters": [],
+    "body": "function WXChatHide() {\n    GameGlobal.miniGameChat && GameGlobal.miniGameChat.hide();\n  }"
+  },
+  {
+    "source": "mini_game/game.js",
+    "module": "unity-sdk/chat.js",
+    "method": "WXChatShow",
+    "parameters": [
+      "optionsStr"
+    ],
+    "body": "function WXChatShow(optionsStr) {\n    if (!GameGlobal.miniGameChat) return;\n    var options = (0, _utils.formatJsonStr)(optionsStr);\n    GameGlobal.miniGameChat.show({\n      x: options.x,\n      y: options.y\n    });\n  }"
+  },
+  {
+    "source": "mini_game/game.js",
+    "module": "unity-sdk/chat.js",
+    "method": "WXChatClose",
+    "parameters": [],
+    "body": "function WXChatClose() {\n    GameGlobal.miniGameChat && GameGlobal.miniGameChat.close();\n  }"
+  },
+  {
+    "source": "mini_game/game.js",
+    "module": "unity-sdk/chat.js",
+    "method": "WXChatOpen",
+    "parameters": [
+      "key"
+    ],
+    "body": "function WXChatOpen(key) {\n    GameGlobal.miniGameChat && GameGlobal.miniGameChat.open(key || '');\n  }"
+  },
+  {
+    "source": "mini_game/game.js",
+    "module": "unity-sdk/chat.js",
+    "method": "WXChatSetTabs",
+    "parameters": [
+      "keysStr"
+    ],
+    "body": "function WXChatSetTabs(keysStr) {\n    if (!GameGlobal.miniGameChat) return;\n    keysStr || (keysStr = '[]');\n    var keys = JSON.parse(keysStr);\n    GameGlobal.miniGameChat.setTabs(keys);\n  }"
+  },
+  {
+    "source": "mini_game/game.js",
+    "module": "unity-sdk/chat.js",
+    "method": "WXChatOff",
+    "parameters": [
+      "eventType"
+    ],
+    "body": "function WXChatOff(eventType) {\n    var _GameGlobal = GameGlobal,\n      miniGameChat = _GameGlobal.miniGameChat;\n    if (miniGameChat && miniGameChat && void 0 !== onList && void 0 !== onList[eventType]) {\n      for (var key in Object.keys(onList[eventType])) {\n        var callback = onList[eventType][key];\n        callback && miniGameChat.off(eventType, callback);\n      }\n      onList[eventType] = {};\n    }\n  }"
+  },
+  {
+    "source": "mini_game/game.js",
+    "module": "unity-sdk/chat.js",
+    "method": "WXChatOn",
+    "parameters": [
+      "eventType"
+    ],
+    "body": "function WXChatOn(eventType) {\n    var callbackId = (0, _utils.uid)();\n    var callback = function callback(res) {\n      var result = '';\n      res && (result = JSON.stringify(res));\n      var resStr = JSON.stringify({\n        eventType: eventType,\n        result: result\n      });\n      _moduleHelper.default.send('OnWXChatCallback', resStr);\n    };\n    onList || (onList = {});\n    void 0 === onList[eventType] && (onList[eventType] = {});\n    if (onList[eventType]) {\n      onList[eventType][callbackId] = callback;\n      var _GameGlobal2 = GameGlobal,\n        miniGameChat = _GameGlobal2.miniGameChat;\n      miniGameChat && miniGameChat.on(eventType, callback);\n      return callbackId;\n    }\n    return '';\n  }"
+  },
+  {
+    "source": "mini_game/game.js",
+    "module": "unity-sdk/chat.js",
+    "method": "WXChatSetSignature",
+    "parameters": [
+      "signature"
+    ],
+    "body": "function WXChatSetSignature(signature) {\n    var _GameGlobal3 = GameGlobal,\n      miniGameChat = _GameGlobal3.miniGameChat;\n    miniGameChat && miniGameChat.setChatSignature({\n      signature: signature\n    });\n  }"
+  }
+]
