@@ -1,0 +1,8 @@
+metric,value
+BGM Container clips,112
+BGM clips named Chat_N,96
+BGM clips with any Catalog voice basename match,96
+Unique Catalog voice basenames matched,17
+BGM non-Chat_N clips,16
+Non-Chat_N clips with Catalog basename match,0
+Note,basename match is not proof of same audio or runtime key
