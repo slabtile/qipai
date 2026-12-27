@@ -1,0 +1,7 @@
+config_or_runtime_type,selector_field,secondary_selector,result_field,runtime_input,recovered_logic,source_method,confidence
+CQuickChatDisplay,SituationID,Items,QuickChatIDs,DialectItemID,"if SituationID>0 and Items contains item ID, return QuickChatIDs; SituationID==0 provides default QuickChatIDs",ModuleOutGame.TryGetVoiceIDsByDialectItemID,high
+CSpecialSceneQuickChatDisplay,SceneIDs,QuickChatIDs,,SceneID,"if SceneIDs contains current scene, return QuickChatIDs",ModuleOutGame.TryGetVoiceIDsBySceneID,high
+CPartyQuickChatDisplay,SceneIDs,AvatarID,QuickChatIDs,SceneID + PartyAvatarID,"if both SceneIDs and AvatarID contain current values, return QuickChatIDs",ModuleOutGame.TryGetVoiceIDsByPartyAvatarID,high
+CQuickChatDetail,ID,SoundID,CDNDownloadPath,,detail ID resolves to numeric SoundID; optional direct CDN path is present,ModuleOutGame.TryGetVoiceIDsBySoundID / ModuleBase.GetQuickChatDetailPaths,high
+PlayerData,DialectItemID,ReservedList[7],DialectID,,player dialect item is read for chat voice selection; reserved slot 7 also populates DialectID,ModuleInGameBase.OnEventShowInGameChatVoiceItems / player data construction,high
+VoicePack,TalkID,FindVoicePackByTalkID,DEFAULT_GAME_DIALECT_ID,,non-default voice pack found by TalkID can override player dialect item selection,ModuleInGameBase.ServicePlayerSound.PlayChatVoiceByChatID,medium
