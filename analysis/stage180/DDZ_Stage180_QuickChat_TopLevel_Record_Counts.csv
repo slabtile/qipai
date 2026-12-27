@@ -1,0 +1,10 @@
+field_number,message_name,record_count
+1,CQuickChatTag,7
+2,CQuickChatDetail,1549
+3,CQuickChatDisplay,127
+4,CShopQuickChat,12
+5,CAvatarGameActionQuickChat,1
+6,CSpecialSceneQuickChatDisplay,2
+7,CPartyQuickChatDisplay,36
+8,CClassicQuickChatDisplay,1
+9,CFarmQuickChat,1
