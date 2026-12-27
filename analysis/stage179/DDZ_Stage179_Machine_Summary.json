@@ -1,0 +1,31 @@
+{
+  "zip_entries": 202,
+  "quickchat_cfg_bytes": 116008,
+  "protobuf_root_records": 1736,
+  "quickchat_categories": 7,
+  "quickchat_entries": 1549,
+  "voice_event_groups": 127,
+  "other_proto_records": 53,
+  "unityfs_bundles": 4,
+  "serialized_objects": 2851,
+  "container_entries": 2842,
+  "mp3_files": 14,
+  "inventory_rows": 9127,
+  "missing_appbrand_pull_candidates": 186,
+  "actual_pulled_files": 194,
+  "actual_files_by_root": {
+    "legacy_wxanewfiles": 194
+  },
+  "actual_file_extensions": {
+    ".json": 33,
+    ".ab": 4,
+    ".mp3": 14,
+    ".ttf": 1,
+    ".app3d": 29,
+    ".md5": 33,
+    ".mina": 65,
+    ".png": 13,
+    ".mm__micromsg__wxanewfiles__f285624141385ff6b6ffeb55271412c9__snschat__snschatlist_historyiteminfo_1210342628": 1,
+    ".mm__micromsg__wxanewfiles__f285624141385ff6b6ffeb55271412c9__snschat__snschat_chatchannelfriendmaxseq_1210342628": 1
+  }
+}
