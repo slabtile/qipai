@@ -1,0 +1,9 @@
+metric,value
+BGM container rows,112
+BGM Chat_N container rows,96
+Unique BGM Chat_N IDs,17
+BGM Chat_N IDs with Catalog path hits,17
+Catalog Chat_N path rows,380
+Unique Catalog Chat_N IDs,90
+BGM Chat_N container rows with same-ID Catalog paths,96
+Scope caveat,Numeric ID/name crosswalk only; MP3 and OGG identity or runtime binding not proven
