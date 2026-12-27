@@ -1,0 +1,59 @@
+message,field_tag,field_name,protobuf_type,cardinality,meaning
+QuickChatVoiceCfg,1,CQuickChatTag,message,repeated,根配置集合
+QuickChatVoiceCfg,2,CQuickChatDetail,message,repeated,聊天语音详情
+QuickChatVoiceCfg,3,CQuickChatDisplay,message,repeated,QuickChat 展示分组
+QuickChatVoiceCfg,4,CShopQuickChat,message,repeated,商城快捷聊天
+QuickChatVoiceCfg,5,CAvatarGameActionQuickChat,message,repeated,角色动作快捷聊天
+QuickChatVoiceCfg,6,CSpecialSceneQuickChatDisplay,message,repeated,特殊场景快捷聊天展示
+QuickChatVoiceCfg,7,CPartyQuickChatDisplay,message,repeated,派对快捷聊天展示
+QuickChatVoiceCfg,8,CClassicQuickChatDisplay,message,singular,经典快捷聊天列表
+QuickChatVoiceCfg,9,CFarmQuickChat,message,repeated,农场场景快捷聊天
+CQuickChatTag,1,TagID,int32,singular,标签 ID
+CQuickChatTag,2,TagName,string,singular,标签名称
+CQuickChatTag,3,TagPicture,string,singular,标签图片
+CQuickChatTag,4,TagStartTime,int64,singular,标签开始时间
+CQuickChatTag,5,TagEndTime,int64,singular,标签结束时间
+CQuickChatTag,6,versionRanges,message,repeated,版本范围（子结构未展开）
+CQuickChatTag,7,versionRangesPc,message,repeated,PC 版本范围（子结构未展开）
+CQuickChatDetail,1,ID,int32,singular,详情 ID；配置查找键
+CQuickChatDetail,2,Text,string,singular,聊天文本
+CQuickChatDetail,3,TextPc,string,singular,PC 聊天文本
+CQuickChatDetail,4,SoundID,string,singular,声音 ID 字符串
+CQuickChatDetail,5,TagName,string,singular,标签名
+CQuickChatDetail,6,versionRanges,message,repeated,版本范围
+CQuickChatDetail,7,versionRangesPc,message,repeated,PC 版本范围
+CQuickChatDetail,8,SceneLimited,string,singular,场景限制
+CQuickChatDetail,9,isAudition,bool,singular,是否允许试听
+CQuickChatDetail,10,CDNDownloadPath,string,singular,配置直链试听资源路径
+CQuickChatDisplay,1,SituationID,int32,singular,展示情境 ID
+CQuickChatDisplay,2,Items,string,singular,逗号分隔的 Dialect Item ID
+CQuickChatDisplay,3,QuickChatIDs,string,singular,逗号分隔的 QuickChat ID
+CQuickChatDisplay,4,versionRanges,message,repeated,版本范围
+CQuickChatDisplay,5,versionRangesPc,message,repeated,PC 版本范围
+CQuickChatDisplay,6,PlayCardVoiceFileNames,string,repeated,出牌语音文件名列表
+CShopQuickChat,1,AvatarID,int32,singular,角色 ID
+CShopQuickChat,2,QuickChatIDs,string,singular,快捷聊天 ID 列表
+CShopQuickChat,3,versionRanges,message,repeated,版本范围
+CShopQuickChat,4,versionRangesPc,message,repeated,PC 版本范围
+CShopQuickChat,5,AvatarSkinID,int32,singular,角色皮肤 ID
+CAvatarGameActionQuickChat,1,AvatarID,int32,singular,角色 ID
+CAvatarGameActionQuickChat,2,versionRanges,message,repeated,版本范围
+CAvatarGameActionQuickChat,3,versionRangesPc,message,repeated,PC 版本范围
+CAvatarGameActionQuickChat,4,GameActionChatVec,message,repeated,动作到 QuickChat 映射
+GameActionChatVec,1,GameAction,int32,singular,游戏动作 ID
+GameActionChatVec,2,QuickChatIDs,string,singular,动作关联聊天 ID
+CSpecialSceneQuickChatDisplay,1,SceneIDs,string,singular,场景 ID 列表
+CSpecialSceneQuickChatDisplay,2,QuickChatIDs,string,singular,快捷聊天 ID 列表
+CSpecialSceneQuickChatDisplay,3,versionRanges,message,repeated,版本范围
+CSpecialSceneQuickChatDisplay,4,versionRangesPc,message,repeated,PC 版本范围
+CPartyQuickChatDisplay,1,AvatarID,string,singular,角色 ID 字符串
+CPartyQuickChatDisplay,2,SceneIDs,string,singular,场景 ID 列表
+CPartyQuickChatDisplay,3,QuickChatIDs,string,singular,快捷聊天 ID 列表
+CPartyQuickChatDisplay,4,DialectItemID,int32,singular,方言包 ID
+CPartyQuickChatDisplay,5,versionRanges,message,repeated,版本范围
+CClassicQuickChatDisplay,1,QuickChatIDs,int32,repeated,经典快捷聊天 ID 列表
+CFarmQuickChat,1,SceneIDs,string,singular,场景 ID 列表
+CFarmQuickChat,2,QuickChatIDs,string,singular,快捷聊天 ID 列表
+CFarmQuickChat,3,IsShowTag,bool,singular,是否显示标签
+CFarmQuickChat,4,CDLimitMs,int32,singular,冷却限制毫秒数
+CFarmQuickChat,5,versionRanges,message,repeated,版本范围
