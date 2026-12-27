@@ -2,7 +2,7 @@ algorithm_value,algorithm_enum,algorithm_class,card_count_validity,inherited_min
 1,eAlgorithmSingle,Oe,{return e===1},,Oe,own,CARD_TYPE_SINGLE,2,17,单张；固定1张。
 2,eAlgorithmContinueSingle3,$r,{return e>=this.m_nMiniCount},3,de,inherited,CARD_TYPE_GD_STRAIGHT_FLUSH;CARD_TYPE_CONTINUE_SINGLE,8,67,继承连续单牌基类；最小3张，允许癞子补缺口；GuanDan/BigTwo下5张时可走特殊顺/同花路径。
 3,eAlgorithmContinueSingle4,Kr,{return e>=this.m_nMiniCount},4,de,inherited,CARD_TYPE_GD_STRAIGHT_FLUSH;CARD_TYPE_CONTINUE_SINGLE,8,67,继承连续单牌基类；最小4张，使用同一连续/癞子补缺逻辑。
-4,eAlgorithmContinueSingle5,Yr,{return e>=this.m_nMiniCount},5,de,inherited,CARD_TYPE_GD_STRAIGHT_FLUSH;CARD_TYPE_CONTINUE_SINGLE,8,67,继承连续单牌基类；最小5张，使用同一连续/癸子补缺逻辑。
+4,eAlgorithmContinueSingle5,Yr,{return e>=this.m_nMiniCount},5,de,inherited,CARD_TYPE_GD_STRAIGHT_FLUSH;CARD_TYPE_CONTINUE_SINGLE,8,67,继承连续单牌基类；最小5张，使用同一连续/癞子补缺逻辑。
 5,eAlgorithmTuple,Ue,{return e===2},,Ue,own,CARD_TYPE_2_TUPLE,5,41,
 6,eAlgorithmTupleIncludeJoker,De,{return e===2},,De,own,CARD_TYPE_2_TUPLE,4,31,
 7,eAlgorithmContinueTuple2,Xr,{return e>=this.m_nMiniCount&&e%2==0},4,Ce,inherited,CARD_TYPE_CONTINUE_2_TUPLE,6,62,继承连续对子基类；最小4张且总数为偶数。
