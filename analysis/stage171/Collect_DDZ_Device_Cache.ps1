@@ -77,7 +77,7 @@ Get-ChildItem -LiteralPath $Out -File -Recurse | ForEach-Object {
     $hash = Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256
     $manifest.Add([pscustomobject]@{
         file_name = $_.Name
-        relative_path = $_.FullName.Substring($Out.Length).TrimStart("\","/")
+        relative_path = $_.FullName.Substring($Out.Length).TrimStart([char[]]@(92,47))
         size_bytes = $_.Length
         sha256 = $hash.Hash.ToLowerInvariant()
     })
