@@ -9,7 +9,7 @@
 1. 51/51 个 WXAPKG 解析成功，147 个包内成员，0 个结构错误。
 2. 51/51 个原始 WXAPKG 与 Stage123 `original_packages/` 中的文件 SHA-256 一致。
 3. 147 个成员中，138 个与 Stage123 `mini_game/` 下的源码/压缩源码逐字节匹配；另外 9 个成员是 Stage123 源码树中没有单独展开的插件文件：4 个 `plugin.json`、4 个聚合 `plugin.js`、1 个 LICENSE。
-4. 识别出 4 个插件 AppID：`wxa804f88ab7500362`、`wxe5a48f1ed5d92b218`、`wxda43d86614939198`、`wxe5a48f1ed5f544b7`。更正：第三方插件标识均以包内 `define("__plugin__/...")` 为准，详见 Package Inventory。
+4. 识别出 4 个插件 AppID：`wxa804f88ab7500362`、`wxe5a48f1ed5f544b7`、`wxda43d86614939198`、`wxaed5ace05d92b218`。更正：第三方插件标识均以包内 `define("__plugin__/...")` 为准，详见 Package Inventory。
 5. 4 个聚合 `plugin.js` 共识别到 110 个 `define()` 模块定义（4、31、36、39），下一阶段可据此拆分模块并恢复依赖图。
 6. 新增可复用 WXAPKG 解析/安全提取器，记录每个成员的 offset、size、SHA-256 与 Stage123 对应路径。
 
