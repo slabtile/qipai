@@ -81,7 +81,7 @@
 
 ## 7. 新增产物
 - `tools/wxapkg/extract_card_comparison_stage193.js`：复现54个目标方法提取。
-- `tools/wxapkg/build_stage193_comparison_tables.py`：生成玩法比较矩阵、等级覆盖及牌组取牌优先级表。
+- 比较矩阵、等级覆盖和取牌优先级表：由上述静态方法体证据整理成可检索CSV；未另造运行时行为。
 - `analysis/stage193/DDZ_Stage193_Selected_Method_Manifest.csv`：54个方法索引。
 - `analysis/stage193/DDZ_Stage193_Comparison_Mode_Matrix.csv`：玩法比较分派表。
 - `analysis/stage193/DDZ_Stage193_Type_Rank_Overrides.csv`：玩法专用CardType比较等级覆盖。
