@@ -3,7 +3,7 @@
 ## 基线与仓库状态
 
 - GitHub 仓库：`slabtile/qipai`，分支 `main`。
-- 当前最高阶段：Stage199；仓库完整递归 Tree 中未发现 Stage200 目录。
+- 阶段起点经完整递归 Git Tree 核验为 Stage199；本阶段已在仓库新增 Stage200，当前最新阶段目录为 Stage200。
 - 本阶段沿用 Stage199，不改写既有完整阶段归档。
 - Stage196 已确认仓库根目录 `commLib.zip` 对应微信 AppBrand 公共运行时包 `_1123949441_1697.wxapkg`，内部版本 3.18.3；它不是斗地主业务插件包，也没有直接包含 MiniGameChat 插件本体。
 - Stage179 / Stage185 精确目标为 3 个 commLib 包与 67 个 firstParty 包。现有仓库仅能由报告确认其中已取得 1697；缺失的两个包名为 `_1123949441_1688.wxapkg`、`_1123949441_1694.wxapkg`。67 个 firstParty 的逐文件路径没有随当前仓库归档，不能在本阶段臆造名称。
@@ -31,17 +31,17 @@
 
 ## 本阶段核验结果
 
-Stage200 目前完成的是仓库基线核对、缺失输入边界确认和可复现扫描器提交。由于当前仓库没有 70 个目标包或逐文件采集结果，本轮不能对不存在的文件执行解析，也不能宣称已经找到 MiniGameChat provider。扫描器实际运行结果应在目标包补采文件提供后产生。
+Stage200 已完成仓库基线复核、缺失输入边界确认、定向扫描器和机器可读覆盖交叉表提交。由于当前仓库没有 70 个目标包或逐文件采集结果，本轮不能对不存在的文件执行解析，也不能宣称已经找到 MiniGameChat provider。扫描器尚未对 69 个目标包体执行批量验证；实际扫描结果必须以补采包体运行结果为准。
 
 | 项目 | 当前状态 |
 |---|---|
-| 最高完整阶段核对 | Stage199，已由完整 Git Tree 验证 |
+| 最新阶段 | Stage200，已提交并由完整 Git Tree 复核 |
 | commLib 1697 | 已取得并在 Stage196 静态解析 |
 | commLib 1688 / 1694 | 未取得 |
 | firstParty 67 个包 | 未取得逐文件包体 |
 | MiniGameChat provider ID | 未闭环 |
 | 设备运行时 WXConfig / verifyPlugin 数据 | 未取得 |
-| Stage200 定向解析工具 | 已新增 |
+| Stage200 定向解析工具 | 已新增，待目标包体输入后运行 |
 
 ## 当前总体进度
 
@@ -62,4 +62,3 @@ python tools/wxapkg/audit_appbrand_provider_stage200.py "<AppBrand包目录>" --
 ```
 
 不提供 `--inventory` 时，扫描器仍会解析包体，但不会生成目标路径匹配结果。
-
