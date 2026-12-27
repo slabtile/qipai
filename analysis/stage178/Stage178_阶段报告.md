@@ -48,3 +48,33 @@ Stage179：解析 AppBrand 包索引、小游戏 AppID 和缓存文件格式，�
 - 当前阶段仅确认归档结构与文件数量；51 个包中各自的小游戏 AppID、包版本、目标斗地主主包/分包关系仍需逐包解析确认。
 
 Stage178 采集脚本已将 `/data/data/com.tencent.mm/MicroMsg/appbrand/pkg` 设为完整采集目录（`pull=$true`），因此会拉取其中 general 下的原始包文件；无需再把 general 当作待猜测的目录。
+
+
+## Stage178 脚本修订（2026-12-27）
+
+用户确认 `/data/data/com.tencent.mm/MicroMsg/appbrand/pkg/general` 中的内容已由资料库原始 `ddz.zip` 完整保存，因此本脚本不再枚举、拉取或计算该目录的哈希，避免重复采集大型包文件。脚本改为分别处理 `pkg/commLib` 与 `pkg/firstParty`，继续采集 `pagesidx` 和其他定向缓存索引。
+
+### 本次报错原因与修复
+
+设备端报错：
+
+```
+SCRIPT ERROR: /system/bin/sh: syntax error: unexpected 'then'
+```
+
+原函数向 `adb shell su -c` 传入复合命令 `if test -d ...; then find ...; fi`。在部分 PowerShell/ADB/Android su 参数传递组合下，复合命令被拆分，Android shell 收到不完整语句后在 `then` 处报语法错误。
+
+已将远端命令简化为单条：
+
+```sh
+find '<root>' -type f -print 2>/dev/null
+```
+
+目录不存在时由 find 的错误输出重定向处理，不再使用 shell 的 `if/then/fi`。该修复已提交到 GitHub；需要重新下载最新 PS1 后再运行。此处完成的是脚本静态修订与提交，尚未在用户手机上实机复测。
+
+### 修订后的采集范围
+
+- 排除：`appbrand/pkg/general`（已在资料库，无需再次采集）。
+- 保留：`appbrand/pkg/commLib`、`appbrand/pkg/firstParty`、`appbrand/pagesidx`。
+- 继续定向检查：web_renderingcache、Cronet appbrand、weapp_core、WebView profile、旧 wxanewfiles。
+- 仍排除聊天数据库、联系人、语音消息和个人媒体。
