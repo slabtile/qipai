@@ -1,0 +1,10 @@
+module_id,owner_count,package,source_bundle,function_bytes,function_sha256,identical_to_other_owners
+17944,3,_-1246739020_481.wxapkg,src/Unity/Framework/game.js,122159,a55b59b98bea3948f63467fed26fc5e063443fe2514ffa3f125d1aface208f92,False
+17944,3,_436591330_481.wxapkg,src/Unity/GVoiceSDKWX/game.js,120896,34b9591476203943bff1edd83157d6d7ef00b78c5e830a7b267c88aa0e5adfef,False
+17944,3,_468376753_481.wxapkg,src/Unity/Bootstrap.js,123228,1095494a28f1423f82576bf037aa3efd9a4b57ce7bf2202f03e04bfe06e3bc22,False
+75564,3,_-1246739020_481.wxapkg,src/Unity/Framework/game.js,3977,0f044b761432427209c4946ed0ab8e9fed649064cd0a7b28469eda182c81ea8b,False
+75564,3,_436591330_481.wxapkg,src/Unity/GVoiceSDKWX/game.js,3837,744c7c3f5289a4a17cee49c38e8370ca5f4968acda4955e7948a2a759b21d7d9,False
+75564,3,_468376753_481.wxapkg,src/Unity/Bootstrap.js,4045,0357a6d20b073e4a7103397d210078717cae0be80ad21aae1be6cfeedb824779,False
+81817,3,_-1246739020_481.wxapkg,src/Unity/Framework/game.js,6805,f5286e18cd16e89d01209a67e4538034113702c1d1f991568e65249481950427,False
+81817,3,_436591330_481.wxapkg,src/Unity/GVoiceSDKWX/game.js,6803,ea85f83fefb68ca045f7b710c02508a52dd2a42c27c45499f073664a157d8858,False
+81817,3,_468376753_481.wxapkg,src/Unity/Bootstrap.js,6912,5ade726e4011b2f8557e240eb2882830a6fdee974c53625cab59af16fe228572,False
