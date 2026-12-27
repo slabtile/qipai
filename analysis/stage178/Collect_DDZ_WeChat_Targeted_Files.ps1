@@ -1,4 +1,5 @@
 $ErrorActionPreference = "Stop"
+Write-Host "[Stage178 v2.1] Patched collector loaded: $PSCommandPath" -ForegroundColor Cyan
 
 trap {
     Write-Host ""
@@ -15,8 +16,15 @@ function Get-RootFiles([string]$Root) {
     # Keep the remote command to a single find invocation. The previous
     # "if ...; then ...; fi" compound command was split by adb/su argument
     # handling on some Android builds, producing: syntax error: unexpected 'then'.
-    $cmd = "find '$Root' -type f -print 2>/dev/null"
+    # Android paths used here contain no spaces or shell metacharacters.
+    # Pass a simple command string; do not use shell compound statements.
+    $cmd = "find $Root -type f -print 2>/dev/null"
+    Write-Host "  Scan root: $Root"
     $lines = & adb shell su -c $cmd 2>$null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning "Could not enumerate: $Root (adb/su exit $LASTEXITCODE)"
+        return @()
+    }
     return @($lines | ForEach-Object { "$_".Trim() } | Where-Object { $_ -ne "" } | Select-Object -Unique)
 }
 
