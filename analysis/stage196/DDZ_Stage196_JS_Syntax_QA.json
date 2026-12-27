@@ -1,0 +1,9 @@
+{
+  "js_file_count":69,
+  "node_check_passed":67,
+  "node_check_failed":2,
+  "node_check_failed_files":["WAPCAdapterAppIndex.js","WAPCAdapterGameIndex.js"],
+  "typescript_ast_parse_errors":0,
+  "typescript_ast_status":"all 69 JavaScript files parsed without TypeScript AST diagnostics",
+  "interpretation":"Node --check did not pass these two files as standalone files; TypeScript AST reported no parse diagnostics. Their exact Node check failure cause remains unresolved and is not treated as evidence of archive corruption."
+}
