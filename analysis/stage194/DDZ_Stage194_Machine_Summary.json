@@ -1,0 +1,41 @@
+{
+  "stage":194,
+  "candidate_methods_extracted":10,
+  "card_type_predicates":5,
+  "card_predicates":{
+    "XB":{
+      "exported":true,
+      "matches_card_types":[15,20,21,22,23,24,26,30,31,32,33,34,35,36,37,38,39,44,45,46,16,40,41,42,43],
+      "excluded_in_playing_method":21,
+      "special_exclusion":{"playing_method":22,"card_type":36},
+      "default_rule":"0/eRuleClassic"
+    },
+    "sJ":{"exported":true,"matches_card_types":[25,27,28,50,51]},
+    "K":{"exported":false,"matches_card_types":[31,32,33,34,40,41,42,43],"note":"private bombcard-family predicate used by SortByCardType; does not include CardType30"},
+    "Rt":{"exported":false,"matches_card_types":[25]},
+    "Et":{"exported":false,"matches_card_types":[6,9,10,11,-2]}
+  },
+  "candidate_generation":{
+    "algorithm_iteration_order":"m_vecAlgoritymName sorted by algorithm enum numeric ID (Stage190 registry)",
+    "mode_preprocessing":{"1,2,6,8,10,13,17,18,22":"ResetWildChange","9,12":"ResetBombCardLevel","21":"UpdateLevel(false)"},
+    "runfast_mode_4":{"when_bypass_false":["skip Triple and TriplePlusSingle unless candidate/reference sizes equal","skip ContinueTriplePlusMulti unless candidate/reference sizes equal and fifth flag is true"]},
+    "per_algorithm_metadata":"on each successful ExecuteCardTypeCheck, copy current candidate CardType/MaxLevel to input CardSet; thus non-BigTwo final metadata reflects last successful algorithm",
+    "big_two":"after loop sort candidate vector by GetBigTwoTypeLevel descending, MaxLevel descending, then max-level Shape; erase all except first when more than one exists"
+  },
+  "get_card_all_type":{
+    "force_rule_24_flag":"third parameter selects rule24 and is forwarded as bypass=true",
+    "runfast_flag":"fourth parameter is forwarded to FindCardTypesPossible fifth parameter",
+    "reference_set":"fifth parameter",
+    "candidate_filter":"accept all if input CardType==0 or MaxLevel==0; else require exact CardType and MaxLevel",
+    "special_short_circuit":{"playing_method_11":"CardType39","playing_method_20":"CardType35"},
+    "fallback":"if filtered vector empty but generated vector nonempty, take last generated candidate, SortByTuple and push it",
+    "return_semantics":"the boolean is the FindCardTypesPossible success value (or true when fallback is used); it is not a simple test of output-vector non-emptiness"
+  },
+  "sort_change_count":"ascending GetWildCardCount; fewest wildcards first; used by FindAllFlushGDByShape",
+  "caller_records":8,
+  "parse_errors":0,
+  "validation":"node --check passed; 10 methods and 5 predicates extracted by TypeScript AST",
+  "limitations":["Static analysis of packed JS only","No live WeChat runtime execution or gameplay sample validation","The 40 ambiguous Webpack edges from Stage186 remain unresolved"],
+  "overall_progress_estimate_percent":96,
+  "overall_progress_note":"Engineering-scope weighted estimate, not runtime equivalence, source fidelity, or final-delivery completion."
+}
