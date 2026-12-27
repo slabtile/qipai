@@ -1,0 +1,7 @@
+archive_path,git_blob_sha,archive_bytes,entry_count,audio_entry_count,zip_entry_types,inspection_result
+语音.zip,33231c59cc2e463dd1765eeffaea0d04f41acd7d,1463979,2,0,zip,2 nested dialect ZIPs; not unpacked in this pass
+manhuangyouxinan_Dialect_Package.zip,48b6f90eb4611232d3401060a2ac3b708e325461,6012366,97,95,ogg,95 OGG files; chat filename crosswalk built
+manhuangyouxinv_Dialect_Package.zip,cc67d11d327e153d256afe938ae22b176a10e6b4,4542215,97,95,ogg,95 OGG files; chat filename crosswalk built
+ddz.zip,c4170fd4dd590ae07479606e050d3eb9042a5274,10315893,52,0,wxapkg,51 wxapkg payloads; no direct audio entries
+general.zip,c4170fd4dd590ae07479606e050d3eb9042a5274,10315893,52,0,wxapkg,51 wxapkg payloads; no direct audio entries
+analysis/stage127/DDZ_BGM_AudioClips_Stage127.zip,7335176b609ffea677ca30e42f40bd90c269edc7,3026048,113,112,mp3;csv,112 MP3 files; matched to Stage127 manifest
