@@ -1,0 +1,11 @@
+module,owner,method,parameters,body_bytes,start
+ModuleCardAlgorithm,g,FindTypeLevel,"e,t",451,231260
+ModuleCardAlgorithm,Le,FindCardTypesPossible,"e,t,c,n,i",1493,318294
+ModuleCardAlgorithm,z,CheckCardsType,"e,t,c",392,16659
+ModuleCardAlgorithm,z,FindAllFlushGDByShape,"e,t,c",2358,25631
+ModuleCardAlgorithm,z,GetBigTwoTypeLevel,e,122,32041
+ModuleCardAlgorithm,z,GetCardAllType,"e,t,c,n,i",945,23941
+ModuleCardAlgorithm,z,SortByBigTwoTypeLevel,"e,t",188,32248
+ModuleCardAlgorithm,z,SortByChangeCount,e,240,28087
+ModuleCardAlgorithmBase,o,SortByCardType,,663,73514
+ModuleCardAlgorithmBase,o,SortByTuple,,487,71659
