@@ -1,0 +1,62 @@
+{
+  "stage":196,
+  "source":{
+    "github_repo":"slabtile/qipai",
+    "fixed_commit":"bab2278dbf3eaeb8f031ee5f925d27d155a7704e",
+    "current_main_blob_sha":"8cab99c0437d90b78a622fd96e28e4dc2925a10b",
+    "outer_zip_bytes":11091082,
+    "outer_zip_sha256":"2899c1ccbbcbd6875eff1e5d7708ab5aed2082bf48aaf681cca016df34ec4bc2",
+    "outer_zip_crc":"passed"
+  },
+  "inner_package":{
+    "name":"_1123949441_1697.wxapkg",
+    "bytes":41949027,
+    "sha256":"96fcb49ba0b1e61cfd1d257b6184161995dcc76ef3297840b2be5179d5a7ad71",
+    "magic":"0xBE","marker":"0xED","index_length":2956,"data_length":41946057,
+    "members":91,"index_length_check":true,"data_length_check":true,
+    "ranges_in_bounds":true,"ranges_nonoverlapping":true,"unique_safe_paths":true,
+    "baseline_stage123_51_wxapkg_exact_sha_matches":0
+  },
+  "file_types":{".js":69,".html":9,".fpcssb":4,".wasm":3,".json":3,".txt":2,".fpiib":1},
+  "runtime_version":{"version":"3.18.3","updateTime":"2026.12.23 17:30:42","profile":"release",
+    "features":{"injectGameContextPlugin":true,"injectAppSeparatedPlugin":true,"lazyCodeLoading2":true,"earlyDispatchSubPkgReady":true,"skyline":true,"gameLive":true}},
+  "builtin_library_manifest":{"all":77,"ios":4,"pc":9,"devtool":1,"android":0,"ignore":["Archive.zip","rev.json","sourcemaps"],"declared_members":91},
+  "wasm_modules":[
+    {"file":"WAFlexLayout.wasm","bytes":73085,"sha256":"7b265088cc0ed003be22ddcf61b7c30e9ef572b17e1a14804ac3d07c11108970","compile":"passed","imports":9,"exports":370},
+    {"file":"WASclBackend.wasm","bytes":1584083,"sha256":"e50899d07f11353a6f39f3dec13ade06b3d508e6696f0c76c4eb888831fbb597","compile":"passed","imports":49,"exports":101},
+    {"file":"WAGfxEmsc.wasm","bytes":118578,"sha256":"dd35f89d9ae679a134b84731fa798f05daf8e499a7d04cfdcd26b0e800f8a87c","compile":"passed","imports":118,"exports":46}
+  ],
+  "runtime_plugin_code":{
+    "WAAgentAppMainContext_js_bytes":2101639,"source_sha256":"0a41bd8cb63cac046506f872b5b86242cf34d8b7ccccd9949e0f7f83e32fac3c",
+    "ast_errors":0,"method_records":21,"unique_method_names":20,
+    "module106_bytes":2714,"module619_bytes":528,
+    "module106_and_619_present_in_both_WAServiceMainContext_and_WAGame":true
+  },
+  "MiniGameChat":{
+    "source_file":"mini_game/game.js","embedded_module":"unity-sdk/chat.js",
+    "require_plugin_alias":"MiniGameChat",
+    "require_options":{"enableRequireHostModule":true,"customEnv":["wx"]},
+    "game_js_occurrences":33,"app_config_gamePlugins_matches":false,"provider_appid_resolved":false,
+    "adapter_exports":["WXChatCreate","WXChatHide","WXChatShow","WXChatClose","WXChatOpen","WXChatSetTabs","WXChatOff","WXChatOn","WXChatSetSignature"]
+  },
+  "stage123_app_config":{
+    "subPackages":138,"subpackage_entries_with_plugins":0,
+    "gamePlugins":[
+      {"alias":"UnityPlugin","provider":"wxe5a48f1ed5f544b7","version":"1.2.79"},
+      {"alias":"MiniGameCommon","provider":"wxaed5ace05d92b218","version":"latest"},
+      {"alias":"qq-wxa-plugin","provider":"wxa804f88ab7500362","version":"1.0.8"},
+      {"alias":"MiniGamePCHighPerformance","provider":"wxda43d86614939198","version":"0.0.27"}
+    ]
+  },
+  "pending_appbrand_targets":{"commLib_expected":3,"commLib_uploaded_this_turn":1,
+    "remaining_commLib":["_1123949441_1688.wxapkg","_1123949441_1694.wxapkg"],
+    "firstParty_expected":67,"firstParty_uploaded":0},
+  "js_qa":{"js_files":69,"node_check_passed":67,"node_check_failed":2,
+    "node_failed_files":["WAPCAdapterAppIndex.js","WAPCAdapterGameIndex.js"],"typescript_ast_parse_errors":0},
+  "overall_project_progress_estimate_percent":96,
+  "overall_progress_note":"Engineering-scope weighted estimate only; not runtime equivalence, original author-source fidelity, or final delivery completion.",
+  "limitations":["commLib is the WeChat AppBrand runtime, not DDZ game business code.",
+    "MiniGameChat alias usage and host runtime plugin-loading mechanism are confirmed, but its actual provider/AppID/plugin.js are not in this commLib package or Stage123 app-config.",
+    "The two other commLib packages and 67 firstParty packages remain unprovided.",
+    "No live WeChat runtime test was performed."]
+}
