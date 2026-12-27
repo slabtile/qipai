@@ -1,0 +1,10 @@
+field_index,header_offset,value_decimal,value_hex,sample_at_value,provisional_classification
+0,12,446824,0x6d168,AddressablesMainContentCatalogA...UnityEngine.Re,string-region candidate
+1,16,447129,0x6d299,............>...UnityEngine.ResourceManagement.R,binary/table region candidate
+2,20,447264,0x6d320,............D...UnityEngine.ResourceManagement.R,binary/table region candidate
+3,24,448096,0x6d660,....F...............P...^...2dresources_spine_bi,bundle-name region candidate
+4,28,4294967295,0xffffffff,,sentinel / absent
+5,32,446784,0x6d140,....j...v...........W...c...............Addressa,metadata region candidate
+6,36,7588640,0x73cb20,..s...s.7..._.....s.(.s....._.....s.8.s....._...,binary table region candidate
+7,40,6814302,0x67fa5e,....A...2DResources/Spine/binhaizhilvkaiselin/so,path/string region candidate
+8,44,7588656,0x73cb30,..s.(.s....._.....s.8.s....._.....s.H.s....._...,binary table region candidate
