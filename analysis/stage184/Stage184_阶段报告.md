@@ -36,3 +36,12 @@
 
 ## 下一阶段
 重点调查 MiniGameChat 的来源，并从主包 game.js 的插件 polyfill、配置及运行时注册表恢复插件加载机制；同时补齐 UnityPlugin 和 PCHP 的生命周期调用链。
+
+
+## 补充静态核验（2026-12-27）
+- 已按执行路径重排初始化顺序：root game.js 先 AHP，再 PCHP；两者未接管才进入 runtime/polyfill/Unity timer fix/plugins/index；随后 initQQPlugin；GameBase 的 g.Spa()/init_runtime 再加载 Unity Bootstrap 并初始化 UnityPlugin。UnityPlugin 不是 root prelaunch 的第一步。
+- MiniGameCommon 除 canIUse 外，GameBase 还调用 getUserLabel，labelId=iaa_feature_v2，场景为“游戏页/解锁槽位1”，并安排 30/60/90 秒重试。
+- QQ 插件主程序还使用 isQQEnv、isUpgradeWx；19 项 apiMapping 是插件提供的 host API 桥接表。
+- MiniGameChat 适配层共 9 个方法，包含 WXChatSetSignature。
+- 依赖图补充校验：110 个外层 define 模块、146 条依赖边全部解析；109 个内部 webpack 模块、297 条依赖边全部解析。跨插件发现 35 组相同 helper 函数体，覆盖 100 个模块实例，45 种唯一函数体（65 个重复副本），主要为 @babel/runtime/helpers。
+- 新增：Stage184_Plugin_Initialization_Sequence.csv、Stage184_Plugin_Provider_Usage_Map.csv、Stage184_QQ_API_Map.csv、Stage184_Machine_Summary.json。
