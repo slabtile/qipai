@@ -1,0 +1,5 @@
+file_name,device_path,priority,purpose
+QuickChatVoiceCfg.pbbin.mina,/storage/emulated/0/Android/data/com.tencent.mm/MicroMsg/wxanewfiles/f285624141385ff6b6ffeb55271412c9/cfg_mina/cfgs/QuickChatVoiceCfg.pbbin.mina,required,Original protobuf payload; contains CQuickChatDetail.SoundID and CDNDownloadPath
+UIGameDecorationCfg3D.pbbin.app3d,/storage/emulated/0/Android/data/com.tencent.mm/MicroMsg/wxanewfiles/f285624141385ff6b6ffeb55271412c9/cfg3d/UIGameDecorationCfg3D.pbbin.app3d,required,DialectItemID to extAttrDialect/downloadUrl/package metadata
+UIGameDecorationCfg3D.pbbin.app3d.md5,/storage/emulated/0/Android/data/com.tencent.mm/MicroMsg/wxanewfiles/f285624141385ff6b6ffeb55271412c9/cfg3d/UIGameDecorationCfg3D.pbbin.app3d.md5,strongly recommended,Original checksum sidecar for integrity verification
+QuickChatVoiceCfg.pbbin.mina.md5,/storage/emulated/0/Android/data/com.tencent.mm/MicroMsg/wxanewfiles/f285624141385ff6b6ffeb55271412c9/cfg_mina/cfgs/QuickChatVoiceCfg.pbbin.mina.md5,optional_if_present,Optional checksum sidecar; not listed in current device file listing
