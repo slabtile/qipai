@@ -1,0 +1,40 @@
+{
+  "stage":190,
+  "algorithm_enum_count":61,
+  "registered_algorithm_classes":58,
+  "registered_algorithm_ids_unique":true,
+  "unregistered_enum_entries":[
+    {"name":"eAlgorithmUnknow","value":0,"role":"unknown/sentinel"},
+    {"name":"eAlgorithmGuanDanStraightFlush","value":52,"role":"declared but not registered in ModuleCardAlgorithm factory"},
+    {"name":"eAlgorithmMax","value":60,"role":"max/sentinel"}
+  ],
+  "rule_enum_count":26,
+  "mode_algorithm_counts":{
+    "0":14,"1":16,"2":19,"3":17,"4":12,"5":14,"6":18,"7":11,"8":19,"9":23,"10":15,"11":15,"12":23,"13":12,"14":15,"15":17,"16":14,"17":19,"18":19,"19":0,"20":16,"21":7,"22":15,"23":1,"24":15,"25":2
+  },
+  "mode_24_duplicate_case":{
+    "first_case":"r.Dq.eRule5P",
+    "resolved_value":24,
+    "later_case":"24",
+    "later_case_algorithm_count":40,
+    "later_case_reachable":false,
+    "reason":"JavaScript switch evaluates case clauses in source order and executes only the first matching clause."
+  },
+  "mode_25":{"enum":"eRuleAll","explicit_case":false,"result_algorithms":[1,21],"count":2},
+  "mode_19":{"enum":"eRuleBiPai","explicit_case":true,"clear":true,"result_algorithms":[],"count":0},
+  "mode_23":{"enum":"eRuleBaoHuang","result_algorithms":[57],"count":1},
+  "algorithm_52":{"name":"eAlgorithmGuanDanStraightFlush","registration":false,"references_in_ModuleCardAlgorithm_bundle":1,"note":"The one occurrence is the enum declaration; it is not in the constructor registration list or any other file in that bundle."},
+  "factory_cache":{
+    "map":"m_PlayMethodRuleMap",
+    "key":"PlayingMethod",
+    "create":"On cache miss, insert CPlayMethodRule; call SetAllowAlgoritym(configPlayingMethod(mode)); call SetPlayMethod(mode).",
+    "reuse":"On cache hit, return the existing CPlayMethodRule.",
+    "remove":"RemovePlayingRule(mode) erases the selected entry."
+  },
+  "global_factory_state":{
+    "SetPlayingMethod":"method13 sets IsUseGDLevel; method21 sets IsCopyLevel; other methods clear both flags.",
+    "SetCardRuleType":"sets factory-level m_eRule.",
+    "ExecuteCardTypeCheck":"When m_eRule===1 and optional bypass flag is false, skip algorithm IDs 12,15,20 (TriplePlusTuple, ContinueTriplePlusTuple, FourPlusTwoTuple)."
+  },
+  "next_focus":"Inspect concrete CheckCardType implementations of registered algorithms and link algorithm registration to per-mode rule behavior."
+}
