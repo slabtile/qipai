@@ -1,0 +1,8 @@
+{
+  "extracted_function_count": 2254,
+  "combined_probe_bytes": 14197712,
+  "node_version": "v22.16.0",
+  "node_check": "passed",
+  "syntax_errors": 0,
+  "validation_method": "All extracted function expressions concatenated as const initializers in one JS source and verified with node --check."
+}
