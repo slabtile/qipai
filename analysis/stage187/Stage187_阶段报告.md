@@ -36,14 +36,20 @@ module `39650` 的函数体明确导入 module `87074`，并实现包括 `HaveKi
 ## 3. 三个重复数字模块 ID 的状态
 `17944`、`75564`、`81817` 都在 `Framework`、`GVoiceSDKWX`、`Bootstrap` 三张 chunk 表中出现。Stage187 发现三个候选定义的导出键集合分别相同，但实现 SHA-256 不同。因此仅凭导出键名/消费属性无法消歧；40条依赖仍需结合 `exports.ids` chunk 注册、运行时模块缓存和加载上下文确定。没有把它们强行指定给某一包。
 
-## 4. 新增产物
+## 4. 新增产物与入库状态
+**已提交 GitHub 并回读验证：**
 - `tools/wxapkg/analyze_nonplugin_exports.js`：可复现导出符号与静态导入属性映射分析。
-- `analysis/stage187/DDZ_Stage187_NonPlugin_Webpack_Export_Inventory.csv`：2,254 个函数的导出键索引。
-- `analysis/stage187/DDZ_Stage187_NonPlugin_Webpack_Export_Bindings.csv`：6,610 条导出键与局部绑定表达式。
-- `analysis/stage187/DDZ_Stage187_Card_Algorithm_Public_API.csv`：牌型算法模块的76个命名 API。
-- `analysis/stage187/DDZ_Stage187_Export_Name_Frequency_Top120.csv`：构建期导出键频次。
+- `analysis/stage187/DDZ_Stage187_Card_Algorithm_Public_API.csv`：76个牌型算法公开 API。
+- `analysis/stage187/DDZ_Stage187_Export_Name_Frequency_Top120.csv`：完整120项导出键频次。
 - `analysis/stage187/DDZ_Stage187_Machine_Summary.json`：机器可读指标、限制和歧义记录。
-- 完整导入符号交叉表（19,017行）在本地分析工作区生成，可由脚本重建；未将近2MB的大型 CSV 单独提交到仓库。
+- `analysis/stage187/Stage187_阶段报告.md`：本阶段记录。
+
+**在当前分析工作区生成、可由脚本重建，但尚未单独上传 GitHub：**
+- `DDZ_Stage187_NonPlugin_Webpack_Export_Inventory.csv`（2,254个函数）。
+- `DDZ_Stage187_NonPlugin_Webpack_Export_Bindings.csv`（6,610条导出绑定）。
+- `DDZ_Stage187_NonPlugin_Webpack_Import_Symbol_Crosswalk.csv`（19,017行，约1.9MB）。
+
+未上传的原因是避免将大体量、可完全重建的派生表拆成多次仓库写入；解析器和关键业务接口清单已入库。
 
 ## 5. 进度
 | 子任务 | 进度 | 结果 |
