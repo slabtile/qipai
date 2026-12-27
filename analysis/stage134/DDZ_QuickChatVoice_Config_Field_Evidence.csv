@@ -1,0 +1,13 @@
+field_or_identifier,scope,source_module,evidence,interpretation,confidence
+QuickChatVoiceCfg.pbbin.mina,配置文件,GameBase/game.js,"g.In(...,114); g.Jn(...)",运行时二进制配置文件名,high
+CQuickChatDetail,根配置集合,ModuleBaseDDZ/game.js,"meta:{CQuickChatDetail:[""ID""]}; findCQuickChatDetail(ID)",聊天语音详情记录集合，ID 为查找键,high
+CQuickChatDisplay,根配置集合,ModuleBase/game.js,CQuickChatDisplay; Items; QuickChatIDs,QuickChat 展示分组，关联可试听的 dialect item IDs 与 QuickChat IDs,high
+isAudition,CQuickChatDetail 字段,ModuleBase/game.js,if(detail!=null&&detail.isAudition),是否允许试听该聊天语音,high
+CDNDownloadPath,CQuickChatDetail 字段,ModuleBase/game.js,if(String.isNullOrEmpty(detail.CDNDownloadPath)) ... else paths.push(detail.CDNDownloadPath),若配置了 CDNDownloadPath，试听直接使用该路径；否则走方言包本地路径,high
+Items,CQuickChatDisplay 字段,ModuleBase/game.js,"display.Items.includes(itemID); display.Items.split(',')",与展示分组关联的方言 item ID 列表,high
+QuickChatIDs,CQuickChatDisplay 字段,ModuleBase/game.js,"display.QuickChatIDs.split(',')",与展示分组关联的 QuickChat ID 列表,high
+UIGameDecorationCfg3D.uiGameDecorationDialect,方言配置来源,ModuleBase/game.js,findUiGameDecorationDialect(dialectItemID).extAttrDialect,通过 dialectItemID 查方言包配置,high
+extAttrDialect.downloadUrl,旧版 OGG 方言包字段,ModuleBase/game.js,"CheckDownloadElement(downloadUrl,zipPath); DownloadReqBase(downloadUrl,zipPath,1)",完整 ZIP 下载 URL,high
+extAttrDialect.packageFileName,旧版 OGG 方言包字段,ModuleBase/game.js,ExtractDialectVoiceZip(zipPath); IsDialectVoiceReady(packageFileName),解压后期望的声音目录名,high
+extAttrDialect Mina MP3 config,新式方言包字段组,ModuleBase/game.js,HasMinaDialectMp3Config; GetMinaDialectDownloadUrl; GetDialectPackageFileName,Mina MP3 分支的下载 URL、包名和 engine-cache 路径,medium
+Chat_{soundID}.ogg,语音文件路径模板,ModuleBase/game.js,Sound/Man/Chat_{id}.ogg; Sound/Woman/Chat_{id}.ogg; Sound/{Dialect_Package}/Chat_{id}.ogg,默认男女语音与自定义方言语音的运行时路径模板,high
