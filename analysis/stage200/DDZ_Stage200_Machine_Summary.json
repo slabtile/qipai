@@ -1,7 +1,7 @@
 {
   "stage": 200,
   "baseline_stage": 199,
-  "latest_stage_in_main_tree": 199,
+  "latest_stage_in_main_tree": 200,
   "repo": "slabtile/qipai",
   "confirmed_commLib_1697": {
     "status": "present",
@@ -20,5 +20,6 @@
   "runtime_config_values_available": false,
   "scanner_added": true,
   "overall_project_progress_estimate_percent": 96,
-  "overall_progress_note": "工程范围加权估算；不是运行时等价率、源码原貌还原率或最终交付完成率"
+  "overall_progress_note": "工程范围加权估算；不是运行时等价率、源码原貌还原率或最终交付完成率",
+  "main_branch_head": "85988cac937ed6201f728946fed641a2652f563e"
 }
