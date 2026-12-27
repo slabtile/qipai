@@ -11,7 +11,7 @@ function sliceModule(id){
  const next=/\},\d+\(e,t,r\)\{/.exec(code.slice(start+marker.length));
  if(!next)throw Error('next Webpack boundary missing for '+id);
  const end=start+marker.length+next.index;
- return {module_id:id,start,end,bytes:end-start,source:code.slice(start,end)};
+ return {module_id:id,start,end:end+1,bytes:end+1-start,source:code.slice(start,end+1)};
 }
 const modules=[18870,87033,82074].map(sliceModule);
 const byId=Object.fromEntries(modules.map(x=>[x.module_id,x]));
