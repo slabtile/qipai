@@ -1,0 +1,17 @@
+{
+  "stage":197,
+  "input_source":{"stage123":"DDZ_Deep_Recovered_Source_Stage123.zip","commLib_inner_package":"_1123949441_1697.wxapkg"},
+  "static_ast":{"main_game_parse_errors":0,"framework_game_parse_errors":0,"adapter_methods":9,"framework_bridge_methods":9},
+  "adapter_exports":["WXChatCreate","WXChatHide","WXChatShow","WXChatClose","WXChatOpen","WXChatSetTabs","WXChatOff","WXChatOn","WXChatSetSignature"],
+  "framework_exports":["_WXChatCreate","_WXChatHide","_WXChatShow","_WXChatClose","_WXChatOpen","_WXChatSetTabs","_WXChatOff","_WXChatOn","_WXChatSetSignature"],
+  "create_options":["x","y","logoUrl","movable","enableSnap","scale"],
+  "create_autoShow":false,
+  "plugin_require":{"alias":"MiniGameChat","enableRequireHostModule":true,"customEnv":["wx"]},
+  "instance_lifecycle":{"singleton":"instance","global":"GameGlobal.miniGameChat","ready_event":"ready","error_event":"error","callback_queue":"onList"},
+  "callback_transport":{"module_name":"WXSDKManagerHandler","method_name":"OnWXChatCallback","method":"GameGlobal.Module.SendMessage","payload_keys":["eventType","result"]},
+  "framework_bridge_target":"window.WXWASMSDK.WXChat*",
+  "plugin_fallback":{"pluginInfoMap_empty":true,"global_requirePlugin_uses_or_fallback":true,"overwrites_existing_host_requirePlugin":false},
+  "provider":{"appid":null,"plugin_js_found":false,"status":"unresolved"},
+  "missing_appbrand_packages":{"commLib":2,"firstParty":67},
+  "note":"This is the game-owned adapter/bridge, not MiniGameChat plugin implementation. No provider ID or plugin.js was found in Stage123 or commLib 1697."
+}
