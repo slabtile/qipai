@@ -1,0 +1,17 @@
+{
+  "registered_plugin_providers": 4,
+  "requirePlugin_callsites": 5,
+  "qq_api_mappings": 19,
+  "outer_define_modules": 110,
+  "outer_dependency_edges": 146,
+  "outer_unresolved_edges": 0,
+  "internal_modules": 109,
+  "internal_dependency_edges": 297,
+  "internal_unresolved_edges": 0,
+  "duplicate_content_groups": 35,
+  "duplicate_module_instances": 100,
+  "unique_outer_body_hashes": 45,
+  "mini_game_chat_provider_resolved": false,
+  "overall_progress_estimate_percent": 96,
+  "overall_progress_note": "工程范围加权估算；不是运行时等价率或最终交付完成率"
+}
