@@ -1,0 +1,3 @@
+category,target_wxapkg_count,actual_pulled_count,action
+appbrand_commLib,3,0,root-stream collect; no adb pull
+appbrand_firstParty,67,0,root-stream collect; no adb pull
