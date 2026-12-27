@@ -12,7 +12,10 @@ $PullRoot = Join-Path $Out "files"
 New-Item -ItemType Directory -Force -Path $Out,$PullRoot | Out-Null
 
 function Get-RootFiles([string]$Root) {
-    $cmd = "if test -d '$Root'; then find '$Root' -type f -print 2>/dev/null; fi"
+    # Keep the remote command to a single find invocation. The previous
+    # "if ...; then ...; fi" compound command was split by adb/su argument
+    # handling on some Android builds, producing: syntax error: unexpected 'then'.
+    $cmd = "find '$Root' -type f -print 2>/dev/null"
     $lines = & adb shell su -c $cmd 2>$null
     return @($lines | ForEach-Object { "$_".Trim() } | Where-Object { $_ -ne "" } | Select-Object -Unique)
 }
@@ -34,9 +37,12 @@ if ($LASTEXITCODE -ne 0) { throw "ADB device unavailable." }
 $root = & adb shell su -c "id"
 if (($root -join " ") -notmatch "uid=0") { throw "Root access unavailable." }
 
-# Target only app-package/cache metadata locations. Avoid broad chat databases and personal media.
+# The large general directory is the already-archived source of ddz.zip.
+# Do not enumerate, pull, hash, or duplicate it. Only inspect the other
+# package subdirectories plus the small package index/cache locations.
 $targets = @(
-    @{name="appbrand_pkg"; path="/data/data/com.tencent.mm/MicroMsg/appbrand/pkg"; pull=$true},
+    @{name="appbrand_commLib"; path="/data/data/com.tencent.mm/MicroMsg/appbrand/pkg/commLib"; pull=$true},
+    @{name="appbrand_firstParty"; path="/data/data/com.tencent.mm/MicroMsg/appbrand/pkg/firstParty"; pull=$true},
     @{name="appbrand_pagesidx"; path="/data/data/com.tencent.mm/MicroMsg/appbrand/pagesidx"; pull=$true},
     @{name="appbrand_web_renderingcache"; path="/data/data/com.tencent.mm/MicroMsg/appbrand/web_renderingcache"; pull=$false},
     @{name="cronet_appbrand"; path="/data/data/com.tencent.mm/MicroMsg/CronetCache/appbrand"; pull=$false},
@@ -91,5 +97,6 @@ Write-Host "[5/5] Complete"
 Write-Host "Inventory files: $($inventory.Count)"
 Write-Host "Queued/pulled candidates: $($pullQueue.Count)"
 Write-Host "Output: $Out"
+Write-Host "Excluded by design: appbrand/pkg/general (already archived as ddz.zip in the project library)."
 Write-Host "This targeted pass intentionally excludes message databases, voice-message stores, contacts, and personal media."
 Read-Host "Press Enter to close this window"
