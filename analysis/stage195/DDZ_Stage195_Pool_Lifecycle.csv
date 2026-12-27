@@ -1,0 +1,14 @@
+pool,module,module_id,class,api,initialization,borrow_behavior,return_behavior
+Algorithm_CardPool,ModuleCardAlgorithmBase,87074,u,GetInstancePtr,"lazy singleton: u.m_instance || (u.m_instance=new u)","returns singleton",
+Algorithm_CardPool,ModuleCardAlgorithmBase,87074,u,constructor,"m_cardPool=[]; m_cardSetPool=[]","creates empty arrays",
+Algorithm_CardPool,ModuleCardAlgorithmBase,87074,u,GetCard,"when pool empty, push 2 new CNewCard then pop","source supplied: assign(source); otherwise Clear()","ReturnCard only pushes non-null; no clear"
+Algorithm_CardPool,ModuleCardAlgorithmBase,87074,u,ReturnCard,"none","not applicable","pushes non-null card back"
+Algorithm_CardPool,ModuleCardAlgorithmBase,87074,u,GetCardSet,"when pool empty, push 8 new CNewCardSet then pop","source supplied: SetCards(source); otherwise Clear()","ReturnCardSet only pushes non-null; no clear"
+Algorithm_CardPool,ModuleCardAlgorithmBase,87074,u,ReturnCardSet,"none","not applicable","pushes non-null set back"
+Algorithm_CardPool,ModuleCardAlgorithmBase,87074,u,disposeMember/dispose,"disposeMember sets both arrays null; dispose calls it","no instance reset in these methods","external call/lifecycle not confirmed"
+Gameplay_CardPool,ModuleInGameBase,23656,C,static Instance,"C.Instance=new C","eager static instance; separate from algorithm pool",
+Gameplay_CardPool,ModuleInGameBase,23656,C,constructor,"m_cardPool=[]; m_cardSetPool=[]","creates empty arrays",
+Gameplay_CardPool,ModuleInGameBase,23656,C,GetCard,"when pool empty, push 2 new CNewCard then pop","source supplied: assign(source); otherwise Clear()","ReturnCard only pushes non-null; no clear"
+Gameplay_CardPool,ModuleInGameBase,23656,C,ReturnCard,"none","not applicable","pushes non-null card back"
+Gameplay_CardPool,ModuleInGameBase,23656,C,GetCardSet,"when pool empty, push 8 new CNewCardSet then pop","source supplied: SetCards(source); otherwise Clear()","ReturnCardSet only pushes non-null; no clear"
+Gameplay_CardPool,ModuleInGameBase,23656,C,Reset,"empty method body","does not clear either array in inspected implementation","not applicable"
