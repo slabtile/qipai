@@ -1,0 +1,13 @@
+{
+  "resolved_public_symbols":91,
+  "ModuleCardAlgorithm_public_symbols":15,
+  "ModuleCardAlgorithmBase_public_symbols":76,
+  "member_evidence_rows":738,
+  "unresolved_symbol_aliases":0,
+  "related_import_records":64,
+  "source_bundle_counts":{"ModuleInGameBase":60,"ModuleOutGame":4},
+  "direct_imports":{"ModuleCardAlgorithm_module_26701":12,"ModuleCardAlgorithmBase_module_12432":52},
+  "Unity_WASM":{"bytes":11148689,"sha256":"bd3d80e8c5a17f691ff3bec8c18b3d2d9c180ed85281dedfca3eaec3c68c8a17","valid":true,"imports":1090,"exports":429,"function_names":4341,"brotli_copy_byte_identical":true,"named_card_algo_symbols":0},
+  "remaining_module_id_ambiguities":40,
+  "note":"Engineering extraction counts; not runtime equivalence or original author-source restoration rate."
+}
