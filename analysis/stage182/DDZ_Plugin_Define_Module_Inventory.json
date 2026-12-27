@@ -1,0 +1,2025 @@
+{
+  "plugins": [
+    {
+      "appid": "wxa804f88ab7500362",
+      "package": "_-619296386_9.wxapkg",
+      "source_path": "mini_game/plugins/wxa804f88ab7500362/plugin.js",
+      "module_count": 4,
+      "entry_module": "__plugin__/wxa804f88ab7500362/index.js",
+      "all_blocks_closed": true,
+      "static_require_count": 3
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "source_path": "mini_game/plugins/wxe5a48f1ed5f544b7/plugin.js",
+      "module_count": 31,
+      "entry_module": "__plugin__/wxe5a48f1ed5f544b7/index.js",
+      "all_blocks_closed": true,
+      "static_require_count": 41
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "source_path": "mini_game/plugins/wxda43d86614939198/plugin.js",
+      "module_count": 36,
+      "entry_module": "__plugin__/wxda43d86614939198/index.js",
+      "all_blocks_closed": true,
+      "static_require_count": 47
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "source_path": "mini_game/plugins/wxaed5ace05d92b218/plugin.js",
+      "module_count": 39,
+      "entry_module": "__plugin__/wxaed5ace05d92b218/index.js",
+      "all_blocks_closed": true,
+      "static_require_count": 55
+    }
+  ],
+  "module_count": 110,
+  "modules": [
+    {
+      "appid": "wxa804f88ab7500362",
+      "package": "_-619296386_9.wxapkg",
+      "module_id": "__plugin__/wxa804f88ab7500362",
+      "path": "mini_game/plugins/wxa804f88ab7500362/modules/__plugin_entry__.define.js",
+      "chars": 148,
+      "requires": [
+        "wxa804f88ab7500362/index.js"
+      ],
+      "dependencies": [
+        {
+          "request": "wxa804f88ab7500362/index.js",
+          "target_module_id": "__plugin__/wxa804f88ab7500362/index.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxa804f88ab7500362",
+      "package": "_-619296386_9.wxapkg",
+      "module_id": "__plugin__/wxa804f88ab7500362/@babel/runtime/helpers/Objectvalues.js",
+      "path": "mini_game/plugins/wxa804f88ab7500362/modules/@babel/runtime/helpers/Objectvalues.js.define.js",
+      "chars": 340,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxa804f88ab7500362",
+      "package": "_-619296386_9.wxapkg",
+      "module_id": "__plugin__/wxa804f88ab7500362/@babel/runtime/helpers/typeof.js",
+      "path": "mini_game/plugins/wxa804f88ab7500362/modules/@babel/runtime/helpers/typeof.js.define.js",
+      "chars": 412,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxa804f88ab7500362",
+      "package": "_-619296386_9.wxapkg",
+      "module_id": "__plugin__/wxa804f88ab7500362/index.js",
+      "path": "mini_game/plugins/wxa804f88ab7500362/modules/index.js.define.js",
+      "chars": 21760,
+      "requires": [
+        "@babel/runtime/helpers/Objectvalues",
+        "@babel/runtime/helpers/typeof"
+      ],
+      "dependencies": [
+        {
+          "request": "@babel/runtime/helpers/Objectvalues",
+          "target_module_id": "__plugin__/wxa804f88ab7500362/@babel/runtime/helpers/Objectvalues.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/typeof",
+          "target_module_id": "__plugin__/wxa804f88ab7500362/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/__plugin_entry__.define.js",
+      "chars": 148,
+      "requires": [
+        "wxe5a48f1ed5f544b7/index.js"
+      ],
+      "dependencies": [
+        {
+          "request": "wxe5a48f1ed5f544b7/index.js",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/index.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/Arrayincludes.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/Arrayincludes.js.define.js",
+      "chars": 511,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/Objectentries.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/Objectentries.js.define.js",
+      "chars": 264,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/Objectvalues.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/Objectvalues.js.define.js",
+      "chars": 340,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/arrayLikeToArray.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/arrayLikeToArray.js.define.js",
+      "chars": 291,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/arrayWithHoles.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/arrayWithHoles.js.define.js",
+      "chars": 222,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/arrayWithoutHoles.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/arrayWithoutHoles.js.define.js",
+      "chars": 300,
+      "requires": [
+        "./arrayLikeToArray"
+      ],
+      "dependencies": [
+        {
+          "request": "./arrayLikeToArray",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/arrayLikeToArray.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/assertThisInitialized.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/assertThisInitialized.js.define.js",
+      "chars": 323,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/classCallCheck.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/classCallCheck.js.define.js",
+      "chars": 273,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/construct.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/construct.js.define.js",
+      "chars": 562,
+      "requires": [
+        "./setPrototypeOf",
+        "./isNativeReflectConstruct"
+      ],
+      "dependencies": [
+        {
+          "request": "./setPrototypeOf",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/setPrototypeOf.js",
+          "resolved": true
+        },
+        {
+          "request": "./isNativeReflectConstruct",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/isNativeReflectConstruct.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/createClass.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/createClass.js.define.js",
+      "chars": 552,
+      "requires": [
+        "./toPropertyKey"
+      ],
+      "dependencies": [
+        {
+          "request": "./toPropertyKey",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/toPropertyKey.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/createForOfIteratorHelper.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/createForOfIteratorHelper.js.define.js",
+      "chars": 950,
+      "requires": [
+        "./unsupportedIterableToArray"
+      ],
+      "dependencies": [
+        {
+          "request": "./unsupportedIterableToArray",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/unsupportedIterableToArray.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/createSuper.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/createSuper.js.define.js",
+      "chars": 589,
+      "requires": [
+        "./getPrototypeOf",
+        "./isNativeReflectConstruct",
+        "./possibleConstructorReturn"
+      ],
+      "dependencies": [
+        {
+          "request": "./getPrototypeOf",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/getPrototypeOf.js",
+          "resolved": true
+        },
+        {
+          "request": "./isNativeReflectConstruct",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/isNativeReflectConstruct.js",
+          "resolved": true
+        },
+        {
+          "request": "./possibleConstructorReturn",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/possibleConstructorReturn.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/defineProperty.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/defineProperty.js.define.js",
+      "chars": 361,
+      "requires": [
+        "./toPropertyKey"
+      ],
+      "dependencies": [
+        {
+          "request": "./toPropertyKey",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/toPropertyKey.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/getPrototypeOf.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/getPrototypeOf.js.define.js",
+      "chars": 359,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/inherits.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/inherits.js.define.js",
+      "chars": 500,
+      "requires": [
+        "./setPrototypeOf"
+      ],
+      "dependencies": [
+        {
+          "request": "./setPrototypeOf",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/setPrototypeOf.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/isNativeReflectConstruct.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/isNativeReflectConstruct.js.define.js",
+      "chars": 464,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/iterableToArray.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/iterableToArray.js.define.js",
+      "chars": 296,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/iterableToArrayLimit.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/iterableToArrayLimit.js.define.js",
+      "chars": 593,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/nonIterableRest.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/nonIterableRest.js.define.js",
+      "chars": 356,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/nonIterableSpread.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/nonIterableSpread.js.define.js",
+      "chars": 357,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/possibleConstructorReturn.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/possibleConstructorReturn.js.define.js",
+      "chars": 504,
+      "requires": [
+        "./typeof",
+        "./assertThisInitialized"
+      ],
+      "dependencies": [
+        {
+          "request": "./typeof",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        },
+        {
+          "request": "./assertThisInitialized",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/assertThisInitialized.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/regeneratorRuntime.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/regeneratorRuntime.js.define.js",
+      "chars": 6910,
+      "requires": [
+        "./typeof"
+      ],
+      "dependencies": [
+        {
+          "request": "./typeof",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/setPrototypeOf.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/setPrototypeOf.js.define.js",
+      "chars": 343,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/slicedToArray.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/slicedToArray.js.define.js",
+      "chars": 510,
+      "requires": [
+        "./arrayWithHoles",
+        "./iterableToArrayLimit",
+        "./unsupportedIterableToArray",
+        "./nonIterableRest"
+      ],
+      "dependencies": [
+        {
+          "request": "./arrayWithHoles",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/arrayWithHoles.js",
+          "resolved": true
+        },
+        {
+          "request": "./iterableToArrayLimit",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/iterableToArrayLimit.js",
+          "resolved": true
+        },
+        {
+          "request": "./unsupportedIterableToArray",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/unsupportedIterableToArray.js",
+          "resolved": true
+        },
+        {
+          "request": "./nonIterableRest",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/nonIterableRest.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/toConsumableArray.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/toConsumableArray.js.define.js",
+      "chars": 516,
+      "requires": [
+        "./arrayWithoutHoles",
+        "./iterableToArray",
+        "./unsupportedIterableToArray",
+        "./nonIterableSpread"
+      ],
+      "dependencies": [
+        {
+          "request": "./arrayWithoutHoles",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/arrayWithoutHoles.js",
+          "resolved": true
+        },
+        {
+          "request": "./iterableToArray",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/iterableToArray.js",
+          "resolved": true
+        },
+        {
+          "request": "./unsupportedIterableToArray",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/unsupportedIterableToArray.js",
+          "resolved": true
+        },
+        {
+          "request": "./nonIterableSpread",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/nonIterableSpread.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/toPrimitive.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/toPrimitive.js.define.js",
+      "chars": 474,
+      "requires": [
+        "./typeof"
+      ],
+      "dependencies": [
+        {
+          "request": "./typeof",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/toPropertyKey.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/toPropertyKey.js.define.js",
+      "chars": 329,
+      "requires": [
+        "./typeof",
+        "./toPrimitive"
+      ],
+      "dependencies": [
+        {
+          "request": "./typeof",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        },
+        {
+          "request": "./toPrimitive",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/toPrimitive.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/typeof.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/typeof.js.define.js",
+      "chars": 412,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/unsupportedIterableToArray.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/@babel/runtime/helpers/unsupportedIterableToArray.js.define.js",
+      "chars": 582,
+      "requires": [
+        "./arrayLikeToArray"
+      ],
+      "dependencies": [
+        {
+          "request": "./arrayLikeToArray",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/arrayLikeToArray.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxe5a48f1ed5f544b7",
+      "package": "_658309929_301.wxapkg",
+      "module_id": "__plugin__/wxe5a48f1ed5f544b7/index.js",
+      "path": "mini_game/plugins/wxe5a48f1ed5f544b7/modules/index.js.define.js",
+      "chars": 415286,
+      "requires": [
+        "@babel/runtime/helpers/Objectvalues",
+        "@babel/runtime/helpers/Arrayincludes",
+        "@babel/runtime/helpers/Objectentries",
+        "@babel/runtime/helpers/regeneratorRuntime",
+        "@babel/runtime/helpers/construct",
+        "@babel/runtime/helpers/slicedToArray",
+        "@babel/runtime/helpers/defineProperty",
+        "@babel/runtime/helpers/createForOfIteratorHelper",
+        "@babel/runtime/helpers/typeof",
+        "@babel/runtime/helpers/toConsumableArray",
+        "@babel/runtime/helpers/assertThisInitialized",
+        "@babel/runtime/helpers/inherits",
+        "@babel/runtime/helpers/createSuper",
+        "@babel/runtime/helpers/classCallCheck",
+        "@babel/runtime/helpers/createClass"
+      ],
+      "dependencies": [
+        {
+          "request": "@babel/runtime/helpers/Objectvalues",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/Objectvalues.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/Arrayincludes",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/Arrayincludes.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/Objectentries",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/Objectentries.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/regeneratorRuntime",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/regeneratorRuntime.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/construct",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/construct.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/slicedToArray",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/slicedToArray.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/defineProperty",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/defineProperty.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/createForOfIteratorHelper",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/createForOfIteratorHelper.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/typeof",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/toConsumableArray",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/toConsumableArray.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/assertThisInitialized",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/assertThisInitialized.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/inherits",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/inherits.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/createSuper",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/createSuper.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/classCallCheck",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/classCallCheck.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/createClass",
+          "target_module_id": "__plugin__/wxe5a48f1ed5f544b7/@babel/runtime/helpers/createClass.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/__plugin_entry__.define.js",
+      "chars": 148,
+      "requires": [
+        "wxda43d86614939198/index.js"
+      ],
+      "dependencies": [
+        {
+          "request": "wxda43d86614939198/index.js",
+          "target_module_id": "__plugin__/wxda43d86614939198/index.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/Arrayincludes.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/Arrayincludes.js.define.js",
+      "chars": 511,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/Objectentries.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/Objectentries.js.define.js",
+      "chars": 264,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/Objectvalues.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/Objectvalues.js.define.js",
+      "chars": 340,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/arrayLikeToArray.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/arrayLikeToArray.js.define.js",
+      "chars": 291,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/arrayWithHoles.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/arrayWithHoles.js.define.js",
+      "chars": 222,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/arrayWithoutHoles.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/arrayWithoutHoles.js.define.js",
+      "chars": 300,
+      "requires": [
+        "./arrayLikeToArray"
+      ],
+      "dependencies": [
+        {
+          "request": "./arrayLikeToArray",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/arrayLikeToArray.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/assertThisInitialized.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/assertThisInitialized.js.define.js",
+      "chars": 323,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/asyncToGenerator.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/asyncToGenerator.js.define.js",
+      "chars": 552,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/classCallCheck.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/classCallCheck.js.define.js",
+      "chars": 273,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/createClass.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/createClass.js.define.js",
+      "chars": 552,
+      "requires": [
+        "./toPropertyKey"
+      ],
+      "dependencies": [
+        {
+          "request": "./toPropertyKey",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/toPropertyKey.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/createForOfIteratorHelper.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/createForOfIteratorHelper.js.define.js",
+      "chars": 950,
+      "requires": [
+        "./unsupportedIterableToArray"
+      ],
+      "dependencies": [
+        {
+          "request": "./unsupportedIterableToArray",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/unsupportedIterableToArray.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/createSuper.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/createSuper.js.define.js",
+      "chars": 589,
+      "requires": [
+        "./getPrototypeOf",
+        "./isNativeReflectConstruct",
+        "./possibleConstructorReturn"
+      ],
+      "dependencies": [
+        {
+          "request": "./getPrototypeOf",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/getPrototypeOf.js",
+          "resolved": true
+        },
+        {
+          "request": "./isNativeReflectConstruct",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/isNativeReflectConstruct.js",
+          "resolved": true
+        },
+        {
+          "request": "./possibleConstructorReturn",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/possibleConstructorReturn.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/defineProperty.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/defineProperty.js.define.js",
+      "chars": 361,
+      "requires": [
+        "./toPropertyKey"
+      ],
+      "dependencies": [
+        {
+          "request": "./toPropertyKey",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/toPropertyKey.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/get.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/get.js.define.js",
+      "chars": 485,
+      "requires": [
+        "./superPropBase"
+      ],
+      "dependencies": [
+        {
+          "request": "./superPropBase",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/superPropBase.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/getPrototypeOf.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/getPrototypeOf.js.define.js",
+      "chars": 359,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/inherits.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/inherits.js.define.js",
+      "chars": 500,
+      "requires": [
+        "./setPrototypeOf"
+      ],
+      "dependencies": [
+        {
+          "request": "./setPrototypeOf",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/setPrototypeOf.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/isNativeReflectConstruct.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/isNativeReflectConstruct.js.define.js",
+      "chars": 464,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/iterableToArray.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/iterableToArray.js.define.js",
+      "chars": 296,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/iterableToArrayLimit.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/iterableToArrayLimit.js.define.js",
+      "chars": 593,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/nonIterableRest.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/nonIterableRest.js.define.js",
+      "chars": 356,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/nonIterableSpread.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/nonIterableSpread.js.define.js",
+      "chars": 357,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/objectSpread2.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/objectSpread2.js.define.js",
+      "chars": 829,
+      "requires": [
+        "./defineProperty"
+      ],
+      "dependencies": [
+        {
+          "request": "./defineProperty",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/defineProperty.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/objectWithoutProperties.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/objectWithoutProperties.js.define.js",
+      "chars": 549,
+      "requires": [
+        "./objectWithoutPropertiesLoose"
+      ],
+      "dependencies": [
+        {
+          "request": "./objectWithoutPropertiesLoose",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/objectWithoutPropertiesLoose.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/objectWithoutPropertiesLoose.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/objectWithoutPropertiesLoose.js.define.js",
+      "chars": 355,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/possibleConstructorReturn.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/possibleConstructorReturn.js.define.js",
+      "chars": 504,
+      "requires": [
+        "./typeof",
+        "./assertThisInitialized"
+      ],
+      "dependencies": [
+        {
+          "request": "./typeof",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        },
+        {
+          "request": "./assertThisInitialized",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/assertThisInitialized.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/regeneratorRuntime.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/regeneratorRuntime.js.define.js",
+      "chars": 6910,
+      "requires": [
+        "./typeof"
+      ],
+      "dependencies": [
+        {
+          "request": "./typeof",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/setPrototypeOf.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/setPrototypeOf.js.define.js",
+      "chars": 343,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/slicedToArray.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/slicedToArray.js.define.js",
+      "chars": 510,
+      "requires": [
+        "./arrayWithHoles",
+        "./iterableToArrayLimit",
+        "./unsupportedIterableToArray",
+        "./nonIterableRest"
+      ],
+      "dependencies": [
+        {
+          "request": "./arrayWithHoles",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/arrayWithHoles.js",
+          "resolved": true
+        },
+        {
+          "request": "./iterableToArrayLimit",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/iterableToArrayLimit.js",
+          "resolved": true
+        },
+        {
+          "request": "./unsupportedIterableToArray",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/unsupportedIterableToArray.js",
+          "resolved": true
+        },
+        {
+          "request": "./nonIterableRest",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/nonIterableRest.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/superPropBase.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/superPropBase.js.define.js",
+      "chars": 328,
+      "requires": [
+        "./getPrototypeOf"
+      ],
+      "dependencies": [
+        {
+          "request": "./getPrototypeOf",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/getPrototypeOf.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/toConsumableArray.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/toConsumableArray.js.define.js",
+      "chars": 516,
+      "requires": [
+        "./arrayWithoutHoles",
+        "./iterableToArray",
+        "./unsupportedIterableToArray",
+        "./nonIterableSpread"
+      ],
+      "dependencies": [
+        {
+          "request": "./arrayWithoutHoles",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/arrayWithoutHoles.js",
+          "resolved": true
+        },
+        {
+          "request": "./iterableToArray",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/iterableToArray.js",
+          "resolved": true
+        },
+        {
+          "request": "./unsupportedIterableToArray",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/unsupportedIterableToArray.js",
+          "resolved": true
+        },
+        {
+          "request": "./nonIterableSpread",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/nonIterableSpread.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/toPrimitive.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/toPrimitive.js.define.js",
+      "chars": 474,
+      "requires": [
+        "./typeof"
+      ],
+      "dependencies": [
+        {
+          "request": "./typeof",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/toPropertyKey.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/toPropertyKey.js.define.js",
+      "chars": 329,
+      "requires": [
+        "./typeof",
+        "./toPrimitive"
+      ],
+      "dependencies": [
+        {
+          "request": "./typeof",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        },
+        {
+          "request": "./toPrimitive",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/toPrimitive.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/typeof.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/typeof.js.define.js",
+      "chars": 412,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/unsupportedIterableToArray.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/@babel/runtime/helpers/unsupportedIterableToArray.js.define.js",
+      "chars": 582,
+      "requires": [
+        "./arrayLikeToArray"
+      ],
+      "dependencies": [
+        {
+          "request": "./arrayLikeToArray",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/arrayLikeToArray.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxda43d86614939198",
+      "package": "_706558719_27.wxapkg",
+      "module_id": "__plugin__/wxda43d86614939198/index.js",
+      "path": "mini_game/plugins/wxda43d86614939198/modules/index.js.define.js",
+      "chars": 127644,
+      "requires": [
+        "@babel/runtime/helpers/assertThisInitialized",
+        "@babel/runtime/helpers/Objectvalues",
+        "@babel/runtime/helpers/Arrayincludes",
+        "@babel/runtime/helpers/regeneratorRuntime",
+        "@babel/runtime/helpers/asyncToGenerator",
+        "@babel/runtime/helpers/createForOfIteratorHelper",
+        "@babel/runtime/helpers/toConsumableArray",
+        "@babel/runtime/helpers/get",
+        "@babel/runtime/helpers/getPrototypeOf",
+        "@babel/runtime/helpers/objectWithoutProperties",
+        "@babel/runtime/helpers/Objectentries",
+        "@babel/runtime/helpers/slicedToArray",
+        "@babel/runtime/helpers/defineProperty",
+        "@babel/runtime/helpers/inherits",
+        "@babel/runtime/helpers/createSuper",
+        "@babel/runtime/helpers/objectSpread2",
+        "@babel/runtime/helpers/classCallCheck",
+        "@babel/runtime/helpers/createClass",
+        "@babel/runtime/helpers/typeof"
+      ],
+      "dependencies": [
+        {
+          "request": "@babel/runtime/helpers/assertThisInitialized",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/assertThisInitialized.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/Objectvalues",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/Objectvalues.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/Arrayincludes",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/Arrayincludes.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/regeneratorRuntime",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/regeneratorRuntime.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/asyncToGenerator",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/asyncToGenerator.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/createForOfIteratorHelper",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/createForOfIteratorHelper.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/toConsumableArray",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/toConsumableArray.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/get",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/get.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/getPrototypeOf",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/getPrototypeOf.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/objectWithoutProperties",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/objectWithoutProperties.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/Objectentries",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/Objectentries.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/slicedToArray",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/slicedToArray.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/defineProperty",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/defineProperty.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/inherits",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/inherits.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/createSuper",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/createSuper.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/objectSpread2",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/objectSpread2.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/classCallCheck",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/classCallCheck.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/createClass",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/createClass.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/typeof",
+          "target_module_id": "__plugin__/wxda43d86614939198/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/__plugin_entry__.define.js",
+      "chars": 148,
+      "requires": [
+        "wxaed5ace05d92b218/index.js"
+      ],
+      "dependencies": [
+        {
+          "request": "wxaed5ace05d92b218/index.js",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/index.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/Arrayincludes.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/Arrayincludes.js.define.js",
+      "chars": 511,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/Objectentries.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/Objectentries.js.define.js",
+      "chars": 264,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/Objectvalues.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/Objectvalues.js.define.js",
+      "chars": 340,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/arrayLikeToArray.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/arrayLikeToArray.js.define.js",
+      "chars": 291,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/arrayWithHoles.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/arrayWithHoles.js.define.js",
+      "chars": 222,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/arrayWithoutHoles.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/arrayWithoutHoles.js.define.js",
+      "chars": 300,
+      "requires": [
+        "./arrayLikeToArray"
+      ],
+      "dependencies": [
+        {
+          "request": "./arrayLikeToArray",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/arrayLikeToArray.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/assertThisInitialized.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/assertThisInitialized.js.define.js",
+      "chars": 323,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/asyncToGenerator.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/asyncToGenerator.js.define.js",
+      "chars": 552,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/classCallCheck.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/classCallCheck.js.define.js",
+      "chars": 273,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/construct.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/construct.js.define.js",
+      "chars": 562,
+      "requires": [
+        "./setPrototypeOf",
+        "./isNativeReflectConstruct"
+      ],
+      "dependencies": [
+        {
+          "request": "./setPrototypeOf",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/setPrototypeOf.js",
+          "resolved": true
+        },
+        {
+          "request": "./isNativeReflectConstruct",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/isNativeReflectConstruct.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/createClass.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/createClass.js.define.js",
+      "chars": 552,
+      "requires": [
+        "./toPropertyKey"
+      ],
+      "dependencies": [
+        {
+          "request": "./toPropertyKey",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/toPropertyKey.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/createForOfIteratorHelper.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/createForOfIteratorHelper.js.define.js",
+      "chars": 950,
+      "requires": [
+        "./unsupportedIterableToArray"
+      ],
+      "dependencies": [
+        {
+          "request": "./unsupportedIterableToArray",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/unsupportedIterableToArray.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/createSuper.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/createSuper.js.define.js",
+      "chars": 589,
+      "requires": [
+        "./getPrototypeOf",
+        "./isNativeReflectConstruct",
+        "./possibleConstructorReturn"
+      ],
+      "dependencies": [
+        {
+          "request": "./getPrototypeOf",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/getPrototypeOf.js",
+          "resolved": true
+        },
+        {
+          "request": "./isNativeReflectConstruct",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/isNativeReflectConstruct.js",
+          "resolved": true
+        },
+        {
+          "request": "./possibleConstructorReturn",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/possibleConstructorReturn.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/defineProperty.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/defineProperty.js.define.js",
+      "chars": 361,
+      "requires": [
+        "./toPropertyKey"
+      ],
+      "dependencies": [
+        {
+          "request": "./toPropertyKey",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/toPropertyKey.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/get.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/get.js.define.js",
+      "chars": 485,
+      "requires": [
+        "./superPropBase"
+      ],
+      "dependencies": [
+        {
+          "request": "./superPropBase",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/superPropBase.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/getPrototypeOf.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/getPrototypeOf.js.define.js",
+      "chars": 359,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/inherits.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/inherits.js.define.js",
+      "chars": 500,
+      "requires": [
+        "./setPrototypeOf"
+      ],
+      "dependencies": [
+        {
+          "request": "./setPrototypeOf",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/setPrototypeOf.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/isNativeFunction.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/isNativeFunction.js.define.js",
+      "chars": 261,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/isNativeReflectConstruct.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/isNativeReflectConstruct.js.define.js",
+      "chars": 464,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/iterableToArray.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/iterableToArray.js.define.js",
+      "chars": 296,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/iterableToArrayLimit.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/iterableToArrayLimit.js.define.js",
+      "chars": 593,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/nonIterableRest.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/nonIterableRest.js.define.js",
+      "chars": 356,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/nonIterableSpread.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/nonIterableSpread.js.define.js",
+      "chars": 357,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/objectSpread2.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/objectSpread2.js.define.js",
+      "chars": 829,
+      "requires": [
+        "./defineProperty"
+      ],
+      "dependencies": [
+        {
+          "request": "./defineProperty",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/defineProperty.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/objectWithoutProperties.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/objectWithoutProperties.js.define.js",
+      "chars": 549,
+      "requires": [
+        "./objectWithoutPropertiesLoose"
+      ],
+      "dependencies": [
+        {
+          "request": "./objectWithoutPropertiesLoose",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/objectWithoutPropertiesLoose.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/objectWithoutPropertiesLoose.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/objectWithoutPropertiesLoose.js.define.js",
+      "chars": 355,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/possibleConstructorReturn.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/possibleConstructorReturn.js.define.js",
+      "chars": 504,
+      "requires": [
+        "./typeof",
+        "./assertThisInitialized"
+      ],
+      "dependencies": [
+        {
+          "request": "./typeof",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        },
+        {
+          "request": "./assertThisInitialized",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/assertThisInitialized.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/regeneratorRuntime.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/regeneratorRuntime.js.define.js",
+      "chars": 6910,
+      "requires": [
+        "./typeof"
+      ],
+      "dependencies": [
+        {
+          "request": "./typeof",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/setPrototypeOf.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/setPrototypeOf.js.define.js",
+      "chars": 343,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/slicedToArray.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/slicedToArray.js.define.js",
+      "chars": 510,
+      "requires": [
+        "./arrayWithHoles",
+        "./iterableToArrayLimit",
+        "./unsupportedIterableToArray",
+        "./nonIterableRest"
+      ],
+      "dependencies": [
+        {
+          "request": "./arrayWithHoles",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/arrayWithHoles.js",
+          "resolved": true
+        },
+        {
+          "request": "./iterableToArrayLimit",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/iterableToArrayLimit.js",
+          "resolved": true
+        },
+        {
+          "request": "./unsupportedIterableToArray",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/unsupportedIterableToArray.js",
+          "resolved": true
+        },
+        {
+          "request": "./nonIterableRest",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/nonIterableRest.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/superPropBase.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/superPropBase.js.define.js",
+      "chars": 328,
+      "requires": [
+        "./getPrototypeOf"
+      ],
+      "dependencies": [
+        {
+          "request": "./getPrototypeOf",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/getPrototypeOf.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/toConsumableArray.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/toConsumableArray.js.define.js",
+      "chars": 516,
+      "requires": [
+        "./arrayWithoutHoles",
+        "./iterableToArray",
+        "./unsupportedIterableToArray",
+        "./nonIterableSpread"
+      ],
+      "dependencies": [
+        {
+          "request": "./arrayWithoutHoles",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/arrayWithoutHoles.js",
+          "resolved": true
+        },
+        {
+          "request": "./iterableToArray",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/iterableToArray.js",
+          "resolved": true
+        },
+        {
+          "request": "./unsupportedIterableToArray",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/unsupportedIterableToArray.js",
+          "resolved": true
+        },
+        {
+          "request": "./nonIterableSpread",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/nonIterableSpread.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/toPrimitive.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/toPrimitive.js.define.js",
+      "chars": 474,
+      "requires": [
+        "./typeof"
+      ],
+      "dependencies": [
+        {
+          "request": "./typeof",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/toPropertyKey.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/toPropertyKey.js.define.js",
+      "chars": 329,
+      "requires": [
+        "./typeof",
+        "./toPrimitive"
+      ],
+      "dependencies": [
+        {
+          "request": "./typeof",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        },
+        {
+          "request": "./toPrimitive",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/toPrimitive.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/typeof.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/typeof.js.define.js",
+      "chars": 412,
+      "requires": [],
+      "dependencies": []
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/unsupportedIterableToArray.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/unsupportedIterableToArray.js.define.js",
+      "chars": 582,
+      "requires": [
+        "./arrayLikeToArray"
+      ],
+      "dependencies": [
+        {
+          "request": "./arrayLikeToArray",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/arrayLikeToArray.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/wrapNativeSuper.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/@babel/runtime/helpers/wrapNativeSuper.js.define.js",
+      "chars": 885,
+      "requires": [
+        "./getPrototypeOf",
+        "./setPrototypeOf",
+        "./isNativeFunction",
+        "./construct"
+      ],
+      "dependencies": [
+        {
+          "request": "./getPrototypeOf",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/getPrototypeOf.js",
+          "resolved": true
+        },
+        {
+          "request": "./setPrototypeOf",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/setPrototypeOf.js",
+          "resolved": true
+        },
+        {
+          "request": "./isNativeFunction",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/isNativeFunction.js",
+          "resolved": true
+        },
+        {
+          "request": "./construct",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/construct.js",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "appid": "wxaed5ace05d92b218",
+      "package": "_953756674_67.wxapkg",
+      "module_id": "__plugin__/wxaed5ace05d92b218/index.js",
+      "path": "mini_game/plugins/wxaed5ace05d92b218/modules/index.js.define.js",
+      "chars": 274042,
+      "requires": [
+        "@babel/runtime/helpers/Objectvalues",
+        "@babel/runtime/helpers/Arrayincludes",
+        "@babel/runtime/helpers/possibleConstructorReturn",
+        "@babel/runtime/helpers/Objectentries",
+        "@babel/runtime/helpers/wrapNativeSuper",
+        "@babel/runtime/helpers/assertThisInitialized",
+        "@babel/runtime/helpers/createForOfIteratorHelper",
+        "@babel/runtime/helpers/regeneratorRuntime",
+        "@babel/runtime/helpers/asyncToGenerator",
+        "@babel/runtime/helpers/objectWithoutProperties",
+        "@babel/runtime/helpers/toConsumableArray",
+        "@babel/runtime/helpers/get",
+        "@babel/runtime/helpers/getPrototypeOf",
+        "@babel/runtime/helpers/inherits",
+        "@babel/runtime/helpers/createSuper",
+        "@babel/runtime/helpers/typeof",
+        "@babel/runtime/helpers/slicedToArray",
+        "@babel/runtime/helpers/objectSpread2",
+        "@babel/runtime/helpers/classCallCheck",
+        "@babel/runtime/helpers/createClass",
+        "@babel/runtime/helpers/defineProperty"
+      ],
+      "dependencies": [
+        {
+          "request": "@babel/runtime/helpers/Objectvalues",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/Objectvalues.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/Arrayincludes",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/Arrayincludes.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/possibleConstructorReturn",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/possibleConstructorReturn.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/Objectentries",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/Objectentries.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/wrapNativeSuper",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/wrapNativeSuper.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/assertThisInitialized",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/assertThisInitialized.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/createForOfIteratorHelper",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/createForOfIteratorHelper.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/regeneratorRuntime",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/regeneratorRuntime.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/asyncToGenerator",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/asyncToGenerator.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/objectWithoutProperties",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/objectWithoutProperties.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/toConsumableArray",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/toConsumableArray.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/get",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/get.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/getPrototypeOf",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/getPrototypeOf.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/inherits",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/inherits.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/createSuper",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/createSuper.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/typeof",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/typeof.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/slicedToArray",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/slicedToArray.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/objectSpread2",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/objectSpread2.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/classCallCheck",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/classCallCheck.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/createClass",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/createClass.js",
+          "resolved": true
+        },
+        {
+          "request": "@babel/runtime/helpers/defineProperty",
+          "target_module_id": "__plugin__/wxaed5ace05d92b218/@babel/runtime/helpers/defineProperty.js",
+          "resolved": true
+        }
+      ]
+    }
+  ]
+}
