@@ -1,0 +1,8 @@
+metric,value
+Dialect package tasks,172
+Packages with exact Catalog voice folder matches,2
+Packages with Chat_N OGG path matches,2
+Catalog voice paths covered by exact package folder names,28
+Catalog Chat_N OGG paths covered by exact package folder names,28
+Packages without exact folder path matches,170
+Note,Exact folder-name matching only; versioned/renamed package aliases may require manual normalization
