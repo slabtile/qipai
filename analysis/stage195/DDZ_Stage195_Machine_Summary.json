@@ -1,0 +1,15 @@
+{
+  "stage":195,
+  "selected_methods":44,
+  "selected_by_module":{"23656":5,"25384":1,"46781":1,"63654":2,"70327":1,"87074":31,"88126":3},
+  "parse_errors":0,
+  "distinct_card_pools":2,
+  "algorithm_pool":{"module":"ModuleCardAlgorithmBase","webpack_module_id":87074,"class":"u","singleton":"lazy u.m_instance","card_batch_size":2,"cardset_batch_size":8,"return_clears":false,"dispose":"nulls both arrays; does not set u.m_instance=null in the inspected implementation"},
+  "gameplay_pool":{"module":"ModuleInGameBase","webpack_module_id":23656,"class":"C","singleton":"static C.Instance=new C","card_batch_size":2,"cardset_batch_size":8,"return_clears":false,"reset":"empty method"},
+  "algorithm_pool_use_sites":11,
+  "candidate_callsite_strategies":8,
+  "candidate_index_policies":{"first":2,"last":2,"scan_all":2,"first_after_strategy_filter":1,"normalized_content_match":1},
+  "runtime_validation":false,
+  "overall_progress_estimate_percent":96,
+  "overall_progress_note":"工程范围加权估算，不是运行时等价率、原始源码保真率或最终交付完成率。"
+}
