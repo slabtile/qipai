@@ -1,0 +1,8 @@
+order,stage,trigger,plugin,action,condition
+1,root prelaunch gate,main game.js async bootstrap begins,AHP (not one of four gamePlugins),checkAhpAndLaunch; if successful return early,optional high-performance path
+2,root prelaunch gate,AHP did not take over,MiniGamePCHighPerformance,checkPchpAndLaunch; if eligible getLocalPackageInfo/launch; optionally download/showReadyPanel; if successful return early,"Windows, SDK >=3.17.6, isSupportPCHP, PCKernelVersion not in 2.6.x, targetMode=PCHP"
+3,fallback runtime bootstrap,AHP and PCHP both return false,runtime/polyfill/Unity timer fix,"load runtime.js, polyfill.js, unity-sdk/fix.js, plugins/index.js, unityResInfo, cocosPreloadList",normal game path
+4,platform integration,root bootstrap continues,qq-wxa-plugin,initPlugin(wx); store globalThis.qqPlugin; then load tsdk and launcher,plugin available
+5,GameBase init_runtime,GameBase calls g.Spa(),UnityPlugin,"load Unity/runtime.js, Unity/Bootstrap.js, Unity/ModuleJSAppRoot.js; Bootstrap requires UnityPlugin, constructs UnityManager, registers events, startGame","runtime init; version check passes"
+6,GameBase service init,GameBase service constructed,MiniGameCommon,lazy requirePlugin; instantiate default export; call canIUse/getUserLabel,service init
+7,chat UI use,createMiniGameChat invoked,MiniGameChat,lazy requirePlugin; instantiate; bind ready/error; expose WXChat* adapter,on demand; provider not in app-config list
