@@ -1,5 +1,13 @@
 $ErrorActionPreference = "Stop"
 
+trap {
+    Write-Host ""
+    Write-Host ("SCRIPT ERROR: " + $_.Exception.Message) -ForegroundColor Red
+    Write-Host "Check that ADB is installed, the phone is authorized, and USB debugging is enabled." -ForegroundColor Yellow
+    Read-Host "Press Enter to close this window"
+    break
+}
+
 $WxRoot = "/storage/emulated/0/Android/data/com.tencent.mm/MicroMsg/wxanewfiles"
 $CacheRoot = "$WxRoot"
 $Out = Join-Path $PSScriptRoot "Device_Cache_Collection"
@@ -92,3 +100,8 @@ Write-Host "Hash sidecars found: $($hashPaths.Count)"
 Write-Host "Split-chat bundles found: $($splitChatPaths.Count)"
 Write-Host "Collection directory: $Out"
 Write-Host "No network downloads were performed."
+
+
+Write-Host ""
+Write-Host "Collection script reached the end." -ForegroundColor Green
+Read-Host "Press Enter to close this window"
