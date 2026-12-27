@@ -1,0 +1,9 @@
+flow_step,source_member,source_offset,code_evidence,interpretation,confidence
+BundleDeps file load,/src/Unity/ModuleJSMinaLiteRoot/game.js,~20761,"wx.getFileSystemManager().readFile({filePath:'assets/BundleDeps.json',encoding:'utf-8'})",从小游戏文件系统读取 assets/BundleDeps.json；失败时回退空 bundles/depends。,high
+Dependency lookup,/src/Unity/ModuleJSMinaLiteRoot/game.js,~20816,(p.bundles[I]||[]).map(e=>p.depends[e]),bundles[BundlePrefix] 存放 depends 数组索引，再映射到实际依赖模块名。,high
+Concurrent load coalescing,/src/Unity/ModuleJSMinaLiteRoot/game.js,~20816,N 缓存未完成的 Ue() Promise，避免同时重复读取 BundleDeps.json。,BundleDeps 文件加载使用 Promise 缓存。,high
+Module dependency loading,/src/Unity/ModuleJSMinaLiteRoot/game.js,~20816,"Ke(I): (yield Qe(I)).filter(t=>!LoaderScript.hasModule(t)); Promise.all(e.map(t=>LoaderScript.loadModule(t,!1)))",Ke 只负责加载缺失的 JS 模块依赖，不是 AssetBundle CDN URL 拼接函数。,high
+Puffer hook,/src/Unity/ModuleJSMinaLiteRoot/game.js,~22227,"bundleName.split('_assets_all_')[0]; yield Ke(prefix); callback(true,true)",Addressables Puffer 检查将 AssetBundle 名截取前缀后加载其 JS 依赖。,high
+DDZ catalog bootstrap,/src/Unity/ModuleJSMinaRoot/game.js,~8867,Addressables.CatalogLocations[0].InternalId; launcher.downloadCatalog(...); LoadMultProjectCatalog(catalogPath),DDZ Catalog 下载由 launcher.downloadCatalog 执行，随后加载本地 Catalog；该模块未直接给出最终 URL。,high
+Mina game resource adapter,/src/Unity/ModuleGameUpdateMina/game.js,module 22908,GetBundleDepBundles() returns []; IsABExistsAndValid() returns true; IsDownloadableAB() returns false; DownloadGameResImmediate/DontImmediate call MinaDownloadHelper.Download,该适配器当前是空/占位实现；没有可用的 Bundle CDN URL 或依赖映射。,high
+MinaDownloadHelper,/src/Unity/ModuleGameUpdateMina/game.js,module 91736,"CS.DownloadFile('', '', totalSize, ...); batch download handlers",下载 helper 调用底层 DownloadFile，但 URL 和路径参数为空字符串；本段代码不能作为实际资源 URL 证据。,high
