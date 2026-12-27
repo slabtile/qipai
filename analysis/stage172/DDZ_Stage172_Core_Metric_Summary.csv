@@ -1,0 +1,17 @@
+metric,value
+Stage146 AudioClip object manifest match,112/112
+Stage147 Container PathID matches,112/112
+Stage147 PreloadTable PathID matches,112/112
+Stage157 OGG records,218
+Stage157 CRC32 verified,218/218
+Stage157 unique SHA256,218
+Stage157 identical-content duplicate groups,0
+Stage164 unified index rows,1568
+Stage164 CatalogVoicePath rows,1238
+Stage164 BGM AudioClip rows,112
+Stage164 Dialect OGG rows,218
+Stage166 unique QuickChat Detail IDs,1376
+Stage166 DialectItemID/QuickChatID relation rows,3003
+Stage169 device bundle Catalog exact matches,18/18
+Stage169 device bundle BundleDeps matches,13/18
+Stage170 Catalog tokens located,18/18
