@@ -53,7 +53,6 @@ Bombcard_Bomb1–Bomb8的CheckCardType均只有3个调用表达式，并统一�
 ## 5. 产物及验证
 新增GitHub文件：
 - `tools/wxapkg/extract_algorithm_checks_stage191.js`：可复现解析器，读取Stage190已提交的正式模式算法CSV；生成完整58算法索引、继承参数、368条玩法交叉表、52个CardType枚举及全部方法体JSON。
-- `analysis/stage191/DDZ_Stage191_Compact_Algorithm_Checks.json`：含58算法规则、模式算法ID清单、继承参数和CardType枚举的精简机器索引。
 - `analysis/stage191/DDZ_Stage191_Algorithm_Rule_Overview.csv`：58行规则摘要。
 - `analysis/stage191/DDZ_Stage191_CardType_Enum.csv`：52个CardType枚举。
 - `analysis/stage191/DDZ_Stage191_Machine_Summary.json`：机器QA结果。
