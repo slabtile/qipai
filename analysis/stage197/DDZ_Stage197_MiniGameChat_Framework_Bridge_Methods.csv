@@ -1,0 +1,10 @@
+source,method,parameters,host_api
+mini_game/framework/game.js,_WXChatShow,option,WXChatShow
+mini_game/framework/game.js,_WXChatSetTabs,pageKeys,WXChatSetTabs
+mini_game/framework/game.js,_WXChatSetSignature,signature,WXChatSetSignature
+mini_game/framework/game.js,_WXChatOpen,pageKey,WXChatOpen
+mini_game/framework/game.js,_WXChatOn,eventType,WXChatOn
+mini_game/framework/game.js,_WXChatOff,eventType,WXChatOff
+mini_game/framework/game.js,_WXChatHide,,WXChatHide
+mini_game/framework/game.js,_WXChatCreate,option,WXChatCreate
+mini_game/framework/game.js,_WXChatClose,,WXChatClose
