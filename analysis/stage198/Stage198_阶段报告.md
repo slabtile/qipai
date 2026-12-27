@@ -25,7 +25,7 @@
 3. 指定subContext且contexts包含openDataContext：使用`getGameOpenDataContext().contextGlobal.__require`。
 4. 其他组合抛出invalid context type。
 
-最后由选中的context `__require` 加载实际 `__plugin__/{provider}/...` 入口。
+最后由选中的context `__require` 加载实际 `__plugin__/{provider}/...` 入口。注意这里使用的是整个对象的 `plugins || gamePlugins` 选择：若 `plugins` 已存在且是空对象 `{}`，它仍为truthy，会优先屏蔽 `gamePlugins`，不会逐个alias合并两张表。
 
 **这把MiniGameChat的关键约束明确了：**它不是只要调用了requirePlugin就一定能加载。运行时`appConfig.plugins || appConfig.gamePlugins`必须存在键名`MiniGameChat`，否则必然走“has not registered”错误分支。
 
@@ -60,7 +60,7 @@ Stage123的app-config.json静态`gamePlugins`仅有UnityPlugin、MiniGameCommon�
 - `tools/wxapkg/extract_wagame_plugin_require_stage198.js`：从WAGame.js精确切取module 18870、87033、82074。
 - `analysis/stage198/WAGame_module_18870.js`：provider proxy预热调用。
 - `analysis/stage198/WAGame_module_87033.js`：requirePlugin alias解析器。
-- `analysis/stage198/WAGame_module_82074.js`：provider host API代理与requireHostModule注入。
+- `analysis/stage198/WAGame_module_82074_Key_Functions.js`：从82074中摘录provider代理、八个host API wrapper、requireHostModule注入及provider预热函数；完整11KB模块可由提取器重建。
 - `analysis/stage198/DDZ_Stage198_Host_Plugin_Loading_Crosswalk.csv`：三个模块职责交叉表。
 - `analysis/stage198/DDZ_Stage198_Host_RequirePlugin_Summary.json`：机器可读解析结果。
 - `analysis/stage198/Stage198_阶段报告.md`：本报告。
