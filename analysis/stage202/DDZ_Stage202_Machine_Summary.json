@@ -1,0 +1,23 @@
+{
+  "stage": 202,
+  "baseline_stage": 201,
+  "ogg_count": 218,
+  "zip_crc_verified_count": 218,
+  "ogg_vorbis_valid_count": 218,
+  "chat_n_audioclip_records": 96,
+  "candidate_rows": 276,
+  "exact_catalog_path_rows": 168,
+  "basename_only_rows": 108,
+  "exact_path_duration": {
+    "within50ms": 44,
+    "within100ms": 59,
+    "within250ms": 101
+  },
+  "basename_only_duration": {
+    "within50ms": 0,
+    "within100ms": 2,
+    "within250ms": 2
+  },
+  "binary_identity_verified": false,
+  "notes": "ZIP CRC and Vorbis metadata are verified. Duration is auxiliary only; it cannot prove source identity or runtime selection."
+}
