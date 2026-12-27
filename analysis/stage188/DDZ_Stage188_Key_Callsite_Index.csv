@@ -1,0 +1,7 @@
+package,source_bundle,webpack_module_id,observed_role,target_module_ids,imported_algorithm_symbols
+_-1565087784_481.wxapkg,src/Unity/ModuleInGameBase/game.js,63654,GetGiveCardSetHint / card suggestion,26701;12432,CCardTypeFactory;CCardHelp;CCardHinter;CCardHinterBigTwo;CCardHinterDespair;CCardHinterWrapper;CNewCard;CNewCardSet;is2Joker;isBomb
+_-1565087784_481.wxapkg,src/Unity/ModuleInGameBase/game.js,27115,hand-card touch selection state,26701;12432,CCardHelp;CCardTypeFactory;CCardsIntelligenceAuto;CNewCard;CNewCardSet;isBomb
+_-1565087784_481.wxapkg,src/Unity/ModuleInGameBase/game.js,88126,trust/autoplay card selection,26701;12432,CCardHelp;CCardTrust;CCardTypeFactory;CNewCard;CNewCardSet;LEVEL_NUMBER
+_-1565087784_481.wxapkg,src/Unity/ModuleInGameBase/game.js,61339,wild-card event and wild-number propagation,26701,CCardType
+_-1565087784_481.wxapkg,src/Unity/ModuleInGameBase/game.js,31526,game events / set playing method,26701,CCardTypeFactory
+_-1565087784_481.wxapkg,src/Unity/ModuleInGameBase/game.js,46781,card strategy / cached give-card state,26701;12432,CCardHelp;CCardHinter;CCardTypeFactory;CNewCardSet;isBomb;isJoker;isLianDui;isPlane;isShunZi
