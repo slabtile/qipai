@@ -1,0 +1,24 @@
+{
+  "stage": 200,
+  "baseline_stage": 199,
+  "latest_stage_in_main_tree": 199,
+  "repo": "slabtile/qipai",
+  "confirmed_commLib_1697": {
+    "status": "present",
+    "inner_package": "_1123949441_1697.wxapkg",
+    "runtime_version": "3.18.3"
+  },
+  "missing_commLib": [
+    "_1123949441_1688.wxapkg",
+    "_1123949441_1694.wxapkg"
+  ],
+  "firstParty_expected": 67,
+  "firstParty_file_level_inventory_in_repo": false,
+  "appbrand_target_packages_expected": 70,
+  "appbrand_target_packages_parsed_in_stage200": 0,
+  "mini_game_chat_provider_id": null,
+  "runtime_config_values_available": false,
+  "scanner_added": true,
+  "overall_project_progress_estimate_percent": 96,
+  "overall_progress_note": "工程范围加权估算；不是运行时等价率、源码原貌还原率或最终交付完成率"
+}
