@@ -1,0 +1,1328 @@
+{
+  "source": "ddz.zip",
+  "members": [
+    {
+      "package": "_-1081621921_481.wxapkg",
+      "member": "/src/Unity/ModuleCardAlgorithm/game.js",
+      "offset": 68,
+      "size": 524606,
+      "sha256": "32502ea82d0c64dcec26ca02baf6d48c2242204fff078a1952e332fe89ef4185",
+      "stage123_source_match": "mini_game/src/Unity/ModuleCardAlgorithm/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-1117166294_481.wxapkg",
+      "member": "/src/NewbieAndBackflow/game.js",
+      "offset": 60,
+      "size": 139863,
+      "sha256": "56f3b417868aa9fb15faa2f287f1873904e7f6398e4c123c519570e5c14c0338",
+      "stage123_source_match": "mini_game/src/NewbieAndBackflow/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-1149524376_481.wxapkg",
+      "member": "/src/Friend/game.js",
+      "offset": 49,
+      "size": 275594,
+      "sha256": "120e6b199ea3c5d2bf77529211835ec74bb0759afa15a07a2612bc90b9343d85",
+      "stage123_source_match": "mini_game/src/Friend/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-1186569014_481.wxapkg",
+      "member": "/src/ShopPanel/game.js",
+      "offset": 52,
+      "size": 109514,
+      "sha256": "c09161061d5f55eb01c1b8cd9dd8f2126145966ba56aec7bd9965536b839046f",
+      "stage123_source_match": "mini_game/src/ShopPanel/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-1246739020_481.wxapkg",
+      "member": "/src/Unity/Framework/game.js",
+      "offset": 58,
+      "size": 461694,
+      "sha256": "6e4636e1a19f08de3e0d9b745e5791af0beb74002f44d04a799a8fd81c0fa115",
+      "stage123_source_match": "mini_game/src/Unity/Framework/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-1387136830_481.wxapkg",
+      "member": "/src/GuanDan/game.js",
+      "offset": 50,
+      "size": 128101,
+      "sha256": "4c4e9b49e4bf72979092677c72f316796b5d1779e7d3601847bd6715cc2d19c8",
+      "stage123_source_match": "mini_game/src/GuanDan/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-1459727672_481.wxapkg",
+      "member": "/src/Merged_SelfSelectCard_WSKActivity_CollapseEntry/game.js",
+      "offset": 90,
+      "size": 130525,
+      "sha256": "b756ae63ae5456e8b39df9c48e6af6224634d1e9b9f3f37965adbb514f98ce68",
+      "stage123_source_match": "mini_game/src/Merged_SelfSelectCard_WSKActivity_CollapseEntry/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-1565087784_481.wxapkg",
+      "member": "/src/Unity/ModuleInGameBase/game.js",
+      "offset": 65,
+      "size": 4340927,
+      "sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+      "stage123_source_match": "mini_game/src/Unity/ModuleInGameBase/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-1597985340_481.wxapkg",
+      "member": "/src/Merged_GameCircle_PersonalInteractive_DailySharing_WishingWell_CustomVideoAd/game.js",
+      "offset": 119,
+      "size": 83661,
+      "sha256": "64d19909d1281b020268c2693f3810aa308a003edffd2ac3ec4bdd790701ceca",
+      "stage123_source_match": "mini_game/src/Merged_GameCircle_PersonalInteractive_DailySharing_WishingWell_CustomVideoAd/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-1658550005_481.wxapkg",
+      "member": "/src/SelectTabPlay/game.js",
+      "offset": 56,
+      "size": 163941,
+      "sha256": "effb78399d9fa3f33b29a42f40c42afed073a5f00c0bfe7a5c04c6741022badd",
+      "stage123_source_match": "mini_game/src/SelectTabPlay/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-1754023504_481.wxapkg",
+      "member": "/UnityBundleInfo.js",
+      "offset": 49,
+      "size": 623045,
+      "sha256": "9ef22e05817947777884efeb3f1a6d312ec1d718cbf4d7ce322c5fc782e357d4",
+      "stage123_source_match": "mini_game/UnityBundleInfo.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-1754949209_481.wxapkg",
+      "member": "/src/Merged_BuyBeans_ShareOp/game.js",
+      "offset": 66,
+      "size": 150611,
+      "sha256": "0323dd4f8290f0ec26e1baad7b77aa5c64ed35d676604ac0fc14a4ee3981f9b8",
+      "stage123_source_match": "mini_game/src/Merged_BuyBeans_ShareOp/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-176048744_481.wxapkg",
+      "member": "/src/Unity/ModuleJSMinaLiteRoot/game.js",
+      "offset": 69,
+      "size": 24075,
+      "sha256": "50f4f804b1f72a877a95c431d1ce70288d04c75e0373a3c33f7c1f48e00d6658",
+      "stage123_source_match": "mini_game/src/Unity/ModuleJSMinaLiteRoot/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-2012656767_481.wxapkg",
+      "member": "/src/Unity/ModuleCPGame/game.js",
+      "offset": 61,
+      "size": 54473,
+      "sha256": "9c00f5b2f6310f3e4db009e0ff0399531dbce044ce7534346c5cdc17a13bbaf0",
+      "stage123_source_match": "mini_game/src/Unity/ModuleCPGame/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-2103025393_481.wxapkg",
+      "member": "/src/Unity/ModuleBase/game.js",
+      "offset": 59,
+      "size": 4087480,
+      "sha256": "ce2875c69e637e8d80afefa790f94e60a80de5df88e06972feba3bfe02ed675b",
+      "stage123_source_match": "mini_game/src/Unity/ModuleBase/game.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-2143485390_481.wxapkg",
+      "member": "/src/Merged_CertainlyWinLottery_RedeemPrizes_PlayModelRule_FirstRecharge_AdTreasure/game.js",
+      "offset": 121,
+      "size": 48668,
+      "sha256": "758b42a1a9013ea0fc9709798bb6aabe4cd768b9b9c280f897d96e7c2e4081da",
+      "stage123_source_match": "mini_game/src/Merged_CertainlyWinLottery_RedeemPrizes_PlayModelRule_FirstRecharge_AdTreasure/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-540842315_481.wxapkg",
+      "member": "/src/Unity/ModuleBaseDDZ/game.js",
+      "offset": 62,
+      "size": 874280,
+      "sha256": "ce1d98818a9ace1794f15db54179fd56e4307cf751581d77ff6ff6740c7a105a",
+      "stage123_source_match": "mini_game/src/Unity/ModuleBaseDDZ/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-549169427_481.wxapkg",
+      "member": "/src/Merged_Welfare_GuideToAppLogin_Turnplate_EndlessGift_Precious/game.js",
+      "offset": 104,
+      "size": 149342,
+      "sha256": "08fb7824ed3904e353a0f963f3880837b8ad0555fa2c565ad63d0a7a28ab54b7",
+      "stage123_source_match": "mini_game/src/Merged_Welfare_GuideToAppLogin_Turnplate_EndlessGift_Precious/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-619296386_9.wxapkg",
+      "member": "/plugin.json",
+      "offset": 64,
+      "size": 19,
+      "sha256": "fa169fb2395681fcdf0b3a86553d7a66cd896d9eb9325b6f34235247c0f4d7e8",
+      "stage123_source_match": "",
+      "restored_path": "mini_game/plugins/wxa804f88ab7500362/plugin.json"
+    },
+    {
+      "package": "_-619296386_9.wxapkg",
+      "member": "/plugin.js",
+      "offset": 83,
+      "size": 22717,
+      "sha256": "19121b94587f872a4beab4c388c35573b066ff10c82220bcd6361aef9eaa852e",
+      "stage123_source_match": "",
+      "restored_path": "mini_game/plugins/wxa804f88ab7500362/plugin.js"
+    },
+    {
+      "package": "_-620758693_481.wxapkg",
+      "member": "/src/InGameUI/game.js",
+      "offset": 51,
+      "size": 284348,
+      "sha256": "82f83d4f76ba075e1d6832702c89baefdd0b4e2c1169a604b24262d2ad0d31b3",
+      "stage123_source_match": "mini_game/src/InGameUI/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-631371710_481.wxapkg",
+      "member": "/src/SNSFriend/game.js",
+      "offset": 52,
+      "size": 107691,
+      "sha256": "136e57d473fcf77e6d209983efa857355e8d816b62205d52efe98ef61d1a6d41",
+      "stage123_source_match": "mini_game/src/SNSFriend/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-637165681_481.wxapkg",
+      "member": "/src/Merged_DDZChallengeAct_HongZhongMaJiang_PersonalInfo/game.js",
+      "offset": 95,
+      "size": 148837,
+      "sha256": "684c33710fad139aac9a50a46e99d63524af1893bde65528ebb18ecfdeff46d7",
+      "stage123_source_match": "mini_game/src/Merged_DDZChallengeAct_HongZhongMaJiang_PersonalInfo/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-688936553_481.wxapkg",
+      "member": "/src/Merged_AdAutoTransformToShare_GuideAHP_GamePromotionActivity_FourLandlord_Feedback/game.js",
+      "offset": 125,
+      "size": 36286,
+      "sha256": "49588ae7aa22f7d8d8d34d77b0e9917875d54de936c09baf40f9063dc9eeabc0",
+      "stage123_source_match": "mini_game/src/Merged_AdAutoTransformToShare_GuideAHP_GamePromotionActivity_FourLandlord_Feedback/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-885060785_481.wxapkg",
+      "member": "/framework/game.js",
+      "offset": 48,
+      "size": 1174191,
+      "sha256": "db5dde095983ae6d5573cd73eb321e7c803036d05f179b13cfd634cc36ccd4b9",
+      "stage123_source_match": "mini_game/framework/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_-944314693_481.wxapkg",
+      "member": "/src/Merged_BackFlow_HongBaoShare_MouthlyCard/game.js",
+      "offset": 83,
+      "size": 116295,
+      "sha256": "0cb4199162a9df9e0c08b64ff41790824ad1c3b32697c8c1fedcea03035eb6ed",
+      "stage123_source_match": "mini_game/src/Merged_BackFlow_HongBaoShare_MouthlyCard/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_1212887198_481.wxapkg",
+      "member": "/src/Unity/ModuleOutGame/game.js",
+      "offset": 62,
+      "size": 3281284,
+      "sha256": "9f43476f6e5f013cb67f4ac3714bb87373f7e1a6bbcd443cd10383056e2eff55",
+      "stage123_source_match": "mini_game/src/Unity/ModuleOutGame/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_1234607540_481.wxapkg",
+      "member": "/src/BundledConfig/game.js",
+      "offset": 56,
+      "size": 530736,
+      "sha256": "51f8f6bdd8f0d5d3b2c0e239c2a8e3476e8e20624573497afc78dddaf83aa01c",
+      "stage123_source_match": "mini_game/src/BundledConfig/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_1252569603_481.wxapkg",
+      "member": "/src/GameBase/game.js",
+      "offset": 51,
+      "size": 1066445,
+      "sha256": "2fb4538c1fa0cb2369662d97b2958cdd759f80de98a12d96ad0cced802a9b7ab",
+      "stage123_source_match": "mini_game/src/GameBase/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_1339965613_481.wxapkg",
+      "member": "/src/Merged_Bag_DreamGold/game.js",
+      "offset": 63,
+      "size": 142038,
+      "sha256": "a476891f8c23e93d2d562005f8efe4e63fc23260936f87d15c5e1791b809221b",
+      "stage123_source_match": "mini_game/src/Merged_Bag_DreamGold/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_1481313678_481.wxapkg",
+      "member": "/src/Unity/ModuleCardAlgorithmBase/game.js",
+      "offset": 72,
+      "size": 84932,
+      "sha256": "c7ddbd749ca930f1f9aaac4897d7e52c4a0045e4e7cb2910a5a20ff8721a39dd",
+      "stage123_source_match": "mini_game/src/Unity/ModuleCardAlgorithmBase/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_1534791206_481.wxapkg",
+      "member": "/src/Unity/ModuleJSMinaRoot/game.js",
+      "offset": 65,
+      "size": 15501,
+      "sha256": "49292b64dddcd8a760890e7d172e1bc52892a8399cfadfd9e99e0ebda885e41d",
+      "stage123_source_match": "mini_game/src/Unity/ModuleJSMinaRoot/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_1622847350_481.wxapkg",
+      "member": "/src/Unity/ModuleGameUpdateMina/game.js",
+      "offset": 69,
+      "size": 3409,
+      "sha256": "dfb08a95620d2a5ac81c6950c0c1a64a53afa12a822ca868adbe8b7db10a3dfd",
+      "stage123_source_match": "mini_game/src/Unity/ModuleGameUpdateMina/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_1779015739_481.wxapkg",
+      "member": "/src/Merged_Bankrupt_LuckyCharm_ScreenShotShare_DailyGift_NewPlayTraining/game.js",
+      "offset": 111,
+      "size": 68808,
+      "sha256": "4bd21c1cdece2808d71b5084add092eaca64d162ae54c751d9cecf82af9ed4ae",
+      "stage123_source_match": "mini_game/src/Merged_Bankrupt_LuckyCharm_ScreenShotShare_DailyGift_NewPlayTraining/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_1866173507_481.wxapkg",
+      "member": "/src/Merged_CooperationActivities_FreeBeansZFB_Theme_XunDengJianLi_ShakeCoupon/game.js",
+      "offset": 116,
+      "size": 25050,
+      "sha256": "ed62d74e4ae3c10f92f4a185922cd9d1601e1b7bc286dbba339af11438a4c889",
+      "stage123_source_match": "mini_game/src/Merged_CooperationActivities_FreeBeansZFB_Theme_XunDengJianLi_ShakeCoupon/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_202536007_481.wxapkg",
+      "member": "/src/Unity/ModuleActivityIconBase/game.js",
+      "offset": 71,
+      "size": 43175,
+      "sha256": "f3cb4650b80bafd20b76d2ea08773c773552e1083704cd37e251163e74870341",
+      "stage123_source_match": "mini_game/src/Unity/ModuleActivityIconBase/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_2030090215_481.wxapkg",
+      "member": "/src/XunBao/game.js",
+      "offset": 49,
+      "size": 184761,
+      "sha256": "086121354f36ad6f8d4a462c9fb228f4ea120a68c3e381cdd4d064c7b385ac0e",
+      "stage123_source_match": "mini_game/src/XunBao/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_237269017_481.wxapkg",
+      "member": "/src/Merged_HeroCardSkinLink_SwapThreeCard_LuckyGoldenEgg_ThreeVSThree/game.js",
+      "offset": 108,
+      "size": 139062,
+      "sha256": "f8aa0e1e6fa299b205eb7c9415b6f2e1e4a2096f5fe53a23fa4e2376cb151ee7",
+      "stage123_source_match": "mini_game/src/Merged_HeroCardSkinLink_SwapThreeCard_LuckyGoldenEgg_ThreeVSThree/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_400978107_481.wxapkg",
+      "member": "/src/Common/game.js",
+      "offset": 49,
+      "size": 2482992,
+      "sha256": "ed4468db785cfdf49cb71ffb3871a254f3e2fba3718e4cac4c701f03ada6d083",
+      "stage123_source_match": "mini_game/src/Common/game.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_410025211_481.wxapkg",
+      "member": "/src/Merged_HappyOrchard_SocialTeam_DailySign_SelectCollectionScene_MysteryShop/game.js",
+      "offset": 117,
+      "size": 109999,
+      "sha256": "63ea69286e5730e2012af827cdd1be9e3a539b9794ea3755e4882b221eb1cafd",
+      "stage123_source_match": "mini_game/src/Merged_HappyOrchard_SocialTeam_DailySign_SelectCollectionScene_MysteryShop/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_436591330_481.wxapkg",
+      "member": "/src/Unity/GVoiceSDKWX/game.js",
+      "offset": 60,
+      "size": 182748,
+      "sha256": "f1480965c2c2ed01df94bf6fc1c3ebb4c9c3ef5b00bff733dda868f2a20b65af",
+      "stage123_source_match": "mini_game/src/Unity/GVoiceSDKWX/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_466078532_481.wxapkg",
+      "member": "/src/OutGameUI/game.js",
+      "offset": 52,
+      "size": 796594,
+      "sha256": "e6d2aac6a8bfe0af9d7c6acf873e04c62c0417c105478cfca500d76786a34608",
+      "stage123_source_match": "mini_game/src/OutGameUI/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleBoot/config.39164.json",
+      "offset": 6375,
+      "size": 1215,
+      "sha256": "438170e5f1d8df2b325891b9dbd73ad0b27a1ce04e3bc1f6e15ba5930534c467",
+      "stage123_source_match": "mini_game/assets/BundleBoot/config.39164.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleBoot/import/09/094da36f0.84f8c.json",
+      "offset": 7590,
+      "size": 10221,
+      "sha256": "088c8ae3533460c1eb8d918f7a4a71f2f27a00d78302034d5eb49b652811a900",
+      "stage123_source_match": "mini_game/assets/BundleBoot/import/09/094da36f0.84f8c.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleBoot/native/16/1601452c9.d278f.png",
+      "offset": 17811,
+      "size": 141975,
+      "sha256": "b13c2d9231b824a8f068bef3986868f93c059b707b1a2cdaa0a65e356e4b5a40",
+      "stage123_source_match": "mini_game/assets/BundleBoot/native/16/1601452c9.d278f.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleBoot/native/17/17a372727.6acd0.png",
+      "offset": 159786,
+      "size": 16565,
+      "sha256": "22f2519d3274043fcd6e9ac1d1fe17ab839eec0139aca73e7e50a9183d4307ed",
+      "stage123_source_match": "mini_game/assets/BundleBoot/native/17/17a372727.6acd0.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleBoot/native/24/249757a6-8fe0-4022-951f-8eb1620fb473.1d3d1.png",
+      "offset": 176351,
+      "size": 929,
+      "sha256": "fd992f1088a43a7c6d801012bbe8602362145a65c00c6a9bec60ac7645a02adc",
+      "stage123_source_match": "mini_game/assets/BundleBoot/native/24/249757a6-8fe0-4022-951f-8eb1620fb473.1d3d1.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleBoot/native/70/70ef8180-72e3-4e49-9795-5483053a74d2.ad4b5.png",
+      "offset": 177280,
+      "size": 1069,
+      "sha256": "7b36356dff3d1ca155a8e9c4fc9c5761580b0ed92e2d2c9c60c3c5241ba27f8e",
+      "stage123_source_match": "mini_game/assets/BundleBoot/native/70/70ef8180-72e3-4e49-9795-5483053a74d2.ad4b5.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleBoot/native/8d/8d99e221-e2cf-4da6-b117-8b8e09c69548.bb82a.png",
+      "offset": 178349,
+      "size": 128,
+      "sha256": "8cbb96721483444bf2a7c6551498edffee6c49999176f822cedc803786c8b337",
+      "stage123_source_match": "mini_game/assets/BundleBoot/native/8d/8d99e221-e2cf-4da6-b117-8b8e09c69548.bb82a.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleCommonInternal/config.3b9b6.json",
+      "offset": 178477,
+      "size": 423,
+      "sha256": "0b35b13df482e9d951f4a9310ca511bf82f178b6bfe7522fc01a32911157eada",
+      "stage123_source_match": "mini_game/assets/BundleCommonInternal/config.3b9b6.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleCommonInternal/import/8a/8ad9edeb-0bef-4d40-9a8a-afc0503063dd.fd87d.json",
+      "offset": 178900,
+      "size": 198,
+      "sha256": "5d989270aead9dc8c0352f5c711ddb0a9633857e8e06bf44e2fd9792d20e36b1",
+      "stage123_source_match": "mini_game/assets/BundleCommonInternal/import/8a/8ad9edeb-0bef-4d40-9a8a-afc0503063dd.fd87d.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleCommonInternal/import/d2/d2dca26c-8cf2-4d24-ae24-599f741f0f68.7871f.json",
+      "offset": 179098,
+      "size": 78,
+      "sha256": "979731fc05b6dfa915b961ffe71b53c7f5f71fcc68c3051dbf9130e2be80da44",
+      "stage123_source_match": "mini_game/assets/BundleCommonInternal/import/d2/d2dca26c-8cf2-4d24-ae24-599f741f0f68.7871f.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleCommonInternal/native/d2/d2dca26c-8cf2-4d24-ae24-599f741f0f68.cea68.png",
+      "offset": 179176,
+      "size": 82,
+      "sha256": "83c9b8ce1937570a40bcedde29457a4ab7865ca1db23a46d2d68e6b1949f3c28",
+      "stage123_source_match": "mini_game/assets/BundleCommonInternal/native/d2/d2dca26c-8cf2-4d24-ae24-599f741f0f68.cea68.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleDeps.json",
+      "offset": 179258,
+      "size": 32010,
+      "sha256": "77652d299b4bf49c4755dad040a35da0c54fb76d5953a0f42da94ed763e79b3d",
+      "stage123_source_match": "mini_game/assets/BundleDeps.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/config.d4181.json",
+      "offset": 211268,
+      "size": 1740,
+      "sha256": "94b7faac9e721eb7780cdd3046e491de5f964bd7dcfedc964d0c3b7242e3b818",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/config.d4181.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/import/04/040e5695f.d29de.json",
+      "offset": 213008,
+      "size": 5886,
+      "sha256": "d6c03538a563121a32ad76fc30006b048b21000e3266c868bf9f7c80e480a53b",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/import/04/040e5695f.d29de.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/import/07/075f64702.d23eb.json",
+      "offset": 218894,
+      "size": 13780,
+      "sha256": "9aabef04f846a362437f2e28b7ca1c1141063688fe9b13c446163fed560d6c5a",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/import/07/075f64702.d23eb.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/import/0a/0a64a669c.d452d.json",
+      "offset": 232674,
+      "size": 572,
+      "sha256": "4d09bdf8f8ba8536f941f9f13da5d0082ee9ab49202b78a26241ee7967b9b74a",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/import/0a/0a64a669c.d452d.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/import/0b/0b32d7719.d8da7.json",
+      "offset": 233246,
+      "size": 7219,
+      "sha256": "3bf4613ec5e81ab873c3b11bc58e4dd150db466957b0b1818b3fd226ff7a9b30",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/import/0b/0b32d7719.d8da7.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/08/082f3645-55b7-4f79-aca6-602dc7c70d4c.e4cdb.png",
+      "offset": 240465,
+      "size": 34715,
+      "sha256": "c1bd4bbc5e3eb8828c318de753789e6135964780d3a9ae8da26b91ba1793874c",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/08/082f3645-55b7-4f79-aca6-602dc7c70d4c.e4cdb.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/2b/2b286119-3713-4045-ab2c-a7170f6235f6.f4196.png",
+      "offset": 275180,
+      "size": 796,
+      "sha256": "27f16948982c2ce9b7978df8ad93e60ecab54a687264f84e9dcf6e319356b9df",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/2b/2b286119-3713-4045-ab2c-a7170f6235f6.f4196.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/5c/5c0a4e51-62d6-4a3e-9804-ac2f3a470700.a089f.png",
+      "offset": 275976,
+      "size": 9629,
+      "sha256": "f18725ff10700b70bb3d49f89578beadc90eb7df0630839253026e075c6ab143",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/5c/5c0a4e51-62d6-4a3e-9804-ac2f3a470700.a089f.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/60/604a2098-05f7-43b3-8881-66912b312c75.0a557.png",
+      "offset": 285605,
+      "size": 2482,
+      "sha256": "c887071f8ecbc54f4f802ecc0a0d8d38d759bf6d532e1738c0a7c80b5833d96a",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/60/604a2098-05f7-43b3-8881-66912b312c75.0a557.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/67/67f96b2b-c678-4a82-b644-a760aeae5221.e4e99.png",
+      "offset": 288087,
+      "size": 4228,
+      "sha256": "5bc42fd26b1486afbbb4c6ce1cedf471a1117f582cdbda5bc368e06dd29b9210",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/67/67f96b2b-c678-4a82-b644-a760aeae5221.e4e99.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/77/773e3b34-ebc8-444e-9a8a-6e3be18a1c4d.f7c08.png",
+      "offset": 292315,
+      "size": 27605,
+      "sha256": "bc1f9c7548f7387805685d890a63e39f206afe3aef5cc5f0ceff806afd8b378b",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/77/773e3b34-ebc8-444e-9a8a-6e3be18a1c4d.f7c08.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/84/848cea55-ce6f-4444-a374-2eb765b83b5b.eb672.png",
+      "offset": 319920,
+      "size": 456,
+      "sha256": "06122302196965f9722c4e89e6ba9a635f4ed4c4ba4b4d8d7366003459740c69",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/84/848cea55-ce6f-4444-a374-2eb765b83b5b.eb672.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/84/84e5e0d5-bfc4-49ea-bf84-cb311ce9380f.a6aa1.png",
+      "offset": 320376,
+      "size": 786,
+      "sha256": "610ec9f5b2fcc3aa1add0f65a799063294865095cca9c077b2a15e3664ef382f",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/84/84e5e0d5-bfc4-49ea-bf84-cb311ce9380f.a6aa1.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/89/8966d208-c70c-4ae6-8056-c6bec3688499.935df.png",
+      "offset": 321162,
+      "size": 50852,
+      "sha256": "a4bc5a1ffd319d0bf9b42dfc59251ed1efaff66afaf0a766d5a9862e0b1e6fd6",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/89/8966d208-c70c-4ae6-8056-c6bec3688499.935df.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/92/927538b1-4efc-494d-a814-db7bf3ca9607.a9335.png",
+      "offset": 372014,
+      "size": 2008,
+      "sha256": "a43c6be13c4a4b9443505363e5dedf43b8ac16fd28e1157c878451fa4c27ca7c",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/92/927538b1-4efc-494d-a814-db7bf3ca9607.a9335.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/a6/a623802e-e310-48bd-9878-9d557844c80c.79bd6.png",
+      "offset": 374022,
+      "size": 4134,
+      "sha256": "c165b542361d3625141c58e8746e6361b75ac8d7af5bf610f1f52c7a93d7d1bb",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/a6/a623802e-e310-48bd-9878-9d557844c80c.79bd6.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/a8/a8da08c8-913d-434b-9f14-6ff8840549a4.f1702.png",
+      "offset": 378156,
+      "size": 6967,
+      "sha256": "61de181739b3f85397eade2fe4a5953223923a34a0c1449874ce830658ef314a",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/a8/a8da08c8-913d-434b-9f14-6ff8840549a4.f1702.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/b1/b14ddcb4-6bff-4a18-be0e-dd686b895ff2.bdc46.png",
+      "offset": 385123,
+      "size": 2591,
+      "sha256": "44b765a1b6b50e2f9f146d560e545af7a25188d1c79ff86253d9249b43d14b29",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/b1/b14ddcb4-6bff-4a18-be0e-dd686b895ff2.bdc46.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/ce/ce1877d3-22d6-4d1b-a47d-28ebd3381b08.96da3.png",
+      "offset": 387714,
+      "size": 296,
+      "sha256": "84c9a5a8142172d4a48ae885ab3c3236c50a60f1f3033057d5decb11b4730c91",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/ce/ce1877d3-22d6-4d1b-a47d-28ebd3381b08.96da3.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/e0/e0096bf2-78d9-424c-9cfc-7918a8f04b4c.8d86c.png",
+      "offset": 388010,
+      "size": 863,
+      "sha256": "23d3d206a933e7dc1db4c580b9584c8d4ed61a2922e731fdc8801a414ef3193b",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/e0/e0096bf2-78d9-424c-9cfc-7918a8f04b4c.8d86c.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/f5/f55eb2c0-bc1d-4ece-bac2-7711e9f3f340.8aa8c.png",
+      "offset": 388873,
+      "size": 2767,
+      "sha256": "f761b2b6f8c03bdc498ebc7cb0846af90608c550660bedafa3265f06d98b3cc4",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/f5/f55eb2c0-bc1d-4ece-bac2-7711e9f3f340.8aa8c.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/f6/f659b393-e3bc-4315-8bd0-2e92a56ab0b4.0b6c9.png",
+      "offset": 391640,
+      "size": 47531,
+      "sha256": "1763927e460d82f53d28e00657d3c175d6da14424e54fe4cd1025cf3a8c44822",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/f6/f659b393-e3bc-4315-8bd0-2e92a56ab0b4.0b6c9.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleNewLetterLite/native/fa/fa8aff62-3d6e-4b40-b799-96011d821785.eed92.png",
+      "offset": 439171,
+      "size": 1731,
+      "sha256": "309b0990aa8ade0d4f0d53f9c927342a60ce4c66734e7bf143eb57edf25d4198",
+      "stage123_source_match": "mini_game/assets/BundleNewLetterLite/native/fa/fa8aff62-3d6e-4b40-b799-96011d821785.eed92.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleSelectModeLite/config.dfd60.json",
+      "offset": 440902,
+      "size": 1708,
+      "sha256": "ea27ece9d93479db245fbd28546672fc27c838a7d51900700f96d850d00a4090",
+      "stage123_source_match": "mini_game/assets/BundleSelectModeLite/config.dfd60.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleSelectModeLite/import/07/070c3e3a3.af05b.json",
+      "offset": 442610,
+      "size": 19976,
+      "sha256": "b74fac54d6a804b9415d4a2561ba2630a645e7754d7a9950bec6d3df316e80e5",
+      "stage123_source_match": "mini_game/assets/BundleSelectModeLite/import/07/070c3e3a3.af05b.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleSelectModeLite/import/07/07fb91f09.62245.json",
+      "offset": 462586,
+      "size": 212,
+      "sha256": "29dde6437da5d3921112a1040c40edc72ef381b7f178aa070b0c0488087e2722",
+      "stage123_source_match": "mini_game/assets/BundleSelectModeLite/import/07/07fb91f09.62245.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleSelectModeLite/import/0e/0edd20418.5f1d0.json",
+      "offset": 462798,
+      "size": 4359,
+      "sha256": "a9a5b1b31d730ed516a711ce53a9d61ead621da37fd08ed3381c775527e6ff4a",
+      "stage123_source_match": "mini_game/assets/BundleSelectModeLite/import/0e/0edd20418.5f1d0.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleSelectModeLite/native/11/11e833de6.b0b12.png",
+      "offset": 467157,
+      "size": 178530,
+      "sha256": "0e134f8980a2234b9d69adaeb88b85e410154acdfddbd03af3d9c2faf5f8ca8f",
+      "stage123_source_match": "mini_game/assets/BundleSelectModeLite/native/11/11e833de6.b0b12.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleSelectModeLite/native/14/1492e208e.84572.png",
+      "offset": 645687,
+      "size": 9930,
+      "sha256": "b5dba2928b7b4d7ab7c98583bc4c3f3cbe68969a8a8a6acc52e7f6d72fbdfbc3",
+      "stage123_source_match": "mini_game/assets/BundleSelectModeLite/native/14/1492e208e.84572.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleSelectModeLite/native/17/17c0686d4.b5e55.png",
+      "offset": 655617,
+      "size": 29458,
+      "sha256": "1a2f4b43258809f441cdcbfe8c6ab434bc3096a7d5b1ba531a9cf148dc5d5116",
+      "stage123_source_match": "mini_game/assets/BundleSelectModeLite/native/17/17c0686d4.b5e55.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleSelectModeLite/native/1a/1a6dc4c62.d0a38.png",
+      "offset": 685075,
+      "size": 4866,
+      "sha256": "5083942cf6679e71afed6f2a2e9bc3b1e71a02630bdfd1a02adae0fba3c2c918",
+      "stage123_source_match": "mini_game/assets/BundleSelectModeLite/native/1a/1a6dc4c62.d0a38.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleSelectModeLite/native/35/35c2aee2-488b-4de2-ba62-d5c44bdde9d6.f47f5.jpg",
+      "offset": 689941,
+      "size": 56779,
+      "sha256": "9dc9811b8c83c9fd45ff3c5fe673cae58ce8facb580ac66cde57cdc0c4504068",
+      "stage123_source_match": "mini_game/assets/BundleSelectModeLite/native/35/35c2aee2-488b-4de2-ba62-d5c44bdde9d6.f47f5.jpg",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/BundleSelectModeLite/native/e1/e1eba701-3698-4291-8ce2-e8c3eee2e355.e06c2.png",
+      "offset": 746720,
+      "size": 3427,
+      "sha256": "bbd582f651490b4b68154b82888ed07983ca6793e3aa1f76ef5c013c58ce32ad",
+      "stage123_source_match": "mini_game/assets/BundleSelectModeLite/native/e1/e1eba701-3698-4291-8ce2-e8c3eee2e355.e06c2.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/config.2e4b2.json",
+      "offset": 750147,
+      "size": 1669,
+      "sha256": "cad0d72addf3c9dcbbdda898e0b881526a07a764f9153b3df4fc80ee5d5797ec",
+      "stage123_source_match": "mini_game/assets/internal/config.2e4b2.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/import/02/0275e94c-56a7-410f-bd1a-fc7483f7d14a.7871f.json",
+      "offset": 751816,
+      "size": 78,
+      "sha256": "979731fc05b6dfa915b961ffe71b53c7f5f71fcc68c3051dbf9130e2be80da44",
+      "stage123_source_match": "mini_game/assets/internal/import/02/0275e94c-56a7-410f-bd1a-fc7483f7d14a.7871f.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/import/07/079499991.84d8b.json",
+      "offset": 751894,
+      "size": 15588,
+      "sha256": "7771e9ffd6d1979e63b8e082122d609c1ef8519cdd82238d221872e82f04b46b",
+      "stage123_source_match": "mini_game/assets/internal/import/07/079499991.84d8b.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/import/07/07ce7530a.ad304.json",
+      "offset": 767482,
+      "size": 2896,
+      "sha256": "c2eeb0d785863cf60f8fe64f665a70bd03ca8254c066b08f78b3bcce1685acc1",
+      "stage123_source_match": "mini_game/assets/internal/import/07/07ce7530a.ad304.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/import/08/08018726a.9e73d.json",
+      "offset": 770378,
+      "size": 6312,
+      "sha256": "36dad516589eb3fd31ae95ccb48e129816883c10b77e3992ec13f7fc47cef67d",
+      "stage123_source_match": "mini_game/assets/internal/import/08/08018726a.9e73d.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/import/0a/0a5cba09d.c0627.json",
+      "offset": 776690,
+      "size": 19864,
+      "sha256": "eb30a59384dab3430d49d4ef5596503ea0a30c495129140d112bf0016f60b389",
+      "stage123_source_match": "mini_game/assets/internal/import/0a/0a5cba09d.c0627.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/import/0d/0d5255670.dc2b0.json",
+      "offset": 796554,
+      "size": 3586,
+      "sha256": "07115ac0b8d00a2b900f1411cde84a02702196f9d4b722be561df088e65952c1",
+      "stage123_source_match": "mini_game/assets/internal/import/0d/0d5255670.dc2b0.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/import/0d/0d669730c.8ea40.json",
+      "offset": 800140,
+      "size": 1017,
+      "sha256": "26265d07ea715e74bd05f668130ea3dd592e41cf4fc334d41866cda72e51282e",
+      "stage123_source_match": "mini_game/assets/internal/import/0d/0d669730c.8ea40.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/import/0e/0e4bc3b03.e5e12.json",
+      "offset": 801157,
+      "size": 4884,
+      "sha256": "80ee577fd61e5404ee6805c9dc93180b4718e7b2ec484f6248166756ac18de17",
+      "stage123_source_match": "mini_game/assets/internal/import/0e/0e4bc3b03.e5e12.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/import/28/2874f8dd-416c-4440-81b7-555975426e93.20630.json",
+      "offset": 806041,
+      "size": 4094,
+      "sha256": "823a82d407c79d7c898abcc561f0e27f2bb0059b513875bb4f3853edf206b83e",
+      "stage123_source_match": "mini_game/assets/internal/import/28/2874f8dd-416c-4440-81b7-555975426e93.20630.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/import/6f/6f801092-0c37-4f30-89ef-c8d960825b36.85108.json",
+      "offset": 810135,
+      "size": 149,
+      "sha256": "adb3539fc4e49578e74b8ab8f2f06cab89eac9f0c077e651846fc0a9df7d769e",
+      "stage123_source_match": "mini_game/assets/internal/import/6f/6f801092-0c37-4f30-89ef-c8d960825b36.85108.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/import/ec/eca5d2f2-8ef6-41c2-bbe6-f9c79d09c432.380a4.json",
+      "offset": 810284,
+      "size": 187,
+      "sha256": "66b508f82eba3b3fd0e46351533b45d68a59676fe278110e89a3920862a863fe",
+      "stage123_source_match": "mini_game/assets/internal/import/ec/eca5d2f2-8ef6-41c2-bbe6-f9c79d09c432.380a4.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/internal/native/02/0275e94c-56a7-410f-bd1a-fc7483f7d14a.cea68.png",
+      "offset": 810471,
+      "size": 82,
+      "sha256": "83c9b8ce1937570a40bcedde29457a4ab7865ca1db23a46d2d68e6b1949f3c28",
+      "stage123_source_match": "mini_game/assets/internal/native/02/0275e94c-56a7-410f-bd1a-fc7483f7d14a.cea68.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/main/config.4aff1.json",
+      "offset": 810553,
+      "size": 222,
+      "sha256": "f7679573034532bdaf06d7f923b638aaf270df0ba141853a721db52da6832216",
+      "stage123_source_match": "mini_game/assets/main/config.4aff1.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/resources/config.378b7.json",
+      "offset": 810775,
+      "size": 403,
+      "sha256": "d3c8a1f18338ad9ea0e4d9b11bafed4213c4a7be7d44cdb826076e8e84a083a0",
+      "stage123_source_match": "mini_game/assets/resources/config.378b7.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/assets/resources/import/07/074835e1f.c4672.json",
+      "offset": 811178,
+      "size": 12129,
+      "sha256": "d545b9f3449f5e97c753622b77c04fb2b0ad3c3e4281b4507dacbca022b4e12e",
+      "stage123_source_match": "mini_game/assets/resources/import/07/074835e1f.c4672.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/images/background.jpg",
+      "offset": 823307,
+      "size": 49125,
+      "sha256": "86b4363ece171742f536bc630face0dd6c42b06687828649ff5dbe52cc71a3e7",
+      "stage123_source_match": "mini_game/images/background.jpg",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/images/unity_logo.png",
+      "offset": 872432,
+      "size": 10206,
+      "sha256": "794fa8a756860845e3701577e2d3595ec8b13b780b5dcacd490dcfbfbbb1d19a",
+      "stage123_source_match": "mini_game/images/unity_logo.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/res/custom.cur",
+      "offset": 882638,
+      "size": 4286,
+      "sha256": "3f747ba166e0bb57f8975cb13564bfdf8cce90b5909828987931018b20782628",
+      "stage123_source_match": "mini_game/res/custom.cur",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/res/UI/jiazai/jiazai00.plist",
+      "offset": 886924,
+      "size": 6916,
+      "sha256": "949649f64d56c52424d09223009cb903a0409f2a1b3065eaa4621564b9e44135",
+      "stage123_source_match": "mini_game/subContext/res/UI/jiazai/jiazai00.plist",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/res/UI/jiazai/jiazai10.plist",
+      "offset": 893840,
+      "size": 4920,
+      "sha256": "7cf3c2b3156ff7b63d4d5c3e741b43b6705f95ff01350e5339746545c07c4a09",
+      "stage123_source_match": "mini_game/subContext/res/UI/jiazai/jiazai10.plist",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/res/UI/jiazai/jiazai20.plist",
+      "offset": 898760,
+      "size": 3591,
+      "sha256": "cb6313666a117f84007036abac296f513571a973c5e15c8bb3bb391a1eb0ef87",
+      "stage123_source_match": "mini_game/subContext/res/UI/jiazai/jiazai20.plist",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/res/UI/jiazai/jiazai30.plist",
+      "offset": 902351,
+      "size": 4612,
+      "sha256": "2cb341f789b6eaf09374c361ca5cea5bc6ebb9500f5764f8ec6f0d0fa0cf44b0",
+      "stage123_source_match": "mini_game/subContext/res/UI/jiazai/jiazai30.plist",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/Icon/HeadFrame/32010000-e682e5.png",
+      "offset": 906963,
+      "size": 3761,
+      "sha256": "4dfacf651575bb396c15598882afb62cd3d584cbc2eb8f67c6aa04e4990bea45",
+      "stage123_source_match": "mini_game/subContext/resMd5/Icon/HeadFrame/32010000-e682e5.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/Icon/Misc/defaultHeader-c5a617.png",
+      "offset": 910724,
+      "size": 4458,
+      "sha256": "c2ba57e6da025f1b8205a5f2e57efbda433b029ee1b9376acaf33439ed6803c6",
+      "stage123_source_match": "mini_game/subContext/resMd5/Icon/Misc/defaultHeader-c5a617.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/Icon/Misc/playerbg100-f2228c.png",
+      "offset": 915182,
+      "size": 2387,
+      "sha256": "97d1ddb8bc9c7705f8980f9cce7a1126dfc3b48397e7df259e77667c804af0f3",
+      "stage123_source_match": "mini_game/subContext/resMd5/Icon/Misc/playerbg100-f2228c.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/Icon/Misc/playerbg100_6pixelCorner-ea5849.png",
+      "offset": 917569,
+      "size": 272,
+      "sha256": "5662d5e43c7ca37356e8f9346c5dd7d9555cab50aab2693ee1504f05e5040c1b",
+      "stage123_source_match": "mini_game/subContext/resMd5/Icon/Misc/playerbg100_6pixelCorner-ea5849.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/RankList/Common_Popup_Bg-455c3f.png",
+      "offset": 917841,
+      "size": 15430,
+      "sha256": "6e9b3d9e9caf2ba77725b6fb67997154f3926a48891ae3ce1450f6d6aa5f0f11",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/RankList/Common_Popup_Bg-455c3f.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/RankList/RankList00-bc282f.png",
+      "offset": 933271,
+      "size": 96498,
+      "sha256": "149c776e3ac996fe727609f2bb6b4313e9af070b40cf56da2bc91896566d27f2",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/RankList/RankList00-bc282f.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/RankList/num_paiming_tx-a6f0ab.png",
+      "offset": 1029769,
+      "size": 4424,
+      "sha256": "4068adb5b29949619e8afd8c6a6456b2a23fd3a4d742189d74811c15b0b25493",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/RankList/num_paiming_tx-a6f0ab.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/RankList/rankList_mySelf-4d3be6.png",
+      "offset": 1034193,
+      "size": 2811,
+      "sha256": "5ebc64036afb74be4d7877a32c2455e2c87d51ac52f75c3cc67da4aded24abab",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/RankList/rankList_mySelf-4d3be6.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/RankingUI/touminggaudian-72ec80.png",
+      "offset": 1037004,
+      "size": 922,
+      "sha256": "ceee138c2268f563895c89c68b3a1a3ffea4b5a99b5b73bb9e39f3f0e4b481db",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/RankingUI/touminggaudian-72ec80.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/RankingUI/touminggaudian2-6d738d.png",
+      "offset": 1037926,
+      "size": 1058,
+      "sha256": "ba3b42bb3890b91f7bb80326ed6a95ead580eb576e9c04a2b05fbb820af63e18",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/RankingUI/touminggaudian2-6d738d.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/RankingUI/toumingguadian3-99f4ac.png",
+      "offset": 1038984,
+      "size": 1049,
+      "sha256": "3cb38ee7ec48241233803bddaf10eba44f0b631ea8a70a1d41d898c435b8d22b",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/RankingUI/toumingguadian3-99f4ac.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/chaoyue/Cjph_digital_txt-f8159d.png",
+      "offset": 1040033,
+      "size": 7954,
+      "sha256": "f51cff70bf9ed72383e5994e2e40b1a2473e3aaaeb55cab5ef8966074c9865d3",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/chaoyue/Cjph_digital_txt-f8159d.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/chaoyue/Cjph_digital_txt_2-0e86fd.png",
+      "offset": 1047987,
+      "size": 8002,
+      "sha256": "a8a97ca4c183eb72994703726e2fdb4704ba23890a983524eff3d46d86f3389c",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/chaoyue/Cjph_digital_txt_2-0e86fd.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/chaoyue/Cyhy_light_bg-5d62f4.png",
+      "offset": 1055989,
+      "size": 42228,
+      "sha256": "3990bdcb1d90d9324c8fd812a71906a5f5be644b3b766782c76df0e766d591d4",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/chaoyue/Cyhy_light_bg-5d62f4.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/chaoyue/button/button0-742ffc.png",
+      "offset": 1098217,
+      "size": 14865,
+      "sha256": "5797b4c88818ac1d8fb8af4d18e0900c738f1d934ced56ac4ad8b5029c20e0f8",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/chaoyue/button/button0-742ffc.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/chaoyue/chaoyue0-d6cb70.png",
+      "offset": 1113082,
+      "size": 81360,
+      "sha256": "318f768545dc7fdac4ef997e4a281db20ccaff92e4c773b9ba017dd34fd2d543",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/chaoyue/chaoyue0-d6cb70.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/select_scene/challenge/challenge0-f3612f.png",
+      "offset": 1194442,
+      "size": 92217,
+      "sha256": "51be56eb2ce06ea081ef9b66703a6575f377eb3f10a1d9fc914d54b7d1b86396",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/select_scene/challenge/challenge0-f3612f.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext/resMd5/UI/select_scene/endgame/endgame0-002cae.png",
+      "offset": 1286659,
+      "size": 45817,
+      "sha256": "9ddbbdb867d9f73fea9324e87116b63a31835ad1730d2080ed1b6d4f2ee8df26",
+      "stage123_source_match": "mini_game/subContext/resMd5/UI/select_scene/endgame/endgame0-002cae.png",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/game.js",
+      "offset": 1332476,
+      "size": 1426395,
+      "sha256": "1cbc7f0dc744d390e87815f2c43a13eed5f4237c581c18bab3ee5ca5fa9c7e76",
+      "stage123_source_match": "mini_game/game.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/app-config.json",
+      "offset": 2758871,
+      "size": 12459,
+      "sha256": "c12603c890b99f9e376f2d19e563b9593268a0aeba68a216abffd7a05c796bf7",
+      "stage123_source_match": "mini_game/app-config.json",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/workers.js",
+      "offset": 2771330,
+      "size": 2127,
+      "sha256": "a0e52f71aee9d6adcedd54dc2c6ebd2d3972de67f072d4d25af9ab4a8f108417",
+      "stage123_source_match": "mini_game/workers.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_468376753_481.wxapkg",
+      "member": "/subContext.js",
+      "offset": 2773457,
+      "size": 541721,
+      "sha256": "9711d0a92974134c5d875d05a9a0fc5e23fc925f751ff018b224b0ee87a6e02d",
+      "stage123_source_match": "mini_game/subContext.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_53256342_481.wxapkg",
+      "member": "/src/MainCocos/game.js",
+      "offset": 52,
+      "size": 1258644,
+      "sha256": "ddd56907c37879e761e024ea70d12a40f1e2a8d06bd121fbab7dd42ffdc6f515",
+      "stage123_source_match": "mini_game/src/MainCocos/game.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_63611552_481.wxapkg",
+      "member": "/wasmcode/ea47216f2e6d309b.webgl.wasm.code.unityweb.wasm.br",
+      "offset": 204,
+      "size": 2714161,
+      "sha256": "35bcb66457bf1917769f584f7f482ec86cfb662d295d56ba05a6ce5ecea7d9ad",
+      "stage123_source_match": "mini_game/wasmcode/ea47216f2e6d309b.webgl.wasm.code.unityweb.wasm.br",
+      "restored_path": ""
+    },
+    {
+      "package": "_63611552_481.wxapkg",
+      "member": "/wasmcode/ea47216f2e6d309b.webgl.wasm.code.unityweb.wasm.br.precompile.txt",
+      "offset": 2714365,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage123_source_match": "mini_game/wasmcode/ea47216f2e6d309b.webgl.wasm.code.unityweb.wasm.br.precompile.txt",
+      "restored_path": ""
+    },
+    {
+      "package": "_63611552_481.wxapkg",
+      "member": "/wasmcode/game.js",
+      "offset": 2714365,
+      "size": 1103,
+      "sha256": "d2d277ba63d143c806b2d2d2c0d10c2843637c0fcf299d69d8f0f1761577f851",
+      "stage123_source_match": "mini_game/wasmcode/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_644899262_481.wxapkg",
+      "member": "/src/Merged_TwoVTwo_JSFX_WZTF_JWXSL_JumpIOSPay/game.js",
+      "offset": 84,
+      "size": 4344,
+      "sha256": "a0d0e7a6f99afca17486e25ea9706584732c82fa8f8a0cd86d6c8fea0c1c09fc",
+      "stage123_source_match": "mini_game/src/Merged_TwoVTwo_JSFX_WZTF_JWXSL_JumpIOSPay/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_658309929_301.wxapkg",
+      "member": "/plugin.json",
+      "offset": 64,
+      "size": 19,
+      "sha256": "fa169fb2395681fcdf0b3a86553d7a66cd896d9eb9325b6f34235247c0f4d7e8",
+      "stage123_source_match": "",
+      "restored_path": "mini_game/plugins/wxe5a48f1ed5f544b7/plugin.json"
+    },
+    {
+      "package": "_658309929_301.wxapkg",
+      "member": "/plugin.js",
+      "offset": 83,
+      "size": 444003,
+      "sha256": "d3d2bc4b1c4285a61448c1544a32e79952ad1af0aba3229aa84f4de3561c362e",
+      "stage123_source_match": "",
+      "restored_path": "mini_game/plugins/wxe5a48f1ed5f544b7/plugin.js"
+    },
+    {
+      "package": "_706558719_27.wxapkg",
+      "member": "/plugin.json",
+      "offset": 64,
+      "size": 19,
+      "sha256": "fa169fb2395681fcdf0b3a86553d7a66cd896d9eb9325b6f34235247c0f4d7e8",
+      "stage123_source_match": "",
+      "restored_path": "mini_game/plugins/wxda43d86614939198/plugin.json"
+    },
+    {
+      "package": "_706558719_27.wxapkg",
+      "member": "/plugin.js",
+      "offset": 83,
+      "size": 150202,
+      "sha256": "8869b11edf86453989bec195821735cc448385aaf28e41161ff8c3034aaf99d5",
+      "stage123_source_match": "",
+      "restored_path": "mini_game/plugins/wxda43d86614939198/plugin.js"
+    },
+    {
+      "package": "_852740682_481.wxapkg",
+      "member": "/src/ShopPanel2024/game.js",
+      "offset": 56,
+      "size": 122163,
+      "sha256": "41f44cc0a3f8e57cd165f8d953e7c1f23cf50746a3ba3aa6eacf7f0bcf2dcfad",
+      "stage123_source_match": "mini_game/src/ShopPanel2024/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_922214676_481.wxapkg",
+      "member": "/src/Merged_ActivityCenter_Profile_ThreeKingdom_LianZha_GuideDownList/game.js",
+      "offset": 107,
+      "size": 11662,
+      "sha256": "8a705100f00feb9d04088eca9d3f57ffce04c3354d6f6a9111670a0962a0370d",
+      "stage123_source_match": "mini_game/src/Merged_ActivityCenter_Profile_ThreeKingdom_LianZha_GuideDownList/game.js.min.js",
+      "restored_path": ""
+    },
+    {
+      "package": "_953756674_67.wxapkg",
+      "member": "/plugin.json",
+      "offset": 96,
+      "size": 19,
+      "sha256": "fa169fb2395681fcdf0b3a86553d7a66cd896d9eb9325b6f34235247c0f4d7e8",
+      "stage123_source_match": "",
+      "restored_path": "mini_game/plugins/wxaed5ace05d92b218/plugin.json"
+    },
+    {
+      "package": "_953756674_67.wxapkg",
+      "member": "/plugin.js",
+      "offset": 115,
+      "size": 303987,
+      "sha256": "6a8fb2e428b9f608acb5bec97a8423798f74c97bf67dd571b374fdbcab0cf6f5",
+      "stage123_source_match": "",
+      "restored_path": "mini_game/plugins/wxaed5ace05d92b218/plugin.js"
+    },
+    {
+      "package": "_953756674_67.wxapkg",
+      "member": "index.js.LICENSE.txt",
+      "offset": 304102,
+      "size": 34,
+      "sha256": "27c9227cfdf3417e9c0970a9148ee9e3be3af83ee61fd73a578834f85d1614a0",
+      "stage123_source_match": "",
+      "restored_path": "mini_game/plugins/wxaed5ace05d92b218/index.js.LICENSE.txt"
+    },
+    {
+      "package": "_972570_481.wxapkg",
+      "member": "/src/Merged_OneYuanGift_BeanBank_ReloginBP_Setting_DaLiCardAct/game.js",
+      "offset": 100,
+      "size": 94751,
+      "sha256": "7c527a82b5b1445055041b5512e687ca808c1073987f3e8c0f15a56c391820fc",
+      "stage123_source_match": "mini_game/src/Merged_OneYuanGift_BeanBank_ReloginBP_Setting_DaLiCardAct/game.js.min.js",
+      "restored_path": ""
+    }
+  ]
+}
