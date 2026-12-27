@@ -1,0 +1,4 @@
+record_type,count,with_content_hash,exact_path_reference,meaning
+CatalogVoicePath,1238,0,1238,Catalog path references only
+BGM_AssetBundle_AudioClip,112,0,0,112 AudioClip objects; 96 basename matches to Catalog voice paths
+DialectZip_OGG,218,218,28,Extracted OGG binaries with CRC32 and SHA256
