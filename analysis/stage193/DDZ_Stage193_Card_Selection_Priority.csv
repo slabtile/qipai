@@ -1,0 +1,9 @@
+method,pass,selection_condition,scan_order,substitution,effect
+GetCards(destination,number,count),1,"Number==number AND IsBottomCard AND NOT IsWild",descending after SortByLevel,no,"bottom cards with target Number are selected first"
+GetCards(destination,number,count),2,"NOT IsWild AND Number==number",descending,no,"fills remaining target Number with ordinary nonwild cards"
+GetCards(destination,number,count),3,"IsWild AND IsWildChanged AND LevelChanged==NumberToLevel(number)",ascending,"already-changed wild only","changed wildcards matching target level fill only after bottom and natural cards"
+GetCardsByNumber(destination,number,count),1,"Number==number",descending after SortByLevel,no explicit substitute check,"no IsWild/IsWildChanged/LevelChanged/IsBottomCard predicates"
+GetCard(number,shape=0),1,"matching Number; prefer bottom card, otherwise greatest Shape",forward,no,"if no candidate, falls back to exact Number+Shape"
+DelCard(card),1,"if customData non-null: GetChar+customData exact match; otherwise fallback to char lookup",forward,not applicable,"char fallback prefers customData=null then first same GetChar"
+DelCard(number,shape),1,"Number+Shape and customData=null first; then any Number+Shape",forward,not applicable,"removes one card; shifts remaining array elements left"
+AddCard(card[,level]),1,"copy card object; optional ChangeToLevel(level)",append,not applicable,"allocates a new ClientChar when inserted"
