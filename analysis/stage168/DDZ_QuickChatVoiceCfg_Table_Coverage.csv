@@ -1,0 +1,10 @@
+protobuf_table,root_field_number,runtime_evidence,known_fields,schema_coverage,confidence
+CQuickChatTag,1,table present in QuickChatVoiceCfg root decoder,not recovered,name only,low
+CQuickChatDetail,2,detail lookup by ID and reverse lookup by SoundID; GetQuickChatDetailPaths reads SoundID,"ID, Text, TextPc, SoundID, isAudition, TagName, versionRanges, versionRangesPc, SceneLimited, CDNDownloadPath",field schema recovered,high
+CQuickChatDisplay,3,SituationID selects display group; Items contains DialectItemID; QuickChatIDs is result list,"SituationID, Items, QuickChatIDs",partial runtime schema,high
+CShopQuickChat,4,table present in root decoder,not recovered,name only,low
+CAvatarGameActionQuickChat,5,table present in root decoder,not recovered,name only,low
+CSpecialSceneQuickChatDisplay,6,SceneIDs contains current SceneID; QuickChatIDs is result list,"SceneIDs, QuickChatIDs",partial runtime schema,high
+CPartyQuickChatDisplay,7,SceneIDs + AvatarID select QuickChatIDs,"SceneIDs, AvatarID, QuickChatIDs",partial runtime schema,high
+CClassicQuickChatDisplay,8,table present in root decoder; classic display branch,not recovered,name only,low
+CFarmQuickChat,9,table present in root decoder,not recovered,name only,low
