@@ -1,0 +1,4 @@
+algorithm_enum,algorithm_value,registered,algorithm_class
+eAlgorithmUnknow,0,false,
+eAlgorithmGuanDanStraightFlush,52,false,
+eAlgorithmMax,60,false,
