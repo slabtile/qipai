@@ -1,387 +1,816 @@
-﻿[2026-12-27 16:48:41][INFO] 共发现 128 个去重后的下载地址，其中腾讯目录种子 126 个。
-[2026-12-27 16:48:41][INFO] [1/128] 下载：BJ_Dialect_Package.zip
-[2026-12-27 16:48:41][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8192055b9007_BJ_Dialect_Package.zip（3,217,802 bytes）
-[2026-12-27 16:48:42][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8192055b9007_BJ_Dialect_Package.zip
-[2026-12-27 16:48:42][INFO] [2/128] 下载：DB_Dialect_Package.zip
-[2026-12-27 16:48:42][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\d558d24e1934_DB_Dialect_Package.zip（3,285,844 bytes）
-[2026-12-27 16:48:42][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\d558d24e1934_DB_Dialect_Package.zip
-[2026-12-27 16:48:42][INFO] [3/128] 下载：GD_Dialect_Package.zip
-[2026-12-27 16:48:42][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\989fb95c6731_GD_Dialect_Package.zip（2,885,451 bytes）
-[2026-12-27 16:48:43][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\989fb95c6731_GD_Dialect_Package.zip
-[2026-12-27 16:48:43][INFO] [4/128] 下载：HENANDialect_Package.zip
-[2026-12-27 16:48:43][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\862d9a7df7bf_HENANDialect_Package.zip（2,969,734 bytes）
-[2026-12-27 16:48:43][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\862d9a7df7bf_HENANDialect_Package.zip
-[2026-12-27 16:48:43][INFO] [5/128] 下载：HUNAN_Dialect_Package.zip
-[2026-12-27 16:48:43][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\84045d3fa091_HUNAN_Dialect_Package.zip（3,584,925 bytes）
-[2026-12-27 16:48:44][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\84045d3fa091_HUNAN_Dialect_Package.zip
-[2026-12-27 16:48:44][INFO] [6/128] 下载：HumanFemale_Dialect_Package.zip
-[2026-12-27 16:48:44][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\f9846fb148e0_HumanFemale_Dialect_Package.zip（741,881 bytes）
-[2026-12-27 16:48:44][INFO] ZIP 提取完成：14 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\f9846fb148e0_HumanFemale_Dialect_Package.zip
-[2026-12-27 16:48:44][INFO] [7/128] 下载：HumanMale_Dialect_Package.zip
-[2026-12-27 16:48:44][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\c43840a8f836_HumanMale_Dialect_Package.zip（724,441 bytes）
-[2026-12-27 16:48:44][INFO] ZIP 提取完成：14 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\c43840a8f836_HumanMale_Dialect_Package.zip
-[2026-12-27 16:48:44][INFO] [8/128] 下载：MN_Dialect_Package0523.zip
-[2026-12-27 16:48:44][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\82501b881c49_MN_Dialect_Package0523.zip（3,862,583 bytes）
-[2026-12-27 16:48:44][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\82501b881c49_MN_Dialect_Package0523.zip
-[2026-12-27 16:48:44][INFO] [9/128] 下载：SC_Dialect_Package.zip
-[2026-12-27 16:48:44][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\9813e308462c_SC_Dialect_Package.zip（3,166,691 bytes）
-[2026-12-27 16:48:45][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\9813e308462c_SC_Dialect_Package.zip
-[2026-12-27 16:48:45][INFO] [10/128] 下载：SH_Dialect_Package.zip
-[2026-12-27 16:48:45][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\bf360aa86b70_SH_Dialect_Package.zip（2,513,323 bytes）
-[2026-12-27 16:48:45][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\bf360aa86b70_SH_Dialect_Package.zip
-[2026-12-27 16:48:45][INFO] [11/128] 下载：SX_Dialect_Package.zip
-[2026-12-27 16:48:45][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\2b3fb388e279_SX_Dialect_Package.zip（3,059,697 bytes）
-[2026-12-27 16:48:46][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\2b3fb388e279_SX_Dialect_Package.zip
-[2026-12-27 16:48:46][INFO] [12/128] 下载：TJ_Dialect_Package.zip
-[2026-12-27 16:48:46][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ddac161102d0_TJ_Dialect_Package.zip（3,499,729 bytes）
-[2026-12-27 16:48:46][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ddac161102d0_TJ_Dialect_Package.zip
-[2026-12-27 16:48:46][INFO] [13/128] 下载：TVB_Dialect_Package3.zip
-[2026-12-27 16:48:46][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\88fc0f288cc1_TVB_Dialect_Package3.zip（3,969,771 bytes）
-[2026-12-27 16:48:46][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\88fc0f288cc1_TVB_Dialect_Package3.zip
-[2026-12-27 16:48:46][INFO] [14/128] 下载：TW_Dialect_Package.zip
-[2026-12-27 16:48:46][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\951f9da40c18_TW_Dialect_Package.zip（3,408,736 bytes）
-[2026-12-27 16:48:47][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\951f9da40c18_TW_Dialect_Package.zip
-[2026-12-27 16:48:47][INFO] [15/128] 下载：Uzi_Dialect_Package1215.zip
-[2026-12-27 16:48:48][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\959ff3b7aced_Uzi_Dialect_Package1215.zip（1,429,930 bytes）
-[2026-12-27 16:48:48][INFO] ZIP 提取完成：116 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\959ff3b7aced_Uzi_Dialect_Package1215.zip
-[2026-12-27 16:48:48][INFO] [16/128] 下载：WH_Dialect_Package.zip
-[2026-12-27 16:48:48][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\b9b28b40c534_WH_Dialect_Package.zip（2,669,977 bytes）
-[2026-12-27 16:48:48][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\b9b28b40c534_WH_Dialect_Package.zip
-[2026-12-27 16:48:48][INFO] [17/128] 下载：XXBB_Dialect_Package1215.zip
-[2026-12-27 16:48:48][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\7ef593fb536e_XXBB_Dialect_Package1215.zip（1,346,899 bytes）
-[2026-12-27 16:48:49][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\7ef593fb536e_XXBB_Dialect_Package1215.zip
-[2026-12-27 16:48:49][INFO] [18/128] 下载：agentF_Dialect_Package.zip
-[2026-12-27 16:48:49][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\971da64c78d1_agentF_Dialect_Package.zip（1,895,899 bytes）
-[2026-12-27 16:48:49][INFO] ZIP 提取完成：118 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\971da64c78d1_agentF_Dialect_Package.zip
-[2026-12-27 16:48:49][INFO] [19/128] 下载：agentM_Dialect_Package.zip
-[2026-12-27 16:48:49][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\36e528fcf1da_agentM_Dialect_Package.zip（1,831,025 bytes）
-[2026-12-27 16:48:49][INFO] ZIP 提取完成：118 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\36e528fcf1da_agentM_Dialect_Package.zip
-[2026-12-27 16:48:49][INFO] [20/128] 下载：yyb-baibai06141.zip
-[2026-12-27 16:48:50][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\001d679b0e31_yyb-baibai06141.zip（2,206,261 bytes）
-[2026-12-27 16:48:50][INFO] ZIP 提取完成：131 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\001d679b0e31_yyb-baibai06141.zip
-[2026-12-27 16:48:50][INFO] [21/128] 下载：baize_Dialect_Package2.zip
-[2026-12-27 16:48:51][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\afbcced80609_baize_Dialect_Package2.zip（1,415,242 bytes）
-[2026-12-27 16:48:51][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\afbcced80609_baize_Dialect_Package2.zip
-[2026-12-27 16:48:51][INFO] [22/128] 下载：bajieYYBDXB020815.zip
-[2026-12-27 16:48:51][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8b13d8133800_bajieYYBDXB020815.zip（1,858,649 bytes）
-[2026-12-27 16:48:51][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8b13d8133800_bajieYYBDXB020815.zip
-[2026-12-27 16:48:51][INFO] [23/128] 下载：benboba_Dialect_Package1.zip
-[2026-12-27 16:48:51][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\63a5d81fad40_benboba_Dialect_Package1.zip（2,165,838 bytes）
-[2026-12-27 16:48:51][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\63a5d81fad40_benboba_Dialect_Package1.zip
-[2026-12-27 16:48:51][INFO] [24/128] 下载：binghuogongzhu_Dialect_Package.zip
-[2026-12-27 16:48:51][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\2707c237cd66_binghuogongzhu_Dialect_Package.zip（1,743,781 bytes）
-[2026-12-27 16:48:52][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\2707c237cd66_binghuogongzhu_Dialect_Package.zip
-[2026-12-27 16:48:52][INFO] [25/128] 下载：binghuoyouxia_Dialect_Package.zip
-[2026-12-27 16:48:52][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\00589bbf902e_binghuoyouxia_Dialect_Package.zip（1,585,782 bytes）
-[2026-12-27 16:48:52][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\00589bbf902e_binghuoyouxia_Dialect_Package.zip
-[2026-12-27 16:48:52][INFO] [26/128] 下载：caiming_Dialect_Package260717.zip
-[2026-12-27 16:48:52][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8f9be9aa9b49_caiming_Dialect_Package260717.zip（1,961,446 bytes）
-[2026-12-27 16:48:52][INFO] ZIP 提取完成：99 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8f9be9aa9b49_caiming_Dialect_Package260717.zip
-[2026-12-27 16:48:52][INFO] [27/128] 下载：chahuishaonv_Dialect_Package.zip
-[2026-12-27 16:48:52][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\acb5c0938393_chahuishaonv_Dialect_Package.zip（4,494,622 bytes）
-[2026-12-27 16:48:52][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\acb5c0938393_chahuishaonv_Dialect_Package.zip
-[2026-12-27 16:48:52][INFO] [28/128] 下载：chahuishenshi_dialect_package2.zip
-[2026-12-27 16:48:52][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\e1d6f8ca4b64_chahuishenshi_dialect_package2.zip（1,572,080 bytes）
-[2026-12-27 16:48:53][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\e1d6f8ca4b64_chahuishenshi_dialect_package2.zip
-[2026-12-27 16:48:53][INFO] [29/128] 下载：daji_Dialect_Package.zip
-[2026-12-27 16:48:53][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\4b14e0d29f5a_daji_Dialect_Package.zip（1,689,304 bytes）
-[2026-12-27 16:48:53][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\4b14e0d29f5a_daji_Dialect_Package.zip
-[2026-12-27 16:48:53][INFO] [30/128] 下载：damowang_Dialect_Package260522.zip
-[2026-12-27 16:48:53][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\083b5bd5e398_damowang_Dialect_Package260522.zip（1,802,889 bytes）
-[2026-12-27 16:48:53][INFO] ZIP 提取完成：118 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\083b5bd5e398_damowang_Dialect_Package260522.zip
-[2026-12-27 16:48:53][INFO] [31/128] 下载：damowangcj20220420.zip
-[2026-12-27 16:48:53][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\4fe6e414c5fd_damowangcj20220420.zip（1,035,854 bytes）
-[2026-12-27 16:48:53][INFO] ZIP 提取完成：88 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\4fe6e414c5fd_damowangcj20220420.zip
-[2026-12-27 16:48:53][INFO] [32/128] 下载：dazhangwei_Dialect_Package260717.zip
-[2026-12-27 16:48:53][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\9c4aeda9eea7_dazhangwei_Dialect_Package260717.zip（2,242,082 bytes）
-[2026-12-27 16:48:54][INFO] ZIP 提取完成：140 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\9c4aeda9eea7_dazhangwei_Dialect_Package260717.zip
-[2026-12-27 16:48:54][INFO] [33/128] 下载：DetectiveF_yyb_new.zip
-[2026-12-27 16:48:54][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\c47107351502_DetectiveF_yyb_new.zip（2,565,820 bytes）
-[2026-12-27 16:48:54][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\c47107351502_DetectiveF_yyb_new.zip
-[2026-12-27 16:48:54][INFO] [34/128] 下载：DetectiveM_yyb_new.zip
-[2026-12-27 16:48:54][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\83d5fbedcf52_DetectiveM_yyb_new.zip（2,522,652 bytes）
-[2026-12-27 16:48:54][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\83d5fbedcf52_DetectiveM_yyb_new.zip
-[2026-12-27 16:48:54][INFO] [35/128] 下载：diaochan_5yue20220420.zip
-[2026-12-27 16:48:54][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\b99f731ac569_diaochan_5yue20220420.zip（1,399,461 bytes）
-[2026-12-27 16:48:54][INFO] ZIP 提取完成：93 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\b99f731ac569_diaochan_5yue20220420.zip
-[2026-12-27 16:48:54][INFO] [36/128] 下载：diaochan20220420.zip
-[2026-12-27 16:48:55][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8cd3ce0a5931_diaochan20220420.zip（769,659 bytes）
-[2026-12-27 16:48:55][INFO] ZIP 提取完成：90 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8cd3ce0a5931_diaochan20220420.zip
-[2026-12-27 16:48:55][INFO] [37/128] 下载：diaochan_Dialect_Package0710.zip
-[2026-12-27 16:48:55][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\c04ccce8d949_diaochan_Dialect_Package0710.zip（950,592 bytes）
-[2026-12-27 16:48:55][INFO] ZIP 提取完成：94 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\c04ccce8d949_diaochan_Dialect_Package0710.zip
-[2026-12-27 16:48:55][INFO] [38/128] 下载：fanersai_Dialect_Package.zip
-[2026-12-27 16:48:55][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ba287c52f3c6_fanersai_Dialect_Package.zip（2,387,684 bytes）
-[2026-12-27 16:48:55][INFO] ZIP 提取完成：117 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ba287c52f3c6_fanersai_Dialect_Package.zip
-[2026-12-27 16:48:55][INFO] [39/128] 下载：feicui_Dialect_Package260520.zip
-[2026-12-27 16:48:55][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\7387fd8a1b65_feicui_Dialect_Package260520.zip（1,850,155 bytes）
-[2026-12-27 16:48:55][INFO] ZIP 提取完成：98 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\7387fd8a1b65_feicui_Dialect_Package260520.zip
-[2026-12-27 16:48:55][INFO] [40/128] 下载：fuermowang_Dialect_Package0710.zip
-[2026-12-27 16:48:55][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\4c57f4815d78_fuermowang_Dialect_Package0710.zip（1,121,888 bytes）
-[2026-12-27 16:48:56][INFO] ZIP 提取完成：93 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\4c57f4815d78_fuermowang_Dialect_Package0710.zip
-[2026-12-27 16:48:56][INFO] [41/128] 下载：fuxi_Dialect_Package.zip
-[2026-12-27 16:48:56][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\2d6de81fc1b8_fuxi_Dialect_Package.zip（449,513 bytes）
-[2026-12-27 16:48:56][INFO] ZIP 提取完成：4 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\2d6de81fc1b8_fuxi_Dialect_Package.zip
-[2026-12-27 16:48:56][INFO] [42/128] 下载：gaojianli_Dialect_Package.zip
-[2026-12-27 16:48:56][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\bf7190a32d48_gaojianli_Dialect_Package.zip（2,507,745 bytes）
-[2026-12-27 16:48:56][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\bf7190a32d48_gaojianli_Dialect_Package.zip
-[2026-12-27 16:48:56][INFO] [43/128] 下载：ziweigege0726.zip
-[2026-12-27 16:48:56][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\f10d7d15bbe7_ziweigege0726.zip（2,794,746 bytes）
-[2026-12-27 16:48:56][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\f10d7d15bbe7_ziweigege0726.zip
-[2026-12-27 16:48:56][INFO] [44/128] 下载：gongting_Dialect_Package2.zip
-[2026-12-27 16:48:56][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\96400ca55b46_gongting_Dialect_Package2.zip（2,704,413 bytes）
-[2026-12-27 16:48:56][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\96400ca55b46_gongting_Dialect_Package2.zip
-[2026-12-27 16:48:56][INFO] [45/128] 下载：guangxi_Dialect_Package.zip
-[2026-12-27 16:48:56][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\975f65a2363e_guangxi_Dialect_Package.zip（2,383,109 bytes）
-[2026-12-27 16:48:57][INFO] ZIP 提取完成：92 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\975f65a2363e_guangxi_Dialect_Package.zip
-[2026-12-27 16:48:57][INFO] [46/128] 下载：guofengmowang20220420.zip
-[2026-12-27 16:48:57][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\f87171e66dff_guofengmowang20220420.zip（1,771,411 bytes）
-[2026-12-27 16:48:57][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\f87171e66dff_guofengmowang20220420.zip
-[2026-12-27 16:48:57][INFO] [47/128] 下载：guoqilinYYB1215.zip
-[2026-12-27 16:48:57][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\a6961eb141e3_guoqilinYYB1215.zip（1,703,518 bytes）
-[2026-12-27 16:48:58][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\a6961eb141e3_guoqilinYYB1215.zip
-[2026-12-27 16:48:58][INFO] [48/128] 下载：hahaboshi_Dialect_Package.zip
-[2026-12-27 16:48:58][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\4687522dbf58_hahaboshi_Dialect_Package.zip（1,546,949 bytes）
-[2026-12-27 16:48:58][INFO] ZIP 提取完成：112 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\4687522dbf58_hahaboshi_Dialect_Package.zip
-[2026-12-27 16:48:58][INFO] [49/128] 下载：haidao_Dialect_Package.zip
-[2026-12-27 16:48:58][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\e6ac53c50922_haidao_Dialect_Package.zip（2,318,452 bytes）
-[2026-12-27 16:48:59][INFO] ZIP 提取完成：92 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\e6ac53c50922_haidao_Dialect_Package.zip
-[2026-12-27 16:48:59][INFO] [50/128] 下载：heihua_Dialect_Package3.zip
-[2026-12-27 16:48:59][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8364893e744a_heihua_Dialect_Package3.zip（4,790,194 bytes）
-[2026-12-27 16:48:59][INFO] ZIP 提取完成：91 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8364893e744a_heihua_Dialect_Package3.zip
-[2026-12-27 16:48:59][INFO] [51/128] 下载：heilong_Dialect_Package.zip
-[2026-12-27 16:48:59][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\d197a51fde9f_heilong_Dialect_Package.zip（676,831 bytes）
-[2026-12-27 16:48:59][INFO] ZIP 提取完成：6 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\d197a51fde9f_heilong_Dialect_Package.zip
-[2026-12-27 16:48:59][INFO] [52/128] 下载：heronvwa_Dialect_Package.zip
-[2026-12-27 16:48:59][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\20f643af30eb_heronvwa_Dialect_Package.zip（1,390,372 bytes）
-[2026-12-27 16:49:00][INFO] ZIP 提取完成：109 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\20f643af30eb_heronvwa_Dialect_Package.zip
-[2026-12-27 16:49:00][INFO] [53/128] 下载：hlm_Dialect_Package251011.zip
-[2026-12-27 16:49:00][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\21bed11f6872_hlm_Dialect_Package251011.zip（613,305 bytes）
-[2026-12-27 16:49:00][INFO] ZIP 提取完成：17 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\21bed11f6872_hlm_Dialect_Package251011.zip
-[2026-12-27 16:49:00][INFO] [54/128] 下载：Hongguangshaonv_Dialect_Package.zip
-[2026-12-27 16:49:00][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\3eb3aabba505_Hongguangshaonv_Dialect_Package.zip（5,822,136 bytes）
-[2026-12-27 16:49:00][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\3eb3aabba505_Hongguangshaonv_Dialect_Package.zip
-[2026-12-27 16:49:00][INFO] [55/128] 下载：huanmengjianshinan_Dialect_Package.zip
-[2026-12-27 16:49:00][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\d8ca0fbe4e5a_huanmengjianshinan_Dialect_Package.zip（2,070,756 bytes）
-[2026-12-27 16:49:00][INFO] ZIP 提取完成：92 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\d8ca0fbe4e5a_huanmengjianshinan_Dialect_Package.zip
-[2026-12-27 16:49:00][INFO] [56/128] 下载：huanmengxianjinv_Dialect_Package.zip
-[2026-12-27 16:49:00][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\7fbddab0dd63_huanmengxianjinv_Dialect_Package.zip（2,435,405 bytes）
-[2026-12-27 16:49:00][INFO] ZIP 提取完成：92 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\7fbddab0dd63_huanmengxianjinv_Dialect_Package.zip
-[2026-12-27 16:49:00][INFO] [57/128] 下载：huaxiaF_Dialect_Package.zip
-[2026-12-27 16:49:00][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\49200ba7eaf3_huaxiaF_Dialect_Package.zip（1,522,042 bytes）
-[2026-12-27 16:49:01][INFO] ZIP 提取完成：105 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\49200ba7eaf3_huaxiaF_Dialect_Package.zip
-[2026-12-27 16:49:01][INFO] [58/128] 下载：huaxiaM_Dialect_Package.zip
-[2026-12-27 16:49:01][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\606a29508fb9_huaxiaM_Dialect_Package.zip（1,509,784 bytes）
-[2026-12-27 16:49:01][INFO] ZIP 提取完成：104 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\606a29508fb9_huaxiaM_Dialect_Package.zip
-[2026-12-27 16:49:01][INFO] [59/128] 下载：huyifei_Dialect_Package260729.zip
-[2026-12-27 16:49:01][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\0859408a82cc_huyifei_Dialect_Package260729.zip（770,869 bytes）
-[2026-12-27 16:49:01][INFO] ZIP 提取完成：92 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\0859408a82cc_huyifei_Dialect_Package260729.zip
-[2026-12-27 16:49:01][INFO] [60/128] 下载：jinlinnan_Dialect_Package.zip
-[2026-12-27 16:49:01][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\b74d22775217_jinlinnan_Dialect_Package.zip（3,804,085 bytes）
-[2026-12-27 16:49:02][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\b74d22775217_jinlinnan_Dialect_Package.zip
-[2026-12-27 16:49:02][INFO] [61/128] 下载：jinlinnv_Dialect_Package.zip
-[2026-12-27 16:49:02][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ceb29be9d8b7_jinlinnv_Dialect_Package.zip（4,979,834 bytes）
-[2026-12-27 16:49:02][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ceb29be9d8b7_jinlinnv_Dialect_Package.zip
-[2026-12-27 16:49:02][INFO] [62/128] 下载：jintongYYBDXB010814.zip
-[2026-12-27 16:49:02][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\95e53c9fa994_jintongYYBDXB010814.zip（2,022,614 bytes）
-[2026-12-27 16:49:02][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\95e53c9fa994_jintongYYBDXB010814.zip
-[2026-12-27 16:49:02][INFO] [63/128] 下载：jiuqueliguangnan_Dialect_Package.zip
-[2026-12-27 16:49:02][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\3b005149702c_jiuqueliguangnan_Dialect_Package.zip（2,579,588 bytes）
-[2026-12-27 16:49:02][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\3b005149702c_jiuqueliguangnan_Dialect_Package.zip
-[2026-12-27 16:49:02][INFO] [64/128] 下载：jiuqueliguangnv1_Dialect_Package.zip
-[2026-12-27 16:49:02][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\11f4f2c70f4e_jiuqueliguangnv1_Dialect_Package.zip（3,013,653 bytes）
-[2026-12-27 16:49:03][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\11f4f2c70f4e_jiuqueliguangnv1_Dialect_Package.zip
-[2026-12-27 16:49:03][INFO] [65/128] 下载：kaiselin_Dialect_Package260522.zip
-[2026-12-27 16:49:03][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\c8f4a3adc0e3_kaiselin_Dialect_Package260522.zip（1,278,263 bytes）
-[2026-12-27 16:49:03][INFO] ZIP 提取完成：96 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\c8f4a3adc0e3_kaiselin_Dialect_Package260522.zip
-[2026-12-27 16:49:03][INFO] [66/128] 下载：keaipi_Dialect_Package260717.zip
-[2026-12-27 16:49:03][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\192534730865_keaipi_Dialect_Package260717.zip（2,617,447 bytes）
-[2026-12-27 16:49:03][INFO] ZIP 提取完成：124 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\192534730865_keaipi_Dialect_Package260717.zip
-[2026-12-27 16:49:03][INFO] [67/128] 下载：kxmhal_Dialect_Package.zip
-[2026-12-27 16:49:03][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\e7b5e22ba158_kxmhal_Dialect_Package.zip（2,024,272 bytes）
-[2026-12-27 16:49:04][INFO] ZIP 提取完成：124 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\e7b5e22ba158_kxmhal_Dialect_Package.zip
-[2026-12-27 16:49:04][INFO] [68/128] 下载：kxmhcy_Dialect_Package.zip
-[2026-12-27 16:49:04][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\941e2ab7086a_kxmhcy_Dialect_Package.zip（2,178,883 bytes）
-[2026-12-27 16:49:04][INFO] ZIP 提取完成：124 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\941e2ab7086a_kxmhcy_Dialect_Package.zip
-[2026-12-27 16:49:04][INFO] [69/128] 下载：lamuyangzi_new_Dialect_Package.zip
-[2026-12-27 16:49:04][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\420ede440075_lamuyangzi_new_Dialect_Package.zip（1,797,159 bytes）
-[2026-12-27 16:49:04][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\420ede440075_lamuyangzi_new_Dialect_Package.zip
-[2026-12-27 16:49:04][INFO] [70/128] 下载：lian_Dialect_Package260528.zip
-[2026-12-27 16:49:04][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\cabe1f79d14b_lian_Dialect_Package260528.zip（4,024,764 bytes）
-[2026-12-27 16:49:05][INFO] ZIP 提取完成：113 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\cabe1f79d14b_lian_Dialect_Package260528.zip
-[2026-12-27 16:49:05][INFO] [71/128] 下载：libai_Dialect_Package260512.zip
-[2026-12-27 16:49:05][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\3005fa26576b_libai_Dialect_Package260512.zip（5,384,605 bytes）
-[2026-12-27 16:49:05][INFO] ZIP 提取完成：111 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\3005fa26576b_libai_Dialect_Package260512.zip
-[2026-12-27 16:49:05][INFO] [72/128] 下载：linglong_Dialect_Package260528.zip
-[2026-12-27 16:49:05][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ac03ea332677_linglong_Dialect_Package260528.zip（2,584,220 bytes）
-[2026-12-27 16:49:05][INFO] ZIP 提取完成：112 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ac03ea332677_linglong_Dialect_Package260528.zip
-[2026-12-27 16:49:05][INFO] [73/128] 下载：lingtu_Dialect_Package2.zip
-[2026-12-27 16:49:05][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8856f2bfbb23_lingtu_Dialect_Package2.zip（1,258,351 bytes）
-[2026-12-27 16:49:06][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8856f2bfbb23_lingtu_Dialect_Package2.zip
-[2026-12-27 16:49:06][INFO] [74/128] 下载：liujinshengyannan_Dialect_Package.zip
-[2026-12-27 16:49:06][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\4d012d03809a_liujinshengyannan_Dialect_Package.zip（4,234,882 bytes）
-[2026-12-27 16:49:06][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\4d012d03809a_liujinshengyannan_Dialect_Package.zip
-[2026-12-27 16:49:06][INFO] [75/128] 下载：liujinshengyannv_Dialect_Package.zip
-[2026-12-27 16:49:06][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\1a8501d7ead0_liujinshengyannv_Dialect_Package.zip（3,963,152 bytes）
-[2026-12-27 16:49:06][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\1a8501d7ead0_liujinshengyannv_Dialect_Package.zip
-[2026-12-27 16:49:06][INFO] [76/128] 下载：longnv_Dialect_Package260511.zip
-[2026-12-27 16:49:06][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\95ebce7942e9_longnv_Dialect_Package260511.zip（2,557,799 bytes）
-[2026-12-27 16:49:07][INFO] ZIP 提取完成：118 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\95ebce7942e9_longnv_Dialect_Package260511.zip
-[2026-12-27 16:49:07][INFO] [77/128] 下载：lvbu_Dialect_Package260511.zip
-[2026-12-27 16:49:07][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\feb248b41a3e_lvbu_Dialect_Package260511.zip（2,457,271 bytes）
-[2026-12-27 16:49:07][INFO] ZIP 提取完成：120 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\feb248b41a3e_lvbu_Dialect_Package260511.zip
-[2026-12-27 16:49:07][INFO] [78/128] 下载：makeboluo_Dialect_Package260528.zip
-[2026-12-27 16:49:07][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\585443127657_makeboluo_Dialect_Package260528.zip（2,196,487 bytes）
-[2026-12-27 16:49:07][INFO] ZIP 提取完成：99 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\585443127657_makeboluo_Dialect_Package260528.zip
-[2026-12-27 16:49:07][INFO] [79/128] 下载：manhuangyouxinan_Dialect_Package.zip
-[2026-12-27 16:49:07][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\927db806da3d_manhuangyouxinan_Dialect_Package.zip（6,012,366 bytes）
-[2026-12-27 16:49:08][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\927db806da3d_manhuangyouxinan_Dialect_Package.zip
-[2026-12-27 16:49:08][INFO] [80/128] 下载：manhuangyouxinv_Dialect_Package.zip
-[2026-12-27 16:49:08][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\71553a064a59_manhuangyouxinv_Dialect_Package.zip（4,542,215 bytes）
-[2026-12-27 16:49:08][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\71553a064a59_manhuangyouxinv_Dialect_Package.zip
-[2026-12-27 16:49:08][INFO] [81/128] 下载：maonv20220420.zip
-[2026-12-27 16:49:08][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\0f266cb311b2_maonv20220420.zip（1,102,021 bytes）
-[2026-12-27 16:49:08][INFO] ZIP 提取完成：91 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\0f266cb311b2_maonv20220420.zip
-[2026-12-27 16:49:08][INFO] [82/128] 下载：mapu_Dialect_Package.zip
-[2026-12-27 16:49:08][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\be44dbea32c1_mapu_Dialect_Package.zip（3,873,525 bytes）
-[2026-12-27 16:49:09][INFO] ZIP 提取完成：184 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\be44dbea32c1_mapu_Dialect_Package.zip
-[2026-12-27 16:49:09][INFO] [83/128] 下载：mimihuayuannan_Dialect_Package.zip
-[2026-12-27 16:49:10][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\d916c69c93bc_mimihuayuannan_Dialect_Package.zip（3,133,131 bytes）
-[2026-12-27 16:49:10][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\d916c69c93bc_mimihuayuannan_Dialect_Package.zip
-[2026-12-27 16:49:10][INFO] [84/128] 下载：mimihuayuannv_Dialect_Package.zip
-[2026-12-27 16:49:10][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\a29b251b5e82_mimihuayuannv_Dialect_Package.zip（2,886,522 bytes）
-[2026-12-27 16:49:11][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\a29b251b5e82_mimihuayuannv_Dialect_Package.zip
-[2026-12-27 16:49:11][INFO] [85/128] 下载：mujianYYB1215.zip
-[2026-12-27 16:49:11][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\de9efc58ab00_mujianYYB1215.zip（1,944,201 bytes）
-[2026-12-27 16:49:11][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\de9efc58ab00_mujianYYB1215.zip
-[2026-12-27 16:49:11][INFO] [86/128] 下载：nanjing_Dialect_Package.zip
-[2026-12-27 16:49:11][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\a20fe2693fda_nanjing_Dialect_Package.zip（3,847,804 bytes）
-[2026-12-27 16:49:11][INFO] ZIP 提取完成：231 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\a20fe2693fda_nanjing_Dialect_Package.zip
-[2026-12-27 16:49:11][INFO] [87/128] 下载：pigechaoren_Dialect_Package260729.zip
-[2026-12-27 16:49:11][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\d26f4637be7c_pigechaoren_Dialect_Package260729.zip（1,152,643 bytes）
-[2026-12-27 16:49:12][INFO] ZIP 提取完成：103 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\d26f4637be7c_pigechaoren_Dialect_Package260729.zip
-[2026-12-27 16:49:12][INFO] [88/128] 下载：qilin_Dialect_Package.zip
-[2026-12-27 16:49:12][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\369499b10b34_qilin_Dialect_Package.zip（433,650 bytes）
-[2026-12-27 16:49:12][INFO] ZIP 提取完成：4 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\369499b10b34_qilin_Dialect_Package.zip
-[2026-12-27 16:49:12][INFO] [89/128] 下载：qiuxiangYYBDXB121520.zip
-[2026-12-27 16:49:12][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\11d8d9d2de30_qiuxiangYYBDXB121520.zip（1,616,658 bytes）
-[2026-12-27 16:49:12][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\11d8d9d2de30_qiuxiangYYBDXB121520.zip
-[2026-12-27 16:49:12][INFO] [90/128] 下载：renyu0727_Dialect_Package2.zip
-[2026-12-27 16:49:12][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ec5802f8dd10_renyu0727_Dialect_Package2.zip（4,845,526 bytes）
-[2026-12-27 16:49:12][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ec5802f8dd10_renyu0727_Dialect_Package2.zip
-[2026-12-27 16:49:12][INFO] [91/128] 下载：senyumuguangnan_Dialect_Package.zip
-[2026-12-27 16:49:12][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\61bf93a1e426_senyumuguangnan_Dialect_Package.zip（1,185,676 bytes）
-[2026-12-27 16:49:13][INFO] ZIP 提取完成：116 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\61bf93a1e426_senyumuguangnan_Dialect_Package.zip
-[2026-12-27 16:49:13][INFO] [92/128] 下载：senyumuguangnv_Dialect_Package.zip
-[2026-12-27 16:49:13][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\dfedba044b84_senyumuguangnv_Dialect_Package.zip（1,349,469 bytes）
-[2026-12-27 16:49:13][INFO] ZIP 提取完成：116 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\dfedba044b84_senyumuguangnv_Dialect_Package.zip
-[2026-12-27 16:49:13][INFO] [93/128] 下载：shasengYYBDXB020811.zip
-[2026-12-27 16:49:13][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\13ab37c72709_shasengYYBDXB020811.zip（1,664,093 bytes）
-[2026-12-27 16:49:13][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\13ab37c72709_shasengYYBDXB020811.zip
-[2026-12-27 16:49:13][INFO] [94/128] 下载：simayi_Dialect_Package260511.zip
-[2026-12-27 16:49:13][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ab8759f3d3a8_simayi_Dialect_Package260511.zip（2,425,116 bytes）
-[2026-12-27 16:49:14][INFO] ZIP 提取完成：119 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ab8759f3d3a8_simayi_Dialect_Package260511.zip
-[2026-12-27 16:49:14][INFO] [95/128] 下载：yyb-taikongxingzhe0614.zip
-[2026-12-27 16:49:14][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\3b03d6157658_yyb-taikongxingzhe0614.zip（4,521,460 bytes）
-[2026-12-27 16:49:14][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\3b03d6157658_yyb-taikongxingzhe0614.zip
-[2026-12-27 16:49:14][INFO] [96/128] 下载：tangbohuYYBDXB121520.zip
-[2026-12-27 16:49:14][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\1dfd352c9c6c_tangbohuYYBDXB121520.zip（1,645,024 bytes）
-[2026-12-27 16:49:15][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\1dfd352c9c6c_tangbohuYYBDXB121520.zip
-[2026-12-27 16:49:15][INFO] [97/128] 下载：tangsengYYB1215.zip
-[2026-12-27 16:49:15][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\1ad639af818a_tangsengYYB1215.zip（1,782,568 bytes）
-[2026-12-27 16:49:15][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\1ad639af818a_tangsengYYB1215.zip
-[2026-12-27 16:49:15][INFO] [98/128] 下载：tansuozheYYB1215.zip
-[2026-12-27 16:49:15][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\259ca50140e5_tansuozheYYB1215.zip（1,939,926 bytes）
-[2026-12-27 16:49:15][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\259ca50140e5_tansuozheYYB1215.zip
-[2026-12-27 16:49:15][INFO] [99/128] 下载：tianlang_Dialect_Package0428.zip
-[2026-12-27 16:49:15][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\9de38e8a03b8_tianlang_Dialect_Package0428.zip（1,300,703 bytes）
-[2026-12-27 16:49:16][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\9de38e8a03b8_tianlang_Dialect_Package0428.zip
-[2026-12-27 16:49:16][INFO] [100/128] 下载：tianshinanshen_Dialect_Packagenew.zip
-[2026-12-27 16:49:16][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\174cf10427bc_tianshinanshen_Dialect_Packagenew.zip（1,719,028 bytes）
-[2026-12-27 16:49:16][INFO] ZIP 提取完成：116 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\174cf10427bc_tianshinanshen_Dialect_Packagenew.zip
-[2026-12-27 16:49:16][INFO] [101/128] 下载：tianshinvshen_Dialect_Package.zip
-[2026-12-27 16:49:16][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\94b6b3538e6b_tianshinvshen_Dialect_Package.zip（1,860,448 bytes）
-[2026-12-27 16:49:16][INFO] ZIP 提取完成：116 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\94b6b3538e6b_tianshinvshen_Dialect_Package.zip
-[2026-12-27 16:49:16][INFO] [102/128] 下载：tunvlang20220420.zip
-[2026-12-27 16:49:16][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\662b2ba23aab_tunvlang20220420.zip（1,309,774 bytes）
-[2026-12-27 16:49:16][INFO] ZIP 提取完成：90 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\662b2ba23aab_tunvlang20220420.zip
-[2026-12-27 16:49:16][INFO] [103/128] 下载：wangzi0727_Dialect_Package2.zip
-[2026-12-27 16:49:16][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\254aaaf7956b_wangzi0727_Dialect_Package2.zip（4,120,594 bytes）
-[2026-12-27 16:49:17][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\254aaaf7956b_wangzi0727_Dialect_Package2.zip
-[2026-12-27 16:49:17][INFO] [104/128] 下载：wukongYYB20201203.zip
-[2026-12-27 16:49:17][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\5f7338a51074_wukongYYB20201203.zip（1,669,190 bytes）
-[2026-12-27 16:49:17][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\5f7338a51074_wukongYYB20201203.zip
-[2026-12-27 16:49:17][INFO] [105/128] 下载：xianyu_Dialect_Package.zip
-[2026-12-27 16:49:17][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\63191cf51020_xianyu_Dialect_Package.zip（6,237,588 bytes）
-[2026-12-27 16:49:17][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\63191cf51020_xianyu_Dialect_Package.zip
-[2026-12-27 16:49:17][INFO] [106/128] 下载：xiaocaihong_Dialect_Package.zip
-[2026-12-27 16:49:17][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ce4aacdf75c4_xiaocaihong_Dialect_Package.zip（2,201,980 bytes）
-[2026-12-27 16:49:18][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\ce4aacdf75c4_xiaocaihong_Dialect_Package.zip
-[2026-12-27 16:49:18][INFO] [107/128] 下载：xiaohongmao_Dialect_Package.zip
-[2026-12-27 16:49:18][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\df94b1a9c6a1_xiaohongmao_Dialect_Package.zip（3,570,130 bytes）
-[2026-12-27 16:49:18][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\df94b1a9c6a1_xiaohongmao_Dialect_Package.zip
-[2026-12-27 16:49:18][INFO] [108/128] 下载：xiaopihai_Dialect_Package.zip
-[2026-12-27 16:49:18][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\cdae67c6e4db_xiaopihai_Dialect_Package.zip（2,283,309 bytes）
-[2026-12-27 16:49:18][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\cdae67c6e4db_xiaopihai_Dialect_Package.zip
-[2026-12-27 16:49:18][INFO] [109/128] 下载：xiaoqian_Dialect_Package260522.zip
-[2026-12-27 16:49:18][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\c9ee44aae116_xiaoqian_Dialect_Package260522.zip（419,672 bytes）
-[2026-12-27 16:49:18][INFO] ZIP 提取完成：5 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\c9ee44aae116_xiaoqian_Dialect_Package260522.zip
-[2026-12-27 16:49:18][INFO] [110/128] 下载：xiaoqiao_Dialect_Package.zip
-[2026-12-27 16:49:18][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\2dde5c34694f_xiaoqiao_Dialect_Package.zip（324,420 bytes）
-[2026-12-27 16:49:18][INFO] ZIP 提取完成：4 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\2dde5c34694f_xiaoqiao_Dialect_Package.zip
-[2026-12-27 16:49:18][INFO] [111/128] 下载：xcfacai0106.zip
-[2026-12-27 16:49:18][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\9a81e2df4a98_xcfacai0106.zip（2,603,957 bytes）
-[2026-12-27 16:49:19][INFO] ZIP 提取完成：125 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\9a81e2df4a98_xcfacai0106.zip
-[2026-12-27 16:49:19][INFO] [112/128] 下载：Xinghaicike_Dialect_Package.zip
-[2026-12-27 16:49:19][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\da4d6b13f216_Xinghaicike_Dialect_Package.zip（4,856,733 bytes）
-[2026-12-27 16:49:19][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\da4d6b13f216_Xinghaicike_Dialect_Package.zip
-[2026-12-27 16:49:19][INFO] [113/128] 下载：xmh_Dialect_Package251011.zip
-[2026-12-27 16:49:19][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\64246e1ffadd_xmh_Dialect_Package251011.zip（469,795 bytes）
-[2026-12-27 16:49:19][INFO] ZIP 提取完成：17 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\64246e1ffadd_xmh_Dialect_Package251011.zip
-[2026-12-27 16:49:19][INFO] [114/128] 下载：xyjf_Dialect_Package251011.zip
-[2026-12-27 16:49:19][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\670cf93b1887_xyjf_Dialect_Package251011.zip（716,750 bytes）
-[2026-12-27 16:49:19][INFO] ZIP 提取完成：17 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\670cf93b1887_xyjf_Dialect_Package251011.zip
-[2026-12-27 16:49:19][INFO] [115/128] 下载：yangjian_Dialect_Package260511.zip
-[2026-12-27 16:49:19][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\4874c0f91939_yangjian_Dialect_Package260511.zip（2,711,007 bytes）
-[2026-12-27 16:49:20][INFO] ZIP 提取完成：119 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\4874c0f91939_yangjian_Dialect_Package260511.zip
-[2026-12-27 16:49:20][INFO] [116/128] 下载：youlongjinghongnan_Dialect_Package.zip
-[2026-12-27 16:49:20][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8b65cf60194f_youlongjinghongnan_Dialect_Package.zip（5,189,724 bytes）
-[2026-12-27 16:49:20][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\8b65cf60194f_youlongjinghongnan_Dialect_Package.zip
-[2026-12-27 16:49:20][INFO] [117/128] 下载：youlongjinghongnv_Dialect_Package.zip
-[2026-12-27 16:49:20][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\6cf6f992d174_youlongjinghongnv_Dialect_Package.zip（5,711,911 bytes）
-[2026-12-27 16:49:20][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\6cf6f992d174_youlongjinghongnv_Dialect_Package.zip
-[2026-12-27 16:49:20][INFO] [118/128] 下载：yuan_Dialect_Package.zip
-[2026-12-27 16:49:20][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\0e693fe17ec5_yuan_Dialect_Package.zip（107,286 bytes）
-[2026-12-27 16:49:20][INFO] ZIP 提取完成：4 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\0e693fe17ec5_yuan_Dialect_Package.zip
-[2026-12-27 16:49:20][INFO] [119/128] 下载：yudi_Dialect_Package.zip
-[2026-12-27 16:49:20][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\3c7276607164_yudi_Dialect_Package.zip（5,502,387 bytes）
-[2026-12-27 16:49:22][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\3c7276607164_yudi_Dialect_Package.zip
-[2026-12-27 16:49:22][INFO] [120/128] 下载：yunvYYBDXB010814.zip
-[2026-12-27 16:49:22][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\d04b077b71d1_yunvYYBDXB010814.zip（2,062,397 bytes）
-[2026-12-27 16:49:22][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\d04b077b71d1_yunvYYBDXB010814.zip
-[2026-12-27 16:49:22][INFO] [121/128] 下载：zbg_Dialect_Package251011.zip
-[2026-12-27 16:49:22][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\bd51a4e79d7a_zbg_Dialect_Package251011.zip（619,507 bytes）
-[2026-12-27 16:49:22][INFO] ZIP 提取完成：17 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\bd51a4e79d7a_zbg_Dialect_Package251011.zip
-[2026-12-27 16:49:22][INFO] [122/128] 下载：zengxiaoxian_Dialect_Package260729.zip
-[2026-12-27 16:49:22][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\b3ca75c52e0a_zengxiaoxian_Dialect_Package260729.zip（773,285 bytes）
-[2026-12-27 16:49:22][INFO] ZIP 提取完成：92 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\b3ca75c52e0a_zengxiaoxian_Dialect_Package260729.zip
-[2026-12-27 16:49:22][INFO] [123/128] 下载：zhangfei_Dialect_Package.zip
-[2026-12-27 16:49:23][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\0a8e536e1b34_zhangfei_Dialect_Package.zip（4,961,876 bytes）
-[2026-12-27 16:49:23][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\0a8e536e1b34_zhangfei_Dialect_Package.zip
-[2026-12-27 16:49:23][INFO] [124/128] 下载：zhaojun_Dialect_Package260528.zip
-[2026-12-27 16:49:23][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\285aaf5f4360_zhaojun_Dialect_Package260528.zip（2,062,148 bytes）
-[2026-12-27 16:49:23][INFO] ZIP 提取完成：112 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\285aaf5f4360_zhaojun_Dialect_Package260528.zip
-[2026-12-27 16:49:23][INFO] [125/128] 下载：zhouyu_Dialect_Package260528.zip
-[2026-12-27 16:49:23][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\16fec2a4bf8f_zhouyu_Dialect_Package260528.zip（1,607,555 bytes）
-[2026-12-27 16:49:23][INFO] ZIP 提取完成：113 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\16fec2a4bf8f_zhouyu_Dialect_Package260528.zip
-[2026-12-27 16:49:23][INFO] [126/128] 下载：zhubo_Dialect_Package1.zip
-[2026-12-27 16:49:24][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\6bf202b7fdd1_zhubo_Dialect_Package1.zip（2,004,238 bytes）
-[2026-12-27 16:49:24][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\6bf202b7fdd1_zhubo_Dialect_Package1.zip
-[2026-12-27 16:49:24][INFO] [127/128] 下载：男声方言包镜像
-[2026-12-27 16:49:24][INFO] 下载缓存命中：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\6a68b5659771_manhuangyouxinan_Dialect_Package.zip（6,012,366 bytes）
-[2026-12-27 16:49:24][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\6a68b5659771_manhuangyouxinan_Dialect_Package.zip
-[2026-12-27 16:49:24][INFO] [128/128] 下载：女声方言包镜像
-[2026-12-27 16:49:24][INFO] 下载缓存命中：F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\aa02ad297627_manhuangyouxinv_Dialect_Package.zip（4,542,215 bytes）
-[2026-12-27 16:49:24][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Resources\downloads\dialect_packs\aa02ad297627_manhuangyouxinv_Dialect_Package.zip
-[2026-12-27 16:49:25][INFO] 汇总：URL 128；新下载 126；缓存 2；失败 0；提取音频 14521。
-[2026-12-27 16:49:25][INFO] JSON 报告：F:\下载\DDZ\DDZ_Audio_Resources\audio_download_report.json
+[2026-12-27 17:01:46][INFO] 已读取语音资源清单：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Voice_Package_Manifest.csv
+[2026-12-27 17:01:46][INFO] 共发现 320 个去重后的下载地址，其中腾讯目录种子 126 个。
+[2026-12-27 17:01:46][INFO] [1/320] 下载：BJ_Dialect_Package.zip
+[2026-12-27 17:01:47][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8192055b9007_BJ_Dialect_Package.zip（3,217,802 bytes）
+[2026-12-27 17:01:47][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8192055b9007_BJ_Dialect_Package.zip
+[2026-12-27 17:01:47][INFO] [2/320] 下载：DB_Dialect_Package.zip
+[2026-12-27 17:01:47][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d558d24e1934_DB_Dialect_Package.zip（3,285,844 bytes）
+[2026-12-27 17:01:47][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d558d24e1934_DB_Dialect_Package.zip
+[2026-12-27 17:01:47][INFO] [3/320] 下载：GD_Dialect_Package.zip
+[2026-12-27 17:01:48][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\989fb95c6731_GD_Dialect_Package.zip（2,885,451 bytes）
+[2026-12-27 17:01:48][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\989fb95c6731_GD_Dialect_Package.zip
+[2026-12-27 17:01:48][INFO] [4/320] 下载：HENANDialect_Package.zip
+[2026-12-27 17:01:48][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\862d9a7df7bf_HENANDialect_Package.zip（2,969,734 bytes）
+[2026-12-27 17:01:49][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\862d9a7df7bf_HENANDialect_Package.zip
+[2026-12-27 17:01:49][INFO] [5/320] 下载：HUNAN_Dialect_Package.zip
+[2026-12-27 17:01:49][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\84045d3fa091_HUNAN_Dialect_Package.zip（3,584,925 bytes）
+[2026-12-27 17:01:50][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\84045d3fa091_HUNAN_Dialect_Package.zip
+[2026-12-27 17:01:50][INFO] [6/320] 下载：HumanFemale_Dialect_Package.zip
+[2026-12-27 17:01:50][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\f9846fb148e0_HumanFemale_Dialect_Package.zip（741,881 bytes）
+[2026-12-27 17:01:50][INFO] ZIP 提取完成：14 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\f9846fb148e0_HumanFemale_Dialect_Package.zip
+[2026-12-27 17:01:50][INFO] [7/320] 下载：HumanMale_Dialect_Package.zip
+[2026-12-27 17:01:50][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\c43840a8f836_HumanMale_Dialect_Package.zip（724,441 bytes）
+[2026-12-27 17:01:50][INFO] ZIP 提取完成：14 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\c43840a8f836_HumanMale_Dialect_Package.zip
+[2026-12-27 17:01:50][INFO] [8/320] 下载：MN_Dialect_Package0523.zip
+[2026-12-27 17:01:50][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\82501b881c49_MN_Dialect_Package0523.zip（3,862,583 bytes）
+[2026-12-27 17:01:50][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\82501b881c49_MN_Dialect_Package0523.zip
+[2026-12-27 17:01:50][INFO] [9/320] 下载：SC_Dialect_Package.zip
+[2026-12-27 17:01:50][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\9813e308462c_SC_Dialect_Package.zip（3,166,691 bytes）
+[2026-12-27 17:01:51][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\9813e308462c_SC_Dialect_Package.zip
+[2026-12-27 17:01:51][INFO] [10/320] 下载：SH_Dialect_Package.zip
+[2026-12-27 17:01:51][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\bf360aa86b70_SH_Dialect_Package.zip（2,513,323 bytes）
+[2026-12-27 17:01:51][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\bf360aa86b70_SH_Dialect_Package.zip
+[2026-12-27 17:01:51][INFO] [11/320] 下载：SX_Dialect_Package.zip
+[2026-12-27 17:01:51][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\2b3fb388e279_SX_Dialect_Package.zip（3,059,697 bytes）
+[2026-12-27 17:01:52][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\2b3fb388e279_SX_Dialect_Package.zip
+[2026-12-27 17:01:52][INFO] [12/320] 下载：TJ_Dialect_Package.zip
+[2026-12-27 17:01:52][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ddac161102d0_TJ_Dialect_Package.zip（3,499,729 bytes）
+[2026-12-27 17:01:52][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ddac161102d0_TJ_Dialect_Package.zip
+[2026-12-27 17:01:52][INFO] [13/320] 下载：TVB_Dialect_Package3.zip
+[2026-12-27 17:01:52][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\88fc0f288cc1_TVB_Dialect_Package3.zip（3,969,771 bytes）
+[2026-12-27 17:01:53][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\88fc0f288cc1_TVB_Dialect_Package3.zip
+[2026-12-27 17:01:53][INFO] [14/320] 下载：TW_Dialect_Package.zip
+[2026-12-27 17:01:53][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\951f9da40c18_TW_Dialect_Package.zip（3,408,736 bytes）
+[2026-12-27 17:01:53][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\951f9da40c18_TW_Dialect_Package.zip
+[2026-12-27 17:01:53][INFO] [15/320] 下载：Uzi_Dialect_Package1215.zip
+[2026-12-27 17:01:53][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\959ff3b7aced_Uzi_Dialect_Package1215.zip（1,429,930 bytes）
+[2026-12-27 17:01:53][INFO] ZIP 提取完成：116 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\959ff3b7aced_Uzi_Dialect_Package1215.zip
+[2026-12-27 17:01:53][INFO] [16/320] 下载：WH_Dialect_Package.zip
+[2026-12-27 17:01:53][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\b9b28b40c534_WH_Dialect_Package.zip（2,669,977 bytes）
+[2026-12-27 17:01:54][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\b9b28b40c534_WH_Dialect_Package.zip
+[2026-12-27 17:01:54][INFO] [17/320] 下载：XXBB_Dialect_Package1215.zip
+[2026-12-27 17:01:54][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\7ef593fb536e_XXBB_Dialect_Package1215.zip（1,346,899 bytes）
+[2026-12-27 17:01:54][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\7ef593fb536e_XXBB_Dialect_Package1215.zip
+[2026-12-27 17:01:54][INFO] [18/320] 下载：agentF_Dialect_Package.zip
+[2026-12-27 17:01:54][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\971da64c78d1_agentF_Dialect_Package.zip（1,895,899 bytes）
+[2026-12-27 17:01:54][INFO] ZIP 提取完成：118 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\971da64c78d1_agentF_Dialect_Package.zip
+[2026-12-27 17:01:54][INFO] [19/320] 下载：agentM_Dialect_Package.zip
+[2026-12-27 17:01:54][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\36e528fcf1da_agentM_Dialect_Package.zip（1,831,025 bytes）
+[2026-12-27 17:01:55][INFO] ZIP 提取完成：118 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\36e528fcf1da_agentM_Dialect_Package.zip
+[2026-12-27 17:01:55][INFO] [20/320] 下载：yyb-baibai06141.zip
+[2026-12-27 17:01:55][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\001d679b0e31_yyb-baibai06141.zip（2,206,261 bytes）
+[2026-12-27 17:01:55][INFO] ZIP 提取完成：131 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\001d679b0e31_yyb-baibai06141.zip
+[2026-12-27 17:01:55][INFO] [21/320] 下载：baize_Dialect_Package2.zip
+[2026-12-27 17:01:55][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\afbcced80609_baize_Dialect_Package2.zip（1,415,242 bytes）
+[2026-12-27 17:01:55][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\afbcced80609_baize_Dialect_Package2.zip
+[2026-12-27 17:01:55][INFO] [22/320] 下载：bajieYYBDXB020815.zip
+[2026-12-27 17:01:55][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8b13d8133800_bajieYYBDXB020815.zip（1,858,649 bytes）
+[2026-12-27 17:01:56][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8b13d8133800_bajieYYBDXB020815.zip
+[2026-12-27 17:01:56][INFO] [23/320] 下载：benboba_Dialect_Package1.zip
+[2026-12-27 17:01:56][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\63a5d81fad40_benboba_Dialect_Package1.zip（2,165,838 bytes）
+[2026-12-27 17:01:56][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\63a5d81fad40_benboba_Dialect_Package1.zip
+[2026-12-27 17:01:56][INFO] [24/320] 下载：binghuogongzhu_Dialect_Package.zip
+[2026-12-27 17:01:56][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\2707c237cd66_binghuogongzhu_Dialect_Package.zip（1,743,781 bytes）
+[2026-12-27 17:01:57][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\2707c237cd66_binghuogongzhu_Dialect_Package.zip
+[2026-12-27 17:01:57][INFO] [25/320] 下载：binghuoyouxia_Dialect_Package.zip
+[2026-12-27 17:01:57][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\00589bbf902e_binghuoyouxia_Dialect_Package.zip（1,585,782 bytes）
+[2026-12-27 17:01:57][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\00589bbf902e_binghuoyouxia_Dialect_Package.zip
+[2026-12-27 17:01:57][INFO] [26/320] 下载：caiming_Dialect_Package260717.zip
+[2026-12-27 17:01:57][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8f9be9aa9b49_caiming_Dialect_Package260717.zip（1,961,446 bytes）
+[2026-12-27 17:01:57][INFO] ZIP 提取完成：99 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8f9be9aa9b49_caiming_Dialect_Package260717.zip
+[2026-12-27 17:01:57][INFO] [27/320] 下载：chahuishaonv_Dialect_Package.zip
+[2026-12-27 17:01:57][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\acb5c0938393_chahuishaonv_Dialect_Package.zip（4,494,622 bytes）
+[2026-12-27 17:01:57][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\acb5c0938393_chahuishaonv_Dialect_Package.zip
+[2026-12-27 17:01:57][INFO] [28/320] 下载：chahuishenshi_dialect_package2.zip
+[2026-12-27 17:01:58][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\e1d6f8ca4b64_chahuishenshi_dialect_package2.zip（1,572,080 bytes）
+[2026-12-27 17:01:58][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\e1d6f8ca4b64_chahuishenshi_dialect_package2.zip
+[2026-12-27 17:01:58][INFO] [29/320] 下载：daji_Dialect_Package.zip
+[2026-12-27 17:01:58][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4b14e0d29f5a_daji_Dialect_Package.zip（1,689,304 bytes）
+[2026-12-27 17:01:58][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4b14e0d29f5a_daji_Dialect_Package.zip
+[2026-12-27 17:01:58][INFO] [30/320] 下载：damowang_Dialect_Package260522.zip
+[2026-12-27 17:01:58][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\083b5bd5e398_damowang_Dialect_Package260522.zip（1,802,889 bytes）
+[2026-12-27 17:01:58][INFO] ZIP 提取完成：118 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\083b5bd5e398_damowang_Dialect_Package260522.zip
+[2026-12-27 17:01:58][INFO] [31/320] 下载：damowangcj20220420.zip
+[2026-12-27 17:01:58][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4fe6e414c5fd_damowangcj20220420.zip（1,035,854 bytes）
+[2026-12-27 17:01:58][INFO] ZIP 提取完成：88 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4fe6e414c5fd_damowangcj20220420.zip
+[2026-12-27 17:01:58][INFO] [32/320] 下载：dazhangwei_Dialect_Package260717.zip
+[2026-12-27 17:01:58][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\9c4aeda9eea7_dazhangwei_Dialect_Package260717.zip（2,242,082 bytes）
+[2026-12-27 17:01:59][INFO] ZIP 提取完成：140 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\9c4aeda9eea7_dazhangwei_Dialect_Package260717.zip
+[2026-12-27 17:01:59][INFO] [33/320] 下载：DetectiveF_yyb_new.zip
+[2026-12-27 17:01:59][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\c47107351502_DetectiveF_yyb_new.zip（2,565,820 bytes）
+[2026-12-27 17:01:59][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\c47107351502_DetectiveF_yyb_new.zip
+[2026-12-27 17:01:59][INFO] [34/320] 下载：DetectiveM_yyb_new.zip
+[2026-12-27 17:01:59][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\83d5fbedcf52_DetectiveM_yyb_new.zip（2,522,652 bytes）
+[2026-12-27 17:01:59][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\83d5fbedcf52_DetectiveM_yyb_new.zip
+[2026-12-27 17:01:59][INFO] [35/320] 下载：diaochan_5yue20220420.zip
+[2026-12-27 17:01:59][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\b99f731ac569_diaochan_5yue20220420.zip（1,399,461 bytes）
+[2026-12-27 17:01:59][INFO] ZIP 提取完成：93 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\b99f731ac569_diaochan_5yue20220420.zip
+[2026-12-27 17:01:59][INFO] [36/320] 下载：diaochan20220420.zip
+[2026-12-27 17:01:59][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8cd3ce0a5931_diaochan20220420.zip（769,659 bytes）
+[2026-12-27 17:02:00][INFO] ZIP 提取完成：90 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8cd3ce0a5931_diaochan20220420.zip
+[2026-12-27 17:02:00][INFO] [37/320] 下载：diaochan_Dialect_Package0710.zip
+[2026-12-27 17:02:00][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\c04ccce8d949_diaochan_Dialect_Package0710.zip（950,592 bytes）
+[2026-12-27 17:02:00][INFO] ZIP 提取完成：94 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\c04ccce8d949_diaochan_Dialect_Package0710.zip
+[2026-12-27 17:02:00][INFO] [38/320] 下载：fanersai_Dialect_Package.zip
+[2026-12-27 17:02:00][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ba287c52f3c6_fanersai_Dialect_Package.zip（2,387,684 bytes）
+[2026-12-27 17:02:00][INFO] ZIP 提取完成：117 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ba287c52f3c6_fanersai_Dialect_Package.zip
+[2026-12-27 17:02:00][INFO] [39/320] 下载：feicui_Dialect_Package260520.zip
+[2026-12-27 17:02:00][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\7387fd8a1b65_feicui_Dialect_Package260520.zip（1,850,155 bytes）
+[2026-12-27 17:02:00][INFO] ZIP 提取完成：98 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\7387fd8a1b65_feicui_Dialect_Package260520.zip
+[2026-12-27 17:02:00][INFO] [40/320] 下载：fuermowang_Dialect_Package0710.zip
+[2026-12-27 17:02:01][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4c57f4815d78_fuermowang_Dialect_Package0710.zip（1,121,888 bytes）
+[2026-12-27 17:02:01][INFO] ZIP 提取完成：93 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4c57f4815d78_fuermowang_Dialect_Package0710.zip
+[2026-12-27 17:02:01][INFO] [41/320] 下载：fuxi_Dialect_Package.zip
+[2026-12-27 17:02:01][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\2d6de81fc1b8_fuxi_Dialect_Package.zip（449,513 bytes）
+[2026-12-27 17:02:01][INFO] ZIP 提取完成：4 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\2d6de81fc1b8_fuxi_Dialect_Package.zip
+[2026-12-27 17:02:01][INFO] [42/320] 下载：gaojianli_Dialect_Package.zip
+[2026-12-27 17:02:01][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\bf7190a32d48_gaojianli_Dialect_Package.zip（2,507,745 bytes）
+[2026-12-27 17:02:01][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\bf7190a32d48_gaojianli_Dialect_Package.zip
+[2026-12-27 17:02:01][INFO] [43/320] 下载：ziweigege0726.zip
+[2026-12-27 17:02:01][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\f10d7d15bbe7_ziweigege0726.zip（2,794,746 bytes）
+[2026-12-27 17:02:01][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\f10d7d15bbe7_ziweigege0726.zip
+[2026-12-27 17:02:01][INFO] [44/320] 下载：gongting_Dialect_Package2.zip
+[2026-12-27 17:02:01][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\96400ca55b46_gongting_Dialect_Package2.zip（2,704,413 bytes）
+[2026-12-27 17:02:02][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\96400ca55b46_gongting_Dialect_Package2.zip
+[2026-12-27 17:02:02][INFO] [45/320] 下载：guangxi_Dialect_Package.zip
+[2026-12-27 17:02:02][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\975f65a2363e_guangxi_Dialect_Package.zip（2,383,109 bytes）
+[2026-12-27 17:02:02][INFO] ZIP 提取完成：92 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\975f65a2363e_guangxi_Dialect_Package.zip
+[2026-12-27 17:02:02][INFO] [46/320] 下载：guofengmowang20220420.zip
+[2026-12-27 17:02:02][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\f87171e66dff_guofengmowang20220420.zip（1,771,411 bytes）
+[2026-12-27 17:02:02][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\f87171e66dff_guofengmowang20220420.zip
+[2026-12-27 17:02:02][INFO] [47/320] 下载：guoqilinYYB1215.zip
+[2026-12-27 17:02:02][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\a6961eb141e3_guoqilinYYB1215.zip（1,703,518 bytes）
+[2026-12-27 17:02:03][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\a6961eb141e3_guoqilinYYB1215.zip
+[2026-12-27 17:02:03][INFO] [48/320] 下载：hahaboshi_Dialect_Package.zip
+[2026-12-27 17:02:03][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4687522dbf58_hahaboshi_Dialect_Package.zip（1,546,949 bytes）
+[2026-12-27 17:02:03][INFO] ZIP 提取完成：112 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4687522dbf58_hahaboshi_Dialect_Package.zip
+[2026-12-27 17:02:03][INFO] [49/320] 下载：haidao_Dialect_Package.zip
+[2026-12-27 17:02:03][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\e6ac53c50922_haidao_Dialect_Package.zip（2,318,452 bytes）
+[2026-12-27 17:02:03][INFO] ZIP 提取完成：92 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\e6ac53c50922_haidao_Dialect_Package.zip
+[2026-12-27 17:02:03][INFO] [50/320] 下载：heihua_Dialect_Package3.zip
+[2026-12-27 17:02:03][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8364893e744a_heihua_Dialect_Package3.zip（4,790,194 bytes）
+[2026-12-27 17:02:03][INFO] ZIP 提取完成：91 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8364893e744a_heihua_Dialect_Package3.zip
+[2026-12-27 17:02:03][INFO] [51/320] 下载：heilong_Dialect_Package.zip
+[2026-12-27 17:02:03][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d197a51fde9f_heilong_Dialect_Package.zip（676,831 bytes）
+[2026-12-27 17:02:03][INFO] ZIP 提取完成：6 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d197a51fde9f_heilong_Dialect_Package.zip
+[2026-12-27 17:02:03][INFO] [52/320] 下载：heronvwa_Dialect_Package.zip
+[2026-12-27 17:02:03][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\20f643af30eb_heronvwa_Dialect_Package.zip（1,390,372 bytes）
+[2026-12-27 17:02:04][INFO] ZIP 提取完成：109 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\20f643af30eb_heronvwa_Dialect_Package.zip
+[2026-12-27 17:02:04][INFO] [53/320] 下载：hlm_Dialect_Package251011.zip
+[2026-12-27 17:02:04][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\21bed11f6872_hlm_Dialect_Package251011.zip（613,305 bytes）
+[2026-12-27 17:02:04][INFO] ZIP 提取完成：17 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\21bed11f6872_hlm_Dialect_Package251011.zip
+[2026-12-27 17:02:04][INFO] [54/320] 下载：Hongguangshaonv_Dialect_Package.zip
+[2026-12-27 17:02:04][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3eb3aabba505_Hongguangshaonv_Dialect_Package.zip（5,822,136 bytes）
+[2026-12-27 17:02:04][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3eb3aabba505_Hongguangshaonv_Dialect_Package.zip
+[2026-12-27 17:02:04][INFO] [55/320] 下载：huanmengjianshinan_Dialect_Package.zip
+[2026-12-27 17:02:04][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d8ca0fbe4e5a_huanmengjianshinan_Dialect_Package.zip（2,070,756 bytes）
+[2026-12-27 17:02:04][INFO] ZIP 提取完成：92 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d8ca0fbe4e5a_huanmengjianshinan_Dialect_Package.zip
+[2026-12-27 17:02:04][INFO] [56/320] 下载：huanmengxianjinv_Dialect_Package.zip
+[2026-12-27 17:02:04][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\7fbddab0dd63_huanmengxianjinv_Dialect_Package.zip（2,435,405 bytes）
+[2026-12-27 17:02:05][INFO] ZIP 提取完成：92 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\7fbddab0dd63_huanmengxianjinv_Dialect_Package.zip
+[2026-12-27 17:02:05][INFO] [57/320] 下载：huaxiaF_Dialect_Package.zip
+[2026-12-27 17:02:05][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\49200ba7eaf3_huaxiaF_Dialect_Package.zip（1,522,042 bytes）
+[2026-12-27 17:02:05][INFO] ZIP 提取完成：105 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\49200ba7eaf3_huaxiaF_Dialect_Package.zip
+[2026-12-27 17:02:05][INFO] [58/320] 下载：huaxiaM_Dialect_Package.zip
+[2026-12-27 17:02:05][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\606a29508fb9_huaxiaM_Dialect_Package.zip（1,509,784 bytes）
+[2026-12-27 17:02:05][INFO] ZIP 提取完成：104 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\606a29508fb9_huaxiaM_Dialect_Package.zip
+[2026-12-27 17:02:05][INFO] [59/320] 下载：huyifei_Dialect_Package260729.zip
+[2026-12-27 17:02:05][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\0859408a82cc_huyifei_Dialect_Package260729.zip（770,869 bytes）
+[2026-12-27 17:02:05][INFO] ZIP 提取完成：92 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\0859408a82cc_huyifei_Dialect_Package260729.zip
+[2026-12-27 17:02:05][INFO] [60/320] 下载：jinlinnan_Dialect_Package.zip
+[2026-12-27 17:02:05][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\b74d22775217_jinlinnan_Dialect_Package.zip（3,804,085 bytes）
+[2026-12-27 17:02:05][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\b74d22775217_jinlinnan_Dialect_Package.zip
+[2026-12-27 17:02:05][INFO] [61/320] 下载：jinlinnv_Dialect_Package.zip
+[2026-12-27 17:02:06][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ceb29be9d8b7_jinlinnv_Dialect_Package.zip（4,979,834 bytes）
+[2026-12-27 17:02:06][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ceb29be9d8b7_jinlinnv_Dialect_Package.zip
+[2026-12-27 17:02:06][INFO] [62/320] 下载：jintongYYBDXB010814.zip
+[2026-12-27 17:02:06][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\95e53c9fa994_jintongYYBDXB010814.zip（2,022,614 bytes）
+[2026-12-27 17:02:06][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\95e53c9fa994_jintongYYBDXB010814.zip
+[2026-12-27 17:02:06][INFO] [63/320] 下载：jiuqueliguangnan_Dialect_Package.zip
+[2026-12-27 17:02:06][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3b005149702c_jiuqueliguangnan_Dialect_Package.zip（2,579,588 bytes）
+[2026-12-27 17:02:07][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3b005149702c_jiuqueliguangnan_Dialect_Package.zip
+[2026-12-27 17:02:07][INFO] [64/320] 下载：jiuqueliguangnv1_Dialect_Package.zip
+[2026-12-27 17:02:07][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\11f4f2c70f4e_jiuqueliguangnv1_Dialect_Package.zip（3,013,653 bytes）
+[2026-12-27 17:02:07][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\11f4f2c70f4e_jiuqueliguangnv1_Dialect_Package.zip
+[2026-12-27 17:02:07][INFO] [65/320] 下载：kaiselin_Dialect_Package260522.zip
+[2026-12-27 17:02:07][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\c8f4a3adc0e3_kaiselin_Dialect_Package260522.zip（1,278,263 bytes）
+[2026-12-27 17:02:07][INFO] ZIP 提取完成：96 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\c8f4a3adc0e3_kaiselin_Dialect_Package260522.zip
+[2026-12-27 17:02:07][INFO] [66/320] 下载：keaipi_Dialect_Package260717.zip
+[2026-12-27 17:02:07][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\192534730865_keaipi_Dialect_Package260717.zip（2,617,447 bytes）
+[2026-12-27 17:02:07][INFO] ZIP 提取完成：124 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\192534730865_keaipi_Dialect_Package260717.zip
+[2026-12-27 17:02:07][INFO] [67/320] 下载：kxmhal_Dialect_Package.zip
+[2026-12-27 17:02:08][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\e7b5e22ba158_kxmhal_Dialect_Package.zip（2,024,272 bytes）
+[2026-12-27 17:02:08][INFO] ZIP 提取完成：124 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\e7b5e22ba158_kxmhal_Dialect_Package.zip
+[2026-12-27 17:02:08][INFO] [68/320] 下载：kxmhcy_Dialect_Package.zip
+[2026-12-27 17:02:08][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\941e2ab7086a_kxmhcy_Dialect_Package.zip（2,178,883 bytes）
+[2026-12-27 17:02:08][INFO] ZIP 提取完成：124 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\941e2ab7086a_kxmhcy_Dialect_Package.zip
+[2026-12-27 17:02:08][INFO] [69/320] 下载：lamuyangzi_new_Dialect_Package.zip
+[2026-12-27 17:02:08][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\420ede440075_lamuyangzi_new_Dialect_Package.zip（1,797,159 bytes）
+[2026-12-27 17:02:08][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\420ede440075_lamuyangzi_new_Dialect_Package.zip
+[2026-12-27 17:02:08][INFO] [70/320] 下载：lian_Dialect_Package260528.zip
+[2026-12-27 17:02:08][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\cabe1f79d14b_lian_Dialect_Package260528.zip（4,024,764 bytes）
+[2026-12-27 17:02:09][INFO] ZIP 提取完成：113 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\cabe1f79d14b_lian_Dialect_Package260528.zip
+[2026-12-27 17:02:09][INFO] [71/320] 下载：libai_Dialect_Package260512.zip
+[2026-12-27 17:02:09][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3005fa26576b_libai_Dialect_Package260512.zip（5,384,605 bytes）
+[2026-12-27 17:02:09][INFO] ZIP 提取完成：111 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3005fa26576b_libai_Dialect_Package260512.zip
+[2026-12-27 17:02:09][INFO] [72/320] 下载：linglong_Dialect_Package260528.zip
+[2026-12-27 17:02:09][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ac03ea332677_linglong_Dialect_Package260528.zip（2,584,220 bytes）
+[2026-12-27 17:02:09][INFO] ZIP 提取完成：112 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ac03ea332677_linglong_Dialect_Package260528.zip
+[2026-12-27 17:02:09][INFO] [73/320] 下载：lingtu_Dialect_Package2.zip
+[2026-12-27 17:02:09][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8856f2bfbb23_lingtu_Dialect_Package2.zip（1,258,351 bytes）
+[2026-12-27 17:02:09][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8856f2bfbb23_lingtu_Dialect_Package2.zip
+[2026-12-27 17:02:09][INFO] [74/320] 下载：liujinshengyannan_Dialect_Package.zip
+[2026-12-27 17:02:09][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4d012d03809a_liujinshengyannan_Dialect_Package.zip（4,234,882 bytes）
+[2026-12-27 17:02:10][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4d012d03809a_liujinshengyannan_Dialect_Package.zip
+[2026-12-27 17:02:10][INFO] [75/320] 下载：liujinshengyannv_Dialect_Package.zip
+[2026-12-27 17:02:10][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\1a8501d7ead0_liujinshengyannv_Dialect_Package.zip（3,963,152 bytes）
+[2026-12-27 17:02:10][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\1a8501d7ead0_liujinshengyannv_Dialect_Package.zip
+[2026-12-27 17:02:10][INFO] [76/320] 下载：longnv_Dialect_Package260511.zip
+[2026-12-27 17:02:10][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\95ebce7942e9_longnv_Dialect_Package260511.zip（2,557,799 bytes）
+[2026-12-27 17:02:10][INFO] ZIP 提取完成：118 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\95ebce7942e9_longnv_Dialect_Package260511.zip
+[2026-12-27 17:02:10][INFO] [77/320] 下载：lvbu_Dialect_Package260511.zip
+[2026-12-27 17:02:10][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\feb248b41a3e_lvbu_Dialect_Package260511.zip（2,457,271 bytes）
+[2026-12-27 17:02:10][INFO] ZIP 提取完成：120 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\feb248b41a3e_lvbu_Dialect_Package260511.zip
+[2026-12-27 17:02:10][INFO] [78/320] 下载：makeboluo_Dialect_Package260528.zip
+[2026-12-27 17:02:11][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\585443127657_makeboluo_Dialect_Package260528.zip（2,196,487 bytes）
+[2026-12-27 17:02:11][INFO] ZIP 提取完成：99 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\585443127657_makeboluo_Dialect_Package260528.zip
+[2026-12-27 17:02:11][INFO] [79/320] 下载：manhuangyouxinan_Dialect_Package.zip
+[2026-12-27 17:02:11][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\927db806da3d_manhuangyouxinan_Dialect_Package.zip（6,012,366 bytes）
+[2026-12-27 17:02:11][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\927db806da3d_manhuangyouxinan_Dialect_Package.zip
+[2026-12-27 17:02:11][INFO] [80/320] 下载：manhuangyouxinv_Dialect_Package.zip
+[2026-12-27 17:02:11][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\71553a064a59_manhuangyouxinv_Dialect_Package.zip（4,542,215 bytes）
+[2026-12-27 17:02:11][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\71553a064a59_manhuangyouxinv_Dialect_Package.zip
+[2026-12-27 17:02:11][INFO] [81/320] 下载：maonv20220420.zip
+[2026-12-27 17:02:11][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\0f266cb311b2_maonv20220420.zip（1,102,021 bytes）
+[2026-12-27 17:02:11][INFO] ZIP 提取完成：91 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\0f266cb311b2_maonv20220420.zip
+[2026-12-27 17:02:12][INFO] [82/320] 下载：mapu_Dialect_Package.zip
+[2026-12-27 17:02:12][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\be44dbea32c1_mapu_Dialect_Package.zip（3,873,525 bytes）
+[2026-12-27 17:02:12][INFO] ZIP 提取完成：184 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\be44dbea32c1_mapu_Dialect_Package.zip
+[2026-12-27 17:02:12][INFO] [83/320] 下载：mimihuayuannan_Dialect_Package.zip
+[2026-12-27 17:02:12][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d916c69c93bc_mimihuayuannan_Dialect_Package.zip（3,133,131 bytes）
+[2026-12-27 17:02:13][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d916c69c93bc_mimihuayuannan_Dialect_Package.zip
+[2026-12-27 17:02:13][INFO] [84/320] 下载：mimihuayuannv_Dialect_Package.zip
+[2026-12-27 17:02:13][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\a29b251b5e82_mimihuayuannv_Dialect_Package.zip（2,886,522 bytes）
+[2026-12-27 17:02:13][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\a29b251b5e82_mimihuayuannv_Dialect_Package.zip
+[2026-12-27 17:02:13][INFO] [85/320] 下载：mujianYYB1215.zip
+[2026-12-27 17:02:13][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\de9efc58ab00_mujianYYB1215.zip（1,944,201 bytes）
+[2026-12-27 17:02:13][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\de9efc58ab00_mujianYYB1215.zip
+[2026-12-27 17:02:13][INFO] [86/320] 下载：nanjing_Dialect_Package.zip
+[2026-12-27 17:02:13][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\a20fe2693fda_nanjing_Dialect_Package.zip（3,847,804 bytes）
+[2026-12-27 17:02:14][INFO] ZIP 提取完成：231 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\a20fe2693fda_nanjing_Dialect_Package.zip
+[2026-12-27 17:02:14][INFO] [87/320] 下载：pigechaoren_Dialect_Package260729.zip
+[2026-12-27 17:02:14][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d26f4637be7c_pigechaoren_Dialect_Package260729.zip（1,152,643 bytes）
+[2026-12-27 17:02:14][INFO] ZIP 提取完成：103 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d26f4637be7c_pigechaoren_Dialect_Package260729.zip
+[2026-12-27 17:02:14][INFO] [88/320] 下载：qilin_Dialect_Package.zip
+[2026-12-27 17:02:14][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\369499b10b34_qilin_Dialect_Package.zip（433,650 bytes）
+[2026-12-27 17:02:14][INFO] ZIP 提取完成：4 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\369499b10b34_qilin_Dialect_Package.zip
+[2026-12-27 17:02:14][INFO] [89/320] 下载：qiuxiangYYBDXB121520.zip
+[2026-12-27 17:02:14][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\11d8d9d2de30_qiuxiangYYBDXB121520.zip（1,616,658 bytes）
+[2026-12-27 17:02:14][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\11d8d9d2de30_qiuxiangYYBDXB121520.zip
+[2026-12-27 17:02:14][INFO] [90/320] 下载：renyu0727_Dialect_Package2.zip
+[2026-12-27 17:02:14][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ec5802f8dd10_renyu0727_Dialect_Package2.zip（4,845,526 bytes）
+[2026-12-27 17:02:15][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ec5802f8dd10_renyu0727_Dialect_Package2.zip
+[2026-12-27 17:02:15][INFO] [91/320] 下载：senyumuguangnan_Dialect_Package.zip
+[2026-12-27 17:02:15][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\61bf93a1e426_senyumuguangnan_Dialect_Package.zip（1,185,676 bytes）
+[2026-12-27 17:02:15][INFO] ZIP 提取完成：116 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\61bf93a1e426_senyumuguangnan_Dialect_Package.zip
+[2026-12-27 17:02:15][INFO] [92/320] 下载：senyumuguangnv_Dialect_Package.zip
+[2026-12-27 17:02:15][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\dfedba044b84_senyumuguangnv_Dialect_Package.zip（1,349,469 bytes）
+[2026-12-27 17:02:15][INFO] ZIP 提取完成：116 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\dfedba044b84_senyumuguangnv_Dialect_Package.zip
+[2026-12-27 17:02:15][INFO] [93/320] 下载：shasengYYBDXB020811.zip
+[2026-12-27 17:02:15][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\13ab37c72709_shasengYYBDXB020811.zip（1,664,093 bytes）
+[2026-12-27 17:02:15][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\13ab37c72709_shasengYYBDXB020811.zip
+[2026-12-27 17:02:15][INFO] [94/320] 下载：simayi_Dialect_Package260511.zip
+[2026-12-27 17:02:15][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ab8759f3d3a8_simayi_Dialect_Package260511.zip（2,425,116 bytes）
+[2026-12-27 17:02:16][INFO] ZIP 提取完成：119 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ab8759f3d3a8_simayi_Dialect_Package260511.zip
+[2026-12-27 17:02:16][INFO] [95/320] 下载：yyb-taikongxingzhe0614.zip
+[2026-12-27 17:02:16][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3b03d6157658_yyb-taikongxingzhe0614.zip（4,521,460 bytes）
+[2026-12-27 17:02:16][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3b03d6157658_yyb-taikongxingzhe0614.zip
+[2026-12-27 17:02:16][INFO] [96/320] 下载：tangbohuYYBDXB121520.zip
+[2026-12-27 17:02:16][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\1dfd352c9c6c_tangbohuYYBDXB121520.zip（1,645,024 bytes）
+[2026-12-27 17:02:16][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\1dfd352c9c6c_tangbohuYYBDXB121520.zip
+[2026-12-27 17:02:16][INFO] [97/320] 下载：tangsengYYB1215.zip
+[2026-12-27 17:02:16][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\1ad639af818a_tangsengYYB1215.zip（1,782,568 bytes）
+[2026-12-27 17:02:16][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\1ad639af818a_tangsengYYB1215.zip
+[2026-12-27 17:02:16][INFO] [98/320] 下载：tansuozheYYB1215.zip
+[2026-12-27 17:02:16][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\259ca50140e5_tansuozheYYB1215.zip（1,939,926 bytes）
+[2026-12-27 17:02:17][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\259ca50140e5_tansuozheYYB1215.zip
+[2026-12-27 17:02:17][INFO] [99/320] 下载：tianlang_Dialect_Package0428.zip
+[2026-12-27 17:02:17][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\9de38e8a03b8_tianlang_Dialect_Package0428.zip（1,300,703 bytes）
+[2026-12-27 17:02:17][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\9de38e8a03b8_tianlang_Dialect_Package0428.zip
+[2026-12-27 17:02:17][INFO] [100/320] 下载：tianshinanshen_Dialect_Packagenew.zip
+[2026-12-27 17:02:17][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\174cf10427bc_tianshinanshen_Dialect_Packagenew.zip（1,719,028 bytes）
+[2026-12-27 17:02:17][INFO] ZIP 提取完成：116 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\174cf10427bc_tianshinanshen_Dialect_Packagenew.zip
+[2026-12-27 17:02:17][INFO] [101/320] 下载：tianshinvshen_Dialect_Package.zip
+[2026-12-27 17:02:17][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\94b6b3538e6b_tianshinvshen_Dialect_Package.zip（1,860,448 bytes）
+[2026-12-27 17:02:18][INFO] ZIP 提取完成：116 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\94b6b3538e6b_tianshinvshen_Dialect_Package.zip
+[2026-12-27 17:02:18][INFO] [102/320] 下载：tunvlang20220420.zip
+[2026-12-27 17:02:18][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\662b2ba23aab_tunvlang20220420.zip（1,309,774 bytes）
+[2026-12-27 17:02:18][INFO] ZIP 提取完成：90 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\662b2ba23aab_tunvlang20220420.zip
+[2026-12-27 17:02:18][INFO] [103/320] 下载：wangzi0727_Dialect_Package2.zip
+[2026-12-27 17:02:18][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\254aaaf7956b_wangzi0727_Dialect_Package2.zip（4,120,594 bytes）
+[2026-12-27 17:02:18][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\254aaaf7956b_wangzi0727_Dialect_Package2.zip
+[2026-12-27 17:02:18][INFO] [104/320] 下载：wukongYYB20201203.zip
+[2026-12-27 17:02:18][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\5f7338a51074_wukongYYB20201203.zip（1,669,190 bytes）
+[2026-12-27 17:02:18][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\5f7338a51074_wukongYYB20201203.zip
+[2026-12-27 17:02:18][INFO] [105/320] 下载：xianyu_Dialect_Package.zip
+[2026-12-27 17:02:18][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\63191cf51020_xianyu_Dialect_Package.zip（6,237,588 bytes）
+[2026-12-27 17:02:19][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\63191cf51020_xianyu_Dialect_Package.zip
+[2026-12-27 17:02:19][INFO] [106/320] 下载：xiaocaihong_Dialect_Package.zip
+[2026-12-27 17:02:19][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ce4aacdf75c4_xiaocaihong_Dialect_Package.zip（2,201,980 bytes）
+[2026-12-27 17:02:19][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ce4aacdf75c4_xiaocaihong_Dialect_Package.zip
+[2026-12-27 17:02:19][INFO] [107/320] 下载：xiaohongmao_Dialect_Package.zip
+[2026-12-27 17:02:19][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\df94b1a9c6a1_xiaohongmao_Dialect_Package.zip（3,570,130 bytes）
+[2026-12-27 17:02:19][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\df94b1a9c6a1_xiaohongmao_Dialect_Package.zip
+[2026-12-27 17:02:19][INFO] [108/320] 下载：xiaopihai_Dialect_Package.zip
+[2026-12-27 17:02:19][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\cdae67c6e4db_xiaopihai_Dialect_Package.zip（2,283,309 bytes）
+[2026-12-27 17:02:20][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\cdae67c6e4db_xiaopihai_Dialect_Package.zip
+[2026-12-27 17:02:20][INFO] [109/320] 下载：xiaoqian_Dialect_Package260522.zip
+[2026-12-27 17:02:20][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\c9ee44aae116_xiaoqian_Dialect_Package260522.zip（419,672 bytes）
+[2026-12-27 17:02:20][INFO] ZIP 提取完成：5 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\c9ee44aae116_xiaoqian_Dialect_Package260522.zip
+[2026-12-27 17:02:20][INFO] [110/320] 下载：xiaoqiao_Dialect_Package.zip
+[2026-12-27 17:02:20][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\2dde5c34694f_xiaoqiao_Dialect_Package.zip（324,420 bytes）
+[2026-12-27 17:02:20][INFO] ZIP 提取完成：4 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\2dde5c34694f_xiaoqiao_Dialect_Package.zip
+[2026-12-27 17:02:20][INFO] [111/320] 下载：xcfacai0106.zip
+[2026-12-27 17:02:20][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\9a81e2df4a98_xcfacai0106.zip（2,603,957 bytes）
+[2026-12-27 17:02:20][INFO] ZIP 提取完成：125 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\9a81e2df4a98_xcfacai0106.zip
+[2026-12-27 17:02:20][INFO] [112/320] 下载：Xinghaicike_Dialect_Package.zip
+[2026-12-27 17:02:20][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\da4d6b13f216_Xinghaicike_Dialect_Package.zip（4,856,733 bytes）
+[2026-12-27 17:02:21][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\da4d6b13f216_Xinghaicike_Dialect_Package.zip
+[2026-12-27 17:02:21][INFO] [113/320] 下载：xmh_Dialect_Package251011.zip
+[2026-12-27 17:02:21][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\64246e1ffadd_xmh_Dialect_Package251011.zip（469,795 bytes）
+[2026-12-27 17:02:21][INFO] ZIP 提取完成：17 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\64246e1ffadd_xmh_Dialect_Package251011.zip
+[2026-12-27 17:02:21][INFO] [114/320] 下载：xyjf_Dialect_Package251011.zip
+[2026-12-27 17:02:21][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\670cf93b1887_xyjf_Dialect_Package251011.zip（716,750 bytes）
+[2026-12-27 17:02:21][INFO] ZIP 提取完成：17 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\670cf93b1887_xyjf_Dialect_Package251011.zip
+[2026-12-27 17:02:21][INFO] [115/320] 下载：yangjian_Dialect_Package260511.zip
+[2026-12-27 17:02:21][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4874c0f91939_yangjian_Dialect_Package260511.zip（2,711,007 bytes）
+[2026-12-27 17:02:21][INFO] ZIP 提取完成：119 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4874c0f91939_yangjian_Dialect_Package260511.zip
+[2026-12-27 17:02:21][INFO] [116/320] 下载：youlongjinghongnan_Dialect_Package.zip
+[2026-12-27 17:02:21][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8b65cf60194f_youlongjinghongnan_Dialect_Package.zip（5,189,724 bytes）
+[2026-12-27 17:02:21][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8b65cf60194f_youlongjinghongnan_Dialect_Package.zip
+[2026-12-27 17:02:21][INFO] [117/320] 下载：youlongjinghongnv_Dialect_Package.zip
+[2026-12-27 17:02:21][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\6cf6f992d174_youlongjinghongnv_Dialect_Package.zip（5,711,911 bytes）
+[2026-12-27 17:02:22][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\6cf6f992d174_youlongjinghongnv_Dialect_Package.zip
+[2026-12-27 17:02:22][INFO] [118/320] 下载：yuan_Dialect_Package.zip
+[2026-12-27 17:02:22][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\0e693fe17ec5_yuan_Dialect_Package.zip（107,286 bytes）
+[2026-12-27 17:02:22][INFO] ZIP 提取完成：4 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\0e693fe17ec5_yuan_Dialect_Package.zip
+[2026-12-27 17:02:22][INFO] [119/320] 下载：yudi_Dialect_Package.zip
+[2026-12-27 17:02:22][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3c7276607164_yudi_Dialect_Package.zip（5,502,387 bytes）
+[2026-12-27 17:02:22][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3c7276607164_yudi_Dialect_Package.zip
+[2026-12-27 17:02:22][INFO] [120/320] 下载：yunvYYBDXB010814.zip
+[2026-12-27 17:02:22][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d04b077b71d1_yunvYYBDXB010814.zip（2,062,397 bytes）
+[2026-12-27 17:02:22][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d04b077b71d1_yunvYYBDXB010814.zip
+[2026-12-27 17:02:22][INFO] [121/320] 下载：zbg_Dialect_Package251011.zip
+[2026-12-27 17:02:22][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\bd51a4e79d7a_zbg_Dialect_Package251011.zip（619,507 bytes）
+[2026-12-27 17:02:22][INFO] ZIP 提取完成：17 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\bd51a4e79d7a_zbg_Dialect_Package251011.zip
+[2026-12-27 17:02:22][INFO] [122/320] 下载：zengxiaoxian_Dialect_Package260729.zip
+[2026-12-27 17:02:22][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\b3ca75c52e0a_zengxiaoxian_Dialect_Package260729.zip（773,285 bytes）
+[2026-12-27 17:02:23][INFO] ZIP 提取完成：92 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\b3ca75c52e0a_zengxiaoxian_Dialect_Package260729.zip
+[2026-12-27 17:02:23][INFO] [123/320] 下载：zhangfei_Dialect_Package.zip
+[2026-12-27 17:02:23][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\0a8e536e1b34_zhangfei_Dialect_Package.zip（4,961,876 bytes）
+[2026-12-27 17:02:23][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\0a8e536e1b34_zhangfei_Dialect_Package.zip
+[2026-12-27 17:02:23][INFO] [124/320] 下载：zhaojun_Dialect_Package260528.zip
+[2026-12-27 17:02:23][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\285aaf5f4360_zhaojun_Dialect_Package260528.zip（2,062,148 bytes）
+[2026-12-27 17:02:23][INFO] ZIP 提取完成：112 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\285aaf5f4360_zhaojun_Dialect_Package260528.zip
+[2026-12-27 17:02:23][INFO] [125/320] 下载：zhouyu_Dialect_Package260528.zip
+[2026-12-27 17:02:23][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\16fec2a4bf8f_zhouyu_Dialect_Package260528.zip（1,607,555 bytes）
+[2026-12-27 17:02:23][INFO] ZIP 提取完成：113 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\16fec2a4bf8f_zhouyu_Dialect_Package260528.zip
+[2026-12-27 17:02:23][INFO] [126/320] 下载：zhubo_Dialect_Package1.zip
+[2026-12-27 17:02:24][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\6bf202b7fdd1_zhubo_Dialect_Package1.zip（2,004,238 bytes）
+[2026-12-27 17:02:24][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\6bf202b7fdd1_zhubo_Dialect_Package1.zip
+[2026-12-27 17:02:24][INFO] [127/320] 下载：男声方言包镜像
+[2026-12-27 17:02:27][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\6a68b5659771_manhuangyouxinan_Dialect_Package.zip（6,012,366 bytes）
+[2026-12-27 17:02:27][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\6a68b5659771_manhuangyouxinan_Dialect_Package.zip
+[2026-12-27 17:02:27][INFO] [128/320] 下载：女声方言包镜像
+[2026-12-27 17:02:29][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\aa02ad297627_manhuangyouxinv_Dialect_Package.zip（4,542,215 bytes）
+[2026-12-27 17:02:29][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\aa02ad297627_manhuangyouxinv_Dialect_Package.zip
+[2026-12-27 17:02:29][INFO] [129/320] 下载：Sound/DB_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:29][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4df989a18ed0_DB_Dialect_Package_MP3.zip（2,611,765 bytes）
+[2026-12-27 17:02:30][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4df989a18ed0_DB_Dialect_Package_MP3.zip
+[2026-12-27 17:02:30][INFO] [130/320] 下载：Sound/DB_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:30][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\615cd2eb860c_DB_Dialect_Preview_Man.mp3（25,812 bytes）
+[2026-12-27 17:02:30][INFO] [131/320] 下载：Sound/DB_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:30][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\34fc8e841742_DB_Dialect_Preview_Woman.mp3（22,468 bytes）
+[2026-12-27 17:02:30][INFO] [132/320] 下载：Sound/GD_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:30][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\807b07d0da1f_GD_Dialect_Package_MP3.zip（2,262,198 bytes）
+[2026-12-27 17:02:30][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\807b07d0da1f_GD_Dialect_Package_MP3.zip
+[2026-12-27 17:02:30][INFO] [133/320] 下载：Sound/GD_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:30][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\6623962b5a35_GD_Dialect_Preview_Man.mp3（20,169 bytes）
+[2026-12-27 17:02:30][INFO] [134/320] 下载：Sound/GD_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:30][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\0b9eb83212c8_GD_Dialect_Preview_Woman.mp3（19,960 bytes）
+[2026-12-27 17:02:30][INFO] [135/320] 下载：Sound/HENANDialect_Package / mp3_zip_urls
+[2026-12-27 17:02:30][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4e5899f37464_HN_Dialect_Package_MP3.zip（2,183,578 bytes）
+[2026-12-27 17:02:31][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\4e5899f37464_HN_Dialect_Package_MP3.zip
+[2026-12-27 17:02:31][INFO] [136/320] 下载：Sound/HENANDialect_Package / preview_audio_urls
+[2026-12-27 17:02:31][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\57fd19241bdb_HN_Dialect_Preview_Man.mp3（19,152 bytes）
+[2026-12-27 17:02:31][INFO] [137/320] 下载：Sound/HENANDialect_Package / preview_audio_urls
+[2026-12-27 17:02:31][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\2d4488bb1de4_HN_Dialect_Preview_Woman.mp3（19,776 bytes）
+[2026-12-27 17:02:31][INFO] [138/320] 下载：Sound/HUNAN_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:31][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ef847c116084_HUNAN_Dialect_Package_MP3.zip（1,951,598 bytes）
+[2026-12-27 17:02:31][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ef847c116084_HUNAN_Dialect_Package_MP3.zip
+[2026-12-27 17:02:31][INFO] [139/320] 下载：Sound/HUNAN_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:31][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\dc3f8eb8645c_HUNAN_Dialect_Preview_Man.mp3（15,840 bytes）
+[2026-12-27 17:02:31][INFO] [140/320] 下载：Sound/HUNAN_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:31][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\8d188b97ea9c_HUNAN_Dialect_Preview_Woman.mp3（15,816 bytes）
+[2026-12-27 17:02:31][INFO] [141/320] 下载：Sound/MN_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:31][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\e1fc8ff8f635_MN_Dialect_Package_MP3.zip（2,065,241 bytes）
+[2026-12-27 17:02:32][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\e1fc8ff8f635_MN_Dialect_Package_MP3.zip
+[2026-12-27 17:02:32][INFO] [142/320] 下载：Sound/MN_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:32][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\f8c215976d32_MN_Dialect_Preview_Man.mp3（22,886 bytes）
+[2026-12-27 17:02:32][INFO] [143/320] 下载：Sound/MN_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:32][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\8958f7773038_MN_Dialect_Preview_Woman.mp3（22,050 bytes）
+[2026-12-27 17:02:32][INFO] [144/320] 下载：Sound/SC_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:32][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\20a01cabed92_SC_Dialect_Package_MP3.zip（2,540,016 bytes）
+[2026-12-27 17:02:32][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\20a01cabed92_SC_Dialect_Package_MP3.zip
+[2026-12-27 17:02:32][INFO] [145/320] 下载：Sound/SC_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:32][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\f7b86dfdb941_SC_Dialect_Preview_Man.mp3（21,423 bytes）
+[2026-12-27 17:02:32][INFO] [146/320] 下载：Sound/SC_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:32][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\b7ef433e8a41_SC_Dialect_Preview_Woman.mp3（35,216 bytes）
+[2026-12-27 17:02:32][INFO] [147/320] 下载：Sound/SH_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:32][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8361aa511bde_SH_Dialect_Package_MP3.zip（1,789,233 bytes）
+[2026-12-27 17:02:33][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8361aa511bde_SH_Dialect_Package_MP3.zip
+[2026-12-27 17:02:33][INFO] [148/320] 下载：Sound/SH_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:33][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\1f51ac915cbb_SH_Dialect_Preview_Man.mp3（16,408 bytes）
+[2026-12-27 17:02:33][INFO] [149/320] 下载：Sound/SH_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:33][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\a06e9f10624e_SH_Dialect_Preview_Woman.mp3（16,616 bytes）
+[2026-12-27 17:02:33][INFO] [150/320] 下载：Sound/TJ_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:33][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d31147103c95_TJ_Dialect_Package_MP3.zip（1,764,538 bytes）
+[2026-12-27 17:02:33][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d31147103c95_TJ_Dialect_Package_MP3.zip
+[2026-12-27 17:02:33][INFO] [151/320] 下载：Sound/TJ_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:33][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\f7b438ccdd1d_TJ_Dialect_Preview_Man.mp3（18,213 bytes）
+[2026-12-27 17:02:33][INFO] [152/320] 下载：Sound/TJ_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:33][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\4966d267faf5_TJ_Dialect_Preview_Woman.mp3（22,259 bytes）
+[2026-12-27 17:02:33][INFO] [153/320] 下载：Sound/WH_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:33][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d846049ead46_WH_Dialect_Package_MP3.zip（2,077,485 bytes）
+[2026-12-27 17:02:34][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d846049ead46_WH_Dialect_Package_MP3.zip
+[2026-12-27 17:02:34][INFO] [154/320] 下载：Sound/WH_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:34][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\a3a01f2c925a_WH_Dialect_Preview_Man.mp3（21,005 bytes）
+[2026-12-27 17:02:34][INFO] [155/320] 下载：Sound/WH_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:34][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\2e69a6513146_WH_Dialect_Preview_Woman.mp3（21,005 bytes）
+[2026-12-27 17:02:34][INFO] [156/320] 下载：Sound/daji_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:34][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\e98ed09784d0_daji_Dialect_Package_mp3.zip（1,955,322 bytes）
+[2026-12-27 17:02:34][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\e98ed09784d0_daji_Dialect_Package_mp3.zip
+[2026-12-27 17:02:34][INFO] [157/320] 下载：Sound/damowang_Dialect_Package260522 / mp3_zip_urls
+[2026-12-27 17:02:34][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\e4c7f06134af_damowang_Dialect_Package_mp3.zip（1,728,827 bytes）
+[2026-12-27 17:02:35][INFO] ZIP 提取完成：118 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\e4c7f06134af_damowang_Dialect_Package_mp3.zip
+[2026-12-27 17:02:35][INFO] [158/320] 下载：Sound/diaochan_Dialect_Package260522 / mp3_zip_urls
+[2026-12-27 17:02:35][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\bfea5c5c4028_diaochan2_Dialect_Package_mp3.zip（1,691,161 bytes）
+[2026-12-27 17:02:35][INFO] ZIP 提取完成：106 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\bfea5c5c4028_diaochan2_Dialect_Package_mp3.zip
+[2026-12-27 17:02:35][INFO] [159/320] 下载：Sound/feicui_Dialect_Package260520 / mp3_zip_urls
+[2026-12-27 17:02:35][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ad0a3205bbfa_feicui_Dialect_Package260917_mp3.zip（1,864,147 bytes）
+[2026-12-27 17:02:35][INFO] ZIP 提取完成：98 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ad0a3205bbfa_feicui_Dialect_Package260917_mp3.zip
+[2026-12-27 17:02:35][INFO] [160/320] 下载：Sound/fuermowang_Dialect_Package260522 / mp3_zip_urls
+[2026-12-27 17:02:35][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\6c2c01d75e61_fuermowang2_Dialect_Package_mp3.zip（1,572,020 bytes）
+[2026-12-27 17:02:35][INFO] ZIP 提取完成：105 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\6c2c01d75e61_fuermowang2_Dialect_Package_mp3.zip
+[2026-12-27 17:02:35][INFO] [161/320] 下载：Sound/fuxi_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:35][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\69f0354df192_fuxi_Dialect_Package_mp3.zip（204,169 bytes）
+[2026-12-27 17:02:35][INFO] ZIP 提取完成：4 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\69f0354df192_fuxi_Dialect_Package_mp3.zip
+[2026-12-27 17:02:35][INFO] [162/320] 下载：Sound/gaojianli_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:35][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\9e7ce7e7c548_gaojianli_Dialect_Package.zip（1,374,460 bytes）
+[2026-12-27 17:02:35][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\9e7ce7e7c548_gaojianli_Dialect_Package.zip
+[2026-12-27 17:02:35][INFO] [163/320] 下载：Sound/guoqilin_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:36][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\f26afd9a0a4e_guoqilin_Dialect_Package_mp3.zip（1,886,681 bytes）
+[2026-12-27 17:02:36][INFO] ZIP 提取完成：115 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\f26afd9a0a4e_guoqilin_Dialect_Package_mp3.zip
+[2026-12-27 17:02:36][INFO] [164/320] 下载：Sound/hahaboshi_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:36][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\16c64c69984a_hahaboshi_Dialect_Package260917_mp3.zip（2,020,529 bytes）
+[2026-12-27 17:02:36][INFO] ZIP 提取完成：112 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\16c64c69984a_hahaboshi_Dialect_Package260917_mp3.zip
+[2026-12-27 17:02:36][INFO] [165/320] 下载：Sound/heilong_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:37][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\b630f7e96a8d_heilong_Dialect_Package_mp3.zip（274,139 bytes）
+[2026-12-27 17:02:37][INFO] ZIP 提取完成：6 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\b630f7e96a8d_heilong_Dialect_Package_mp3.zip
+[2026-12-27 17:02:37][INFO] [166/320] 下载：Sound/heronvwa_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:37][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\2a1bceffd803_heronvwa_Dialect_Package_mp3.zip（1,596,733 bytes）
+[2026-12-27 17:02:37][INFO] ZIP 提取完成：109 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\2a1bceffd803_heronvwa_Dialect_Package_mp3.zip
+[2026-12-27 17:02:37][INFO] [167/320] 下载：Sound/huaxiaF_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:37][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\70fbf3aada78_huaxiaM_Dialect_Package_mp3.zip（1,634,241 bytes）
+[2026-12-27 17:02:37][INFO] ZIP 提取完成：104 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\70fbf3aada78_huaxiaM_Dialect_Package_mp3.zip
+[2026-12-27 17:02:37][INFO] [168/320] 下载：Sound/huyifei_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:37][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\72fe73356940_huyifei1_mp3.zip（1,424,820 bytes）
+[2026-12-27 17:02:37][INFO] ZIP 提取完成：102 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\72fe73356940_huyifei1_mp3.zip
+[2026-12-27 17:02:37][INFO] [169/320] 下载：Sound/kaiselin_Dialect_Package260522 / mp3_zip_urls
+[2026-12-27 17:02:37][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\75a59271b69d_kaiselin_Dialect_Package_mp3.zip（1,564,938 bytes）
+[2026-12-27 17:02:37][INFO] ZIP 提取完成：96 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\75a59271b69d_kaiselin_Dialect_Package_mp3.zip
+[2026-12-27 17:02:37][INFO] [170/320] 下载：Sound/lian_Dialect_Package260528 / mp3_zip_urls
+[2026-12-27 17:02:38][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\9d8acb9410a6_lian_Dialect_Package_mp3.zip（1,679,729 bytes）
+[2026-12-27 17:02:38][INFO] ZIP 提取完成：113 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\9d8acb9410a6_lian_Dialect_Package_mp3.zip
+[2026-12-27 17:02:38][INFO] [171/320] 下载：Sound/libai_Dialect_Package260512 / mp3_zip_urls
+[2026-12-27 17:02:38][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\5c415250214b_libai_Dialect_Package_mp3.zip（2,121,104 bytes）
+[2026-12-27 17:02:38][INFO] ZIP 提取完成：111 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\5c415250214b_libai_Dialect_Package_mp3.zip
+[2026-12-27 17:02:38][INFO] [172/320] 下载：Sound/linglong_Dialect_Package260528 / mp3_zip_urls
+[2026-12-27 17:02:38][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\1b7362143393_linglong_Dialect_Package260917_mp3.zip（1,838,124 bytes）
+[2026-12-27 17:02:38][INFO] ZIP 提取完成：112 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\1b7362143393_linglong_Dialect_Package260917_mp3.zip
+[2026-12-27 17:02:38][INFO] [173/320] 下载：Sound/longnv_Dialect_Package260511 / mp3_zip_urls
+[2026-12-27 17:02:38][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\656c03f09c8e_longnv_Dialect_Package_mp3.zip（2,544,729 bytes）
+[2026-12-27 17:02:39][INFO] ZIP 提取完成：118 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\656c03f09c8e_longnv_Dialect_Package_mp3.zip
+[2026-12-27 17:02:39][INFO] [174/320] 下载：Sound/lvbu_Dialect_Package260511 / mp3_zip_urls
+[2026-12-27 17:02:39][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\50e97f50efeb_lvbu_Dialect_Package_mp3.zip（2,359,763 bytes）
+[2026-12-27 17:02:39][INFO] ZIP 提取完成：120 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\50e97f50efeb_lvbu_Dialect_Package_mp3.zip
+[2026-12-27 17:02:39][INFO] [175/320] 下载：Sound/makeboluo_Dialect_Package260528 / mp3_zip_urls
+[2026-12-27 17:02:39][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\492ab805ade4_makeboluo_Dialect_Package260917_mp3.zip（1,904,851 bytes）
+[2026-12-27 17:02:39][INFO] ZIP 提取完成：99 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\492ab805ade4_makeboluo_Dialect_Package260917_mp3.zip
+[2026-12-27 17:02:39][INFO] [176/320] 下载：Sound/nanjing_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:39][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\5f8b71e78486_nanjing_Dialect_Package_MP3.zip（2,153,714 bytes）
+[2026-12-27 17:02:41][INFO] ZIP 提取完成：231 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\5f8b71e78486_nanjing_Dialect_Package_MP3.zip
+[2026-12-27 17:02:41][INFO] [177/320] 下载：Sound/nanjing_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:41][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\3474d947bec6_nanjing_Dialect_Preview_Man.mp3（24,140 bytes）
+[2026-12-27 17:02:41][INFO] [178/320] 下载：Sound/nanjing_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:41][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\5caf250698ca_nanjing_Dialect_Preview_Woman.mp3（21,423 bytes）
+[2026-12-27 17:02:41][INFO] [179/320] 下载：Sound/pigechaoren_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:41][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\531a4cec13e4_pigechaoren_Dialect_Package260917_mp3.zip（1,607,832 bytes）
+[2026-12-27 17:02:41][INFO] ZIP 提取完成：103 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\531a4cec13e4_pigechaoren_Dialect_Package260917_mp3.zip
+[2026-12-27 17:02:41][INFO] [180/320] 下载：Sound/qilin_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:41][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\6dad08ccb29e_qilin_Dialect_Package_mp3.zip（191,606 bytes）
+[2026-12-27 17:02:41][INFO] ZIP 提取完成：4 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\6dad08ccb29e_qilin_Dialect_Package_mp3.zip
+[2026-12-27 17:02:41][INFO] [181/320] 下载：Sound/simayi_Dialect_Package260511 / mp3_zip_urls
+[2026-12-27 17:02:41][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\111eed664188_simayi_Dialect_Package_mp3.zip（2,387,555 bytes）
+[2026-12-27 17:02:42][INFO] ZIP 提取完成：119 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\111eed664188_simayi_Dialect_Package_mp3.zip
+[2026-12-27 17:02:42][INFO] [182/320] 下载：Sound/tianlang_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:42][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3008e52199df_tianlang_Dialect_Package_mp3.zip（1,348,119 bytes）
+[2026-12-27 17:02:42][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3008e52199df_tianlang_Dialect_Package_mp3.zip
+[2026-12-27 17:02:42][INFO] [183/320] 下载：Sound/tunvlang_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:42][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8e8dca796504_tunvlang_mp3.zip（1,244,445 bytes）
+[2026-12-27 17:02:42][INFO] ZIP 提取完成：90 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\8e8dca796504_tunvlang_mp3.zip
+[2026-12-27 17:02:42][INFO] [184/320] 下载：Sound/xiaocaihong_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:42][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\dfc54d629576_xiaocaihong_Dialect_Package_MP3.zip（3,193,742 bytes）
+[2026-12-27 17:02:42][INFO] ZIP 提取完成：230 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\dfc54d629576_xiaocaihong_Dialect_Package_MP3.zip
+[2026-12-27 17:02:42][INFO] [185/320] 下载：Sound/xiaocaihong_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:42][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\08b9229c5e10_xiaocaihong_Dialect_Preview_Man.mp3（22,886 bytes）
+[2026-12-27 17:02:42][INFO] [186/320] 下载：Sound/xiaocaihong_Dialect_Package / preview_audio_urls
+[2026-12-27 17:02:42][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\direct_files\1c0d7d4067b2_xiaocaihong_Dialect_Preview_Woman.mp3（22,886 bytes）
+[2026-12-27 17:02:42][INFO] [187/320] 下载：Sound/xiaohongmao_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:43][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d35872b7c6a1_xiaohongmao_Dialect_Package260917_mp3.zip（1,494,014 bytes）
+[2026-12-27 17:02:43][INFO] ZIP 提取完成：95 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\d35872b7c6a1_xiaohongmao_Dialect_Package260917_mp3.zip
+[2026-12-27 17:02:43][INFO] [188/320] 下载：Sound/xiaoqian_Dialect_Package260522 / mp3_zip_urls
+[2026-12-27 17:02:43][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3b59b1355b94_xiaoqian_Dialect_Package_mp3.zip（174,603 bytes）
+[2026-12-27 17:02:43][INFO] ZIP 提取完成：5 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\3b59b1355b94_xiaoqian_Dialect_Package_mp3.zip
+[2026-12-27 17:02:43][INFO] [189/320] 下载：Sound/xiaoqiao_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:43][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\a90f99d51a87_xiaoqiao_Dialect_Package_mp3.zip（144,285 bytes）
+[2026-12-27 17:02:43][INFO] ZIP 提取完成：4 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\a90f99d51a87_xiaoqiao_Dialect_Package_mp3.zip
+[2026-12-27 17:02:43][INFO] [190/320] 下载：Sound/yangjian_Dialect_Package260511 / mp3_zip_urls
+[2026-12-27 17:02:43][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ba427f29dd43_yangjian_Dialect_Package_mp3.zip（2,765,615 bytes）
+[2026-12-27 17:02:43][INFO] ZIP 提取完成：119 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ba427f29dd43_yangjian_Dialect_Package_mp3.zip
+[2026-12-27 17:02:43][INFO] [191/320] 下载：Sound/yuan_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:43][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ed836a9d9458_yuan_Dialect_Package_mp3.zip（111,103 bytes）
+[2026-12-27 17:02:43][INFO] ZIP 提取完成：4 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\ed836a9d9458_yuan_Dialect_Package_mp3.zip
+[2026-12-27 17:02:43][INFO] [192/320] 下载：Sound/zengxiaoxian_Dialect_Package / mp3_zip_urls
+[2026-12-27 17:02:43][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\6ff40c02e6d6_zengxiaoxian1_mp3.zip（1,372,840 bytes）
+[2026-12-27 17:02:44][INFO] ZIP 提取完成：102 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\6ff40c02e6d6_zengxiaoxian1_mp3.zip
+[2026-12-27 17:02:44][INFO] [193/320] 下载：Sound/zhaojun_Dialect_Package260528 / mp3_zip_urls
+[2026-12-27 17:02:44][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\cf8bb4b3afe4_zhaojun_Dialect_Package_mp3.zip（2,031,464 bytes）
+[2026-12-27 17:02:44][INFO] ZIP 提取完成：112 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\cf8bb4b3afe4_zhaojun_Dialect_Package_mp3.zip
+[2026-12-27 17:02:44][INFO] [194/320] 下载：Sound/zhouyu_Dialect_Package260528 / mp3_zip_urls
+[2026-12-27 17:02:44][INFO] 下载成功：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\5d96ba61fb40_zhouyu_Dialect_Package260917_mp3.zip（1,653,227 bytes）
+[2026-12-27 17:02:44][INFO] ZIP 提取完成：113 个音频文件；F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\downloads\dialect_packs\5d96ba61fb40_zhouyu_Dialect_Package260917_mp3.zip
+[2026-12-27 17:02:44][INFO] [195/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:02:56][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/BJ_Dialect_Package.zip,3.07M,5b4b2c667db11f8f047391831b7f0990；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:02:56][INFO] [196/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:03:09][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/DB_Dialect_Package.zip,3.13M,f312a7423e3f7e50d10bd0f90cc9cc7d,https://hlddz.huanle.qq.com/web/FeaturesPicture/DB_Dialect_Package_MP3.zip,2.49M,https://hlddz.huanle.qq.com/web/FeaturesPicture/DB_Dialect_Preview_Man.mp3;https://hlddz.huanle.qq.com/web/FeaturesPicture/DB_Dialect_Preview_Woman.mp3；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:03:09][INFO] [197/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:03:21][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/GD_Dialect_Package.zip,2.75M,d06d96b5b3d246d6b4d60c9c6b2cf961,https://hlddz.huanle.qq.com/web/FeaturesPicture/GD_Dialect_Package_MP3.zip,2.15M,https://hlddz.huanle.qq.com/web/FeaturesPicture/GD_Dialect_Preview_Man.mp3;https://hlddz.huanle.qq.com/web/FeaturesPicture/GD_Dialect_Preview_Woman.mp3；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:03:21][INFO] [198/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:03:33][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/HENANDialect_Package.zip,2.83M,e5269c79a79a556908eea16be8c41a54,https://hlddz.huanle.qq.com/web/FeaturesPicture/HN_Dialect_Package_MP3.zip,1.71M,https://hlddz.huanle.qq.com/web/FeaturesPicture/HN_Dialect_Preview_Man.mp3;https://hlddz.huanle.qq.com/web/FeaturesPicture/HN_Dialect_Preview_Woman.mp3；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:03:33][INFO] [199/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:03:46][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/HUNAN_Dialect_Package.zip,3.42M,db776dae7d9bfc7e5036418ce2b08a3b,https://hlddz.huanle.qq.com/web/FeaturesPicture/HUNAN_Dialect_Package_MP3.zip,1.88M,https://hlddz.huanle.qq.com/web/FeaturesPicture/HUNAN_Dialect_Preview_Man.mp3;https://hlddz.huanle.qq.com/web/FeaturesPicture/HUNAN_Dialect_Preview_Woman.mp3；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:03:46][INFO] [200/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:03:58][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/HumanFemale_Dialect_Package.zip,724.493K,c85f4422e19c69039d7368bf9e880d46；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:03:58][INFO] [201/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:04:10][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/HumanMale_Dialect_Package.zip,707.462K,a46de2b32eebdc2a0753f95caf84ba97；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:04:10][INFO] [202/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:04:23][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/MN_Dialect_Package0523.zip,3.68M,6ec17de3665756684248ff5e5215409c,https://hlddz.huanle.qq.com/web/FeaturesPicture/MN_Dialect_Package_MP3.zip,1.96M,https://hlddz.huanle.qq.com/web/FeaturesPicture/MN_Dialect_Preview_Man.mp3;https://hlddz.huanle.qq.com/web/FeaturesPicture/MN_Dialect_Preview_Woman.mp3；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:04:23][INFO] [203/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:04:35][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/SC_Dialect_Package.zip,3.02M,d1784269e67d55fb9599c1c1be29558f,https://hlddz.huanle.qq.com/web/FeaturesPicture/SC_Dialect_Package_MP3.zip,2.42M,https://hlddz.huanle.qq.com/web/FeaturesPicture/SC_Dialect_Preview_Man.mp3;https://hlddz.huanle.qq.com/web/FeaturesPicture/SC_Dialect_Preview_Woman.mp3；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:04:35][INFO] [204/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:04:48][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/SH_Dialect_Package.zip,2.40M,747c4e03083fc50521297731dd1fa6ca,https://hlddz.huanle.qq.com/web/FeaturesPicture/SH_Dialect_Package_MP3.zip,1.70M,https://hlddz.huanle.qq.com/web/FeaturesPicture/SH_Dialect_Preview_Man.mp3;https://hlddz.huanle.qq.com/web/FeaturesPicture/SH_Dialect_Preview_Woman.mp3；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:04:48][INFO] [205/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:05:00][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/3D/SX_Dialect_Package.zip,2.92M,a1da86747f2f79106e6a1d03d33cfac1；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:05:00][INFO] [206/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:05:12][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/TJ_Dialect_Package.zip,3.33M,63026f32cb39313de1c526bc94cdf0c1,https://hlddz.huanle.qq.com/web/FeaturesPicture/TJ_Dialect_Package_MP3.zip,1.68M,https://hlddz.huanle.qq.com/web/FeaturesPicture/TJ_Dialect_Preview_Man.mp3;https://hlddz.huanle.qq.com/web/FeaturesPicture/TJ_Dialect_Preview_Woman.mp3；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:05:12][INFO] [207/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:05:24][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/3D/TVB_Dialect_Package3.zip,3.79M,50b63d7ee294baa8e7b948978557b602；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:05:24][INFO] [208/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:05:37][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/TW_Dialect_Package.zip,3.25M,06f9150675a523a7e625aa19243fbe60；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:05:37][INFO] [209/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:05:49][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/Uzi_Dialect_Package1215.zip,1.36M,9eff72f7f5f826f1293407b2c676198e；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:05:49][INFO] [210/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:06:02][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/WH_Dialect_Package.zip,2.55M,205c25aba410a169e85ef9c3dddf7c06,https://hlddz.huanle.qq.com/web/FeaturesPicture/WH_Dialect_Package_MP3.zip,1.98M,https://hlddz.huanle.qq.com/web/FeaturesPicture/WH_Dialect_Preview_Man.mp3;https://hlddz.huanle.qq.com/web/FeaturesPicture/WH_Dialect_Preview_Woman.mp3；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:06:02][INFO] [211/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:06:14][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/XXBB_Dialect_Package1215.zip,1.28M,4613fbdb26c0ea634b08ea68bec8a7b9；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:06:14][INFO] [212/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:06:26][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/agentF_Dialect_Package.zip,1.81M,9a4be55e8ee3f6955bb7d12e08795ffc；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:06:26][INFO] [213/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:06:39][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/agentM_Dialect_Package.zip,1.75M,ebfa640cac4893e5c83a0bf7c45025c7；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:06:39][INFO] [214/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:06:51][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/yyb-baibai06141.zip,2.10M,ada9996b94bc5da45600a066bf170b50,,1.61M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:06:51][INFO] [215/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:07:04][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/baize_Dialect_Package2.zip,1.35M,b3917015f27af8ac9ba9b409c41ff66c；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:07:04][INFO] [216/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:07:16][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/bajieYYBDXB020815.zip,1.77M,abb0ec3358802447212d822de9a8a904；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:07:16][INFO] [217/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:07:28][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/benboba_Dialect_Package1.zip,2.06M,153df580e2eb9f5b3194e8bf1cee31da；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:07:28][INFO] [218/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:07:40][ERROR] 下载失败：http://dlied5.qq.com/hlgame/binghuogongzhu_Dialect_Package.zip,1.66M,878b4adc6bcf2df9f287bdec071c2093；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:07:40][INFO] [219/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:07:53][ERROR] 下载失败：http://dlied5.qq.com/hlgame/binghuoyouxia_Dialect_Package.zip,1.51M,d0dc93d1ce0d7b57f7c84f078823fceb；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:07:53][INFO] [220/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:08:05][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/caiming_Dialect_Package260717.zip,1.87M,ed51474da5643449cad9d4250f78be4e；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:08:05][INFO] [221/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:08:17][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/chahuishaonv_Dialect_Package.zip,4.2M,ec1413a4b21f1ad96efbcc12e7e304b8；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:08:17][INFO] [222/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:08:30][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/chahuishenshi_dialect_package2.zip,1.5M,b4cf1f549f8a62db35770081c45d756b；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:08:30][INFO] [223/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:08:42][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/daji_Dialect_Package.zip,1.61105M,3f54760829a338e1c9869dd5ac701ef7,https://hlddz.huanle.qq.com/web/FeaturesPicture/daji_Dialect_Package_mp3.zip,1.61105M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:08:42][INFO] [224/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:08:54][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/damowang_Dialect_Package260522.zip,1.71937M,da2272eb6b5bf992ead638fcd4a1200a,https://hlddz.huanle.qq.com/web/FeaturesPicture/damowang_Dialect_Package_mp3.zip,1.71937M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:08:54][INFO] [225/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:09:07][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/damowangcj20220420.zip,1.01M,296358da91d4a96d01a0deee4b95b2b0；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:09:07][INFO] [226/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:09:19][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/dazhangwei_Dialect_Package260717.zip,2.14M,72a86caf9f6278585dd0601cd4f3ad7a；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:09:19][INFO] [227/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:09:31][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/DetectiveF_yyb_new.zip,2.45M,bf0e7364de25a69517c9b9adc1bad0c0；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:09:31][INFO] [228/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:09:44][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/DetectiveM_yyb_new.zip,2.40M,80894158819c3943f4bb2c8d944b298c；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:09:44][INFO] [229/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:09:56][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/diaochan_5yue20220420.zip,1.33M,f98c71c96baab4dd031c77b0907c51ac；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:09:56][INFO] [230/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:10:08][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/diaochan20220420.zip,0.75M,4f336d3cb97eb864d26a1d3a51453294；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:10:08][INFO] [231/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:10:21][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/diaochan_Dialect_Package0710.zip,928.355K,51eaa07f87da294b287de19647425996,https://hlddz.huanle.qq.com/web/FeaturesPicture/diaochan2_Dialect_Package_mp3.zip,928.355K；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:10:21][INFO] [232/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:10:33][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/fanersai_Dialect_Package.zip,2.28M,cdfc8b3972b0b61073b8aca62ba50dcc；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:10:33][INFO] [233/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:10:45][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/feicui_Dialect_Package260520.zip,1.76445M,d38bc0556c7e4063e20a618e9978f843,https://hlddz.huanle.qq.com/web/FeaturesPicture/feicui_Dialect_Package260917_mp3.zip,1.76445M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:10:45][INFO] [234/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:10:58][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/fuermowang_Dialect_Package0710.zip,1.07M,5967470bea3e68475316e80b1a482042,https://hlddz.huanle.qq.com/web/FeaturesPicture/fuermowang2_Dialect_Package_mp3.zip,1.06996M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:10:58][INFO] [235/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:11:10][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/fuxi_Dialect_Package.zip,438.978K,dfe6c7d1132c9b86b6f3888e4cdae17a,https://hlddz.huanle.qq.com/web/FeaturesPicture/fuxi_Dialect_Package_mp3.zip,438.978K；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:11:10][INFO] [236/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:11:22][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/gaojianli_Dialect_Package.zip,2.39157M,bdd46d1a4eb23192b9de3872215500af,https://hlddz.huanle.qq.com/web/FeaturesPicture/gaojianli_Dialect_Package.zip,1.31M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:11:22][INFO] [237/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:11:34][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/3D/ziweigege0726.zip,2.66M,c9d15bb34bd4320adad79d55b6dea3a5；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:11:34][INFO] [238/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:11:47][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/gongting_Dialect_Package2.zip,2.58M,198f8f9f68ad3ee2079434e96dcb8d36；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:11:47][INFO] [239/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:11:59][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/guangxi_Dialect_Package.zip,2.27M,163e0dc6f473b436963e64d688e62b4a;747c4e03083fc50521297731dd1fa6ca；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:11:59][INFO] [240/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:12:11][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/guofengmowang20220420.zip,1.69M,7c0975951076b7d0dde0696f9ddf2231；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:12:11][INFO] [241/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:12:24][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/guoqilinYYB1215.zip,1.61M,0c602391ce08e1f7fbc8d5a51e9d08f1,https://hlddz.huanle.qq.com/web/FeaturesPicture/guoqilin_Dialect_Package_mp3.zip；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:12:24][INFO] [242/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:12:36][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/hahaboshi_Dialect_Package.zip,1.47529M,7de3005073f848fbed07cebb46f91bed,https://hlddz.huanle.qq.com/web/FeaturesPicture/hahaboshi_Dialect_Package260917_mp3.zip,1.47529M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:12:36][INFO] [243/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:12:48][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/haidao_Dialect_Package.zip,2.21M,01c54469ef5701f742bb26af3e36eae5；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:12:48][INFO] [244/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:13:00][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/heihua_Dialect_Package3.zip,4.12M,b55036d12e1db7380829f9e1908156c5；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:13:00][INFO] [245/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:13:13][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/heilong_Dialect_Package.zip,660.968K,be28739342923d95c68035fa1a669d49,https://hlddz.huanle.qq.com/web/FeaturesPicture/heilong_Dialect_Package_mp3.zip,660.968K；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:13:13][INFO] [246/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:13:25][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/heronvwa_Dialect_Package.zip,1.33M,007eadfea1bc48b3c3304320081138d0,https://hlddz.huanle.qq.com/web/FeaturesPicture/heronvwa_Dialect_Package_mp3.zip,1.33M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:13:25][INFO] [247/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:13:37][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/hlm_Dialect_Package251011.zip,598.931K,59deef44077500565e3fcc6f2b26baa6；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:13:37][INFO] [248/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:13:49][ERROR] 下载失败：http://dlied5.qq.com/hlgame/Hongguangshaonv_Dialect_Package.zip,5.5M,8061bd913aaeccb079252e28ad948892；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:13:49][INFO] [249/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:14:02][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/huanmengjianshinan_Dialect_Package.zip,1.97483M,2d45d5bba41cfd7305aca1d7b602586a；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:14:02][INFO] [250/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:14:14][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/huanmengxianjinv_Dialect_Package.zip,2.32258M,64ab7f5098aa71f4ab2c51150117df38；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:14:14][INFO] [251/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:14:26][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/huaxiaF_Dialect_Package.zip,1.45M,2d9500139b2dc4dcc946b3a3620e217a,https://hlddz.huanle.qq.com/web/FeaturesPicture/huaxiaM_Dialect_Package_mp3.zip,1.44M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:14:26][INFO] [252/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:14:39][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/huaxiaM_Dialect_Package.zip,1.44M,f1a961cc99b957e247f0abc0f5f3e538；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:14:39][INFO] [253/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:14:51][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/huyifei_Dialect_Package260729.zip,0.75M,9d8137d9c066bcd915064401c4d916a1,https://hlddz.huanle.qq.com/web/FeaturesPicture/huyifei1_mp3.zip,0.75M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:14:51][INFO] [254/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:15:04][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/jinlinnan_Dialect_Package.zip,3.63；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:15:04][INFO] [255/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:15:16][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/jinlinnv_Dialect_Package.zip,4.75；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:15:16][INFO] [256/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:15:28][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/jintongYYBDXB010814.zip,1.93M,7bb3ab9538470e6ea84224591cd93c3d；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:15:28][INFO] [257/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:15:40][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/jiuqueliguangnan_Dialect_Package.zip,2.46；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:15:40][INFO] [258/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:15:53][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/jiuqueliguangnv1_Dialect_Package.zip,2.87；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:15:53][INFO] [259/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:16:05][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/kaiselin_Dialect_Package260522.zip,1.21905M,7d21de9f4f8854bc793cbd24f2a2f3ed,https://hlddz.huanle.qq.com/web/FeaturesPicture/kaiselin_Dialect_Package_mp3.zip,1.21905M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:16:05][INFO] [260/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:16:17][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/keaipi_Dialect_Package260717.zip,2.5M,a0fd11d9595566967dfcc1d646dd01b2；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:16:17][INFO] [261/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:16:30][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/kxmhal_Dialect_Package.zip,1.93M,b455a36ddeaa5231ae0de1a3aa463358；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:16:30][INFO] [262/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:16:42][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/kxmhcy_Dialect_Package.zip,2.08M,5fc21c198003a6ab1e7d06b540b367db；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:16:42][INFO] [263/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:16:54][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/lamuyangzi_new_Dialect_Package.zip,1.71M,4a56e4c3f2fc6a98b635c1e9a9b420e2；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:16:54][INFO] [264/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:17:06][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/lian_Dialect_Package260528.zip,3.83831M,ce9f2e8d02515ebffe332cc4ee50f0ea,https://hlddz.huanle.qq.com/web/FeaturesPicture/lian_Dialect_Package_mp3.zip,3.83831M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:17:06][INFO] [265/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:17:19][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/libai_Dialect_Package260512.zip,5.13516M,35f229e1587795f34da60949b431128b,https://hlddz.huanle.qq.com/web/FeaturesPicture/libai_Dialect_Package_mp3.zip,5.13516M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:17:19][INFO] [266/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:17:31][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/linglong_Dialect_Package260528.zip,2.4645M,5fd9950fd284b39232980d5bbf533dd8,https://hlddz.huanle.qq.com/web/FeaturesPicture/linglong_Dialect_Package260917_mp3.zip,2.4645M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:17:31][INFO] [267/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:17:43][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/lingtu_Dialect_Package2.zip,1.2M,c623d634698cb61704f075cddd70e8b1；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:17:43][INFO] [268/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:17:56][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/liujinshengyannan_Dialect_Package.zip,4.03M,24416f8ee21f6f0cd396c896a0ff9ec6；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:17:56][INFO] [269/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:18:08][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/liujinshengyannv_Dialect_Package.zip,3.77M,80dad7da9025bb0d8915e4af014b20ff；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:18:08][INFO] [270/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:18:20][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/longnv_Dialect_Package260511.zip,2.43931M,ad90912f58384e1fec0ff74bdb217313,https://hlddz.huanle.qq.com/web/FeaturesPicture/longnv_Dialect_Package_mp3.zip,2.43931M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:18:20][INFO] [271/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:18:33][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/lvbu_Dialect_Package260511.zip,2.34344M,57f2d4462ead2744be059705890986c5,https://hlddz.huanle.qq.com/web/FeaturesPicture/lvbu_Dialect_Package_mp3.zip,2.34344M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:18:33][INFO] [272/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:18:45][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/makeboluo_Dialect_Package260528.zip,2.09473M,a893ec7f6fbb90990e715813cd256768,https://hlddz.huanle.qq.com/web/FeaturesPicture/makeboluo_Dialect_Package260917_mp3.zip,2.09473M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:18:45][INFO] [273/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:18:57][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/manhuangyouxinan_Dialect_Package.zip,5.73M,1b411a9521a06e1a76211540dbe2767c；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:18:57][INFO] [274/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:19:09][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/manhuangyouxinv_Dialect_Package.zip,4.33M,761cfe8f11d4fdb8a73a59df2ff0f28d；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:19:09][INFO] [275/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:19:22][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/maonv20220420.zip,1.05M,a5c972d6e0e626290ff4941917893fca；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:19:22][INFO] [276/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:19:34][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/mapu_Dialect_Package.zip,3.69M,20f0bb1f2fa6333da60741791c055c03；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:19:34][INFO] [277/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:19:46][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/mimihuayuannan_Dialect_Package.zip,2.75M,f3f8f3f429e21664ae8bea9057e83879；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:19:46][INFO] [278/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:19:59][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/mimihuayuannv_Dialect_Package.zip,2.99M,3f78e5beffb62e158e3e7ddb210ed1a9；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:19:59][INFO] [279/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:20:11][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/mujianYYB1215.zip,1.85M,fa756318b0b4a06d8f1a22f00b76df8c；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:20:11][INFO] [280/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:20:23][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/nanjing_Dialect_Package.zip,3.75M,e1f12320a870998bf6310c7abc882164,https://hlddz.huanle.qq.com/web/FeaturesPicture/nanjing_Dialect_Package_MP3.zip,2.05M,https://hlddz.huanle.qq.com/web/FeaturesPicture/nanjing_Dialect_Preview_Man.mp3;https://hlddz.huanle.qq.com/web/FeaturesPicture/nanjing_Dialect_Preview_Woman.mp3；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:20:23][INFO] [281/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:20:36][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/pigechaoren_Dialect_Package260729.zip,1.1M,385f60224965af68f1799aa1f1f30c1f,https://hlddz.huanle.qq.com/web/FeaturesPicture/pigechaoren_Dialect_Package260917_mp3.zip,1.13288M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:20:36][INFO] [282/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:20:48][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/qilin_Dialect_Package.zip,423.486K,2fe3fe8f12e9a5bcd3a593b8e144ebe5,https://hlddz.huanle.qq.com/web/FeaturesPicture/qilin_Dialect_Package_mp3.zip,423.486K；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:20:48][INFO] [283/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:21:00][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/qiuxiangYYBDXB121520.zip,1.54M,71221a14e6857eff316f73d481e96097；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:21:00][INFO] [284/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:21:13][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/renyu0727_Dialect_Package2.zip,4.6M,3c8b208b9880184ff17be75af78987b1；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:21:13][INFO] [285/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:21:25][ERROR] 下载失败：http://dlied5.qq.com/hlgame/senyumuguangnan_Dialect_Package.zip,1.13M,d3521a4b33e1bccacbfb9e092cd7ddd5；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:21:25][INFO] [286/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:21:37][ERROR] 下载失败：http://dlied5.qq.com/hlgame/senyumuguangnv_Dialect_Package.zip,1.28M,3ff96b2998628ef9d2de08908720c8bd；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:21:37][INFO] [287/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:21:52][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/shasengYYBDXB020811.zip,1.59M,c11f59c8e3a488ee4090446ad9a0376f；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:21:52][INFO] [288/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:22:04][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/simayi_Dialect_Package260511.zip,2.31277M,f6c5003038680065d5881b92a067b2b1,https://hlddz.huanle.qq.com/web/FeaturesPicture/simayi_Dialect_Package_mp3.zip,2.31277M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:22:04][INFO] [289/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:22:16][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/yyb-taikongxingzhe0614.zip,4.36M,08f6a3691bcbb1883d3011035a10888b；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:22:16][INFO] [290/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:22:29][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/tangbohuYYBDXB121520.zip,1.57M,8268711419887bb68c5b6d04d46ccbf7；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:22:29][INFO] [291/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:22:41][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/tangsengYYB1215.zip,1.70M,02c61bad1683576bf402633bfd3599cc；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:22:41][INFO] [292/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:22:53][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/tansuozheYYB1215.zip,1.85M,76983fdb17876d63b31f3ac2dcb4ca19；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:22:53][INFO] [293/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:23:05][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/tianlang_Dialect_Package0428.zip,1.24045M,f112c5cd5aab543ab29874cde061781d,https://hlddz.huanle.qq.com/web/FeaturesPicture/tianlang_Dialect_Package_mp3.zip,1.24045M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:23:05][INFO] [294/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:23:18][ERROR] 下载失败：http://dlied5.qq.com/hlgame/tianshinanshen_Dialect_Packagenew.zip,1.6M,334708aaae90b1a0c40acc1aefad228d；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:23:18][INFO] [295/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:23:30][ERROR] 下载失败：http://dlied5.qq.com/hlgame/tianshinvshen_Dialect_Package.zip,1.7M,fd24808f000dd5abedcc298ed105227e；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:23:30][INFO] [296/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:23:42][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/tunvlang20220420.zip,1.25M,d334b71b4eabcf662f312c499f1c772c,https://hlddz.huanle.qq.com/web/FeaturesPicture/tunvlang_mp3.zip,1.25M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:23:42][INFO] [297/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:23:55][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/wangzi0727_Dialect_Package2.zip,3.9M,ad83612fed18782f3e0ad144813d59ae；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:23:55][INFO] [298/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:24:07][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/wukongYYB20201203.zip,1.59M,2429dc7b31f5401589f795ac89ae7715；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:24:07][INFO] [299/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:24:19][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/xianyu_Dialect_Package.zip,5.95M,594beb87fe2280f9f7607bfa1d3c7862；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:24:19][INFO] [300/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:24:31][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/xiaocaihong_Dialect_Package.zip,2.10M,ada9996b94bc5da45600a066bf170b50,https://hlddz.huanle.qq.com/web/FeaturesPicture/xiaocaihong_Dialect_Package_MP3.zip,3.04M,https://hlddz.huanle.qq.com/web/FeaturesPicture/xiaocaihong_Dialect_Preview_Man.mp3;https://hlddz.huanle.qq.com/web/FeaturesPicture/xiaocaihong_Dialect_Preview_Woman.mp3；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:24:31][INFO] [301/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:24:44][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/xiaohongmao_Dialect_Package.zip,3.40474M,e71f23b1ac4c7067fc4fc73c4576be6d,https://hlddz.huanle.qq.com/web/FeaturesPicture/xiaohongmao_Dialect_Package260917_mp3.zip,1.42M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:24:44][INFO] [302/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:24:56][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/xiaopihai_Dialect_Package.zip,2.18M,84cb82f8309896289aa3ab0b2abb924f；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:24:56][INFO] [303/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:25:08][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/xiaoqian_Dialect_Package260522.zip,409.836K,92e46434b5ca6a9b0d7b9bf982ea1944,https://hlddz.huanle.qq.com/web/FeaturesPicture/xiaoqian_Dialect_Package_mp3.zip,409.836K；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:25:08][INFO] [304/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:25:21][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/xiaoqiao_Dialect_Package.zip,316.816K,89b4524cbe3ef1de3742cabf7271c9bb,https://hlddz.huanle.qq.com/web/FeaturesPicture/xiaoqiao_Dialect_Package_mp3.zip,316.816K；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:25:21][INFO] [305/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:25:33][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/xcfacai0106.zip,2.48M,5ae94acf8bc66cd7792ad5e2286c64d8；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:25:33][INFO] [306/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:25:45][ERROR] 下载失败：http://dlied5.qq.com/hlgame/Xinghaicike_Dialect_Package.zip,4.6M,e6ea7519e6126c59b52c30d46c8bdcff；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:25:45][INFO] [307/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:25:57][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/xmh_Dialect_Package251011.zip,458.784K,fef38d5ea1c7e7f55c3324a874161be1；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:25:57][INFO] [308/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:26:10][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/xyjf_Dialect_Package251011.zip,699.951K,983affb2e4b8d0241ebb97bc902ce149；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:26:10][INFO] [309/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:26:22][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/yangjian_Dialect_Package260511.zip,2.58542M,3ca8744ad66486c76536d5e9c7803405,https://hlddz.huanle.qq.com/web/FeaturesPicture/yangjian_Dialect_Package_mp3.zip,2.58542M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:26:22][INFO] [310/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:26:34][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/youlongjinghongnan_Dialect_Package.zip,4.95M,d96a2d5691af2c3b9e1a10baa326099c；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:26:34][INFO] [311/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:26:46][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/youlongjinghongnv_Dialect_Package.zip,5.45M,56e39ab388928b6ae32d0b1237dd48f3；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:26:46][INFO] [312/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:26:59][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/yuan_Dialect_Package.zip,104.771K,f4ff6a950ed971ed1117e839c2a49fd2,https://hlddz.huanle.qq.com/web/FeaturesPicture/yuan_Dialect_Package_mp3.zip,104.771K；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:26:59][INFO] [313/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:27:11][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/yudi_Dialect_Package.zip,5.25M,6381f661730561656e86118c4fccae3b；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:27:11][INFO] [314/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:27:23][ERROR] 下载失败：http://dldir3.qq.com/minigamefile/terminal/andriod/HLDDZ/DynamicUpdate/yunvYYBDXB010814.zip,1.97M,d3b8f6259e47a309e8ce00b5d27eccf9；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:27:23][INFO] [315/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:27:36][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/zbg_Dialect_Package251011.zip,604.987K,f50801410c7d5703c76e79312db9fe7c；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:27:36][INFO] [316/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:27:48][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/zengxiaoxian_Dialect_Package260729.zip,0.75M,4fc5bf507d64eec460c0af5015db72fb,https://hlddz.huanle.qq.com/web/FeaturesPicture/zengxiaoxian1_mp3.zip,0.75M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:27:48][INFO] [317/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:28:03][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/zhangfei_Dialect_Package.zip,4.73M,7a926500cd4c7bf86c42d6b59bdfabcf；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:28:03][INFO] [318/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:28:15][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/zhaojun_Dialect_Package260528.zip,1.96662M,726fbb8d69dc3226c27779cd95d51670,https://hlddz.huanle.qq.com/web/FeaturesPicture/zhaojun_Dialect_Package_mp3.zip,1.96662M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:28:15][INFO] [319/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:28:28][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/zhouyu_Dialect_Package260528.zip,1.53308M,e6eaff6f074c034f9c94cf19c6046915,https://hlddz.huanle.qq.com/web/FeaturesPicture/zhouyu_Dialect_Package260917_mp3.zip,1.53308M；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:28:28][INFO] [320/320] 下载：从本地工程/配置/日志发现
+[2026-12-27 17:28:40][ERROR] 下载失败：http://dlied5.qq.com/hlgame/hlddz/terminal/andriod/HLDDZ/DynamicUpdate/zhubo_Dialect_Package1.zip,1.91M,b09cec16767160673eddc176984edb1f；Exception calling "GetResponse" with "0" argument(s): "The remote server returned an error: (404) Not Found."
+[2026-12-27 17:28:40][INFO] 汇总：URL 320；新下载 194；缓存 0；失败 126；提取音频 19977。
+[2026-12-27 17:28:40][INFO] JSON 报告：F:\下载\DDZ\DDZ_Audio_Downloader_Fixed_Expanded\DDZ_Audio_Resources\audio_download_report.json
