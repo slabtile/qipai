@@ -1,0 +1,19 @@
+{
+  "stage":189,
+  "analyzed_modules":12,
+  "business_module_ids":{"ModuleInGameBase":["63654","27115","88126","61339","31526","46781"],"ModuleCardAlgorithm":["26701","39650"],"ModuleCardAlgorithmBase":["12432","87074"]},
+  "class_methods_scanned":165,
+  "call_expressions_scanned":1209,
+  "playing_method_mapping_rows":18,
+  "play_method_values_observed":[0,1,2,4,5,6,8,10,11,12,13,14,15,16,17,18],
+  "trust_paths":{"old_strategy_condition":["wild room with wild cards","510K play mode","match play mode"],"new_strategy":"other modes; repairs CardType and can fall back to whole-hand candidate on first lead","landlord_strategy":"view-chair 0: response uses giveCardAsPossible, first lead uses giveCardFirstAsMiniHandCountIncludeMinlevel","farmer_strategy":"depends on last-give chair and other players' remaining hand counts"},
+  "give_card_return_codes":{"0":"validated or continue","-1":"empty selection while mandatory give","-2":"empty/invalid card type or invalid first lead","-3":"no candidate beating last valid give","-4":"multiple valid candidates remain","-6":"request send failure"},
+  "wildcard_event":{"event_id":29,"condition":"WildType=1 or HappyLaizi mode with WildType=0 resets model","chain":"SetWildCard -> WildNumber/ExWildNumber -> CCardType.SetWildNum -> UpdateCardAfterWildCard -> emit 109254"},
+  "rule_method_adjustments":{"reset_wild_change":[1,2,8,6,10,22,13,17,18],"reset_bomb_card_level":[9,12],"update_level":[21],"method_21":"sorts Big Two candidates and retains preferred first candidate"},
+  "hint_dispatch":{"13":"CCardHinter","10,22":"CCardHinterDespair","21":"CCardHinterBigTwo","wild cards":"CCardHinter","23":"D.rL","default":"CCardHinterWrapper"},
+  "full_call_evidence_rows":1209,
+  "full_method_evidence_rows":165,
+  "limitations":["static packaged JavaScript only; no WeChat runtime test","numeric PlayingMethod labels not semantically named without independent evidence","detailed call CSV/method manifest/body JSON are reproducible by committed script; only concise summaries are stored in GitHub"],
+  "overall_progress_estimate_percent":96,
+  "overall_progress_note":"Engineering-scope weighted estimate, not runtime equivalence or original-source restoration rate."
+}
