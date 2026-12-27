@@ -1,0 +1,7 @@
+module,observed_call,implementation_layer,responsibility,availability
+ModuleJSMinaRoot,launcher.downloadCatalog(callback),native/launcher bridge,Catalog file download,not present in extracted JS archive
+ModuleGameUpdateMina,"CS.DownloadFile('', '', totalSize, ...)",native CS.DownloadFile bridge,Mina bundle/resource download adapter,URL and destination are empty in adapter stub
+ModuleBase,CS.ServiceDownload.Instance.GetFullPackagesFilePath(path),native ServiceDownload bridge,Resolve downloaded package path,implementation not present in extracted JS archive
+ModuleBase,"CS.DDZPath.GetPath(4,13)",native DDZPath bridge,Resolve Addressables platform path m,return value and implementation not present
+Common,"wx.downloadFile({url,filePath,...})",WeChat JS download API,Generic CDN effect download,"caller-provided URL exists, but no evidence it serves Addressables bundles"
+Framework,Addressables.LoadAudioClipAsync(key),Unity Addressables API,Load AudioClip by address/key,URL assembly not exposed in this call site
