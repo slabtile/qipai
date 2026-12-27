@@ -1,0 +1,5 @@
+alias,provider,version,contexts
+UnityPlugin,wxe5a48f1ed5f544b7,1.2.79,isolatedContext
+MiniGameCommon,wxaed5ace05d92b218,latest,isolatedContext
+qq-wxa-plugin,wxa804f88ab7500362,1.0.8,
+MiniGamePCHighPerformance,wxda43d86614939198,0.0.27,isolatedContext
