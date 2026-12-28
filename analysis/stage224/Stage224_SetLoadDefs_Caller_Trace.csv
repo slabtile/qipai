@@ -1,0 +1,9 @@
+order,probe,scope,occurrences,details
+1,literal 'SetLoadDefs' in all extracted JS,49 js files / 47 package copies,1,_-1565087784_482/src/Unity/ModuleInGameBase/game.js:1
+2,literal 'SetLoadDefs' call sites (excluding module 144 definition),all extracted JS,0,"module 144 only (offset 1215781, definition itself)"
+3,literal 'SetLoadDefs' / 'InGameAsyncLoadUIManager' in decompressed wasmcode.wasm,wasmcode.wasm (11148689 bytes),0,SetLoadDefs=0; InGameAsyncLoadUIManager=0
+4,webpack require t(144) in core package,ModuleInGameBase/game.js,2,"modules 21920,86939 (86939: m=t(144); new m.h -> m_asyncLoadMgr; 21920: bare side-effect require)"
+5,literal 'InGameAsyncLoadUIManager' in core package,ModuleInGameBase/game.js,13,all references are inside module 144 (class declaration + log text)
+6,property 'm_asyncLoadMgr' usage,ModuleInGameBase/game.js,7,all inside module 86939 (create/SetAsyncLoadMgr/GetAsyncLoadMgr/dispose)
+7,property 'AsyncLoadDefs' usage,ModuleBase/game.js,3,module 25209 setter/getter + module 91958 read in GetStageEntriesByNameAfterAllModuleLoaded path
+8,conclusion,static-only,0,No JS literal call site exists for SetLoadDefs; the only JS instance is created in module 86939 (new m.h). Caller must be non-literal (native/puerts bridge or dynamic dispatch); not located statically.
