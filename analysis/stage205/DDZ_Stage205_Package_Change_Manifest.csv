@@ -1,0 +1,2 @@
+outer_archive_member,inner_member,changed,original_bytes,test_bytes,notes
+general/_1252569603_481.wxapkg,src/GameBase/game.js,yes,1066445,1067601,Stage204 config810 capture hook inserted
