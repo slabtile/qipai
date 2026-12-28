@@ -1,0 +1,15 @@
+{
+  "input_capture": "DDZ_Stage220_AsyncLoadEventHook_Capture.json",
+  "input_static_index": "DDZ_Stage218_PurePB_Network_Listener_Coverage_191.csv",
+  "command": "python analyze_stage220_async_load_capture.py --capture-json <capture.json> --coverage-csv <coverage.csv> --out-dir <output_dir>",
+  "outputs": [
+    "DDZ_Stage221_PurePB_AsyncLoad_Gate_Crosswalk.csv",
+    "DDZ_Stage221_Machine_Summary.json"
+  ],
+  "notes": [
+    "The analyzer classifies async resource gating separately from actual business listener or payload consumption.",
+    "Numeric strings and integer event IDs are normalized to integers.",
+    "Generated internal event IDs are checked against the captured begin/end range.",
+    "The 191-event index is complete for the currently recovered PurePB schemas, but does not imply all game protocols are represented."
+  ]
+}

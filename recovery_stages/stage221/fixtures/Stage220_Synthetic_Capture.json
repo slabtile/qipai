@@ -1,0 +1,20 @@
+{
+  "stage": 220,
+  "capture_type": "AsyncLoadEventHook.SetLoadDefs",
+  "captured_at": "2026-12-28T10:00:00+08:00",
+  "async_load_mode": true,
+  "event_id_begin": 80000,
+  "event_id_end": 89999,
+  "dependent_on_events_parameter": [3501, "3601", 99999],
+  "async_load_definition_count": 2,
+  "async_load_definitions": [
+    {"index": 0, "kind": "view", "name": "HandView", "path": "UI/HandView", "task_name": "", "description": "synthetic fixture", "dependent_on_events": [3501]},
+    {"index": 1, "kind": "prefab", "name": "", "path": "UI/Replay", "task_name": "", "description": "synthetic fixture", "dependent_on_events": [3601]}
+  ],
+  "generated_split_map_count": 2,
+  "generated_split_map": [
+    {"source_event_id": 3501, "generated_event_id": 80001, "resource_count": 1, "resources": [{"kind": "view", "name": "HandView", "path": "UI/HandView", "task_name": "", "description": "synthetic fixture"}]},
+    {"source_event_id": 3601, "generated_event_id": 80002, "resource_count": 1, "resources": [{"kind": "prefab", "name": "", "path": "UI/Replay", "task_name": "", "description": "synthetic fixture"}]}
+  ],
+  "source_note": "synthetic fixture only"
+}

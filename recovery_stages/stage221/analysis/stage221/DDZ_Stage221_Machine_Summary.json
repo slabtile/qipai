@@ -1,0 +1,45 @@
+{
+  "stage": 221,
+  "title": "AsyncLoadEventHook to PurePB event cross-analysis tool",
+  "overall_static_reconstruction_estimate_percent": 98.0,
+  "estimate_definition": "Weighted static engineering-scope estimate only; not byte-for-byte source recovery, runtime equivalence, or delivery completion.",
+  "input_baseline": {
+    "purepb_schema_events": 191,
+    "static_direct_network_listeners": 7,
+    "without_static_direct_network_listener": 184,
+    "source_file": "DDZ_Stage218_PurePB_Network_Listener_Coverage_191.csv"
+  },
+  "analyzer": {
+    "script": "tools/analyze_stage220_async_load_capture.py",
+    "outputs": [
+      "DDZ_Stage221_PurePB_AsyncLoad_Gate_Crosswalk.csv",
+      "DDZ_Stage221_Machine_Summary.json"
+    ],
+    "classifications": [
+      "static_listener_only",
+      "static_listener_and_async_gate",
+      "async_gate_only_no_static_business_listener",
+      "no_static_or_captured_async_gate_evidence"
+    ]
+  },
+  "validation": {
+    "synthetic_fixture": "passed",
+    "coverage_rows_processed": 191,
+    "synthetic_static_listener_and_gate": 1,
+    "synthetic_gate_only_without_static_listener": 1,
+    "synthetic_dependency_outside_purepb_schema": [99999],
+    "synthetic_generated_ids_in_captured_range": 2,
+    "real_stage220_capture_available": false
+  },
+  "real_runtime_conclusion": {
+    "async_load_gate_hit_count_for_191_purepb_events": null,
+    "reason": "No real Stage220 capture JSON has been exported from WeChat yet. Synthetic fixture values are not game runtime data."
+  },
+  "unfinished": [
+    "Obtain real Stage220 capture from WeChat wx.env.USER_DATA_PATH",
+    "Trace actual generated split event subscribers and callback payload usage",
+    "Obtain real Stage204 config810 capture JSON",
+    "Resolve remaining Legacy Value field consumers",
+    "Recover unavailable dynamic bundles/audio and complete runtime validation"
+  ]
+}

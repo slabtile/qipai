@@ -1,0 +1,14 @@
+{
+  "test": "tools/test_stage221_analyzer.py",
+  "status": "passed",
+  "fixture": "fixtures/Stage220_Synthetic_Capture.json",
+  "synthetic_only": true,
+  "coverage_input_rows": 191,
+  "assertions": {
+    "static_listener_and_async_gate": "3501 correctly classified",
+    "async_gate_without_static_listener": "3601 correctly classified",
+    "dependency_event_not_in_purepb_schema": "99999 correctly reported",
+    "generated_id_range_validation": "80001 and 80002 accepted within 80000-89999"
+  },
+  "warning": "No fixture event IDs or generated range represent a real WeChat capture."
+}
