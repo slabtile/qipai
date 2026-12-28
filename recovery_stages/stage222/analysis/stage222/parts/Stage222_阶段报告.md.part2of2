@@ -1,0 +1,226 @@
+      throw e;                                  // 原样重抛
+    }
+    try {
+      record(snapshot(this, d, g, S, T));       // 仅读取字段，序列化、去重、写文件
+    } catch (e) {
+      record({ capture_status: "error", capture_error: { stage: "after_original", name: ..., message: ... } });
+    }
+    return ret;                                 // 原样返回
+  };
+  ```
+- 明确列出的**未验证点（P3 验证状态）**：
+  1. 游戏脚本实际经过的 Java 方法签名 —— **已验证**：目标脚本经 `V8.r(ArrayList,String,ExecuteDetails)` 批次进入，prelude 经同一 V8 实例的 `V8.t(String,...)` 执行（不是 `service.f.evaluateScriptFile` 直接挂钩）；
+  2. prelude 能否在 module 144 导出 getter 被定义/实例化之前执行 —— **已验证**：在 `V8.r` 检测到 `ModuleInGameBase/game.js` 批次时注入，后续 `launcher.require("ModuleInGameBase")` 触发 getter 时代理生效；
+  3. `Object.defineProperty` 代理捕获 webpack 导出 getter 是否无副作用 —— **已验证**：`rt.C`/`rt.d`/`define`/`launcher.registerBuildinModule`/`launcher.require` 透传代理后游戏正常加载进入对局（首版 `wreg` 的 `arguments` 别名 bug 已修复）；
+  4. 游戏 JS 上下文中 `wx` / `GameGlobal` / `wx.getFileSystemManager` / `wx.env.USER_DATA_PATH` 是否可用 —— **已验证**：P2 marker 与 P3 capture/status 文件均成功写入；
+  5. 从游戏 JS 上下文写 `USER_DATA_PATH` 文件权限是否成立 —— **已验证**：`DDZ_Stage222_AsyncLoadEventHook_Capture.json`（33993 字节）与 `DDZ_Stage222_P3_Status.json` 成功写入；
+  6. `SetLoadDefs` 是否被调用、调用次数与时机 —— **已观测**：进入斗仙牌新手场房间时调用 1 次（`async_load_mode=true`）；其他场景/玩法的调用次数尚未采集。
+
+### 3.3 采集字段定义
+
+Schema 文件：`analysis/stage222/Stage222_Capture_Schema.json`（`schema_version="stage222.capture.v1"`，`capture_type="AsyncLoadEventHook.SetLoadDefs"`）。核心字段与 Stage220 采集格式一致，使 Stage221 分析器 `tools/analyze_stage220_async_load_capture.py` 无需修改即可读取。
+
+**Stage220 兼容核心字段（`required`）**
+
+| 字段 | 类型 | 含义 | 来源 |
+|---|---|---|---|
+| `stage` | 222（兼容 220） | 阶段号 | 常量 |
+| `capture_type` | `"AsyncLoadEventHook.SetLoadDefs"` | 采集类型 | 常量 |
+| `captured_at` | string | ISO-8601 时间戳 | 采集时刻 |
+| `async_load_mode` | boolean | `this.m_isAsyncLoadMode` | 原函数返回后读取 |
+| `event_id_begin` | int/string/null | `this.m_eventHook.m_evtBegin`（即参数 `g`） | 同上 |
+| `event_id_end` | int/string/null | `this.m_eventHook.m_evtEnd`（即参数 `S`） | 同上 |
+| `dependent_on_events_parameter` | array<scalar> | 参数 `T` | 包裹器实参 |
+| `async_load_definition_count` | int | 定义数量（= 数组长度） | 计算 |
+| `async_load_definitions[]` | object | `index`、`kind`(view/prefab/task/unknown)、`name`、`path`、`task_name`、`description`、`dependent_on_events[]` | `this.m_asyncLoadDefs` 与 `V.GetDescription` |
+| `generated_split_map_count` | int | split 数量 | 计算 |
+| `generated_split_map[]` | object | `source_event_id`（`m_map` key r）、`generated_event_id`（`EvtID` n）、`resource_count`、`resources[]` | `this.m_eventHook.m_map` |
+
+**Stage222 扩展字段**
+
+| 字段 | 类型 | 含义 |
+|---|---|---|
+| `schema_version` | `"stage222.capture.v1"` | 记录版本 |
+| `capture_id` | string | 单条记录唯一 ID |
+| `invocation_index` | int ≥ 1 | 本进程内该包裹器观察到的第几次 `SetLoadDefs` 调用 |
+| `capture_source` | string | 生产者标识，如 `stage222_runtime_observer` |
+| `data_origin` | `wechat_runtime` \| `synthetic_fixture` | 数据来源；真实采集必须为 `wechat_runtime` 且 `synthetic` 缺省或 `false` |
+| `synthetic` | boolean | 仅 fixture 为 `true` |
+| `capture_status` / `capture_error{stage,name,message,stack_head}` | `ok`/`error` | 观察者自身错误，`stage` ∈ `prelude_install`/`after_original`/`serialize`/`write` |
+| `original_threw` / `original_error{name,message}` | boolean/object | 原函数是否抛错（包裹器原样重抛） |
+| `truncated` / `truncation_notes[]` | boolean/array | 超限截断标记（截断记录不得当作无损） |
+| `observer{technique,technique_verified,injected_before_game_script,hook_style,module_id,method_name,wrapper_calls_original,modifies_arguments,modifies_return_value}` | object | 注入技术元数据；`wrapper_calls_original` 必须 `true`，`modifies_arguments`/`modifies_return_value` 必须 `false`；`technique_verified` 真机通过前必须 `false`，P3 真机通过后真实采集记录置为 `true` |
+| `process{pid,wechat_version,wechat_version_code,android_sdk,abi,appid,wxapkg_version,module_package,module_member,module_js_sha256}` | object | 进程与版本绑定：`8.0.81`/`3240`/`33`/`arm64-v8a`/`wxd0e404d795ea6f80`/`482`/`_-1565087784_482.wxapkg`/`/src/Unity/ModuleInGameBase/game.js`/`1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758`（wxapkg 文件 sha256 为 `49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3`，此前误填为 module_js_sha256，已更正） |
+| `timing{wall_time_ms,elapsed_since_wrapper_install_ms}` | object | 采集耗时 |
+| `payload_sha256` | string | 核心载荷规范化 JSON 的 sha256 |
+| `dedup_key` | string | `{binding:{appid,wxapkg_version,module_js_sha256}, payload_sha256}` 规范化 JSON 的 sha256 |
+| `notes` / `source_note` | string | 备注 |
+
+### 3.4 异常处理设计
+
+- 包裹器分三段 try/catch：调用原函数前（prelude 安装/包裹器自检）、调用原函数（捕获后原样重抛，不吞异常）、原函数返回后（快照/序列化/写文件）。
+- 任何观察者错误只影响该条记录：`capture_status="error"`、`capture_error.stage` 定位阶段；游戏控制流不受影响。
+- `SetLoadDefs` 本身抛错（例如 `AsyncLoadEventHook init n > m_evtEnd`）时：记录 `original_threw=true`、`original_error`，原样重抛，`capture_status` 仍可为 `ok`（快照可能不完整，按实际字段写入）。
+- 读取字段全部用 `try/catch` 包住（与 Stage220 钩子相同风格：`__s220kindError`、`__s220descError` 等独立捕获），单个字段失败不导致整条记录失败。
+- 截断保护：定义/split/资源数量设上限，超限写 `truncated=true` 与 `truncation_notes`，校验器对 `truncated=true` 给出警告。
+
+### 3.5 去重与导出设计
+
+- 规范化 JSON：`json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))`。
+- `payload_sha256` 只覆盖核心载荷 6 字段：`async_load_mode`、`event_id_begin`、`event_id_end`、`dependent_on_events_parameter`、`async_load_definitions`、`generated_split_map`。
+- `dedup_key` 绑定版本：`appid` + `wxapkg_version` + `module_js_sha256` + `payload_sha256`，避免跨版本误去重。
+- 导出流程：`DDZ_Stage222_AsyncLoadEventHook_Capture.json`（可能为数组或 `{captures:[...]}`）→ `tools/stage222_capture_validator.py --input ... --out-export ... --out-report ...`：
+  - 校验每条记录字段、计数一致、split source 不重复、observer 透传约束、`payload_sha256`/`dedup_key` 未被篡改；
+  - 去重导出保留 `unique_captures[]`（含 `first_capture_id`、`seen_count`、`invocation_indices`、`capture`）、`duplicates[]`（含 `duplicate_payload`、`invocation_index_reused_with_different_payload`）、`data_origin_summary`、`contains_real_runtime_data`、`real_runtime_record_count`；
+  - 仅当存在 `data_origin="wechat_runtime"` 且 `synthetic!=true` 的记录时 `contains_real_runtime_data=true`。
+- 去重后的真实记录可直接交给 Stage221 分析器与 191 个 PurePB 事件交叉。
+
+### 3.6 工具与本地验证结果
+
+| 工具 | 作用 | 运行结果 |
+|---|---|---|
+| `tools/extract_stage222_js_evidence.py` | 只读解析 `phone482` 全部 wxapkg，输出关键词矩阵、模块不变量、调用链标识符、宿主桥接、wasm 标记 | 47 个包，8/8 模块找到且不变量全通过；`SetLoadDefs` 定义 1 / 调用点 0；输出 `Stage222_Static_Evidence.json`、`Stage222_Phone482_Manifest.json` |
+| `tools/scan_stage222_wechat_runtime.py` | 纯标准库解析 `base.apk` 的 dex/ELF 符号，可选查询 LSPosed 数据库副本 | 18 dex、5 个库均命中；输出 `Stage222_Runtime_Evidence.json`（`v8::Context` 符号匹配修正为 `_ZN2v87Context` 后重跑，命中 8 个） |
+| `tools/stage222_capture_validator.py` | 校验、规范化、去重导出 | 合成 fixture 3 条有效 → exit 0（`records=3 valid=3 invalid=0 stage221_compatible=3 unique_payloads=2 duplicates=1 real_runtime=0`）；无效 fixture → exit 1 |
+| `tools/test_stage222_tools.py` | 15 项自测（fixture、兼容性镜像、哈希/篡改、去重、CLI 退出码、schema 一致性、静态/运行时证据不变量） | 15/15 通过，输出 `Stage222_Test_Results.json` |
+
+**Stage221 真实分析器兼容性实测**：用 F: 盘 Stage221 kit 中的 `tools/analyze_stage220_async_load_capture.py` 直接读取 `Stage222_Synthetic_Capture.json` 与 `Stage222_Synthetic_Capture_SecondCall.json`，均 exit 0，输出 191 行交叉表（`purepb_events_with_async_resource_gate=2` 等）；注意该分析器 summary 中 `input_capture_stage` 硬编码为 220，不影响读取与结果。结果副本在 `fixtures/output/compat_stage221_*`。
+
+**真机 P3 真实数据验证结果（2026-12-28）**：
+
+| 检查 | 结果 |
+|---|---|
+| `tools/stage222_capture_validator.py --input analysis/stage222/runtime_p3/DDZ_Stage222_P3_Real_Capture.json` | exit 0；`records=1 valid=1 invalid=0 stage221_compatible=1 unique_payloads=1 duplicates=0 real_runtime=1`；输出 `DDZ_Stage222_P3_Real_Dedup_Export.json`（`contains_real_runtime_data=true`）与 `DDZ_Stage222_P3_Real_Validation_Report.json`（errors=[]、warnings=[]） |
+| Stage221 分析器（真实导出记录单条副本 `DDZ_Stage222_P3_Real_Capture_Stage221_Compat.json` + `inputs/DDZ_Stage218_PurePB_Network_Listener_Coverage_191.csv`） | exit 0；191 行交叉表；`purepb_events_with_async_resource_gate=1`（事件 `3713`，`schema_module_id=31633`，12 字段，`generated_internal_event_id=331049`，`interpretation=async_gate_only_no_static_business_listener`）；`dependency_event_ids_not_in_purepb_schema=[109076]`；生成 ID 范围 331047–331067 合法（`generated_internal_ids_in_range_count=2`、越界 0）；结果在 `runtime_p3/stage221_crosswalk/` |
+| 原始设备采集副本 | `runtime_p3/DDZ_Stage222_P3_Real_Capture_raw_device.json`（与设备文件逐字节一致，`technique_verified=false`）；最终记录 `DDZ_Stage222_P3_Real_Capture.json` 仅将 `observer.technique_verified` 置 `true` 并加 `capture_note`，载荷字段未改 |
+
+**fixture 声明**：`fixtures/` 下 4 个 JSON 全部为人工合成，`data_origin="synthetic_fixture"`、`synthetic=true`、`observer.technique_verified=false`；其中的事件 ID（3501、3601、99999、80000–89999 等）不是真实游戏协议 ID 或真实宿主参数，不得作为运行时数据引用。
+
+---
+
+## 4. 任务四：最小化验证方案与执行结果（已获授权并在真机执行完成）
+
+目标：用最少改动确认首选注入技术是否可行，并在通过后把 `observer.technique_verified` 由 `false` 改为 `true`。每个阶段都有停止条件，任一步异常立即回退。
+
+### 阶段 P0：基线固化（只读）
+
+- 记录并核对：微信版本 8.0.81/3240；`general/*_482.wxapkg` 全部 md5（尤其 `_-1565087784_482.wxapkg` md5 `3967f4e682c384be27b766cda5782b51`）；SELinux 状态 Enforcing；LSPosed 版本与 `modules_config.db` 作用域；目标 `.zstd` 存在与大小。
+- 验收：与 `Stage222_Phone482_Manifest.json`、`Stage222_Runtime_Evidence.json` 一致。不改动任何文件。
+
+### 阶段 P1：宿主 Hook 触发确认（只写日志，不执行任何 JS）
+
+- 构建最小 LSPosed 模块（单一 hook，作用域仅 `com.tencent.mm`），只挂 Java 非 native 方法候选（`V8.executeScript`/`executeVoidScript`/`executeFileScript` 或 `service.f.evaluateScriptFile`/`i`），只写日志：脚本名、长度、上下文 ID、是否含 `ModuleInGameBase`/`game.js` 标识。
+- 验收：启动小游戏并进入一局后，日志出现目标脚本记录；微信无崩溃/无 ANR；重查 `_-1565087784_482.wxapkg` md5 不变；无 SELinux 拒绝日志。
+- 停止条件：崩溃、启动异常、wxapkg 被改动、SELinux 拒绝、出现未预期的文件写入。
+
+### 阶段 P2：Prelude 注入确认（只写 marker 文件）
+
+- 在 P1 确认的触发点，用同一 V8 实例公开 Java API 在目标脚本前执行最小 prelude：仅写 `USER_DATA_PATH/DDZ_Stage222_Prelude_Marker.json`（时间戳、脚本名、`typeof wx`、`typeof GameGlobal`、`wx.env.USER_DATA_PATH` 值），不触碰任何游戏对象。
+- 验收：marker 文件出现且字段完整；游戏行为无可观测变化；wxapkg/zstd 哈希不变；无异常。
+- 若 `USER_DATA_PATH` 不可写或 prelude 无法在目标脚本前执行 → 停止，记录为 LSPosed 方案阻塞点，转备选评估。
+
+### 阶段 P3：完整采集（包裹 `SetLoadDefs`）
+
+- prelude 加入导出 getter 代理与 `SetLoadDefs` 透传包裹器，输出 `DDZ_Stage222_AsyncLoadEventHook_Capture.json`（`data_origin="wechat_runtime"`，`synthetic` 缺省，`observer.technique_verified` 仅在本次通过后置 `true`）。
+- 验收：`stage222_capture_validator.py` 校验 0 错误、全部 Stage221 兼容；`dedup_export.contains_real_runtime_data=true`；记录中 `async_load_mode`、`event_id_begin/end`、`dependent_on_events_parameter`、`async_load_definitions`、`generated_split_map` 为真实值；游戏可正常完成加载流程（PauseForever/Resume 行为无异常）；wxapkg 哈希不变。
+- 验收后：把真实导出交给 Stage221 分析器与 191 个 PurePB 事件交叉。
+
+### 真机执行结果（2026-12-28，已获用户授权）
+
+**P0/P1（基线 + 宿主 hook 触发）**
+- 设备 23049RAD8C（marble，serial <redacted>），Android 13 / SDK 33，arm64-v8a，SELinux Enforcing，微信 8.0.81（versionCode 3240），LSPosed `zygisk_lsposed v2.2.1 (7912)`。
+- 模块 `ddz.stage222.observer`（`runtime_p3/observer_module_src/`，APK 25043 字节）由 `javac` + `d8` + `aapt2` + `zipalign` + `apksigner` 构建，LSPosed 作用域仅 `com.tencent.mm`。入口 `Stage222Entry` 对 28 个宿主/运行时类做 `hookAllDeclared`，另挂 `Activity.onCreate` sanity 与 `Instrumentation.callApplicationOnCreate` 探针；只写 `STAGE222P1 ` 日志，不执行 JS、不改参数/返回值/控制流。
+- P1 日志确认 `V8.r(ArrayList,String,ExecuteDetails)` 批次中出现目标脚本 `https://usr/src/Unity/ModuleInGameBase/game.js`（`wxaFileName=/src/Unity/ModuleInGameBase/game.js`，`wxaPkgPath=.../general/_-1565087784_482.wxapkg`），并记录 `V8.t(String,...)` 执行 prelude 的入口与返回。
+
+**P2（Prelude marker）**
+- 在 `V8.r` 检测到 `ModuleInGameBase` 目标批次时，于同一 V8 实例调用 `V8.t(String script, null, 0, "stage222_p3_prelude.js", null, 0, null)` 执行 prelude（不修改原批次脚本）。P2 marker `DDZ_Stage222_Prelude_Marker.json`（295 字节，15:47）成功写入 `wx.env.USER_DATA_PATH`，证明小游戏 JS 上下文可写用户数据目录且 prelude 能先于模块包装执行；游戏无异常。
+
+**P3（完整透传采集与问题修复）**
+- 首次 P3 运行出现观察者自身 bug：`launcher.registerBuildinModule` 包裹器 `wreg` 直接写 `arguments[1] = wcb`，非严格模式下与形参 `cb` 别名联动，导致 `wcb` 调用自身递归，ModuleBase 加载抛 `Maximum call stack size exceeded`，Unity 停在“正在打扫房间…”。微信进程未崩溃、wxapkg 未变、未触发 SELinux 拒绝；按“异常即停”保留现场并定位修复：保存 `var origCb = cb;`，改为 `return origReg.call(this, name, wcb);`，不再修改 `arguments`。`define` 的 `wdef`（无命名形参）经检查不受影响。
+- 修复后重装并 force-stop 重启微信，重新冷启动小游戏，事件链完整成功（pid 18692）：`module_loaded` 16:38:23.680 → `define_wrapped` → `migb_define_factory` / `real_rt(same=true,mCount=15)` → `launcher_require ModuleInGameBase` → `buildin_cb_enter` → `rtC has144:true` → `m144_wrapped` → 模块 144 工厂导出 getter 命中（`cls:"o"`, `hasEx:true`, `hasH:true`）→ `hook_ok`（`SetLoadDefs` 透传包裹完成）→ `launcher_require_ret`。随后在 16:39:01 `switch_to_unity`，Unity 加载正常完成，游戏进入斗仙牌新手场房间并正常开局，miniprogram 运行日志无 `Maximum call stack` / `module ... is not defined` 错误。
+- 真实采集：`DDZ_Stage222_AsyncLoadEventHook_Capture.json`（设备 33993 字节，16:39 生成；本地原始副本 `runtime_p3/DDZ_Stage222_P3_Real_Capture_raw_device.json`）。记录 `capture_id="stage222-runtime-my7101jd-1"`、`invocation_index=1`、`captured_at="2026-12-28T16:39:14.377+08:00"`、`capture_status="ok"`、`original_threw=false`、`truncated=false`、`data_origin="wechat_runtime"`、`process.pid=18692`、`module_js_sha256="1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758"`、`timing.elapsed_since_wrapper_install_ms=34239`、`async_load_mode=true`、`event_id_begin=331047`、`event_id_end=331067`、`dependent_on_events_parameter=[109076,3713]`、`async_load_definition_count=34`（prefab 23 / view 10 / task 1）、`generated_split_map_count=2`（`109076→331048`、`3713→331049`，各 `resource_count=34`）。
+- 验收：最终记录 `runtime_p3/DDZ_Stage222_P3_Real_Capture.json`（仅将 `observer.technique_verified` 置 `true` 并追加 `capture_note`，载荷未改）通过 validator：exit 0，`records=1 valid=1 invalid=0 stage221_compatible=1 unique_payloads=1 duplicates=0 real_runtime=1`；去重导出 `contains_real_runtime_data=true`；Stage221 分析器 exit 0，命中 `3713`（`generated_internal_event_id=331049`，`async_gate_only_no_static_business_listener`），`109076` 不在 191 个 PurePB schema 内。最终状态 `runtime_p3/DDZ_Stage222_P3_Final_Status.json`：`captureCount=1`、`wrapped=true`、`clsName="o"`。
+
+**设备完整性与清理**
+- P3 期间检查：SELinux Enforcing；`_-1565087784_482.wxapkg` md5 `3967f4e682c384be27b766cda5782b51` / sha256 `49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3` 未变；`/data/tombstones` 最新仍为 2026-12-18，无新 tombstone；无 SELinux 拒绝日志；记录见 `runtime_p3/DDZ_Stage222_P3_Device_Integrity_Check.json`、`runtime_p3/logs/`。
+- 清理：`su -c 'am force-stop com.tencent.mm'` 退出对局；`adb uninstall ddz.stage222.observer` 返回 Success，`pm list packages` 已无该包；删除设备 `USER_DATA_PATH` 下 `DDZ_Stage222_AsyncLoadEventHook_Capture.json`、`DDZ_Stage222_P3_Status.json`、`DDZ_Stage222_Prelude_Marker.json` 并确认不存在；清理后复查 SELinux 仍为 Enforcing、wxapkg md5 仍为 `3967f4e682c384be27b766cda5782b51`。本地全部证据已保存到 `analysis/stage222/runtime_p3/`。
+
+### 回退方案（每阶段通用）
+
+1. 在 LSPosed 管理器中禁用/移除该最小模块（或仅把 `com.tencent.mm` 从作用域移除），重启微信进程；
+2. 删除 `USER_DATA_PATH` 下由本方案生成的 `DDZ_Stage222_*.json`；
+3. 不涉及任何 WXAPKG / `.zstd` / 缓存 / SELinux 改动，无需恢复包文件；
+4. 若出现微信启动异常，先禁用模块再复测启动；必要时按设备既有备份流程处理（本阶段未创建任何备份改动）。
+
+---
+
+## 5. 风险与回退
+
+| 风险 | 影响 | 缓解 | 回退 |
+|---|---|---|---|
+| 观察者改变游戏行为（时序、全局变量、额外 V8 执行） | 游戏异常/崩溃 | 分阶段验证（P1 只写日志 → P2 只写 marker → P3 才包裹）；prelude 只用唯一全局名；包裹器纯透传；全部 try/catch | 禁用模块并重启微信 |
+| 微信检测/对抗（root、LSPosed、调试） | 采集失败或账号风险 | 只挂 Java 非 native 方法；不启用调试通道；不改包文件 | 禁用模块 |
+| 钩错方法导致脚本未注入或重复执行 | 游戏白屏/崩溃 | P1 只观察不注入，确认签名后再进入 P2 | 禁用模块 |
+| `USER_DATA_PATH` 写文件失败 | 无采集输出 | P2 先验证 marker 写入；失败则记录阻塞点 | 无副作用 |
+| 记录被截断或部分读取失败 | 数据不完整 | `truncated`/`truncation_notes`/`capture_status` 显式标注；校验器警告 | 不作为无损数据使用 |
+| 合成数据被误当真实数据 | 错误结论 | `data_origin`/`synthetic`/`contains_real_runtime_data` 三重约束；报告与 fixture 显式声明 | — |
+| Frida 备选引入额外系统改动 | 设备状态变化、被检测 | 仅在首选失败且用户明确同意后才评估 | 卸载 frida-server/gadget 并重启 |
+
+---
+
+## 6. 交付物清单（Stage222 kit）
+
+```
+DDZ_Stage222_RuntimeLosslessCapture_Feasibility_Kit/
+  README.md
+  analysis/stage222/
+    Stage222_阶段报告.md                （本文件）
+    Stage222_Call_Chain_Diagram.md      （运行时调用链图：宿主侧 + 游戏 JS 侧 + 对照表）
+    Stage222_Capture_Schema.json        （采集字段定义 JSON Schema）
+    Stage222_Static_Evidence.json       （47 包静态证据）
+    Stage222_Phone482_Manifest.json     （47 包清单与哈希）
+    Stage222_Runtime_Evidence.json      （APK dex/ELF/LSPosed 证据）
+    Stage222_Test_Results.json          （15 项自测结果）
+    runtime_p3/                         （真机 P1–P3 真实证据）
+      DDZ_Stage222_P3_Real_Capture_raw_device.json      （设备原始采集副本，technique_verified=false）
+      DDZ_Stage222_P3_Real_Capture.json                 （最终记录，technique_verified=true，载荷未改）
+      DDZ_Stage222_P3_Real_Dedup_Export.json            （validator 去重导出，contains_real_runtime_data=true）
+      DDZ_Stage222_P3_Real_Validation_Report.json       （validator 报告：0 错误 / 0 警告）
+      DDZ_Stage222_P3_Real_Capture_Stage221_Compat.json （供 Stage221 分析器的单条记录副本）
+      DDZ_Stage222_P3_Final_Status.json                 （P3 最终状态：captureCount=1, wrapped=true, clsName=o）
+      DDZ_Stage222_P3_Device_Integrity_Check.json       （SELinux/wxapkg/tombstone/禁止项核对）
+      Stage222_P3_Verification_Results.json             （P0–P3、validator、交叉分析、清理的机器汇总）
+      stage221_crosswalk/                               （Stage221 真实分析器输出：191 行交叉表 + Machine Summary）
+      logs/                                             （LSPosed pid 18692 摘录、miniprogram log5 run7 摘录）
+      observer_module_src/                              （最小 LSPosed 模块源码：Stage222Entry.java、P3Prelude.java、p3_prelude.js、build.sh、gen_p3_java.py 等）
+  fixtures/
+    Stage222_Synthetic_Capture.json
+    Stage222_Synthetic_Capture_Duplicate.json
+    Stage222_Synthetic_Capture_SecondCall.json
+    Stage222_Invalid_Capture.json
+    output/Stage222_Synthetic_Dedup_Export.json
+    output/Stage222_Synthetic_Validation_Report.json
+    output/compat_stage221_*/            （Stage221 真实分析器兼容性实测输出）
+  inputs/
+    Stage222_Input_Sources.json         （输入来源、哈希与路径说明）
+  tools/
+    extract_stage222_js_evidence.py
+    scan_stage222_wechat_runtime.py
+    stage222_capture_validator.py
+    test_stage222_tools.py
+```
+
+---
+
+## 7. 项目管理、进度与未完成事项
+
+- **旧阶段保留**：Stage220、Stage221 原始资料与测试结果未改动；Stage222 独立目录 `DDZ_Stage222_RuntimeLosslessCapture_Feasibility_Kit`，不覆盖旧阶段；kit 内 `fixtures/` 与 `fixtures/output/` 未被真实数据覆盖，真实证据独立放在 `analysis/stage222/runtime_p3/`。
+- **手机状态**：先完成只读检查与 pull；授权后临时安装最小 LSPosed 模块 `ddz.stage222.observer`（作用域仅 `com.tencent.mm`）执行 P1–P3，随后已卸载模块（`adb uninstall` Success）、force-stop 微信退出对局，并删除 `USER_DATA_PATH` 下本方案生成的 `DDZ_Stage222_*.json`。未修改任何 WXAPKG、`.zstd`、缓存或 SELinux（清理后复核：SELinux Enforcing，`_-1565087784_482.wxapkg` md5 仍为 `3967f4e682c384be27b766cda5782b51`，无新 tombstone）。
+- **总体进度（工程范围加权估算）**：**99.0%**（原静态基线 98.0% + 真机最小验证 P1–P3、真实采集与 Stage221 交叉完成；相对提升约 +1.0 个百分点，静态源码还原比例本身未变，提升来自运行时采集链路已从 0% 变为已验证可用）。
+  - Stage222 内部：静态分析/报告/工具/合成 fixture 验证 ≈ 100%；真机最小验证（P1–P3）100%（1 条真实采集通过 validator 与 Stage221 交叉）；设备测试清理 100%。
+  - 该百分比是工程范围加权估算，不是字节级源码恢复率、运行时等价率或最终交付率。
+- **未完成事项**：
+  1. `SetLoadDefs` 的明文调用方仍未静态定位（静态 call_site=0）；运行时已观测到进入斗仙牌房间时调用 1 次，具体触发方（原生/C# 回调或游戏逻辑）待后续定位；
+  2. 真实采集仅 1 次调用（进入斗仙牌房间场景）；其他玩法/场景的 `SetLoadDefs` 调用次数与载荷多样性需后续采集验证；
+  3. 备选 Frida / DevTools Inspector 方案仅做证据登记，未做原型；
+  4. 沿用 Stage221 遗留：Stage204 `GameDecorationNewCfg_H5_810.json` 运行时导出、Legacy Value 2,439 个未直接读取内层字段、缺失的动态 Bundle/音频资源。
