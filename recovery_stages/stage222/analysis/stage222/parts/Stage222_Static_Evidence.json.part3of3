@@ -1,0 +1,598 @@
+          "offsets_sample": [
+            3423
+          ]
+        },
+        {
+          "package": "_468376753_482.wxapkg",
+          "member": "/game.js",
+          "occurrences": 7,
+          "offsets_sample": [
+            103633,
+            103675,
+            103715,
+            103892,
+            103931,
+            259606,
+            287875
+          ]
+        }
+      ]
+    }
+  },
+  "modules": [
+    {
+      "id": 144,
+      "role": "InGameAsyncLoadUIManager (class o extends C.Instance.IUnknown, export h)",
+      "found": true,
+      "package": "_-1565087784_482.wxapkg",
+      "member": "/src/Unity/ModuleInGameBase/game.js",
+      "start": 1213529,
+      "end": 1219705,
+      "length": 6176,
+      "sha256": "2223640b442f01ea6ee7161344a18040c9971baf211e06b2bba5cbb31d7c1daa",
+      "checks": {
+        "SetLoadDefs(d,c,g,S,T)": 1,
+        "this.m_isAsyncLoadMode=!D.V.IsGameStage(D.V.PrevStageName)": 1,
+        "d.forEach(v=>v.dependentOnEvents=T)": 1,
+        "new h.m(d,g,S)": 1,
+        "this.m_eventHook.init()": 1,
+        "StartLoad(d=null)": 1,
+        "RequestLoad(d,c)": 1,
+        "WaitForLoadComplete(d,c)": 1,
+        "LoadView(d,c)": 1,
+        "LoadTask(d,c)": 1,
+        "TryProcessNextTask(d=null,c=0)": 1,
+        "GetPreloadTasks(d,c)": 1
+      },
+      "checks_all_passed": true,
+      "setloaddefs": {
+        "offset_in_js": 1215781,
+        "offset_in_module": 2252,
+        "signature": "SetLoadDefs(d,c,g,S,T)",
+        "definition_start": 1215781,
+        "definition_end_exclusive": 1216510,
+        "definition_length": 729,
+        "definition_sha256": "bc25a0c6d2244e97f8ba00628eeb4d7763eae3e0f460b87d23c8de1cf207d3ed",
+        "stage220_hook_anchor_context": "tHook.init()}FindEntry(d){",
+        "definition_excerpt": "SetLoadDefs(d,c,g,S,T){b.V.CheckDuplicate(d),this.m_isAsyncLoadMode=!D.V.IsGameStage(D.V.PrevStageName),this.m_asyncLoadDefs=d,G.I.Info(`InitAsyncDefs isAsyncLoadMode =  ${this.m_isAsyncLoadMode}`),this.m_isAsyncLoadMode?d.forEach(v=>v.dependentOnEvents=T):o.GetPreloadTasks(d,this).forEach(v=>c.push(v)),d.forEach(v=>{if(b.V.isViewDef(v)){let k=new a;k.def=v,k.taskArr=[{taskType:n.Task,func:this.LoadView.bind(this)}],this.m_pendingTasks.push(k)}else if(b.V.isPrefabDef(v)){let k=new a;k.def=v,k.taskArr=[],this.m_pendingTasks.push(k)}else if(b.V.isTaskDef(v)){let k=new a;k.def=v,k.taskArr=[{taskType:n.Task,func:this.LoadTask.bind(this)}],this.m_pendingTasks.push(k)}}),this.m_eventHook=new h.m(d,g,S),this.m_eventHook.init()"
+      },
+      "method_name_presence": {
+        "dispose": true,
+        "IsAllLoadFinished": true,
+        "PushFinishTask": true,
+        "GetPreloadTasks": true,
+        "SetLoadDefs": true,
+        "FindEntry": true,
+        "IsResLoadFinish": true,
+        "WaitForLoadComplete": true,
+        "LoadTask": true,
+        "LoadView": true,
+        "TryProcessNextTask": true,
+        "OnUpdate": true,
+        "StartLoad": true,
+        "RequestLoad": true
+      }
+    },
+    {
+      "id": 7639,
+      "role": "AsyncLoadEventHook (class f extends e.Q, export m) + split entry class b",
+      "found": true,
+      "package": "_-1565087784_482.wxapkg",
+      "member": "/src/Unity/ModuleInGameBase/game.js",
+      "start": 1184516,
+      "end": 1186087,
+      "length": 1571,
+      "sha256": "34c327ce1227f81d62551ed128c3e2a4bab875b68b0da05efd19f0a7b12b9e2a",
+      "checks": {
+        "addSplitMsgs()": 2,
+        "++this.m_useEvtID": 1,
+        "throw`AsyncLoadEventHook init": 1,
+        "AddSplitMsg(r,[n,r])": 1,
+        "RemoveSplitMsg(": 1,
+        "bindDependencyEvent(": 2,
+        "IsResLoadFinish(l)": 1,
+        "WaitForLoadComplete(l,": 1,
+        "PauseForever(G.n.LoadGameRes)": 1,
+        "Resume(G.n.LoadGameRes)": 1
+      },
+      "checks_all_passed": true,
+      "addSplitMsgs_excerpt": "addSplitMsgs(){this.m_asyncLoadDefs.forEach(h=>{h.dependentOnEvents!=null&&h.dependentOnEvents.length>0&&h.dependentOnEvents.forEach(r=>{if(this.m_map.has(r))this.m_map.get(r).ResList.push(h);else{let n=++this.m_useEvtID;if(n>this.m_evtEnd)throw`AsyncLoadEventHook init ${n} > ${this.m_evtEnd}`;let u=new b;u.EvtID=n,u.ResList.push(h),this.m_map.set(r,u),G.c.Instance.AddSplitMsg(r,[n,r])}})})}dispose(){[...this.m_map.keys()].forEach(h=>{G.c.Instance.RemoveSplitMsg(h)}),super.dispose()}bindDependencyEvent(h,r){this.onEvent(h.EvtID,n=>{let u=D._.GetAsyncLoadMgr(),a=[];if(h.ResList.forEach(l=>{u.IsResLoadFinish(l)||a.",
+      "bindDependencyEvent_excerpt": "bindDependencyEvent(h,r)})}addSplitMsgs(){this.m_asyncLoadDefs.forEach(h=>{h.dependentOnEvents!=null&&h.dependentOnEvents.length>0&&h.dependentOnEvents.forEach(r=>{if(this.m_map.has(r))this.m_map.get(r).ResList.push(h);else{let n=++this.m_useEvtID;if(n>this.m_evtEnd)throw`AsyncLoadEventHook init ${n} > ${this.m_evtEnd}`;let u=new b;u.EvtID=n,u.ResList.push(h),this.m_map.set(r,u),G.c.Instance.AddSplitMsg(r,[n,r])}})})}dispose(){[...this.m_map.keys()].forEach(h=>{G.c.Instance.RemoveSplitMsg(h)}),super.dispose()}bindDependencyEvent(h,r){this.onEvent(h.EvtID,n=>{let u=D._.GetAsyncLoadMgr(),a=[];if(h.ResList.forEach(l=>{u.IsResLoadFinish(l)||a.push(l)}),a.length==0)return;let o=a.map(l=>y.V.GetDescription(l)).join(\",\");C.I.Info(`AsyncLoadEventHook soMsgID"
+    },
+    {
+      "id": 86939,
+      "role": "AsyncLoadMgr (class c extends D.i, export _) owning m_asyncLoadMgr=new m.h",
+      "found": true,
+      "package": "_-1565087784_482.wxapkg",
+      "member": "/src/Unity/ModuleInGameBase/game.js",
+      "start": 1257894,
+      "end": 1260282,
+      "length": 2388,
+      "sha256": "ff20e7b3f2bd6474f247ab663eedd5a13883145d329332ba3450d12b42bdd0cd",
+      "checks": {
+        "new m.h": 1,
+        "GetAsyncLoadMgr()": 1,
+        "SetAsyncLoadMgr()": 1,
+        "m_asyncLoadMgr.dispose()": 1
+      },
+      "checks_all_passed": true
+    },
+    {
+      "id": 67313,
+      "role": "GameSvrMsgDispatcher (class u, export c) + pause reason enum n (export n)",
+      "found": true,
+      "package": "_-1565087784_482.wxapkg",
+      "member": "/src/Unity/ModuleInGameBase/game.js",
+      "start": 524943,
+      "end": 553408,
+      "length": 28465,
+      "sha256": "dc12489971d6d2aa880f644dc239a15b6368a2cdf0af7517771957ee4ab40a84",
+      "checks": {
+        "AddSplitMsg(": 9,
+        "RemoveSplitMsg(": 1,
+        "PauseForever(": 1,
+        "Resume(": 2,
+        "LoadStageResDownload": 2
+      },
+      "checks_all_passed": true,
+      "pause_reason_enum_subset": {
+        "LoadGameRes": 144,
+        "LoadStageResDownload": 372
+      }
+    },
+    {
+      "id": 52133,
+      "role": "event base classes Q/G (module export G:()=>I, Q:()=>_)",
+      "found": true,
+      "package": "_-1246739020_482.wxapkg",
+      "member": "/src/Unity/Framework/game.js",
+      "start": 157935,
+      "end": 158522,
+      "length": 587,
+      "sha256": "2138ac40a7e2bcaf8890beba5d04b3c5091cb114ab00612b7917b00b4ff25b49",
+      "checks": {
+        "bindAllEvents()": 2,
+        "class I extends _": 1
+      },
+      "checks_all_passed": true
+    },
+    {
+      "id": 25209,
+      "role": "StageEntriesCfg (class i, export PY) with AsyncLoadDefs getter/setter",
+      "found": true,
+      "package": "_-2103025393_482.wxapkg",
+      "member": "/src/Unity/ModuleBase/game.js",
+      "start": 551699,
+      "end": 552711,
+      "length": 1012,
+      "sha256": "7e3dbbff9d2c09a369104f172209edf179bbbeaea3a614c1a2cba1876ba2e2d5",
+      "checks": {
+        "set AsyncLoadDefs(S)": 1,
+        "get AsyncLoadDefs()": 1,
+        "CreateStageEntriesCfg()": 1
+      },
+      "checks_all_passed": true
+    },
+    {
+      "id": 60205,
+      "role": "resource definition helpers V (isViewDef/isPrefabDef/isTaskDef/GetDescription)",
+      "found": true,
+      "package": "_-2103025393_482.wxapkg",
+      "member": "/src/Unity/ModuleBase/game.js",
+      "start": 542801,
+      "end": 543186,
+      "length": 385,
+      "sha256": "e15cd1a03400cf93bd4818f856f90dafbaea3573d3204232fc8b1d48c0f2a8f3",
+      "checks": {
+        "isPrefabDef(S)": 2,
+        "isViewDef(S)": 2,
+        "isTaskDef(S)": 2,
+        "GetDescription(S)": 1,
+        "CheckDuplicate(S)": 1
+      },
+      "checks_all_passed": true
+    },
+    {
+      "id": 90494,
+      "role": "stage base class c (export i) - base of AsyncLoadMgr",
+      "found": true,
+      "package": "_-2103025393_482.wxapkg",
+      "member": "/src/Unity/ModuleBase/game.js",
+      "start": 550021,
+      "end": 551697,
+      "length": 1676,
+      "sha256": "e13f5dccb5d7fa2a518971c85bab809263272b65e49ea47b7c4381a0a649d76d",
+      "checks": {
+        "m_groupLoader": 8,
+        "onLoadFinished()": 1,
+        "IsLoadFinished()": 1
+      },
+      "checks_all_passed": true
+    }
+  ],
+  "call_chain_occurrences": {
+    "GetAsyncLoadMgr": {
+      "total_occurrences": 7,
+      "locations": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 7,
+          "offsets_sample": [
+            1100164,
+            1185553,
+            1258481,
+            1316632,
+            1316966,
+            1686813,
+            1686837
+          ],
+          "context_samples": [
+            "Instance.IsCurStageLoadFinished(),n=e.Y.Instance.GetCurrStage(),u=C._.GetAsyncLoadMgr(),a=n instanceof C._&&u!=null&&!u.IsAllLoadFinished(),o=n?n.Name():\"\";y.JSLog.Error(`CustomExc",
+            "dispose()}bindDependencyEvent(h,r){this.onEvent(h.EvtID,n=>{let u=D._.GetAsyncLoadMgr(),a=[];if(h.ResList.forEach(l=>{u.IsResLoadFinish(l)||a.push(l)}),a.length==0)return;let o=a.m",
+            "r==null),c.s_asyncLoadMgr=this.m_asyncLoadMgr,c.s_asyncLoadMgr}static GetAsyncLoadMgr(){return c.s_asyncLoadMgr}dispose(){this.clearSilentDownloadTimer();let S=this.m_asyncLoadMgr;"
+          ]
+        }
+      ]
+    },
+    "SetAsyncLoadMgr": {
+      "total_occurrences": 1,
+      "locations": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1258360
+          ],
+          "context_samples": [
+            "loadTimer=null,this.m_asyncLoadMgr=new m.h,this.m_asyncLoadMgr.init()}SetAsyncLoadMgr(){return G.u.assert(c.s_asyncLoadMgr==null),c.s_asyncLoadMgr=this.m_asyncLoadMgr,c.s_asyncLoad"
+          ]
+        }
+      ]
+    },
+    "t(86939)": {
+      "total_occurrences": 5,
+      "locations": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 5,
+          "offsets_sample": [
+            1099443,
+            1184607,
+            1315604,
+            1683612,
+            4098101
+          ],
+          "context_samples": [
+            "Reset()}}},43898:function(rn,be,t){t.d(be,{_:()=>D});var e=t(17940),C=t(86939),y=t(2145),G=t(24215);class D{constructor(){this.m_inited=!1,this.m_reportedSet=new Set}static get Ins",
+            "){t.d(be,{m:()=>f});var e=t(52133),C=t(22925),y=t(60205),G=t(67313),D=t(86939);class b{constructor(){this.ResList=[]}}class f extends e.Q{constructor(h,r,n){super(),this.m_asyncLoa",
+            ":()=>u});var e=t(63273),C=t(22925),y=t(23731),G=t(63816),D=t(60076),b=t(86939),f,m;(m=f||(f={}))[m.Unchanged=0]=\"Unchanged\",m[m.Show=1]=\"Show\",m[m.Hide=2]=\"Hide\";class h{constructo"
+          ]
+        }
+      ]
+    },
+    "t(7639)": {
+      "total_occurrences": 2,
+      "locations": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 2,
+          "offsets_sample": [
+            1213662,
+            4094251
+          ],
+          "context_samples": [
+            "),y=t(18286),G=t(22925),D=t(82413),b=t(60205),f=t(17940),m=t(60076),h=t(7639),r=t(53473),n,u;(u=n||(n={}))[u.Task=0]=\"Task\",u[u.CallBack=1]=\"CallBack\";class a{}class o extends C.In",
+            "F,W),W})([(0,ct.T)(ue.r.ViewCtrlPlayerInfoUIPos)],$a),t(57713),t(384),t(7639),t(92499),t(11016),t(51586);var ea=t(95795),Pe=t(9944),Qt=t(19779);class M extends ea.r{constructor(){s"
+          ]
+        }
+      ]
+    },
+    "t(144)": {
+      "total_occurrences": 2,
+      "locations": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 2,
+          "offsets_sample": [
+            1258018,
+            4096623
+          ],
+          "context_samples": [
+            "),C=t(15776),y=t(19102),G=t(63273),D=t(90494),b=t(67313),f=t(10236),m=t(144),h=t(12956),r=t(43751),n=t(74918),u=t(35680),a=t(76602),o=t(91779),l=t(50633),d=t(53473);class c extends",
+            "),!0)}}M.s_instance=null,t(61859),t(93762),t(32098),t(68022),t(60927),t(144),t(89609);var Qe=t(54263);t(91779),t(11670),t(43751),t(12956),t(49520),t(69275),t(31668),t(21931),t(6156"
+          ]
+        }
+      ]
+    },
+    "m_eventHook": {
+      "total_occurrences": 6,
+      "locations": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 6,
+          "offsets_sample": [
+            1213827,
+            1214362,
+            1214387,
+            1214414,
+            1216460,
+            1216492
+          ],
+          "context_samples": [
+            " o extends C.Instance.IUnknown{constructor(){super(...arguments),this.m_eventHook=null,this.m_enable=!1,this.m_onUpdate=this.OnUpdate.bind(this),this.m_pendingTasks=[],this.m_isBus",
+            "Disposed=!0,CS.MonoEvent.Instance.update.remove(this.m_onUpdate),this.m_eventHook!=null&&(this.m_eventHook.dispose(),this.m_eventHook=null),this.ReleaseCacheOpHandler(),super.dispo",
+            "Instance.update.remove(this.m_onUpdate),this.m_eventHook!=null&&(this.m_eventHook.dispose(),this.m_eventHook=null),this.ReleaseCacheOpHandler(),super.dispose()}ReleaseCacheOpHandle"
+          ]
+        }
+      ]
+    },
+    "StartLoad(": {
+      "total_occurrences": 4,
+      "locations": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1218932
+          ],
+          "context_samples": [
+            "his.TryProcessNextTask(null,c)))}OnUpdate(){this.TryProcessNextTask()}StartLoad(d=null){G.I.Info(`InGameAsyncLoadUIManager StartLoad = ${this.m_isAsyncLoadMode},frame = ${CS.UnityE"
+          ]
+        },
+        {
+          "package": "_-2103025393_482.wxapkg",
+          "member": "/src/Unity/ModuleBase/game.js",
+          "occurrences": 3,
+          "offsets_sample": [
+            317368,
+            1564488,
+            1567877
+          ],
+          "context_samples": [
+            "his)),this.m_callbacks.set(11,this.OnCustomFlowReward.bind(this))}OnAdStartLoad(U){n.I.Info(\"DDZAdWaterfall OnAdStartLoad\",u.j.AdWaterfallLog),this.InnerData.recordLoadParam!=null&",
+            "g==1,this.customFlow=Ce.customFlowInfo!=null&&Ce.customFlowInfo!=\"\",b}StartLoad(Ce){if(this.callbackData=this.CreateAdCallbackData(Ce),this.callbackData.extra='{\"encrypted_ecpm\":\"X",
+            "U}TryInitSDK(){this.IsReadyToUse=!0}LoadAd(Ce){this.m_channelTestCtrl.StartLoad(Ce)}PlayAd(Ce){this.m_channelTestCtrl.StartPlay(Ce)}PauseAdBeforePlay(){this.m_channelTestCtrl.Stop("
+          ]
+        }
+      ]
+    },
+    "RequestLoad(": {
+      "total_occurrences": 2,
+      "locations": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 2,
+          "offsets_sample": [
+            1219262,
+            1316785
+          ],
+          "context_samples": [
+            "cSeq,this.TryProcessNextTask(null,this.m_nSyncSeq),++this.m_nSyncSeq)}RequestLoad(d,c){let g=this.FindEntryByPath(d);if(!g){if(D.V.CurStageName===e.q0.StageGameFight2D){G.I.Error(`",
+            "LoadMgr, path=${this.prefabPath}`),this.OnTimeToLoad(()=>{});return}l.RequestLoad(this.prefabPath,this.OnTimeToLoad.bind(this))}}OnTimeToLoad(o){if(this.obj==null&&this.loadOp==nul"
+          ]
+        }
+      ]
+    },
+    "WaitForLoadComplete(": {
+      "total_occurrences": 2,
+      "locations": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 2,
+          "offsets_sample": [
+            1185838,
+            1216954
+          ],
+          "context_samples": [
+            "s : ${o}`),G.c.Instance.PauseForever(G.n.LoadGameRes),a.forEach(l=>{u.WaitForLoadComplete(l,()=>{a.remove(l),C.I.Info(`AsyncLoadEventHook soMsgID = ${r},waitComplete one ${y.V.GetD",
+            ".prefabPath):b.V.isTaskDef(d)?this.m_loadedSet.has(d.taskName):void 0}WaitForLoadComplete(d,c){let g=this.FindEntry(d),S=b.V.GetDescription(d);if(g==null)return void G.I.Error(`InG"
+          ]
+        }
+      ]
+    },
+    "IsResLoadFinish(": {
+      "total_occurrences": 2,
+      "locations": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 2,
+          "offsets_sample": [
+            1185603,
+            1216767
+          ],
+          "context_samples": [
+            "EvtID,n=>{let u=D._.GetAsyncLoadMgr(),a=[];if(h.ResList.forEach(l=>{u.IsResLoadFinish(l)||a.push(l)}),a.length==0)return;let o=a.map(l=>y.V.GetDescription(l)).join(\",\");C.I.Info(`A",
+            "s.m_pendingTasks.find(c=>b.V.isPrefabDef(c.def)&&c.def.prefabPath==d)}IsResLoadFinish(d){return b.V.isViewDef(d)?this.m_loadedSet.has(d.viewCtor):b.V.isPrefabDef(d)?this.m_loadedSe"
+          ]
+        }
+      ]
+    },
+    "DoPreloadAllAsyncTask": {
+      "total_occurrences": 3,
+      "locations": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 3,
+          "offsets_sample": [
+            1215557,
+            1215616,
+            1218274
+          ],
+          "context_samples": [
+            "skDef(v)&&(T(),S.push(v.loadTask(()=>{c.MarkTaskLoaded(v)})))}),T(),S}DoPreloadAllAsyncTask(){G.I.Info(`InGameAsyncLoadUIManager DoPreloadAllAsyncTask isAsyncLoadMode =  ${this.m_i",
+            "))}),T(),S}DoPreloadAllAsyncTask(){G.I.Info(`InGameAsyncLoadUIManager DoPreloadAllAsyncTask isAsyncLoadMode =  ${this.m_isAsyncLoadMode}`),o.GetPreloadTasks(this.m_asyncLoadDefs,th",
+            "k frame = ${CS.UnityEngine.Time.frameCount}`),this.m_bPreload=!1,this.DoPreloadAllAsyncTask()),(!d||d.taskArr.length==0)&&(d=this.m_pendingTasks.find(S=>S.taskArr.length!=0),!d)))r"
+          ]
+        }
+      ]
+    },
+    "AsyncLoadDefs": {
+      "total_occurrences": 3,
+      "locations": [
+        {
+          "package": "_-2103025393_482.wxapkg",
+          "member": "/src/Unity/ModuleBase/game.js",
+          "occurrences": 3,
+          "offsets_sample": [
+            552426,
+            552470,
+            554577
+          ],
+          "context_samples": [
+            "tional3DRes=S}get Additional3DRes(){return this.m_additional3DRes}set AsyncLoadDefs(S){this.m_asyncLoadDefs=S}get AsyncLoadDefs(){return this.m_asyncLoadDefs}static CreateStageEntr",
+            "his.m_additional3DRes}set AsyncLoadDefs(S){this.m_asyncLoadDefs=S}get AsyncLoadDefs(){return this.m_asyncLoadDefs}static CreateStageEntriesCfg(){return new i}EnumViewCfgs(S){this.m",
+            "et C=new Set;try{S.GetStagePreloadAssetsAfterAllModuleLoaded(C,u,p),u.AsyncLoadDefs}catch(a){i.J.ReportTryCatchException(a,`GetStageEntriesByNameAfterAllModuleLoaded ${p.StageName}"
+          ]
+        }
+      ]
+    },
+    "InitCommonSettings": {
+      "total_occurrences": 1,
+      "locations": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1259544
+          ],
+          "context_samples": [
+            "r(let S=0;S<this.m_pieceList.length;S++)this.m_pieceList[S].resetUI()}InitCommonSettings(){if(b.c.Instance.Resume(b.n.LoadStageResDownload),this.AlreadyPreload())return!1;if(this.m"
+          ]
+        }
+      ]
+    }
+  },
+  "call_site_analysis": {
+    "SetLoadDefs_definition_count": 1,
+    "SetLoadDefs_call_site_count": 0,
+    "SetLoadDefs_total_occurrences": 1,
+    "SetLoadDefs_occurrences": [
+      {
+        "package": "_-1565087784_482.wxapkg",
+        "member": "/src/Unity/ModuleInGameBase/game.js",
+        "offset": 1215781,
+        "context": "fs,this)}pushCacheHandler(d){this.m_cacheOpHandlers.push(d)}SetLoadDefs(d,c,g,S,T){b.V.CheckDuplicate(d),this.m_isAsyncLoadMode=!D.V.IsGameS"
+      }
+    ],
+    "note": "A zero call-site count means no static JS caller exists in the decoded package set; the call site must be resolved at runtime (dynamic property / host side) and is NOT yet verified."
+  },
+  "host_bridge": {
+    "main_package": "_468376753_482.wxapkg",
+    "main_member": "/game.js",
+    "patterns": {
+      "puer_register_buildin_csharp": {
+        "pattern": "puer.registerBuildinModule(\"csharp\",w.CS)",
+        "occurrences": 1,
+        "first_offset": 103628,
+        "first_context": "ar w=w||globalThis||window;function c(){w.require.clearModuleCache()}w.clearModuleCache=c,puer.registerBuildinModule(\"csharp\",w.CS),puer.registerBuildinModule(\"puer\",puer),puer.registerBuildinModule(\"puerts\",puer)}let ft=globalThis||window;function Dr(){(0,Lt.$)(),Ut(),ct(),er(),"
+      },
+      "puer_register_buildin_bridge": {
+        "pattern": "puer.registerBuildinModule=(w,c)=>{launcher.registerBuildinModule(w,c)}",
+        "occurrences": 1,
+        "first_offset": 103887,
+        "first_context": ".$)(),Ut(),ct(),er(),(0,mt.H)(),q()}let tr=!1;ft.puer=ft.puerts=ft.puer||ft.puerts||{},ft.puer.registerBuildinModule=(w,c)=>{launcher.registerBuildinModule(w,c)},ft.puer.$require=function(w){return launcher.require(w)},ft.PuertsWebGL.GetModuleExecutor=()=>Q.getOrCreateJSFunction("
+      },
+      "puer_require_bridge": {
+        "pattern": "puer.$require=function(w){return launcher.require(w)}",
+        "occurrences": 1,
+        "first_offset": 103962,
+        "first_context": ".puerts||{},ft.puer.registerBuildinModule=(w,c)=>{launcher.registerBuildinModule(w,c)},ft.puer.$require=function(w){return launcher.require(w)},ft.PuertsWebGL.GetModuleExecutor=()=>Q.getOrCreateJSFunction(w=>{tr||(tr=!0,Dr())}).id,ft.PuertsWebGL.Eval=(w,c,d)=>{let b=ft.PuertsWebG"
+      },
+      "puerts_eval": {
+        "pattern": "PuertsWebGL.Eval=",
+        "occurrences": 1,
+        "first_offset": 104106,
+        "first_context": "ft.PuertsWebGL.GetModuleExecutor=()=>Q.getOrCreateJSFunction(w=>{tr||(tr=!0,Dr())}).id,ft.PuertsWebGL.Eval=(w,c,d)=>{let b=ft.PuertsWebGL.engine.unityApi.UTF8ToString(c),A=null;do{let $=b.match(/^(?:global\\.)?require\\(['\"]([^'\"]+)['\"]\\);?$/);if($){let K=$[1].split(\".\")[0];A=puer."
+      },
+      "puerts_get_module_executor": {
+        "pattern": "PuertsWebGL.GetModuleExecutor=()=>",
+        "occurrences": 1,
+        "first_offset": 104019,
+        "first_context": "r.registerBuildinModule(w,c)},ft.puer.$require=function(w){return launcher.require(w)},ft.PuertsWebGL.GetModuleExecutor=()=>Q.getOrCreateJSFunction(w=>{tr||(tr=!0,Dr())}).id,ft.PuertsWebGL.Eval=(w,c,d)=>{let b=ft.PuertsWebGL.engine.unityApi.UTF8ToString(c),A=null;do{let $=b.match"
+      },
+      "wx_loadSubpackage_call": {
+        "pattern": "wx.loadSubpackage(",
+        "occurrences": 2,
+        "first_offset": 258792,
+        "first_context": "c loadSubpackage(e){return launcher.begProfile(`loadSubpackage:${e}`),new Promise((l,a)=>{wx.loadSubpackage({name:e,success:function(){l()},fail:function(){a()},complete:function(){launcher.endProfile(`loadSubpackage:${e}`),console.log(`loadSubpackage complete : ${e}`)}})})}stati"
+      },
+      "hlddz4WebGL_global": {
+        "pattern": "window.hlddz4WebGL=",
+        "occurrences": 1,
+        "first_offset": 281104,
+        "first_context": "f=new Uint8Array(a)); e=f.byteLength;b=ojh(e);W$.jB.writeArrayToMemory(f,b)}return[b,e]}; window.hlddz4WebGL={launchUnity:()=>{Nih(Y$)},JSCallUnity:(a,b)=>{$ih(a,b)},JSCallUnityCommonHandler:(a,b=\"\",e=\"\",f=\"\")=>{g.lf(`onJsCallUnity OnJSCallUnityCommonHandler ID:${a},\"strTips:\" ${"
+      },
+      "requirePlugin_unity": {
+        "pattern": "requirePlugin('UnityPlugin'",
+        "occurrences": 1,
+        "first_offset": 57747,
+        "first_context": "aming-convention     var UnityManager;     try {       // @ts-ignore       UnityManager = requirePlugin('UnityPlugin', {         enableRequireHostModule: true,         customEnv: {           wx: wx,           unityNamespace: _unityNamespace.default,           document: document, "
+      },
+      "loadScriptMina": {
+        "pattern": "loadScriptMina(",
+        "occurrences": 2,
+        "first_offset": 258645,
+        "first_context": "asks.set(e,l)),l}static loadScript(e,l){let a=o.moduleSelfLoadTasks.get(e);return a||(a=o.loadScriptMina(e),o.moduleSelfLoadTasks.set(e,a)),a}static loadSubpackage(e){return launcher.begProfile(`loadSubpackage:${e}`),new Promise((l,a)=>{wx.loadSubpackage({name:e,success:function("
+      },
+      "wasmcode_ref": {
+        "pattern": "wasmcode",
+        "occurrences": 19,
+        "first_offset": 267430,
+        "first_context": "tion(a){g.lf(`webgl launchUnity, lastLaunchProgress=${a.d7g}`);g.Af(\"framework\",!1);g.Af(\"wasmcode\",!1);g.Af(\"UnityBundleInfo\", !1);g.Spa();Cih(a);await g.Af(\"UnityBundleInfo\",!1);if(a.yIf)return a.yIf;g.qf(g.pf(),\"LaunchUnity\");Eih(a);a.yIf=new Promise(b=>{g.Af(\"framework\",!1).t"
+      }
+    },
+    "framework": {
+      "package": "_-885060785_482.wxapkg",
+      "member": "/framework/game.js",
+      "has_puer": true,
+      "has_launcher": true,
+      "has_loadSubpackage": false
+    }
+  },
+  "wasmcode_package": {
+    "file": "_63611552_482.wxapkg",
+    "bytes": 2717887,
+    "md5": "3d95ff4926ca5a6313f43616dea4159c",
+    "members": [
+      {
+        "name": "/wasmcode/ea47216f2e6d309b.webgl.wasm.code.unityweb.wasm.br",
+        "size": 2716580
+      },
+      {
+        "name": "/wasmcode/ea47216f2e6d309b.webgl.wasm.code.unityweb.wasm.br.precompile.txt",
+        "size": 0
+      },
+      {
+        "name": "/wasmcode/game.js",
+        "size": 1103
+      }
+    ]
+  },
+  "wasm": {
+    "provided": true,
+    "file": "wasmcode.wasm",
+    "bytes": 11148689,
+    "sha256": "bd3d80e8c5a17f691ff3bec8c18b3d2d9c180ed85281dedfca3eaec3c68c8a17",
+    "wasm_magic_ok": true,
+    "unity_version_marker": "2022.3.61t4_57c8835406f7",
+    "unity_version_marker_offset": 10054334,
+    "emscripten_marker_found": true
+  },
+  "limitations": [
+    "Static text search only; obfuscated/dynamic call sites would not appear as plain identifiers.",
+    "Module boundaries are inferred from the numeric webpack module table; bodies exclude the leading separator.",
+    "No device runtime data is included in this file."
+  ]
+}
