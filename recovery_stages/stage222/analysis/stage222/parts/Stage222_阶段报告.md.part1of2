@@ -1,0 +1,238 @@
+# Stage222 阶段报告：AsyncLoadEventHook 运行时无损采集方案研究（静态可行性 + 真机 P1–P3 验证结果）
+
+## 0. 阶段范围、约束与结论摘要
+
+**目标**：在不修改手机 WXAPKG 的前提下，研究对 `InGameAsyncLoadUIManager.SetLoadDefs(d,c,g,S,T)` 做无损运行时观测的可行方案，并完成真机最小验证 P0–P3。
+
+**本阶段实际执行的操作**：
+- 只读 adb 检查与文件 pull（`dumpsys`、`ls`、`cat`、LSPosed `modules_config.db` 副本、`base.apk`、`phone482` 目录 47 个 `_482.wxapkg`）。
+- 本地纯静态解析：wxapkg 模块源码提取、APK dex/ELF 符号扫描、合成 fixture 校验与自测。
+- 用户授权后执行设备端最小验证（§4）：构建并临时安装最小 LSPosed 模块 `ddz.stage222.observer`（作用域仅 `com.tencent.mm`），按 P0 基线 → P1 宿主 hook 只写日志 → P2 prelude marker → P3 `SetLoadDefs` 透传采集完成；获取 1 条真实运行时采集并完成 validator 校验与 Stage221 交叉分析；随后卸载模块、删除设备生成的 `DDZ_Stage222_*.json` 并 force-stop 微信。
+
+**始终遵守的禁止项**：未修改手机任何 WXAPKG；未修改/删除 `.zstd`；未清除微信或小游戏缓存；未关闭 SELinux；未向小游戏包注入任何测试钩子；未安装/启用 Frida 组件。
+
+**结论摘要**：
+1. `SetLoadDefs` 属于**小游戏 JavaScript**（webpack 模块表中的类原型方法），运行在微信小游戏的 V8 引擎中，不是 Java/JNI，也不是 Unity C# 原生函数；Unity C# 通过 puerts 桥与 JS 交互，但该函数本身是 JS。
+2. 微信侧存在可挂钩的宿主层：Java 包装 `com.eclipsesource.mmv8.V8`（252 方法 / 137 native）、appbrand 脚本注入服务 `Lcom/tencent/luggage/sdk/jsapi/component/service/f;`（`evaluateScriptFile` / `injectWxaScript`）、`libmmj2v8.so`（147 个 JNI 导出）、`libmmv8.so`（265 个 `v8::` 导出符号）。
+3. 手机已安装 `zygisk_lsposed v2.2.1 (7912)`，LSPosed 数据库中存在 30 个模块，`com.tencent.mm` 作用域下已启用 `xiaojw.wxcode`（enabled=1）、未启用 `io.github.wauxv.v1`（enabled=0）。这些模块均非本项目所有，未检查其内容，也不作为本方案依赖。
+4. 首选方案 **LSPosed Java 层 + V8 prelude JS 包裹器**（`lsposed_java_v8_prelude_wrapper`）已在真机验证可用：在 `V8.r` 批次脚本中检测到 `ModuleInGameBase/game.js` 时，经同一 V8 实例的 `V8.t` 执行只读 prelude，对 `launcher.registerBuildinModule` / `launcher.require` / runtime `C`、`d` / 模块 144 工厂导出 getter 做透传代理，最终包裹类 `o` 的 `SetLoadDefs` 原型方法。真实采集 1 条（`capture_id="stage222-runtime-my7101jd-1"`，16:39:14.377，pid 18692，进入斗仙牌房间时触发），validator exit 0（`valid=1 invalid=0 stage221_compatible=1 real_runtime=1`）。备选 Frida 原生 hook（`frida_v8_native_hook`）、DevTools Inspector（`devtools_inspector`）仍未验证。
+5. 真实采集记录 `observer.technique_verified=true`（仅在 P3 真机通过后设置；`observer` 不在 `payload_sha256` 内，载荷字段未改动）。fixture 中 `observer.technique_verified` 仍一律为 `false`，`data_origin="synthetic_fixture"`，`synthetic=true`；合成数据不得当作真实运行时数据。`SetLoadDefs` 静态明文调用点在全部 47 个包中仍为 0，但运行时已确认在 `launcher.require("ModuleInGameBase")` 完成后、进入斗仙牌房间时被调用一次（`async_load_mode=true`，`event_id_begin=331047`，`event_id_end=331067`，`dependent_on_events_parameter=[109076,3713]`，34 个异步定义，2 条 split map）。
+
+---
+
+## 1. 任务一：SetLoadDefs 源码与调用链分析
+
+### 1.1 归属结论
+
+| 问题 | 结论 | 证据 |
+|---|---|---|
+| 代码语言 | JavaScript（ES6 class 方法） | `_-1565087784_482.wxapkg` `/src/Unity/ModuleInGameBase/game.js` module 144 源码 |
+| 执行容器 | 微信小游戏 V8 引擎（`com.eclipsesource.mmv8.V8` → `libmmj2v8.so` → `libmmv8.so`） | APK classes7.dex + ELF dynsym |
+| 是否 Java/JNI | 否（函数体为 JS；宿主 V8 桥为 Java+JNI） | 同上 |
+| 是否 Unity C# 原生 | 否（游戏逻辑 JS 模块；通过 `CS.*`/puerts 与 Unity 交互） | module 144 `CS.MonoEvent.Instance.update.add(...)` 等 |
+| 宿主小游戏 | 欢乐斗地主 `wxd0e404d795ea6f80`，缓存 482 | 设备目录 `general/*_482.wxapkg` |
+| 所在包/成员 | `_-1565087784_482.wxapkg` `/src/Unity/ModuleInGameBase/game.js`（566 个 webpack 模块） | `Stage222_Static_Evidence.json` |
+| 模块 144 | `InGameAsyncLoadUIManager`，`class o extends C.Instance.IUnknown`，导出 `h`；模块区间 1213529–1219705，长度 6176，sha256 `2223640b442f01ea6ee7161344a18040c9971baf211e06b2bba5cbb31d7c1daa` | 同上 |
+| `SetLoadDefs` 位置 | JS offset 1215781，模块内 offset 2252，定义长度 729，sha256 `bc25a0c6d2244e97f8ba00628eeb4d7763eae3e0f460b87d23c8de1cf207d3ed` | 同上 |
+| Stage220 钩子锚点 | offset 1216510，上下文 `tHook.init()}FindEntry(d){` | 同上 |
+
+### 1.2 完整实现（原文摘录，来自静态证据 JSON）
+
+```js
+SetLoadDefs(d,c,g,S,T){
+  b.V.CheckDuplicate(d),
+  this.m_isAsyncLoadMode=!D.V.IsGameStage(D.V.PrevStageName),
+  this.m_asyncLoadDefs=d,
+  G.I.Info(`InitAsyncDefs isAsyncLoadMode =  ${this.m_isAsyncLoadMode}`),
+  this.m_isAsyncLoadMode
+    ? d.forEach(v=>v.dependentOnEvents=T)
+    : o.GetPreloadTasks(d,this).forEach(v=>c.push(v)),
+  d.forEach(v=>{
+    if(b.V.isViewDef(v)){
+      let k=new a;
+      k.def=v,
+      k.taskArr=[{taskType:n.Task,func:this.LoadView.bind(this)}],
+      this.m_pendingTasks.push(k)
+    }else if(b.V.isPrefabDef(v)){
+      let k=new a;
+      k.def=v,
+      k.taskArr=[],
+      this.m_pendingTasks.push(k)
+    }else if(b.V.isTaskDef(v)){
+      let k=new a;
+      k.def=v,
+      k.taskArr=[{taskType:n.Task,func:this.LoadTask.bind(this)}],
+      this.m_pendingTasks.push(k)
+    }
+  }),
+  this.m_eventHook=new h.m(d,g,S),
+  this.m_eventHook.init()
+}
+```
+
+（原文为单行无换行；`h` 为模块 7639 的导入别名，`m` 为其导出 `AsyncLoadEventHook`。）
+
+### 1.3 参数结构、返回值、副作用
+
+| 参数 | 含义 | 证据 |
+|---|---|---|
+| `d` | 资源定义数组（view / prefab / task 三类），赋值给 `this.m_asyncLoadDefs` | `d.forEach` 中 `isViewDef/isPrefabDef/isTaskDef` 分支 |
+| `c` | 仅在非异步模式下接收 `GetPreloadTasks` 结果（`c.push(v)`，`c` 为调用方传入的数组） | 源码 `o.GetPreloadTasks(d,this).forEach(v=>c.push(v))` |
+| `g` | 事件 ID 起始值 → `AsyncLoadEventHook.m_evtBegin`，并作为 `m_useEvtID` 初值 | 模块 7639 构造函数 `this.m_evtBegin=r, this.m_evtEnd=n, this.m_useEvtID=this.m_evtBegin` |
+| `S` | 事件 ID 结束上界 → `AsyncLoadEventHook.m_evtEnd` | 同上 |
+| `T` | 全局 `dependentOnEvents` 列表；异步模式下按引用赋给每个 `def.dependentOnEvents = T` | 源码 `d.forEach(v=>v.dependentOnEvents=T)` |
+
+**返回值**：无 `return` 语句，返回 `undefined`。无损观察者不得改变返回值。
+
+**副作用（按顺序）**：
+1. `b.V.CheckDuplicate(d)`（module 60205 资源定义校验）；
+2. 计算 `this.m_isAsyncLoadMode = !D.V.IsGameStage(D.V.PrevStageName)`；
+3. 记录 `this.m_asyncLoadDefs = d`，日志 `InitAsyncDefs isAsyncLoadMode =  <bool>`；
+4. 异步模式给每个 def 写入 `dependentOnEvents = T`；非异步模式把预加载任务 push 到 `c`；
+5. 遍历 `d` 构建 `m_pendingTasks`（view→`LoadView`，prefab→空任务，task→`LoadTask`）；
+6. `this.m_eventHook = new h.m(d, g, S)`（module 7639 `AsyncLoadEventHook`），随后 `this.m_eventHook.init()`。
+
+**采集时机结论**：Stage220 钩子插在 `this.m_eventHook.init()` 之后，此时 `dependentOnEvents` 已赋值、`AsyncLoadEventHook.init()` 已执行 `addSplitMsgs()`，因此可同时读到 `m_isAsyncLoadMode`、`m_asyncLoadDefs`、`T`、`m_evtBegin/m_evtEnd`、`m_map`（source event → `{EvtID, ResList}`）。Stage222 的观察者包裹在 `SetLoadDefs` 外层，在**原函数返回之后**读取同一组字段，语义等价。
+
+### 1.4 调用时机与调用方（静态未定位，运行时已观测一次）
+
+- 调用时机由 `m_isAsyncLoadMode` 分支体现：`PrevStageName` 不是游戏内关卡（`IsGameStage` 为 false）时为异步加载模式，`dependentOnEvents` 生效；否则走 `GetPreloadTasks` 预加载路径，`m_eventHook` 仍会创建但 `def.dependentOnEvents` 保持原有值（通常为空）。
+- 跨全部 47 个 `_482.wxapkg`：`SetLoadDefs` 字符串仅出现 **1 次**（module 144 内的定义本身），**静态调用点数量为 0**（`call_site_analysis.SetLoadDefs_call_site_count = 0`）。说明调用方不是明文 `obj.SetLoadDefs(...)`，可能是动态属性访问、字符串拼接或宿主侧触发。
+- 相关标识符出现次数（`_-1565087784_482` `/src/Unity/ModuleInGameBase/game.js`）：`GetAsyncLoadMgr` 7、`SetAsyncLoadMgr` 1、`t(86939)` 5、`t(7639)` 2、`t(144)` 2、`m_eventHook` 6、`StartLoad(` 4（含 modbase 3）、`RequestLoad(` 2、`WaitForLoadComplete(` 2、`IsResLoadFinish(` 2、`DoPreloadAllAsyncTask` 3、`InitCommonSettings` 1。
+- **真机运行时观测（P3，2026-12-28 16:39:14.377，pid 18692）**：`SetLoadDefs` 在 `launcher.require("ModuleInGameBase")` 完成模块加载之后、用户进入斗仙牌新手场房间（`switch_to_unity` 之后 Unity 加载完成）时被调用 1 次。该次调用 `async_load_mode=true`，`event_id_begin=331047`、`event_id_end=331067`，`dependent_on_events_parameter=[109076,3713]`，`async_load_definitions` 共 34 条（prefab 23 / view 10 / task 1），`generated_split_map` 2 条（109076→331048、3713→331049，各含 34 个资源）。明文调用方仍未从静态代码中定位；观察到 `SetLoadDefs` 由模块 144 类 `o` 的实例调用，具体触发方（原生/C# 回调或游戏逻辑）待后续定位。
+
+### 1.5 下游 AsyncLoadEventHook 字段结构与事件范围
+
+模块 7639（`AsyncLoadEventHook`，`class f extends e.Q`，导出 `m`；split 条目类 `class b { constructor(){ this.ResList=[] } }`，区间 1184516–1186087，长度 1571）：
+
+```js
+bindAllEvents(){ super.bindAllEvents(), this.addSplitMsgs(), this.m_map.forEach((h,r)=>{ this.bindDependencyEvent(h,r) }) }
+
+addSplitMsgs(){
+  this.m_asyncLoadDefs.forEach(h=>{
+    h.dependentOnEvents!=null && h.dependentOnEvents.length>0 && h.dependentOnEvents.forEach(r=>{
+      if(this.m_map.has(r)) this.m_map.get(r).ResList.push(h);
+      else{
+        let n=++this.m_useEvtID;
+        if(n>this.m_evtEnd) throw `AsyncLoadEventHook init ${n} > ${this.m_evtEnd}`;
+        let u=new b; u.EvtID=n, u.ResList.push(h), this.m_map.set(r,u),
+        G.c.Instance.AddSplitMsg(r,[n,r])
+      }
+    })
+  })
+}
+```
+
+- **`dependentOnEvents`**：`def.dependentOnEvents` 是事件 ID 数组；异步模式下由 `SetLoadDefs` 统一赋为参数 `T`；`addSplitMsgs` 只处理非空数组。
+- **事件范围**：`m_evtBegin = g`、`m_evtEnd = S`、`m_useEvtID` 从 `g` 起递增；每个新 source event 分配 `n = ++m_useEvtID`，若 `n > m_evtEnd` 抛字符串异常 `AsyncLoadEventHook init ${n} > ${m_evtEnd}`。因此生成事件 ID 严格落在 `(g, S]` 区间内，`m_map` 的 key 为原始 source event ID `r`。
+- **生成 split 消息**：`G.c.Instance.AddSplitMsg(r, [n, r])`（module 67313 `GameSvrMsgDispatcher`，`class u`，导出 `c`；区间 524943–553408）；`RemoveSplitMsg` 在 `dispose()` 中逐个清理。
+- **依赖回调**：`bindDependencyEvent(entry, r)` 注册 `onEvent(entry.EvtID, cb)`；回调取 `D._.GetAsyncLoadMgr()`（module 86939 `AsyncLoadMgr`，`class c extends D.i`，导出 `_`，`s_asyncLoadMgr` 由 `SetAsyncLoadMgr()` 设置），用 `u.IsResLoadFinish(def)` 过滤未完成资源，若有未完成资源则 `G.c.Instance.PauseForever(G.n.LoadGameRes)`，逐个 `u.WaitForLoadComplete(def, cb)`，全部完成后 `Resume(G.n.LoadGameRes)`。
+- **暂停原因枚举**：module 67313 导出 `n`：`LoadGameRes = 144`、`LoadStageResDownload = 372`。
+- **事件基类**：module 52133（`_-1246739020_482.wxapkg` `/src/Unity/Framework/game.js`，导出 `G:()=>I, Q:()=>_`）：`class _ extends A.J { init(){ this.bindAllEvents() } bindAllEvents(){} }`，`I extends _`；`AsyncLoadEventHook` 继承 `Q`，`init()` 触发 `bindAllEvents()`。
+
+### 1.6 相关模块清单（`Stage222_Static_Evidence.json`，8/8 找到，不变量检查全部通过）
+
+| 模块 | 角色 | 包 / 成员 | 区间 (len) |
+|---|---|---|---|
+| 144 | InGameAsyncLoadUIManager（export h） | `_-1565087784_482` `/src/Unity/ModuleInGameBase/game.js` | 1213529–1219705 (6176) |
+| 7639 | AsyncLoadEventHook + split 条目 | 同上 | 1184516–1186087 (1571) |
+| 86939 | AsyncLoadMgr（m_asyncLoadMgr = new m.h） | 同上 | 1257894–1260282 (2388) |
+| 67313 | GameSvrMsgDispatcher + 暂停原因枚举 n | 同上 | 524943–553408 (28465) |
+| 52133 | 事件基类 Q/G | `_-1246739020_482` `/src/Unity/Framework/game.js` | 157935–158522 (587) |
+| 25209 | StageEntriesCfg（AsyncLoadDefs getter/setter） | `_-2103025393_482` `/src/Unity/ModuleBase/game.js` | 551699–552711 (1012) |
+| 60205 | 资源定义 helpers V | 同上 | 542801–543186 (385) |
+| 90494 | 关卡基类（AsyncLoadMgr 基类） | 同上 | 550021–551697 (1676) |
+
+---
+
+## 2. 任务二：微信小游戏运行环境分析
+
+### 2.1 目标小游戏引擎与版本
+
+| 项 | 值 | 证据 |
+|---|---|---|
+| 游戏逻辑层 | 小游戏 JS（webpack 模块表）+ Cocos2D 大厅层 | `_468376753_482` `/game.js`、`/src/MainCocos/`、`/src/GameBase/` |
+| 核心玩法引擎 | Unity WebGL 构建（wasm） | `_63611552_482.wxapkg`（2,717,887 bytes，md5 `3d95ff4926ca5a6313f43616dea4159c`，sha256 `cd405bb6…7302cf`）含 `/wasmcode/*.wasm.code.unityweb.wasm.br` + `/wasmcode/game.js` |
+| Unity 版本标记 | `2022.3.61t4_57c8835406f7` | 解压后的 `wasmcode.wasm`（11,148,689 bytes，sha256 `bd3d80e8c5a17f691ff3bec8c18b3d2d9c180ed85281dedfca3eaec3c68c8a17`），标记位于偏移 10054334，wasm magic 正确，含 `emscripten_get_now` |
+| C#↔JS 桥 | puerts（WebGL 版） | 主包 `/game.js`：`puer.registerBuildinModule("csharp",w.CS)` @103628、`puer.registerBuildinModule=(w,c)=>{launcher.registerBuildinModule(w,c)}` @103887、`puer.$require=function(w){return launcher.require(w)}` @103962、`PuertsWebGL.GetModuleExecutor=()=>` @104019、`PuertsWebGL.Eval=` @104106；wasm 内 `GetLibVersion:34` |
+| Cocos2D 大厅版本 | 未验证 | 仅见 `/src/MainCocos/game.js` 成员名 |
+
+### 2.2 JS 执行容器（WeChat 8.0.81 / versionCode 3240，Android 13 / SDK 33，arm64-v8a）
+
+设备 `23049RAD8C`，adb 序列 `<redacted>`，SELinux Enforcing。从设备拉取的 `base.apk`：296,719,575 bytes，md5 `9e6c27838de5ec996cf67f5843dcfc2f`，sha256 `9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef`，19,540 zip 条目，18 个 dex 共 192,337,784 bytes。详见 `Stage222_Runtime_Evidence.json`。
+
+**dex（Java 层）**：
+
+| 类 | dex | 方法数 / native 数 | 关键点 |
+|---|---|---|---|
+| `Lcom/eclipsesource/mmv8/V8;` | classes7.dex | 252 / 137 | 8 个关键 native 全部存在：`_createContext`、`_executeScript`、`_executeFileScript`、`_executeFunction`、`_executeVoidScript`、`_executeScriptResult`、`_batchExecuteScripts`、`_getGlobalObject`；另有 `_executeStringScript`、`_executeDoubleScript`、`_executeBooleanScript`、`_executeIntegerScript`、`_debugMessageLoop`、`_waitForDebuggerWithContexts`、`_terminateExecution` 等 |
+| `Lcom/eclipsesource/mmv8/V8Function;` | classes7.dex | 8 / 0 | JS 函数句柄（Java 侧 `call*`） |
+| `Lcom/eclipsesource/mmv8/ExecuteDetails;` | classes7.dex | 1 / 0 | 执行结果容器 |
+| `Lcom/tencent/luggage/sdk/jsapi/component/service/f;` | classes7.dex | 23 / 0 | 方法 `evaluateScriptFile`、`loadJsFilesWithOptions`、`loadLibFiles`、`g`、`i`、`alloc`、`create` 等；字符串引用 `evaluateScriptFile with appID(%s) contextId(%d) appScriptPath(%s)`、`evaluateScriptFile::injectAppScript::`、`evaluateScriptFile::injectWxaScript::`（方法 `evaluateScriptFile`）；`injectAppScript with appID(%s), contextId(%d), appScriptPath(%s), succeed(%b)`（方法 `g`）；`injectWxaScript with appID(%s), contextId(%d), appScriptPath(%s), succeed(%b), entry(%s)`（方法 `i`） |
+| `Lnh1/w;` | classes7.dex | 9 / 0 | 方法 `i` 引用 `hy: injectWxaScript from js context interface: %s %d` |
+| `Lcom/tencent/mm/plugin/appbrand/page/nb;` | classes7.dex | 3 / 0 | 方法 `b` 引用 `evaluateScriptFile source EMPTY for `、`inner evaluateScriptFile fileName(` |
+| `Lqf1/o;` | classes7.dex | 3 / 0 | `invoke` 引用 `appbrand/pkg/general/` |
+| `Lqf1/p;` | classes7.dex | 11 / 0 | `g` 引用 `appbrand/pkg/general/` |
+
+**ELF（native 层，arm64-v8a，`lib/arm64-v8a/`）**：
+
+| 库 | 大小 | dynsym / 已定义导出 | 关键证据 |
+|---|---|---|---|
+| `libmmv8.so`（Tencent V8 分支） | 27,199,544 | 684 / 415 | 265 个 `_ZN2v8*` 导出：`v8::Function::Call` 1、`v8::Script::Run` 1、`v8::ScriptCompiler::Compile` 2、`CompileUnboundScript` 1、`v8::Context` 8（`Context::Global`、`Context::Enter`、`Context::New` 等）、`v8::Isolate` 35、`v8::Object::Set` 2、`v8::String::NewFromUtf8` 1 |
+| `libmmj2v8.so`（JNI 桥） | 503,096 | 521 / 149 | 147 个 JNI 导出，`Java_com_eclipsesource_mmv8_V8__1*`：`executeScript` 2（含 `executeScriptResult`）、`executeFileScript` 1、`executeFunction` 2、`executeVoidScript` 1、`executeScriptResult` 1、`batchExecuteScripts` 1、`createContext` 1、`getGlobalObject` 1 |
+| `libwxa-runtime-binding.so` | 610,448 | 455 / 50 | 46 个 JNI：`AppBrandJsBridgeBinding_nativeCreateRuntime` 1、`AppBrandCommonBindingJni_nativeCreate` 1、`nativeSubscribeHandler` 2、`nativeStartInspector` 2（含 `OnJS`）、`nativeStopInspector` 1 |
+| `libweapp_core.so` | 1,021,656 | 649 / 96 | 95 个 JNI，含 10 个 `Java_com_tencent_mm_weapp_1core_JsBridge_*` 导出 |
+| `libjs_inspector.so` | 472,224 | 119 / 32 | 32 个 inspector 相关符号：`js_inspector::DevToolsService`、`V8InspectorClient::notifyContextCreated` 等 |
+
+**结论**：目标 JS 由微信 `mmv8`（V8）执行，经 `libmmj2v8.so` JNI 桥进入 `libmmv8.so`；appbrand 层通过 `service.f` / `nh1.w` / `page.nb` 等类调用 `evaluateScriptFile` / `injectWxaScript` 把 wxapkg 内脚本注入 V8 上下文；另有独立的 js_inspector / DevToolsService 组件。
+
+### 2.3 宿主桥接与运行时模块加载方式
+
+- 主包 `_468376753_482.wxapkg` `/game.js`（3,315,209 bytes，md5 `e736f120cf1087659fefe03c57cd2102`）：`requirePlugin('UnityPlugin'` @57747；`puer.registerBuildinModule("csharp",w.CS)` @103628 与 `launcher.registerBuildinModule` 桥接 @103887–103962；`PuertsWebGL.GetModuleExecutor` / `Eval` @104019–104106；`loadScriptMina(` ×2 @258645、`wx.loadSubpackage(` ×2 @258792（加载 Unity 子包）；`window.hlddz4WebGL=` @281104；`wasmcode` ×19 @267430 起。
+- 框架包 `_-885060785_482.wxapkg` `/framework/game.js`：含 `puer`、`launcher`。
+- 游戏 JS 模块加载：主包 `define("name", function(require,module,exports){...})`；子包（如 `/src/Unity/ModuleInGameBase/game.js`）为 webpack 数字模块表 `NNNN:function(rn,be,t){...}`，模块之间通过 `t(144)`、`t(7639)`、`t(86939)` 互相引用；`InGameAsyncLoadUIManager` 实例通过 `t(144)` 导出的 `h` 取得，`AsyncLoadEventHook` 通过 `t(7639)` 导出的 `m` 取得。
+- `SetLoadDefs` 调用方：全部 47 个包中静态出现 1 次（仅定义），`call_site_count = 0`，**明文调用点仍未定位**；真机 P3 已观测到进入斗仙牌房间时调用 1 次（见 §1.4）。
+
+### 2.4 设备上可用的注入基础设施（只读检查结果）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| LSPosed | 已安装 `zygisk_lsposed`，版本 `v2.2.1 (7912)` | 只读 adb 检查记录 |
+| LSPosed 数据库 | `/data/adb/lspd/config/modules_config.db`（副本 233,472 bytes）注册模块 30 个；`com.tencent.mm` 作用域：`xiaojw.wxcode` enabled=1、`io.github.wauxv.v1` enabled=0 | `Stage222_Runtime_Evidence.json` → `lsposed` |
+| 现有模块内容 | 未检查（不属于本项目，不作为依赖） | — |
+| Frida | 只读检查未见 frida 进程/模块 | 只读检查记录 |
+| SELinux | Enforcing | 只读检查记录 |
+| 微信版本 | 8.0.81（3240） | 设备 dumpsys 记录 |
+
+---
+
+## 3. 任务三：只读运行时采集方案设计
+
+### 3.1 设计原则（无损要求）
+
+1. **不修改任何 WXAPKG / `.zstd` / 缓存**：观察者只存在于进程内存（Java 层 hook 或 native hook），不写小游戏包目录。
+2. **纯透传**：包裹器以相同 `this`、相同参数调用原 `SetLoadDefs`，原样返回其结果；原函数抛错时原样重抛（记录 `original_threw=true`、`original_error`）。
+3. **观察者自身异常不外泄**：包裹器内所有采集逻辑 try/catch，失败仅记录 `capture_status="error"` 与 `capture_error{stage,name,message,stack_head}`，不影响游戏。
+4. **不把未验证方案说成可用**：`observer.technique_verified` 在真机最小验证通过前必须为 `false`；fixture 必须标 `data_origin="synthetic_fixture"`、`synthetic=true`。
+5. **可去重、可导出**：每次调用生成一条记录，带 `payload_sha256`、`dedup_key`、`invocation_index`，导出文件写 `wx.env.USER_DATA_PATH/DDZ_Stage222_AsyncLoadEventHook_Capture.json`（与 Stage220 设计相同通道），由用户导出后离线校验。
+
+### 3.2 候选注入点及证据
+
+| 优先级 | 候选 | 技术标识 | 证据 | 是否改动目标函数参数/返回值 | 需要的手机改动 | 当前状态 |
+|---|---|---|---|---|---|---|
+| 1（首选） | LSPosed Java 层挂钩 mmv8 / appbrand 注入服务，在目标脚本执行前向同一 V8 上下文注入 prelude JS，prelude 内存包裹 `SetLoadDefs` | `lsposed_java_v8_prelude_wrapper` | classes7.dex `V8`（252 方法/137 native，8 个关键 native 全在）、`service/f`（`evaluateScriptFile`/`injectWxaScript` 字符串 xref）、`nh1/w`、`page/nb`；libmmj2v8 147 JNI；libmmv8 265 `v8::` 符号；设备已装 LSPosed v2.2.1 | 否（包裹器透传 `SetLoadDefs` 的 this/参数/返回值/异常） | 已获用户同意并执行：临时安装仅作用域 `com.tencent.mm` 的最小 LSPosed 模块 `ddz.stage222.observer`（测试后已卸载） | **真机已验证可用**（P3 真实采集 1 条，`observer.technique_verified=true`，validator 0 错误） |
+| 2（备选） | Frida 附加 `com.tencent.mm` 进程，native hook `libmmv8.so` 的 `v8::Function::Call` / `v8::Script::Run` / `ScriptCompiler::Compile` | `frida_v8_native_hook` | libmmv8.so 导出符号 `_ZN2v88Function4Call…`、`_ZN2v86Script3Run…`、`_ZN2v814ScriptCompiler7Compile…`、`_ZN2v814ScriptCompiler20CompileUnboundScript…`、`v8::Object::Set`、`v8::String::NewFromUtf8` | 否（仅观察；但 native 层读取 JS 对象属性复杂，若改脚本源则属于注入手段需单独评估） | 需要 frida-server / gadget（当前设备未见），属额外系统改动，需用户明确同意 | **未验证**，优先级低 |
+| 3（低） | DevTools Inspector 接入 `libjs_inspector.so` / `DevToolsService` | `devtools_inspector` | libjs_inspector.so 32 个 inspector 符号；libwxa-runtime-binding.so `nativeStartInspector` 2 / `nativeStopInspector` 1 | 否（协议级观察/断点） | 需开启调试通道/微信开发者调试开关，release 包可用性未知 | **未验证**，仅记录 |
+
+**首选方案机制草图（P3 已按此实现并真机验证；实际实现见 §4 与 `runtime_p3/observer_module_src/`）**：
+- 阶段 A（触发点确认）：LSPosed 模块只挂 Java 非 native 方法（如 `Lcom/eclipsesource/mmv8/V8;` 的 `executeScript` / `executeVoidScript` / `executeFileScript`，或 `service.f` 的 `evaluateScriptFile` / `i`），只写日志记录脚本名、长度、上下文 ID，不执行任何额外 JS。
+- 阶段 B（prelude 注入确认）：在确认的触发点，通过同一 V8 实例的公开 Java API（如 `executeVoidScript`）在目标脚本执行前运行一段 prelude；prelude 只写入一个 marker 文件确认生效。
+- 阶段 C（包裹 `SetLoadDefs`）：prelude 通过拦截 webpack 导出 getter 定义（`Object.defineProperty` 代理）或在模块导出对象上识别“原型含 `SetLoadDefs` 的类”，对 `SetLoadDefs` 做内存包裹：
+  ```js
+  var orig = proto.SetLoadDefs;
+  proto.SetLoadDefs = function (d, c, g, S, T) {
+    var ret;
+    try {
+      ret = orig.apply(this, arguments);       // 相同 this/参数
+    } catch (e) {
+      record({ original_threw: true, original_error: { name: e && e.name, message: String(e && e.message || e) } });
