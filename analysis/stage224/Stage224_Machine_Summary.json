@@ -1,0 +1,79 @@
+{
+  "schema": "stage224.machine_summary.v1",
+  "stage": 224,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3",
+    "package_js_sha256": {
+      "_-1117166294_482.wxapkg": "85664681fb5baf19a4c627441797619efe900895596a545d43dd90d62610edce",
+      "_-1246739020_482.wxapkg": "6e4636e1a19f08de3e0d9b745e5791af0beb74002f44d04a799a8fd81c0fa115",
+      "_-1565087784_482.wxapkg": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+      "_-2103025393_482.wxapkg": "ce2875c69e637e8d80afefa790f94e60a80de5df88e06972feba3bfe02ed675b",
+      "_1212887198_482.wxapkg": "9f43476f6e5f013cb67f4ac3714bb87373f7e1a6bbcd443cd10383056e2eff55"
+    }
+  },
+  "restored": {
+    "modules": 10,
+    "methods": 5,
+    "listeners": 16,
+    "excerpts": 1,
+    "total_files": 32,
+    "total_bytes": 25396
+  },
+  "listeners_109076": {
+    "count": 16,
+    "by_kind": {
+      "service": 4,
+      "controller": 2,
+      "view": 10
+    },
+    "distinct_modules": 14
+  },
+  "events": {
+    "3713_newbie_emit_offset": 95798,
+    "3713_core_onEvent_count": 0,
+    "3713_refs": {
+      "core_refs": [
+        3611432,
+        3620980,
+        3629396,
+        3629504
+      ],
+      "core_ref_modules": [
+        31633
+      ],
+      "newbie_refs": [
+        95804
+      ],
+      "newbie_global_emits": [
+        {
+          "offset": 95798,
+          "expr": "g.w.U(3713)"
+        }
+      ],
+      "core_onEvent_3713": 0,
+      "newbie_dot_on_3713": 0
+    }
+  },
+  "set_load_defs_static": {
+    "literal_occurrences_all_packages": 1,
+    "literal_call_sites": 0,
+    "wasm_occurrences": 0,
+    "t144_modules_core": [
+      21920,
+      86939
+    ],
+    "caller_located": false,
+    "evidence_level": "D (static-only unresolved)"
+  },
+  "card_widget_task": {
+    "definition_module": 11670,
+    "task_name": "CardWidgetResLoadTasks",
+    "dependencies": [
+      "module 91779 Init()",
+      "module 43751 AsyncInit()"
+    ],
+    "runtime_dispatch_site": "module 144 LoadTask (Source: module 144)"
+  }
+}
