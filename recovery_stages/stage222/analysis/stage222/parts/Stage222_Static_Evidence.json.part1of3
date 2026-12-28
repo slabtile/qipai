@@ -1,0 +1,961 @@
+{
+  "schema": "stage222.static_evidence.v1",
+  "stage": 222,
+  "generated_by": "tools/extract_stage222_js_evidence.py",
+  "generated_at_utc": "2026-12-28T06:28:26Z",
+  "inputs": {
+    "packages_dir": "phone482",
+    "package_count": 47,
+    "wasm_file": "wasmcode.wasm"
+  },
+  "package_manifest": [
+    {
+      "file": "_-1081621921_482.wxapkg",
+      "bytes": 524674,
+      "md5": "28f2e21e6e56c69e3e12a47c8a44c948",
+      "sha256": "414113a76ccd8a6ff92e2849f628cd3c8db94d81d8dce196210310ab572bf7d1",
+      "wxapkg": {
+        "idx_len": 54,
+        "data_len": 524606,
+        "member_count": 1,
+        "data_start": 68
+      },
+      "members": [
+        {
+          "name": "/src/Unity/ModuleCardAlgorithm/game.js",
+          "size": 524606
+        }
+      ]
+    },
+    {
+      "file": "_-1117166294_482.wxapkg",
+      "bytes": 139923,
+      "md5": "f427adc9f270a5000602b2f26dc27c9d",
+      "sha256": "8cf50b146ad9281e4d0b21da4e5de2cd01af1c128acef922d4c6b97d3c2a3629",
+      "wxapkg": {
+        "idx_len": 46,
+        "data_len": 139863,
+        "member_count": 1,
+        "data_start": 60
+      },
+      "members": [
+        {
+          "name": "/src/NewbieAndBackflow/game.js",
+          "size": 139863
+        }
+      ]
+    },
+    {
+      "file": "_-1149524376_482.wxapkg",
+      "bytes": 275643,
+      "md5": "42128f3df2aaee34c7033c29a34bc21f",
+      "sha256": "7c5b4fe7553f16cc10aad265e314cec42c5217bac24dcbdeadf256b8fb854bbf",
+      "wxapkg": {
+        "idx_len": 35,
+        "data_len": 275594,
+        "member_count": 1,
+        "data_start": 49
+      },
+      "members": [
+        {
+          "name": "/src/Friend/game.js",
+          "size": 275594
+        }
+      ]
+    },
+    {
+      "file": "_-1186569014_482.wxapkg",
+      "bytes": 109566,
+      "md5": "5bfe6562adf0b33d738a86252fef63c9",
+      "sha256": "e8d42f1671a01762ee574e411901d5f2987bfeea4cf8742a2c8e371dc6726ef0",
+      "wxapkg": {
+        "idx_len": 38,
+        "data_len": 109514,
+        "member_count": 1,
+        "data_start": 52
+      },
+      "members": [
+        {
+          "name": "/src/ShopPanel/game.js",
+          "size": 109514
+        }
+      ]
+    },
+    {
+      "file": "_-1246739020_482.wxapkg",
+      "bytes": 461752,
+      "md5": "0038f630a73bfc659b05c9e7803d46ef",
+      "sha256": "e41faccfba84d1d7c00c69c867768d5d1dae7c3c36ecad3fd075bd56679daeaf",
+      "wxapkg": {
+        "idx_len": 44,
+        "data_len": 461694,
+        "member_count": 1,
+        "data_start": 58
+      },
+      "members": [
+        {
+          "name": "/src/Unity/Framework/game.js",
+          "size": 461694
+        }
+      ]
+    },
+    {
+      "file": "_-1459727672_482.wxapkg",
+      "bytes": 130623,
+      "md5": "289a17df4421d4f352d401ea725d4618",
+      "sha256": "ea2c63bf64d6a7ee7a76dad816408a31c9374e8da717a49e9bdf166d54e66864",
+      "wxapkg": {
+        "idx_len": 76,
+        "data_len": 130533,
+        "member_count": 1,
+        "data_start": 90
+      },
+      "members": [
+        {
+          "name": "/src/Merged_SelfSelectCard_WSKActivity_CollapseEntry/game.js",
+          "size": 130533
+        }
+      ]
+    },
+    {
+      "file": "_-1565087784_482.wxapkg",
+      "bytes": 4340992,
+      "md5": "3967f4e682c384be27b766cda5782b51",
+      "sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3",
+      "wxapkg": {
+        "idx_len": 51,
+        "data_len": 4340927,
+        "member_count": 1,
+        "data_start": 65
+      },
+      "members": [
+        {
+          "name": "/src/Unity/ModuleInGameBase/game.js",
+          "size": 4340927
+        }
+      ]
+    },
+    {
+      "file": "_-1597985340_482.wxapkg",
+      "bytes": 83780,
+      "md5": "196284ca5b594c5709748f6a4fe9fab2",
+      "sha256": "3c22973d28f6e2c2407696b01a3a4f0620a3b397484d4fc8b43a74676ffe5729",
+      "wxapkg": {
+        "idx_len": 105,
+        "data_len": 83661,
+        "member_count": 1,
+        "data_start": 119
+      },
+      "members": [
+        {
+          "name": "/src/Merged_GameCircle_PersonalInteractive_DailySharing_WishingWell_CustomVideoAd/game.js",
+          "size": 83661
+        }
+      ]
+    },
+    {
+      "file": "_-1658550005_482.wxapkg",
+      "bytes": 163997,
+      "md5": "b46e1703507643d9b5f20891629ffb5c",
+      "sha256": "5288ce0d6c5cbc3439020c750d560ad3297c4283a1db84f6dbaeec390aff45ec",
+      "wxapkg": {
+        "idx_len": 42,
+        "data_len": 163941,
+        "member_count": 1,
+        "data_start": 56
+      },
+      "members": [
+        {
+          "name": "/src/SelectTabPlay/game.js",
+          "size": 163941
+        }
+      ]
+    },
+    {
+      "file": "_-1754023504_482.wxapkg",
+      "bytes": 623094,
+      "md5": "669aeab4e6dd56d73d9b667b38bafba9",
+      "sha256": "66a177ccd496289bbcacd6d0f5d075fab2e382e87f79e5504d083ae67a54f52d",
+      "wxapkg": {
+        "idx_len": 35,
+        "data_len": 623045,
+        "member_count": 1,
+        "data_start": 49
+      },
+      "members": [
+        {
+          "name": "/UnityBundleInfo.js",
+          "size": 623045
+        }
+      ]
+    },
+    {
+      "file": "_-1754949209_482.wxapkg",
+      "bytes": 150666,
+      "md5": "3a6acf5f9486b5b337b430316c6ddb8a",
+      "sha256": "282f19ff0593cc21913fdd5183bac5cb7baa258a90edbae8486af2102a3b65c7",
+      "wxapkg": {
+        "idx_len": 52,
+        "data_len": 150600,
+        "member_count": 1,
+        "data_start": 66
+      },
+      "members": [
+        {
+          "name": "/src/Merged_BuyBeans_ShareOp/game.js",
+          "size": 150600
+        }
+      ]
+    },
+    {
+      "file": "_-176048744_482.wxapkg",
+      "bytes": 24144,
+      "md5": "b3a5985a428b1ca4e99335899c3d4113",
+      "sha256": "7288c344aee087aca07271ab7023dc1c3b89d8f97976d2d6e35ea3a080187b2d",
+      "wxapkg": {
+        "idx_len": 55,
+        "data_len": 24075,
+        "member_count": 1,
+        "data_start": 69
+      },
+      "members": [
+        {
+          "name": "/src/Unity/ModuleJSMinaLiteRoot/game.js",
+          "size": 24075
+        }
+      ]
+    },
+    {
+      "file": "_-2012656767_482.wxapkg",
+      "bytes": 54534,
+      "md5": "eb3891575c3b9fcdefb5cb921b178b23",
+      "sha256": "96d2907da3c4901eacc974f02df4fa0327522abf5b98f34ac926f6bb408b9d30",
+      "wxapkg": {
+        "idx_len": 47,
+        "data_len": 54473,
+        "member_count": 1,
+        "data_start": 61
+      },
+      "members": [
+        {
+          "name": "/src/Unity/ModuleCPGame/game.js",
+          "size": 54473
+        }
+      ]
+    },
+    {
+      "file": "_-2103025393_482.wxapkg",
+      "bytes": 4087539,
+      "md5": "d7fcb267ff98bb5f97c3b7f07a7400ca",
+      "sha256": "38f4c817714d7d488e1205b51ccb935bcb5ad92022babb4bf1f12f81a8bfbdc4",
+      "wxapkg": {
+        "idx_len": 45,
+        "data_len": 4087480,
+        "member_count": 1,
+        "data_start": 59
+      },
+      "members": [
+        {
+          "name": "/src/Unity/ModuleBase/game.js",
+          "size": 4087480
+        }
+      ]
+    },
+    {
+      "file": "_-2143485390_482.wxapkg",
+      "bytes": 48789,
+      "md5": "53b2573ec3d0afe00b133a5f95bd852a",
+      "sha256": "c510e6f10d79c5ee9196d121c615bf4704756e8a5040973c748a5d242e89ce93",
+      "wxapkg": {
+        "idx_len": 107,
+        "data_len": 48668,
+        "member_count": 1,
+        "data_start": 121
+      },
+      "members": [
+        {
+          "name": "/src/Merged_CertainlyWinLottery_RedeemPrizes_PlayModelRule_FirstRecharge_AdTreasure/game.js",
+          "size": 48668
+        }
+      ]
+    },
+    {
+      "file": "_-540842315_482.wxapkg",
+      "bytes": 874342,
+      "md5": "df72e5e9ee7ecefd68b4b9e1c548bc5f",
+      "sha256": "d73a409a6afbfe8013d05b9e40ede27de938cb37692be04c1aec2bcd7800b960",
+      "wxapkg": {
+        "idx_len": 48,
+        "data_len": 874280,
+        "member_count": 1,
+        "data_start": 62
+      },
+      "members": [
+        {
+          "name": "/src/Unity/ModuleBaseDDZ/game.js",
+          "size": 874280
+        }
+      ]
+    },
+    {
+      "file": "_-549169427_482.wxapkg",
+      "bytes": 149434,
+      "md5": "334b931797932e933c74eba26acdf22e",
+      "sha256": "75e7c86ddf6894b490bdb7a7eb364b55c538cc12eaa77afc623a912497512a15",
+      "wxapkg": {
+        "idx_len": 90,
+        "data_len": 149330,
+        "member_count": 1,
+        "data_start": 104
+      },
+      "members": [
+        {
+          "name": "/src/Merged_Welfare_GuideToAppLogin_Turnplate_EndlessGift_Precious/game.js",
+          "size": 149330
+        }
+      ]
+    },
+    {
+      "file": "_-620758693_482.wxapkg",
+      "bytes": 284399,
+      "md5": "8e165d5509491bb04a5dea06d3a3c27f",
+      "sha256": "29d85def74e92588a00eeb68629f01b22c452a640a4dc712dd272933382bdabb",
+      "wxapkg": {
+        "idx_len": 37,
+        "data_len": 284348,
+        "member_count": 1,
+        "data_start": 51
+      },
+      "members": [
+        {
+          "name": "/src/InGameUI/game.js",
+          "size": 284348
+        }
+      ]
+    },
+    {
+      "file": "_-631371710_482.wxapkg",
+      "bytes": 107743,
+      "md5": "3ce555dc712fbf1c5445a72b3aee0d13",
+      "sha256": "6ad3b6fdefa0df17c474f90cdf98b668c1019f7f7c2eea290f05cc440e9b55dd",
+      "wxapkg": {
+        "idx_len": 38,
+        "data_len": 107691,
+        "member_count": 1,
+        "data_start": 52
+      },
+      "members": [
+        {
+          "name": "/src/SNSFriend/game.js",
+          "size": 107691
+        }
+      ]
+    },
+    {
+      "file": "_-637165681_482.wxapkg",
+      "bytes": 148932,
+      "md5": "7b8151fcebdfd244690cd5e92405a612",
+      "sha256": "9bf97638ab93030ac54bd6b55a38fd209138523f5d9e98a391f70b02b2f77f93",
+      "wxapkg": {
+        "idx_len": 81,
+        "data_len": 148837,
+        "member_count": 1,
+        "data_start": 95
+      },
+      "members": [
+        {
+          "name": "/src/Merged_DDZChallengeAct_HongZhongMaJiang_PersonalInfo/game.js",
+          "size": 148837
+        }
+      ]
+    },
+    {
+      "file": "_-688936553_482.wxapkg",
+      "bytes": 36411,
+      "md5": "f262b2e1d296ac6fc64d277227d389fd",
+      "sha256": "4883c601a6a49daee7e8d287bffbb545ab4421ba0fc4565f1f2cd1d0081b22d7",
+      "wxapkg": {
+        "idx_len": 111,
+        "data_len": 36286,
+        "member_count": 1,
+        "data_start": 125
+      },
+      "members": [
+        {
+          "name": "/src/Merged_AdAutoTransformToShare_GuideAHP_GamePromotionActivity_FourLandlord_Feedback/game.js",
+          "size": 36286
+        }
+      ]
+    },
+    {
+      "file": "_-885060785_482.wxapkg",
+      "bytes": 1174239,
+      "md5": "428b96324fb2c110a3385d9f77e7cd89",
+      "sha256": "9483462229eefad736c3b282608cd5e3224ffe5478393f985777daefd4da75c3",
+      "wxapkg": {
+        "idx_len": 34,
+        "data_len": 1174191,
+        "member_count": 1,
+        "data_start": 48
+      },
+      "members": [
+        {
+          "name": "/framework/game.js",
+          "size": 1174191
+        }
+      ]
+    },
+    {
+      "file": "_-944314693_482.wxapkg",
+      "bytes": 116378,
+      "md5": "a21e3e962e9a634aff811b30becd8130",
+      "sha256": "6e5ebc04e557a8e4347c57eed375510566b8f66db24367130f669f351861c32d",
+      "wxapkg": {
+        "idx_len": 69,
+        "data_len": 116295,
+        "member_count": 1,
+        "data_start": 83
+      },
+      "members": [
+        {
+          "name": "/src/Merged_BackFlow_HongBaoShare_MouthlyCard/game.js",
+          "size": 116295
+        }
+      ]
+    },
+    {
+      "file": "_1212887198_482.wxapkg",
+      "bytes": 3281346,
+      "md5": "6a9d312a01518181b45b217f46bd9630",
+      "sha256": "cc9ce78833c6f28858a7181f0bb51e1f9083e9efc891af3e83ab84da50f57e95",
+      "wxapkg": {
+        "idx_len": 48,
+        "data_len": 3281284,
+        "member_count": 1,
+        "data_start": 62
+      },
+      "members": [
+        {
+          "name": "/src/Unity/ModuleOutGame/game.js",
+          "size": 3281284
+        }
+      ]
+    },
+    {
+      "file": "_1234607540_482.wxapkg",
+      "bytes": 531767,
+      "md5": "4fe4898cc14382359ca0614fa822214e",
+      "sha256": "321decfb199e056d6c8dd2d2d8a06bb81b7ca772868919ee9f07f97bc8868945",
+      "wxapkg": {
+        "idx_len": 42,
+        "data_len": 531711,
+        "member_count": 1,
+        "data_start": 56
+      },
+      "members": [
+        {
+          "name": "/src/BundledConfig/game.js",
+          "size": 531711
+        }
+      ]
+    },
+    {
+      "file": "_1252569603_482.wxapkg",
+      "bytes": 1066519,
+      "md5": "e036ccc39b2872a9ff1682fab30e39a5",
+      "sha256": "4e48e868b7e16f579314aba05d7a03d850edf5be0a4e9d91354a439a5cb1784d",
+      "wxapkg": {
+        "idx_len": 37,
+        "data_len": 1066468,
+        "member_count": 1,
+        "data_start": 51
+      },
+      "members": [
+        {
+          "name": "/src/GameBase/game.js",
+          "size": 1066468
+        }
+      ]
+    },
+    {
+      "file": "_1339965613_482.wxapkg",
+      "bytes": 142105,
+      "md5": "67447b621a2fefdc4bed3a5484288a2a",
+      "sha256": "e86996f4e268d41073f75c1171e7d3dfe0b4e349e5ac93955fe19b25a129635a",
+      "wxapkg": {
+        "idx_len": 49,
+        "data_len": 142042,
+        "member_count": 1,
+        "data_start": 63
+      },
+      "members": [
+        {
+          "name": "/src/Merged_Bag_DreamGold/game.js",
+          "size": 142042
+        }
+      ]
+    },
+    {
+      "file": "_1353980170_482.wxapkg",
+      "bytes": 20516,
+      "md5": "be2ed5664f74665bee77199da47c5533",
+      "sha256": "713adf88c46e7c0bd9973b674d6132856fb2ab52919257bd11a8d731e9c8147e",
+      "wxapkg": {
+        "idx_len": 92,
+        "data_len": 20410,
+        "member_count": 1,
+        "data_start": 106
+      },
+      "members": [
+        {
+          "name": "/src/Merged_IncreaseGet_SelectTeamMode_SanYuan_BaiBian_ChuHanZhengBa/game.js",
+          "size": 20410
+        }
+      ]
+    },
+    {
+      "file": "_1481313678_482.wxapkg",
+      "bytes": 85004,
+      "md5": "cba4f3d8412e393301693fe6a24a2d6d",
+      "sha256": "cc5485c1b13026d4cc6ee506364f001033324456d59c27c33ed812c847456679",
+      "wxapkg": {
+        "idx_len": 58,
+        "data_len": 84932,
+        "member_count": 1,
+        "data_start": 72
+      },
+      "members": [
+        {
+          "name": "/src/Unity/ModuleCardAlgorithmBase/game.js",
+          "size": 84932
+        }
+      ]
+    },
+    {
+      "file": "_1534791206_482.wxapkg",
+      "bytes": 15566,
+      "md5": "f34fca592bac537fec8e2e50ea705fcb",
+      "sha256": "d2fb2778f1bb43857ddf4e2e81eecbcfb66d48cbe99fa4018b6088e31d16d306",
+      "wxapkg": {
+        "idx_len": 51,
+        "data_len": 15501,
+        "member_count": 1,
+        "data_start": 65
+      },
+      "members": [
+        {
+          "name": "/src/Unity/ModuleJSMinaRoot/game.js",
+          "size": 15501
+        }
+      ]
+    },
+    {
+      "file": "_1622847350_482.wxapkg",
+      "bytes": 3478,
+      "md5": "5ec35af51adc3720bf96e089a76012c8",
+      "sha256": "727c05ccd271b75d16c4b1afdb7c953be553fd3c785b4cfd40bd5231d623a2c2",
+      "wxapkg": {
+        "idx_len": 55,
+        "data_len": 3409,
+        "member_count": 1,
+        "data_start": 69
+      },
+      "members": [
+        {
+          "name": "/src/Unity/ModuleGameUpdateMina/game.js",
+          "size": 3409
+        }
+      ]
+    },
+    {
+      "file": "_1779015739_482.wxapkg",
+      "bytes": 68919,
+      "md5": "5f6da614a95ae9a148b887c30dbfd4c8",
+      "sha256": "3c408c5b90176c106127c060d288ca2270a6759ec647716815c1163486a7d766",
+      "wxapkg": {
+        "idx_len": 97,
+        "data_len": 68808,
+        "member_count": 1,
+        "data_start": 111
+      },
+      "members": [
+        {
+          "name": "/src/Merged_Bankrupt_LuckyCharm_ScreenShotShare_DailyGift_NewPlayTraining/game.js",
+          "size": 68808
+        }
+      ]
+    },
+    {
+      "file": "_1866173507_482.wxapkg",
+      "bytes": 25166,
+      "md5": "bf48617a75e73df55d761c68494a57e3",
+      "sha256": "69d311c26958e533dde9e249ee9bc9465c5b105dafb8d7905ccdeafff5e7a47d",
+      "wxapkg": {
+        "idx_len": 102,
+        "data_len": 25050,
+        "member_count": 1,
+        "data_start": 116
+      },
+      "members": [
+        {
+          "name": "/src/Merged_CooperationActivities_FreeBeansZFB_Theme_XunDengJianLi_ShakeCoupon/game.js",
+          "size": 25050
+        }
+      ]
+    },
+    {
+      "file": "_202536007_482.wxapkg",
+      "bytes": 43246,
+      "md5": "721c9e61496e88f3042420a477bf5503",
+      "sha256": "51cbc7bc39e0833e07913847bd4f290a8e832fc7dbf6f682953e93f1ad69d7a2",
+      "wxapkg": {
+        "idx_len": 57,
+        "data_len": 43175,
+        "member_count": 1,
+        "data_start": 71
+      },
+      "members": [
+        {
+          "name": "/src/Unity/ModuleActivityIconBase/game.js",
+          "size": 43175
+        }
+      ]
+    },
+    {
+      "file": "_2030090215_482.wxapkg",
+      "bytes": 184812,
+      "md5": "6a03c73a6d32f02d8e7be943a0c305be",
+      "sha256": "d7758bcd7184c3f738a469236c746e9d127bbeac0bbc8b35cc34e0c8d652be11",
+      "wxapkg": {
+        "idx_len": 35,
+        "data_len": 184763,
+        "member_count": 1,
+        "data_start": 49
+      },
+      "members": [
+        {
+          "name": "/src/XunBao/game.js",
+          "size": 184763
+        }
+      ]
+    },
+    {
+      "file": "_237269017_482.wxapkg",
+      "bytes": 139157,
+      "md5": "368a80f5d38c321dbd82c15867358e03",
+      "sha256": "8352b3a3d27565289210c608ba109c314880dc9d1b38a12810041d64774d9761",
+      "wxapkg": {
+        "idx_len": 94,
+        "data_len": 139049,
+        "member_count": 1,
+        "data_start": 108
+      },
+      "members": [
+        {
+          "name": "/src/Merged_HeroCardSkinLink_SwapThreeCard_LuckyGoldenEgg_ThreeVSThree/game.js",
+          "size": 139049
+        }
+      ]
+    },
+    {
+      "file": "_400978107_482.wxapkg",
+      "bytes": 2483091,
+      "md5": "c55a8e7a4fc25a8ab1117d486ca3cf90",
+      "sha256": "ceb3d7690f5840c0c0d27cf0869f4ba432974a3308301590f417c7f5ae2f1a68",
+      "wxapkg": {
+        "idx_len": 35,
+        "data_len": 2483042,
+        "member_count": 1,
+        "data_start": 49
+      },
+      "members": [
+        {
+          "name": "/src/Common/game.js",
+          "size": 2483042
+        }
+      ]
+    },
+    {
+      "file": "_410025211_482.wxapkg",
+      "bytes": 110116,
+      "md5": "d857ac5cb07d7be571a5d8d5d3444a3c",
+      "sha256": "ab080870423e86a4cc38afa19093aa4e9e6cb122f6d12fa02eac85c34d2ac2a4",
+      "wxapkg": {
+        "idx_len": 103,
+        "data_len": 109999,
+        "member_count": 1,
+        "data_start": 117
+      },
+      "members": [
+        {
+          "name": "/src/Merged_HappyOrchard_SocialTeam_DailySign_SelectCollectionScene_MysteryShop/game.js",
+          "size": 109999
+        }
+      ]
+    },
+    {
+      "file": "_436591330_482.wxapkg",
+      "bytes": 182808,
+      "md5": "b8fd46c460bca60a18afd468dd3e6864",
+      "sha256": "52f37e0a077a1b4d8e0ecdb8120e22db092bc2000c369a80f1e8db55fb81be46",
+      "wxapkg": {
+        "idx_len": 46,
+        "data_len": 182748,
+        "member_count": 1,
+        "data_start": 60
+      },
+      "members": [
+        {
+          "name": "/src/Unity/GVoiceSDKWX/game.js",
+          "size": 182748
+        }
+      ]
+    },
+    {
+      "file": "_466078532_482.wxapkg",
+      "bytes": 796640,
+      "md5": "2ac16c1c8af2dee23559dba39207cf3f",
+      "sha256": "52dc18cd122602dc70d88c6b4d432157515baf49f17eced5aca67f6ad56dcd74",
+      "wxapkg": {
+        "idx_len": 38,
+        "data_len": 796588,
+        "member_count": 1,
+        "data_start": 52
+      },
+      "members": [
+        {
+          "name": "/src/OutGameUI/game.js",
+          "size": 796588
+        }
+      ]
+    },
+    {
+      "file": "_468376753_482.wxapkg",
+      "bytes": 3315209,
+      "md5": "e736f120cf1087659fefe03c57cd2102",
+      "sha256": "70bbd5ba993b7537d985da7e0747f795b858e72a6bbd237b5951740ec829daae",
+      "wxapkg": {
+        "idx_len": 6361,
+        "data_len": 3308834,
+        "member_count": 90,
+        "data_start": 6375
+      },
+      "members": [
+        {
+          "name": "/assets/BundleBoot/config.39164.json",
+          "size": 1215
+        },
+        {
+          "name": "/assets/BundleBoot/import/09/094da36f0.84f8c.json",
+          "size": 10221
+        },
+        {
+          "name": "/assets/BundleBoot/native/16/1601452c9.d278f.png",
+          "size": 141975
+        },
+        {
+          "name": "/assets/BundleBoot/native/17/17a372727.6acd0.png",
+          "size": 16565
+        },
+        {
+          "name": "/assets/BundleBoot/native/24/249757a6-8fe0-4022-951f-8eb1620fb473.1d3d1.png",
+          "size": 929
+        },
+        {
+          "name": "/assets/BundleBoot/native/70/70ef8180-72e3-4e49-9795-5483053a74d2.ad4b5.png",
+          "size": 1069
+        },
+        {
+          "name": "/assets/BundleBoot/native/8d/8d99e221-e2cf-4da6-b117-8b8e09c69548.bb82a.png",
+          "size": 128
+        },
+        {
+          "name": "/assets/BundleCommonInternal/config.3b9b6.json",
+          "size": 423
+        },
+        {
+          "name": "/assets/BundleCommonInternal/import/8a/8ad9edeb-0bef-4d40-9a8a-afc0503063dd.fd87d.json",
+          "size": 198
+        },
+        {
+          "name": "/assets/BundleCommonInternal/import/d2/d2dca26c-8cf2-4d24-ae24-599f741f0f68.7871f.json",
+          "size": 78
+        },
+        {
+          "name": "/assets/BundleCommonInternal/native/d2/d2dca26c-8cf2-4d24-ae24-599f741f0f68.cea68.png",
+          "size": 82
+        },
+        {
+          "name": "/assets/BundleDeps.json",
+          "size": 32010
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/config.d4181.json",
+          "size": 1740
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/import/04/040e5695f.d29de.json",
+          "size": 5886
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/import/07/075f64702.d23eb.json",
+          "size": 13780
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/import/0a/0a64a669c.d452d.json",
+          "size": 572
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/import/0b/0b32d7719.d8da7.json",
+          "size": 7219
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/08/082f3645-55b7-4f79-aca6-602dc7c70d4c.e4cdb.png",
+          "size": 34715
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/2b/2b286119-3713-4045-ab2c-a7170f6235f6.f4196.png",
+          "size": 796
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/5c/5c0a4e51-62d6-4a3e-9804-ac2f3a470700.a089f.png",
+          "size": 9629
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/60/604a2098-05f7-43b3-8881-66912b312c75.0a557.png",
+          "size": 2482
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/67/67f96b2b-c678-4a82-b644-a760aeae5221.e4e99.png",
+          "size": 4228
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/77/773e3b34-ebc8-444e-9a8a-6e3be18a1c4d.f7c08.png",
+          "size": 27605
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/84/848cea55-ce6f-4444-a374-2eb765b83b5b.eb672.png",
+          "size": 456
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/84/84e5e0d5-bfc4-49ea-bf84-cb311ce9380f.a6aa1.png",
+          "size": 786
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/89/8966d208-c70c-4ae6-8056-c6bec3688499.935df.png",
+          "size": 50852
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/92/927538b1-4efc-494d-a814-db7bf3ca9607.a9335.png",
+          "size": 2008
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/a6/a623802e-e310-48bd-9878-9d557844c80c.79bd6.png",
+          "size": 4134
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/a8/a8da08c8-913d-434b-9f14-6ff8840549a4.f1702.png",
+          "size": 6967
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/b1/b14ddcb4-6bff-4a18-be0e-dd686b895ff2.bdc46.png",
+          "size": 2591
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/ce/ce1877d3-22d6-4d1b-a47d-28ebd3381b08.96da3.png",
+          "size": 296
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/e0/e0096bf2-78d9-424c-9cfc-7918a8f04b4c.8d86c.png",
+          "size": 863
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/f5/f55eb2c0-bc1d-4ece-bac2-7711e9f3f340.8aa8c.png",
+          "size": 2767
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/f6/f659b393-e3bc-4315-8bd0-2e92a56ab0b4.0b6c9.png",
+          "size": 47531
+        },
+        {
+          "name": "/assets/BundleNewLetterLite/native/fa/fa8aff62-3d6e-4b40-b799-96011d821785.eed92.png",
+          "size": 1731
+        },
+        {
+          "name": "/assets/BundleSelectModeLite/config.dfd60.json",
+          "size": 1708
+        },
+        {
+          "name": "/assets/BundleSelectModeLite/import/07/070c3e3a3.af05b.json",
+          "size": 19976
+        },
+        {
+          "name": "/assets/BundleSelectModeLite/import/07/07fb91f09.62245.json",
+          "size": 212
+        },
+        {
+          "name": "/assets/BundleSelectModeLite/import/0e/0edd20418.5f1d0.json",
+          "size": 4359
+        },
+        {
+          "name": "/assets/BundleSelectModeLite/native/11/11e833de6.b0b12.png",
+          "size": 178530
+        },
+        {
+          "name": "/assets/BundleSelectModeLite/native/14/1492e208e.84572.png",
+          "size": 9930
+        },
+        {
+          "name": "/assets/BundleSelectModeLite/native/17/17c0686d4.b5e55.png",
+          "size": 29458
+        },
+        {
+          "name": "/assets/BundleSelectModeLite/native/1a/1a6dc4c62.d0a38.png",
+          "size": 4866
+        },
+        {
+          "name": "/assets/BundleSelectModeLite/native/35/35c2aee2-488b-4de2-ba62-d5c44bdde9d6.f47f5.jpg",
+          "size": 56779
+        },
+        {
+          "name": "/assets/BundleSelectModeLite/native/e1/e1eba701-3698-4291-8ce2-e8c3eee2e355.e06c2.png",
+          "size": 3427
+        },
+        {
+          "name": "/assets/internal/config.2e4b2.json",
+          "size": 1669
+        },
+        {
+          "name": "/assets/internal/import/02/0275e94c-56a7-410f-bd1a-fc7483f7d14a.7871f.json",
+          "size": 78
+        },
+        {
+          "name": "/assets/internal/import/07/079499991.84d8b.json",
+          "size": 15588
+        },
+        {
+          "name": "/assets/internal/import/07/07ce7530a.ad304.json",
+          "size": 2896
+        },
+        {
+          "name": "/assets/internal/import/08/08018726a.9e73d.json",
+          "size": 6312
+        },
+        {
+          "name": "/assets/internal/import/0a/0a5cba09d.c0627.json",
+          "size": 19864
+        },
+        {
+          "name": "/assets/internal/import/0d/0d5255670.dc2b0.json",
+          "size": 3586
+        },
+        {
+          "name": "/assets/internal/import/0d/0d669730c.8ea40.json",
+          "size": 1017
+        },
+        {
+          "name": "/assets/internal/import/0e/0e4bc3b03.e5e12.json",
+          "size": 4884
+        },
+        {
+          "name": "/assets/internal/import/28/2874f8dd-416c-4440-81b7-555975426e93.20630.json",
