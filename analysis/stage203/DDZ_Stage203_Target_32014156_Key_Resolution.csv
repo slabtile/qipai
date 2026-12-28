@@ -1,0 +1,19 @@
+situation_id,dialect_item_id,item_name,quick_chat_id,sound_id,text,tag_name,is_audition,notes
+4024,32014156,语音包·英雄卡白泽,88,88,你的胆子真是肥嘟嘟的,限时,no,loose res mp3 exists; not mapped to custom package
+4024,32014156,语音包·英雄卡白泽,86,86,一定不要急~,限时,no,loose res mp3 exists; not mapped to custom package
+4024,32014156,语音包·英雄卡白泽,82,82,我要验牌,热门,no,default URI and loose mp3 exist; not package-specific proof
+4024,32014156,语音包·英雄卡白泽,22,,,得得得得得得得得得得,热门,no,detail exists but SoundID empty; Q1a parseInt yields NaN
+4024,32014156,语音包·英雄卡白泽,23,,,搞快点 搞快点,热门,no,detail exists but SoundID empty; Q1a parseInt yields NaN
+4024,32014156,语音包·英雄卡白泽,24,,,心态崩了呀,热门,no,detail exists but SoundID empty; Q1a parseInt yields NaN
+4024,32014156,语音包·英雄卡白泽,25,,,就这？,热门,no,detail exists but SoundID empty; Q1a parseInt yields NaN
+4024,32014156,语音包·英雄卡白泽,21001,0,幸会。阁下的尊名，我记下了。,个性,yes,default URI key exists; package MP3 payload not found
+4024,32014156,语音包·英雄卡白泽,21002,1,你我联手，解开这个牌型，如何？,个性,yes,default URI key exists; package MP3 payload not found
+4024,32014156,语音包·英雄卡白泽,21003,2,一手好牌，干净利落。,个性,yes,default URI key exists; package MP3 payload not found
+4024,32014156,语音包·英雄卡白泽,21004,3,你出牌的路数，已经被我看破。,个性,yes,default URI key exists; package MP3 payload not found
+4024,32014156,语音包·英雄卡白泽,21005,4,今日可算是长见识了，改日再会。,个性,yes,default URI key exists; package MP3 payload not found
+4024,32014156,语音包·英雄卡白泽,21006,5,通晓万物，也架不住一手烂牌啊…,个性,yes,default URI key exists; package MP3 payload not found
+4024,32014156,语音包·英雄卡白泽,21007,6,别慌。看清了，就没那么可怕。,个性,yes,default URI key exists; package MP3 payload not found
+4024,32014156,语音包·英雄卡白泽,21008,7,知其名，则不为所害。,个性,yes,default URI key exists; package MP3 payload not found
+4024,32014156,语音包·英雄卡白泽,21009,8,叫得出名字，就有解法。,个性,yes,default URI key exists; package MP3 payload not found
+4024,32014156,语音包·英雄卡白泽,21010,9,又识得一种路数，不虚此局。,个性,yes,default URI key exists; package MP3 payload not found
+4024,32014156,语音包·英雄卡白泽,21011,10,吃一堑，便长一智。,个性,yes,default URI key exists; package MP3 payload not found
