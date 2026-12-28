@@ -1,0 +1,10 @@
+root_field_number,record_count,meaning
+1,7,CQuickChatTag
+2,1549,CQuickChatDetail
+3,127,CQuickChatDisplay
+4,12,CShopQuickChat
+5,1,CAvatarGameActionQuickChat
+6,2,CSpecialSceneQuickChatDisplay
+7,36,CPartyQuickChatDisplay
+8,1,CClassicQuickChatDisplay
+9,1,CFarmQuickChat
