@@ -1,0 +1,1390 @@
+{
+  "schema": "stage222.runtime_evidence.v1",
+  "stage": 222,
+  "generated_by": "tools/scan_stage222_wechat_runtime.py",
+  "generated_at_utc": "2026-12-28T06:31:38Z",
+  "apk": {
+    "file": "base.apk",
+    "bytes": 296719575,
+    "md5": "9e6c27838de5ec996cf67f5843dcfc2f",
+    "sha256": "9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef",
+    "zip_entries": 19540
+  },
+  "dex_summary": {
+    "count": 18,
+    "total_bytes": 192337784,
+    "files": [
+      "classes.dex",
+      "classes2.dex",
+      "classes3.dex",
+      "classes4.dex",
+      "classes5.dex",
+      "classes6.dex",
+      "classes7.dex",
+      "classes8.dex",
+      "classes9.dex",
+      "classes10.dex",
+      "classes11.dex",
+      "classes12.dex",
+      "classes13.dex",
+      "classes14.dex",
+      "classes15.dex",
+      "classes16.dex",
+      "classes17.dex",
+      "classes18.dex"
+    ]
+  },
+  "target_classes": {
+    "Lcom/eclipsesource/mmv8/V8;": {
+      "found": true,
+      "dex": "classes7.dex",
+      "method_count": 252,
+      "native_method_count": 137,
+      "native_methods": [
+        "_acquireLock",
+        "_add",
+        "_add",
+        "_add",
+        "_add",
+        "_addArrayBooleanItem",
+        "_addArrayDoubleItem",
+        "_addArrayIntItem",
+        "_addArrayNullItem",
+        "_addArrayObjectItem",
+        "_addArrayStringItem",
+        "_addArrayUndefinedItem",
+        "_addNull",
+        "_addObject",
+        "_addUndefined",
+        "_arrayGet",
+        "_arrayGetBoolean",
+        "_arrayGetBooleans",
+        "_arrayGetBooleans",
+        "_arrayGetByte",
+        "_arrayGetBytes",
+        "_arrayGetBytes",
+        "_arrayGetDouble",
+        "_arrayGetDoubles",
+        "_arrayGetDoubles",
+        "_arrayGetInteger",
+        "_arrayGetIntegers",
+        "_arrayGetIntegers",
+        "_arrayGetSize",
+        "_arrayGetString",
+        "_arrayGetStrings",
+        "_arrayGetStrings",
+        "_batchCompileAndGenCodeCacheForScripts",
+        "_batchExecuteScripts",
+        "_closeUVLoop",
+        "_contains",
+        "_createContext",
+        "_createIsolate",
+        "_createTwin",
+        "_createV8ArrayBufferBackingStore",
+        "_debugDestroy",
+        "_debugMessageLoop",
+        "_enableNativeTrans",
+        "_equals",
+        "_executeBooleanFunction",
+        "_executeBooleanScript",
+        "_executeDebugScript",
+        "_executeDoubleFunction",
+        "_executeDoubleScript",
+        "_executeFileScript",
+        "_executeFunction",
+        "_executeFunction",
+        "_executeIntegerFunction",
+        "_executeIntegerScript",
+        "_executeScript",
+        "_executeScriptResult",
+        "_executeStringFunction",
+        "_executeStringScript",
+        "_executeVoidFunction",
+        "_executeVoidScript",
+        "_get",
+        "_getArrayType",
+        "_getBackingStore",
+        "_getBoolean",
+        "_getBuildID",
+        "_getDouble",
+        "_getGlobalObject",
+        "_getInteger",
+        "_getIsolatePtr",
+        "_getKeys",
+        "_getMyLoopIdleTimeMs",
+        "_getNativeTransManager",
+        "_getString",
+        "_getType",
+        "_getType",
+        "_getType",
+        "_getType",
+        "_getUVLoopPtr",
+        "_getVersion",
+        "_identityHash",
+        "_initNewSharedV8ArrayBuffer",
+        "_initNewV8Array",
+        "_initNewV8ArrayBuffer",
+        "_initNewV8ArrayBuffer",
+        "_initNewV8Float32Array",
+        "_initNewV8Float64Array",
+        "_initNewV8Function",
+        "_initNewV8Int16Array",
+        "_initNewV8Int32Array",
+        "_initNewV8Int8Array",
+        "_initNewV8Object",
+        "_initNewV8UInt16Array",
+        "_initNewV8UInt32Array",
+        "_initNewV8UInt8Array",
+        "_initNewV8UInt8ClampedArray",
+        "_isPromise",
+        "_isRunning",
+        "_isWeak",
+        "_lowMemoryNotification",
+        "_memoryPressureNotification",
+        "_nativeDispatch",
+        "_nativeLoopStop",
+        "_nativeMessageLoop",
+        "_nativeTransBroadcastMessage",
+        "_nativeTransHandleMessage",
+        "_nativeTransPostMessage",
+        "_nativeTransSetJavaSchedule",
+        "_precompile",
+        "_pumpMessageLoop",
+        "_pumpMessageLoopDirect",
+        "_registerJavaMethod",
+        "_release",
+        "_releaseContext",
+        "_releaseLock",
+        "_releaseMethodDescriptor",
+        "_releaseRuntime",
+        "_sameValue",
+        "_saveEntryPagePathToCachePath",
+        "_setBreakOnStart",
+        "_setCodeCacheDir",
+        "_setDelaySaveCodeCache",
+        "_setFlags",
+        "_setMinimalCodeLength",
+        "_setPrototype",
+        "_setWeak",
+        "_startV8Uv",
+        "_strictEquals",
+        "_switchContext",
+        "_terminateExecution",
+        "_toString",
+        "_waitForDebuger",
+        "_waitForDebuggerWithContexts",
+        "_wakeUpUVLoop",
+        "allocateDirectByteBufferInSandbox",
+        "releaseDirectByteBufferInSandbox",
+        "startTracing",
+        "stopTracing"
+      ],
+      "methods_sample": [
+        "<clinit>",
+        "<init>",
+        "<init>",
+        "L0",
+        "P0",
+        "R",
+        "_acquireLock",
+        "_add",
+        "_add",
+        "_add",
+        "_add",
+        "_addArrayBooleanItem",
+        "_addArrayDoubleItem",
+        "_addArrayIntItem",
+        "_addArrayNullItem",
+        "_addArrayObjectItem",
+        "_addArrayStringItem",
+        "_addArrayUndefinedItem",
+        "_addNull",
+        "_addObject",
+        "_addUndefined",
+        "_arrayGet",
+        "_arrayGetBoolean",
+        "_arrayGetBooleans",
+        "_arrayGetBooleans",
+        "_arrayGetByte",
+        "_arrayGetBytes",
+        "_arrayGetBytes",
+        "_arrayGetDouble",
+        "_arrayGetDoubles",
+        "_arrayGetDoubles",
+        "_arrayGetInteger",
+        "_arrayGetIntegers",
+        "_arrayGetIntegers",
+        "_arrayGetSize",
+        "_arrayGetString",
+        "_arrayGetStrings",
+        "_arrayGetStrings",
+        "_batchCompileAndGenCodeCacheForScripts",
+        "_batchExecuteScripts"
+      ],
+      "code_methods": [
+        {
+          "name": "<clinit>",
+          "access": "0x10009",
+          "code_off": 2226516
+        },
+        {
+          "name": "<init>",
+          "access": "0x10001",
+          "code_off": 2226664
+        },
+        {
+          "name": "<init>",
+          "access": "0x10001",
+          "code_off": 2226696
+        },
+        {
+          "name": "L0",
+          "access": "0x9",
+          "code_off": 2226000
+        },
+        {
+          "name": "P0",
+          "access": "0x9",
+          "code_off": 2225528
+        },
+        {
+          "name": "R",
+          "access": "0x1009",
+          "code_off": 2227004
+        },
+        {
+          "name": "getFlags",
+          "access": "0x9",
+          "code_off": 2225556
+        },
+        {
+          "name": "getTracingCategories",
+          "access": "0x9",
+          "code_off": 2225884
+        },
+        {
+          "name": "getTracingResultFile",
+          "access": "0x9",
+          "code_off": 2225760
+        },
+        {
+          "name": "h1",
+          "access": "0x20009",
+          "code_off": 2227764
+        },
+        {
+          "name": "isTracingAutoStart",
+          "access": "0x9",
+          "code_off": 2223576
+        },
+        {
+          "name": "isTrapHandlerEnabled",
+          "access": "0x9",
+          "code_off": 2223600
+        },
+        {
+          "name": "onStartV8Tracing",
+          "access": "0x9",
+          "code_off": 2228764
+        },
+        {
+          "name": "onStopV8Tracing",
+          "access": "0x9",
+          "code_off": 2228788
+        },
+        {
+          "name": "r0",
+          "access": "0x9",
+          "code_off": 2229048
+        },
+        {
+          "name": "u1",
+          "access": "0x9",
+          "code_off": 2229500
+        },
+        {
+          "name": "w0",
+          "access": "0x9",
+          "code_off": 2223740
+        },
+        {
+          "name": "A0",
+          "access": "0x1",
+          "code_off": 2226912
+        },
+        {
+          "name": "A1",
+          "access": "0x1",
+          "code_off": 2225500
+        },
+        {
+          "name": "B0",
+          "access": "0x1",
+          "code_off": 2224172
+        },
+        {
+          "name": "B1",
+          "access": "0x1",
+          "code_off": 2226940
+        },
+        {
+          "name": "C0",
+          "access": "0x1",
+          "code_off": 2224200
+        },
+        {
+          "name": "C1",
+          "access": "0x1",
+          "code_off": 2226976
+        },
+        {
+          "name": "D0",
+          "access": "0x1",
+          "code_off": 2224228
+        },
+        {
+          "name": "E0",
+          "access": "0x11",
+          "code_off": 2225176
+        },
+        {
+          "name": "F0",
+          "access": "0x11",
+          "code_off": 2224256
+        },
+        {
+          "name": "G0",
+          "access": "0x1",
+          "code_off": 2224004
+        },
+        {
+          "name": "H0",
+          "access": "0x1",
+          "code_off": 2225908
+        },
+        {
+          "name": "I0",
+          "access": "0x1",
+          "code_off": 2225936
+        },
+        {
+          "name": "J0",
+          "access": "0x1",
+          "code_off": 2225968
+        },
+        {
+          "name": "K0",
+          "access": "0x1",
+          "code_off": 2225856
+        },
+        {
+          "name": "M0",
+          "access": "0x1",
+          "code_off": 2224032
+        },
+        {
+          "name": "N0",
+          "access": "0x1",
+          "code_off": 2224060
+        },
+        {
+          "name": "O0",
+          "access": "0x1",
+          "code_off": 2226028
+        },
+        {
+          "name": "Q0",
+          "access": "0x1",
+          "code_off": 2224088
+        },
+        {
+          "name": "R0",
+          "access": "0x1",
+          "code_off": 2226060
+        },
+        {
+          "name": "S",
+          "access": "0x1",
+          "code_off": 2227028
+        },
+        {
+          "name": "S0",
+          "access": "0x1",
+          "code_off": 2226088
+        },
+        {
+          "name": "T",
+          "access": "0x1",
+          "code_off": 2227052
+        },
+        {
+          "name": "T0",
+          "access": "0x1",
+          "code_off": 2226116
+        }
+      ],
+      "key_native_methods_present": {
+        "_createContext": true,
+        "_executeScript": true,
+        "_executeFileScript": true,
+        "_executeFunction": true,
+        "_executeVoidScript": true,
+        "_executeScriptResult": true,
+        "_batchExecuteScripts": true,
+        "_getGlobalObject": true
+      }
+    },
+    "Lcom/eclipsesource/mmv8/V8Function;": {
+      "found": true,
+      "dex": "classes7.dex",
+      "method_count": 8,
+      "native_method_count": 0,
+      "native_methods": [],
+      "methods_sample": [
+        "<init>",
+        "<init>",
+        "L",
+        "Q",
+        "R",
+        "f",
+        "g",
+        "toString"
+      ],
+      "code_methods": [
+        {
+          "name": "<init>",
+          "access": "0x10001",
+          "code_off": 2220284
+        },
+        {
+          "name": "<init>",
+          "access": "0x10001",
+          "code_off": 2220312
+        },
+        {
+          "name": "L",
+          "access": "0x1",
+          "code_off": 2220036
+        },
+        {
+          "name": "Q",
+          "access": "0x1",
+          "code_off": 2220004
+        },
+        {
+          "name": "R",
+          "access": "0x1",
+          "code_off": 2220100
+        },
+        {
+          "name": "f",
+          "access": "0x1",
+          "code_off": 2220336
+        },
+        {
+          "name": "g",
+          "access": "0x1",
+          "code_off": 2220068
+        },
+        {
+          "name": "toString",
+          "access": "0x1",
+          "code_off": 2220228
+        }
+      ]
+    },
+    "Lcom/eclipsesource/mmv8/ExecuteDetails;": {
+      "found": true,
+      "dex": "classes7.dex",
+      "method_count": 1,
+      "native_method_count": 0,
+      "native_methods": [],
+      "methods_sample": [
+        "<init>"
+      ],
+      "code_methods": [
+        {
+          "name": "<init>",
+          "access": "0x10001",
+          "code_off": 2216952
+        }
+      ]
+    },
+    "Lcom/tencent/luggage/sdk/jsapi/component/service/f;": {
+      "found": true,
+      "dex": "classes7.dex",
+      "method_count": 23,
+      "native_method_count": 0,
+      "native_methods": [],
+      "methods_sample": [
+        "<init>",
+        "a",
+        "alloc",
+        "allocEmpty",
+        "b",
+        "c",
+        "create",
+        "d",
+        "destroy",
+        "e",
+        "evaluateScriptFile",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "loadJsFilesWithOptions",
+        "loadLibFiles",
+        "m",
+        "n",
+        "o"
+      ],
+      "code_methods": [
+        {
+          "name": "<init>",
+          "access": "0x10001",
+          "code_off": 2278820
+        },
+        {
+          "name": "a",
+          "access": "0x1",
+          "code_off": 2276284
+        },
+        {
+          "name": "alloc",
+          "access": "0x11",
+          "code_off": 2276728
+        },
+        {
+          "name": "allocEmpty",
+          "access": "0x11",
+          "code_off": 2277108
+        },
+        {
+          "name": "b",
+          "access": "0x1",
+          "code_off": 2278948
+        },
+        {
+          "name": "c",
+          "access": "0x1",
+          "code_off": 2278968
+        },
+        {
+          "name": "create",
+          "access": "0x11",
+          "code_off": 2277304
+        },
+        {
+          "name": "d",
+          "access": "0x1",
+          "code_off": 2277616
+        },
+        {
+          "name": "destroy",
+          "access": "0x11",
+          "code_off": 2279032
+        },
+        {
+          "name": "e",
+          "access": "0x1",
+          "code_off": 2278760
+        },
+        {
+          "name": "evaluateScriptFile",
+          "access": "0x11",
+          "code_off": 2277636
+        },
+        {
+          "name": "g",
+          "access": "0x11",
+          "code_off": 2279168
+        },
+        {
+          "name": "h",
+          "access": "0x11",
+          "code_off": 2275624
+        },
+        {
+          "name": "i",
+          "access": "0x1",
+          "code_off": 2278184
+        },
+        {
+          "name": "j",
+          "access": "0x1",
+          "code_off": 2279744
+        },
+        {
+          "name": "k",
+          "access": "0x1",
+          "code_off": 2279772
+        },
+        {
+          "name": "l",
+          "access": "0x1",
+          "code_off": 2279792
+        },
+        {
+          "name": "loadJsFilesWithOptions",
+          "access": "0x1",
+          "code_off": 2279812
+        },
+        {
+          "name": "loadLibFiles",
+          "access": "0x1",
+          "code_off": 2281804
+        },
+        {
+          "name": "m",
+          "access": "0x1",
+          "code_off": 2276264
+        },
+        {
+          "name": "n",
+          "access": "0x1",
+          "code_off": 2282944
+        },
+        {
+          "name": "o",
+          "access": "0x1",
+          "code_off": 2282964
+        }
+      ]
+    },
+    "Lnh1/w;": {
+      "found": true,
+      "dex": "classes7.dex",
+      "method_count": 9,
+      "native_method_count": 0,
+      "native_methods": [],
+      "methods_sample": [
+        "<init>",
+        "d",
+        "e",
+        "i",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p"
+      ],
+      "code_methods": [
+        {
+          "name": "<init>",
+          "access": "0x10001",
+          "code_off": 6217700
+        },
+        {
+          "name": "d",
+          "access": "0x1",
+          "code_off": 6216788
+        },
+        {
+          "name": "e",
+          "access": "0x1",
+          "code_off": 6217404
+        },
+        {
+          "name": "i",
+          "access": "0x1",
+          "code_off": 6216840
+        },
+        {
+          "name": "k",
+          "access": "0x1",
+          "code_off": 6217752
+        },
+        {
+          "name": "l",
+          "access": "0x1",
+          "code_off": 6217772
+        },
+        {
+          "name": "m",
+          "access": "0x1",
+          "code_off": 6216728
+        },
+        {
+          "name": "n",
+          "access": "0x1",
+          "code_off": 6217796
+        },
+        {
+          "name": "p",
+          "access": "0x11",
+          "code_off": 6219268
+        }
+      ]
+    },
+    "Lcom/tencent/mm/plugin/appbrand/page/nb;": {
+      "found": true,
+      "dex": "classes7.dex",
+      "method_count": 3,
+      "native_method_count": 0,
+      "native_methods": [],
+      "methods_sample": [
+        "<init>",
+        "a",
+        "b"
+      ],
+      "code_methods": [
+        {
+          "name": "<init>",
+          "access": "0x10001",
+          "code_off": 4153824
+        },
+        {
+          "name": "a",
+          "access": "0x1",
+          "code_off": 4153920
+        },
+        {
+          "name": "b",
+          "access": "0x11",
+          "code_off": 4154396
+        }
+      ]
+    },
+    "Lqf1/o;": {
+      "found": true,
+      "dex": "classes7.dex",
+      "method_count": 3,
+      "native_method_count": 0,
+      "native_methods": [],
+      "methods_sample": [
+        "<clinit>",
+        "<init>",
+        "invoke"
+      ],
+      "code_methods": [
+        {
+          "name": "<clinit>",
+          "access": "0x10009",
+          "code_off": 6570384
+        },
+        {
+          "name": "<init>",
+          "access": "0x10001",
+          "code_off": 6570416
+        },
+        {
+          "name": "invoke",
+          "access": "0x1",
+          "code_off": 6568456
+        }
+      ]
+    },
+    "Lqf1/p;": {
+      "found": true,
+      "dex": "classes7.dex",
+      "method_count": 11,
+      "native_method_count": 0,
+      "native_methods": [],
+      "methods_sample": [
+        "<clinit>",
+        "a",
+        "b",
+        "c",
+        "d",
+        "h",
+        "e",
+        "f",
+        "g",
+        "i",
+        "j"
+      ],
+      "code_methods": [
+        {
+          "name": "<clinit>",
+          "access": "0x10009",
+          "code_off": 6573732
+        },
+        {
+          "name": "a",
+          "access": "0x19",
+          "code_off": 6573296
+        },
+        {
+          "name": "b",
+          "access": "0x19",
+          "code_off": 6573456
+        },
+        {
+          "name": "c",
+          "access": "0x19",
+          "code_off": 6574124
+        },
+        {
+          "name": "d",
+          "access": "0x19",
+          "code_off": 6574180
+        },
+        {
+          "name": "h",
+          "access": "0x1009",
+          "code_off": 6573192
+        },
+        {
+          "name": "e",
+          "access": "0x11",
+          "code_off": 6570524
+        },
+        {
+          "name": "f",
+          "access": "0x11",
+          "code_off": 6570572
+        },
+        {
+          "name": "g",
+          "access": "0x11",
+          "code_off": 6570652
+        },
+        {
+          "name": "i",
+          "access": "0x11",
+          "code_off": 6570444
+        },
+        {
+          "name": "j",
+          "access": "0x11",
+          "code_off": 6573252
+        }
+      ]
+    }
+  },
+  "appbrand_script_injection_xref": [
+    {
+      "dex": "classes7.dex",
+      "class": "Lcom/tencent/luggage/sdk/jsapi/component/service/f;",
+      "method": "evaluateScriptFile",
+      "strings": [
+        "evaluateScriptFile with appID(%s) contextId(%d) appScriptPath(%s)",
+        "evaluateScriptFile with appID(%s) contextId(%d), appScriptPath(%s), get null context",
+        "evaluateScriptFile with appID(%s) scriptPath(%s), but want to inject main-context",
+        "evaluateScriptFile without v8, appID(%s) contextId(%s) scriptPath(%s)",
+        "evaluateScriptFile without v8, with appID(%s) contextId(%d), appScriptPath(%s), %s",
+        "evaluateScriptFile::injectAppScript::",
+        "evaluateScriptFile::injectWxaScript::"
+      ]
+    },
+    {
+      "dex": "classes7.dex",
+      "class": "Lcom/tencent/luggage/sdk/jsapi/component/service/f;",
+      "method": "g",
+      "strings": [
+        "injectAppScript with appID(%s), contextId(%d), appScriptPath(%s), succeed(%b)"
+      ]
+    },
+    {
+      "dex": "classes7.dex",
+      "class": "Lcom/tencent/luggage/sdk/jsapi/component/service/f;",
+      "method": "i",
+      "strings": [
+        "injectWxaScript pkgListReader is null, err, appId(%s) scriptPath(%s)",
+        "injectWxaScript with appID(%s), contextId(%d), appScriptPath(%s), succeed(%b), entry(%s)",
+        "injectWxaScript, scriptFileInfo is null, appId(%s) scriptPath(%s)"
+      ]
+    },
+    {
+      "dex": "classes7.dex",
+      "class": "Lcom/tencent/mm/plugin/appbrand/page/nb;",
+      "method": "b",
+      "strings": [
+        "evaluateScriptFile source EMPTY for ",
+        "inner evaluateScriptFile fileName("
+      ]
+    },
+    {
+      "dex": "classes7.dex",
+      "class": "Lnh1/w;",
+      "method": "i",
+      "strings": [
+        "hy: injectWxaScript from js context interface: %s %d"
+      ]
+    },
+    {
+      "dex": "classes7.dex",
+      "class": "Lqf1/o;",
+      "method": "invoke",
+      "strings": [
+        "appbrand/pkg/general/"
+      ]
+    },
+    {
+      "dex": "classes7.dex",
+      "class": "Lqf1/p;",
+      "method": "g",
+      "strings": [
+        "appbrand/pkg/general/"
+      ]
+    }
+  ],
+  "libs": {
+    "libmmv8.so": {
+      "bytes": 27199544,
+      "sha256": "05b261c266aa31df4894cf398c3d540af902fe0274f8eb33a68d78463c839617",
+      "dynsym_total": 684,
+      "exported_defined_total": 415,
+      "v8_symbol_count": 265,
+      "v8_symbols_sample": [
+        "_ZN2v817ValueDeserializer10ReadUint32EPj",
+        "_ZN2v87Context6GlobalEv",
+        "_ZN2v87Isolate5EnterEv",
+        "_ZN2v811ArrayBuffer15GetBackingStoreEv",
+        "_ZN2v87Isolate13RunMicrotasksEv",
+        "_ZN2v87Isolate3NewERKNS0_12CreateParamsE",
+        "_ZN2v87Context5EnterEv",
+        "_ZN2v812api_internal13DisposeGlobalEPm",
+        "_ZN2v815ValueSerializer8Delegate15WriteHostObjectEPNS_7IsolateENS_5LocalINS_6ObjectEEE",
+        "_ZN2v88TryCatchD1Ev",
+        "_ZN2v816FunctionTemplate11GetFunctionENS_5LocalINS_7ContextEEE",
+        "_ZN2v811CpuProfiler14StartProfilingENS_5LocalINS_6StringEEEb",
+        "_ZN2v85debug15WasmValueObject17IsWasmValueObjectENS_5LocalINS_5ValueEEE",
+        "_ZN2v88platform7tracing11TraceBuffer27CreateTraceBufferRingBufferEmPNS1_11TraceWriterE",
+        "_ZN2v814ScriptCompiler23StartConsumingCodeCacheEPNS_7IsolateENSt6__ndk110unique_ptrINS0_10CachedDataENS3_14default_deleteIS5_EEEE",
+        "_ZN2v815ArrayBufferView10ByteOffsetEv",
+        "_ZN2v82V815DisposePlatformEv",
+        "_ZN2v816FunctionTemplate17PrototypeTemplateEv",
+        "_ZN2v817ValueDeserializer8Delegate22GetSharedValueConveyorEPNS_7IsolateE",
+        "_ZN2v87Isolate16EnqueueMicrotaskEPFvPvES1_",
+        "_ZN2v816FunctionTemplate12SetClassNameENS_5LocalINS_6StringEEE",
+        "_ZN2v87Isolate20SetFatalErrorHandlerEPFvPKcS2_E",
+        "_ZN2v811CpuProfiler3NewEPNS_7IsolateENS_22CpuProfilingNamingModeENS_23CpuProfilingLoggingModeE",
+        "_ZN2v814ScriptCompiler10CachedDataC1EPKhiNS1_12BufferPolicyE",
+        "_ZN2v87Isolate12CreateParamsD1Ev"
+      ],
+      "key_symbols": {
+        "v8::Function::Call": {
+          "count": 1,
+          "samples": [
+            "_ZN2v88Function4CallENS_5LocalINS_7ContextEEENS1_INS_5ValueEEEiPS5_"
+          ]
+        },
+        "v8::Script::Run": {
+          "count": 1,
+          "samples": [
+            "_ZN2v86Script3RunENS_5LocalINS_7ContextEEE"
+          ]
+        },
+        "v8::ScriptCompiler::Compile": {
+          "count": 2,
+          "samples": [
+            "_ZN2v814ScriptCompiler7CompileENS_5LocalINS_7ContextEEEPNS0_6SourceENS0_14CompileOptionsENS0_13NoCacheReasonE",
+            "_ZN2v814ScriptCompiler7CompileENS_5LocalINS_7ContextEEEPNS0_14StreamedSourceENS1_INS_6StringEEERKNS_12ScriptOriginE"
+          ]
+        },
+        "v8::ScriptCompiler::CompileUnboundScript": {
+          "count": 1,
+          "samples": [
+            "_ZN2v814ScriptCompiler20CompileUnboundScriptEPNS_7IsolateEPNS0_6SourceENS0_14CompileOptionsENS0_13NoCacheReasonE"
+          ]
+        },
+        "v8::Context": {
+          "count": 8,
+          "samples": [
+            "_ZN2v87Context6GlobalEv",
+            "_ZN2v87Context5EnterEv",
+            "_ZN2v87Context15SetEmbedderDataEiNS_5LocalINS_5ValueEEE",
+            "_ZN2v87Context29GetNumberOfEmbedderDataFieldsEv",
+            "_ZN2v87Context17GetMicrotaskQueueEv",
+            "_ZN2v87Context3NewEPNS_7IsolateEPNS_22ExtensionConfigurationENS_10MaybeLocalINS_14ObjectTemplateEEENS5_INS_5ValueEEENS_33DeserializeInternalFieldsCallbackEPNS_14MicrotaskQueueENS_30DeserializeContextDataCallbackENS_29DeserializeAPIWrapperCallbackE"
+          ]
+        },
+        "v8::Isolate": {
+          "count": 35,
+          "samples": [
+            "_ZN2v87Isolate5EnterEv",
+            "_ZN2v87Isolate13RunMicrotasksEv",
+            "_ZN2v87Isolate3NewERKNS0_12CreateParamsE",
+            "_ZN2v87Isolate16EnqueueMicrotaskEPFvPvES1_",
+            "_ZN2v87Isolate20SetFatalErrorHandlerEPFvPKcS2_E",
+            "_ZN2v87Isolate12CreateParamsD1Ev"
+          ]
+        },
+        "v8::Object::Set": {
+          "count": 2,
+          "samples": [
+            "_ZN2v86Object3SetENS_5LocalINS_7ContextEEEjNS1_INS_5ValueEEE",
+            "_ZN2v86Object3SetENS_5LocalINS_7ContextEEENS1_INS_5ValueEEES5_"
+          ]
+        },
+        "v8::String::NewFromUtf8": {
+          "count": 1,
+          "samples": [
+            "_ZN2v86String11NewFromUtf8EPNS_7IsolateEPKcNS_13NewStringTypeEi"
+          ]
+        }
+      }
+    },
+    "libmmj2v8.so": {
+      "bytes": 503096,
+      "sha256": "93693bea0c83195e4f8802b84e4c411d560e688a86bc6cabd488f18356a66d27",
+      "dynsym_total": 521,
+      "exported_defined_total": 149,
+      "jni_export_count": 147,
+      "jni_exports": [
+        "Java_com_eclipsesource_mmv8_V8__1getGlobalObject",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetByte",
+        "Java_com_eclipsesource_mmv8_V8__1addArrayIntItem",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8Function",
+        "Java_com_eclipsesource_mmv8_V8__1strictEquals",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetSize",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8Int8Array",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetIntegers__JJII_3I",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetBooleans__JJII",
+        "Java_com_eclipsesource_mmv8_V8__1getType__JJ",
+        "Java_com_eclipsesource_mmv8_V8__1debugDestroy",
+        "Java_com_tencent_mm_appbrand_v8_NativeBufferJNI_nativeDestroy",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8Float32Array",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8ArrayBuffer__JLjava_nio_ByteBuffer_2I",
+        "Java_com_eclipsesource_mmv8_V8__1addUndefined",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetDoubles__JJII",
+        "Java_com_eclipsesource_mmv8_V8__1isPromise",
+        "Java_com_eclipsesource_mmv8_V8__1nativeTransSetJavaSchedule",
+        "Java_com_eclipsesource_mmv8_V8__1startV8Uv",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetDoubles__JJII_3D",
+        "Java_com_eclipsesource_mmv8_V8__1releaseRuntime",
+        "Java_com_eclipsesource_mmv8_V8__1executeBooleanScript",
+        "Java_com_eclipsesource_mmv8_V8__1addArrayUndefinedItem",
+        "Java_com_eclipsesource_mmv8_V8__1equals",
+        "Java_com_eclipsesource_mmv8_V8__1nativeLoopStop",
+        "Java_com_eclipsesource_mmv8_V8__1addObject",
+        "Java_com_eclipsesource_mmv8_V8__1executeWxaScript",
+        "Java_com_eclipsesource_mmv8_V8__1registerJavaMethod",
+        "Java_com_eclipsesource_mmv8_V8__1isRunning",
+        "Java_com_eclipsesource_mmv8_V8__1terminateExecution",
+        "Java_com_eclipsesource_mmv8_V8__1executeStringScript",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetDouble",
+        "Java_com_eclipsesource_mmv8_V8__1addArrayDoubleItem",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetInteger",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8Object",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetBooleans__JJII_3Z",
+        "Java_com_eclipsesource_mmv8_V8__1nativeTransPostMessage",
+        "Java_com_eclipsesource_mmv8_V8__1memoryPressureNotification",
+        "Java_com_tencent_mm_appbrand_v8_NativeBufferJNI_nativeGetDirectBuffer",
+        "Java_com_eclipsesource_mmv8_V8__1setCodeCacheDir",
+        "Java_com_eclipsesource_mmv8_V8__1pumpMessageLoop",
+        "Java_com_eclipsesource_mmv8_V8__1add__JJLjava_lang_String_2Z",
+        "Java_com_eclipsesource_mmv8_V8_releaseDirectByteBufferInSandbox",
+        "Java_com_eclipsesource_mmv8_V8__1getDouble",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetStrings__JJII_3Ljava_lang_String_2",
+        "Java_com_eclipsesource_mmv8_V8__1executeVoidScript",
+        "Java_com_eclipsesource_mmv8_V8__1enableNativeTrans",
+        "Java_com_eclipsesource_mmv8_V8__1setFlags",
+        "Java_com_eclipsesource_mmv8_V8__1getInteger",
+        "Java_com_eclipsesource_mmv8_V8__1getBuildID",
+        "Java_com_eclipsesource_mmv8_V8__1createTwin",
+        "Java_com_eclipsesource_mmv8_V8__1executeIntegerScript",
+        "Java_com_eclipsesource_mmv8_V8__1executeDoubleFunction",
+        "Java_com_eclipsesource_mmv8_V8__1executeVoidFunction",
+        "Java_com_eclipsesource_mmv8_V8__1setBreakOnStart",
+        "Java_com_eclipsesource_mmv8_V8__1switchContext",
+        "Java_com_eclipsesource_mmv8_V8__1getIsolatePtr",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8UInt32Array",
+        "Java_com_eclipsesource_mmv8_V8__1getKeys",
+        "Java_com_eclipsesource_mmv8_V8__1executeScriptResult",
+        "Java_com_eclipsesource_mmv8_V8__1addArrayStringItem",
+        "Java_com_eclipsesource_mmv8_V8__1getVersion",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetBytes__JJII_3B",
+        "Java_com_eclipsesource_mmv8_V8__1addArrayNullItem",
+        "Java_com_tencent_mm_appbrand_v8_NativeBufferJNI_nativeSetBuffer",
+        "Java_com_tencent_mm_appbrand_v8_NativeBufferJNI_nativeReleaseDirectBuffer",
+        "Java_com_eclipsesource_mmv8_V8__1initNewSharedV8ArrayBuffer__JLjava_nio_ByteBuffer_2I",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetIntegers__JJII",
+        "Java_com_eclipsesource_mmv8_V8__1releaseMethodDescriptor",
+        "Java_com_eclipsesource_mmv8_V8__1waitForDebuger",
+        "Java_com_eclipsesource_mmv8_V8__1nativeTransHandleMessage",
+        "Java_com_tencent_mm_appbrand_v8_NativeBufferJNI_nativeSetBufferForLegacyArray",
+        "Java_com_eclipsesource_mmv8_V8__1identityHash",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8UInt16Array",
+        "Java_com_eclipsesource_mmv8_V8__1executeBooleanFunction",
+        "Java_com_eclipsesource_mmv8_V8__1addNull",
+        "Java_com_tencent_mm_appbrand_v8_NativeBufferJNI_nativeBindTo",
+        "Java_com_eclipsesource_mmv8_V8Inspector_JniReceiveData",
+        "Java_com_eclipsesource_mmv8_V8__1executeFunction__JJJJ",
+        "Java_com_eclipsesource_mmv8_V8__1executeIntegerFunction",
+        "Java_com_eclipsesource_mmv8_V8__1waitForDebuggerWithContexts",
+        "Java_com_eclipsesource_mmv8_V8__1nativeMessageLoop",
+        "Java_com_eclipsesource_mmv8_V8__1setPrototype",
+        "Java_com_eclipsesource_mmv8_V8__1setMinimalCodeLength",
+        "Java_com_eclipsesource_mmv8_V8__1get",
+        "Java_com_eclipsesource_mmv8_V8__1getUVLoopPtr",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8Int32Array",
+        "Java_com_eclipsesource_mmv8_V8__1acquireLock",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8Float64Array",
+        "Java_com_eclipsesource_mmv8_V8__1executeFunction__JIJLjava_lang_String_2J",
+        "Java_com_eclipsesource_mmv8_V8__1addArrayBooleanItem",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8UInt8Array",
+        "Java_com_eclipsesource_mmv8_V8__1add__JJLjava_lang_String_2Ljava_lang_String_2",
+        "Java_com_tencent_mm_appbrand_v8_NativeBufferJNI_nativeCreate",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8Int16Array",
+        "Java_com_eclipsesource_mmv8_V8__1batchCompileAndGenCodeCacheForScripts",
+        "Java_com_eclipsesource_mmv8_V8__1debugMessageLoop",
+        "Java_com_eclipsesource_mmv8_V8__1getBackingStore",
+        "Java_com_eclipsesource_mmv8_V8__1sameValue",
+        "Java_com_eclipsesource_mmv8_V8__1precompile",
+        "Java_com_eclipsesource_mmv8_V8__1pumpMessageLoopDirect",
+        "Java_com_eclipsesource_mmv8_V8__1releaseLock",
+        "Java_com_eclipsesource_mmv8_V8__1add__JJLjava_lang_String_2D",
+        "Java_com_eclipsesource_mmv8_V8__1getType__JJLjava_lang_String_2",
+        "Java_com_eclipsesource_mmv8_V8__1getType__JJII",
+        "Java_com_eclipsesource_mmv8_V8__1setWeak",
+        "Java_com_tencent_mm_appbrand_v8_NativeBufferJNI_nativeGenerateId",
+        "Java_com_eclipsesource_mmv8_V8__1createContext",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetString",
+        "Java_com_eclipsesource_mmv8_V8__1executeDoubleScript",
+        "Java_com_eclipsesource_mmv8_V8__1release",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetBoolean",
+        "Java_com_eclipsesource_mmv8_V8__1batchExecuteScripts",
+        "Java_com_eclipsesource_mmv8_V8__1setDelaySaveCodeCache",
+        "Java_com_eclipsesource_mmv8_V8__1executeStringFunction",
+        "Java_com_eclipsesource_mmv8_V8__1nativeTransBroadcastMessage",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8ArrayBuffer__JI",
+        "Java_com_eclipsesource_mmv8_V8__1createV8ArrayBufferBackingStore",
+        "Java_com_eclipsesource_mmv8_V8__1add__JJLjava_lang_String_2I",
+        "Java_com_eclipsesource_mmv8_V8__1getString",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetStrings__JJII",
+        "Java_com_eclipsesource_mmv8_V8_allocateDirectByteBufferInSandbox",
+        "Java_com_tencent_mm_appbrand_v8_NativeBufferJNI_nativeGetBuffer",
+        "Java_com_eclipsesource_mmv8_V8__1executeFileScript",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8Array",
+        "Java_com_eclipsesource_mmv8_V8__1getType__JJI",
+        "Java_com_eclipsesource_mmv8_V8__1toString",
+        "Java_com_eclipsesource_mmv8_V8__1releaseContext",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGet",
+        "Java_com_eclipsesource_mmv8_V8__1isWeak",
+        "Java_com_eclipsesource_mmv8_V8__1executeDebugScript",
+        "Java_com_eclipsesource_mmv8_V8__1getMyLoopIdleTimeMs",
+        "Java_com_eclipsesource_mmv8_V8Inspector_JniNotify",
+        "Java_com_eclipsesource_mmv8_V8__1saveEntryPagePathToCachePath",
+        "Java_com_eclipsesource_mmv8_V8__1getBoolean",
+        "Java_com_eclipsesource_mmv8_V8__1addArrayObjectItem",
+        "Java_com_eclipsesource_mmv8_V8__1nativeDispatch",
+        "Java_com_eclipsesource_mmv8_V8__1createIsolate",
+        "Java_com_eclipsesource_mmv8_V8__1closeUVLoop",
+        "Java_com_eclipsesource_mmv8_V8__1wakeUpUVLoop",
+        "Java_com_eclipsesource_mmv8_V8__1contains",
+        "Java_com_eclipsesource_mmv8_V8__1getArrayType",
+        "Java_com_eclipsesource_mmv8_V8__1executeScript",
+        "Java_com_eclipsesource_mmv8_V8__1lowMemoryNotification",
+        "Java_com_eclipsesource_mmv8_V8__1initNewV8UInt8ClampedArray",
+        "Java_com_eclipsesource_mmv8_V8__1arrayGetBytes__JJII",
+        "Java_com_eclipsesource_mmv8_V8__1getNativeTransManager"
+      ],
+      "mmv8_jni_class_prefix": "Java_com_eclipsesource_mmv8_V8_",
+      "key_jni": {
+        "executeScript": {
+          "count": 2,
+          "samples": [
+            "Java_com_eclipsesource_mmv8_V8__1executeScriptResult",
+            "Java_com_eclipsesource_mmv8_V8__1executeScript"
+          ]
+        },
+        "executeFileScript": {
+          "count": 1,
+          "samples": [
+            "Java_com_eclipsesource_mmv8_V8__1executeFileScript"
+          ]
+        },
+        "executeFunction": {
+          "count": 2,
+          "samples": [
+            "Java_com_eclipsesource_mmv8_V8__1executeFunction__JJJJ",
+            "Java_com_eclipsesource_mmv8_V8__1executeFunction__JIJLjava_lang_String_2J"
+          ]
+        },
+        "executeVoidScript": {
+          "count": 1,
+          "samples": [
+            "Java_com_eclipsesource_mmv8_V8__1executeVoidScript"
+          ]
+        },
+        "executeScriptResult": {
+          "count": 1,
+          "samples": [
+            "Java_com_eclipsesource_mmv8_V8__1executeScriptResult"
+          ]
+        },
+        "batchExecuteScripts": {
+          "count": 1,
+          "samples": [
+            "Java_com_eclipsesource_mmv8_V8__1batchExecuteScripts"
+          ]
+        },
+        "createContext": {
+          "count": 1,
+          "samples": [
+            "Java_com_eclipsesource_mmv8_V8__1createContext"
+          ]
+        },
+        "getGlobalObject": {
+          "count": 1,
+          "samples": [
+            "Java_com_eclipsesource_mmv8_V8__1getGlobalObject"
+          ]
+        }
+      }
+    },
+    "libwxa-runtime-binding.so": {
+      "bytes": 610448,
+      "sha256": "40805813c8e6767ec347bb34b4da063b482a315df274ac675db98286d966d2fe",
+      "dynsym_total": 455,
+      "exported_defined_total": 50,
+      "jni_export_count": 46,
+      "key_jni": {
+        "nativeCreateRuntime": {
+          "count": 1,
+          "samples": [
+            "Java_com_tencent_mm_appbrand_commonjni_AppBrandJsBridgeBinding_nativeCreateRuntime"
+          ]
+        },
+        "nativeSubscribeHandler": {
+          "count": 2,
+          "samples": [
+            "Java_com_tencent_mm_appbrand_commonjni_AppBrandJsBridgeBinding_nativeSubscribeHandler",
+            "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeSubscribeHandler"
+          ]
+        },
+        "nativeStartInspector": {
+          "count": 2,
+          "samples": [
+            "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeStartInspector",
+            "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeStartInspectorOnJS"
+          ]
+        },
+        "nativeStopInspector": {
+          "count": 1,
+          "samples": [
+            "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeStopInspector"
+          ]
+        },
+        "AppBrandCommonBindingJni_nativeCreate": {
+          "count": 1,
+          "samples": [
+            "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeCreate"
+          ]
+        }
+      },
+      "jni_exports_sample": [
+        "Java_com_tencent_mm_appbrand_commonjni_buffer_BufferURLManager_nativeBindTo",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeCreate",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandJsBridgeBinding_nativeCreateRuntime",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandJsBridgeBinding_nativeSubscribeHandler",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeStartInspector",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeStopInspector",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeBrotliDecompress",
+        "Java_com_tencent_mm_appbrand_commonjni_buffer_BufferURLManager_nativeDestroy",
+        "Java_com_tencent_mm_appbrand_commonjni_buffer_BufferURLManager_nativeGetBuffer",
+        "Java_com_tencent_mm_appbrand_commonjni_buffer_BufferURLManager_nativeCreateBufferURLWithDirectBuffer",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeDestroy",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeNotifyContextCreated",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeGenerateBufferId",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeReleaseDirectBuffer",
+        "Java_com_tencent_mm_appbrand_commonjni_TWasmCacheManagerJni_start",
+        "Java_com_tencent_mm_appbrand_commonjni_TWasmCacheManagerJni_stop",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativePostRuntimeReady",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeRequestV8GarbageCollectionForTest",
+        "Java_com_tencent_mm_appbrand_commonjni_TWasmCacheManagerJni_createTask",
+        "Java_com_tencent_mm_appbrand_commonjni_AppBrandCommonBindingJni_nativeBindTo"
+      ]
+    },
+    "libweapp_core.so": {
+      "bytes": 1021656,
+      "sha256": "f27c556d1b5e7d9c0921e045b0d36d29d28b74a965216b6f92873663d5dae8d2",
+      "dynsym_total": 649,
+      "exported_defined_total": 96,
+      "jni_export_count": 95,
+      "jni_exports_sample": [
+        "Java_com_tencent_mm_weapp_1core_PerformanceNowUs_JuFLwEIWT",
+        "Java_com_tencent_mm_weapp_1core_TimerBinding_nativeInit",
+        "Java_com_tencent_mm_weapp_1core_JsThreadMonitor_JKMVCBCHk",
+        "Java_com_tencent_mm_weapp_1core_PerformanceNowUs_JOUt05VmX",
+        "Java_com_tencent_mm_weapp_1core_TcpBinding_nativeDispose",
+        "Java_com_tencent_mm_weapp_1core_UdpBinding_JgFiheQ77",
+        "Java_com_tencent_mm_weapp_1core_CellularNetworkHandler_Jh0sy5Epe",
+        "Java_com_tencent_mm_weapp_1core_CronetHttpBinding_nativeInit",
+        "Java_com_tencent_mm_weapp_1core_CronetHttpBinding_Jn7QwoS6D",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_JqjmLmwx5",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_J8jq2sicQ",
+        "Java_com_tencent_mm_weapp_1core_TimerBinding_JsmN1j5jk",
+        "Java_com_tencent_mm_weapp_1core_ZstdUtil_J60KdrJyb",
+        "Java_com_tencent_mm_weapp_1core_FileOperationUtil_nativeInit",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_J8GVTuuXS",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_JG3Q3Jh9U",
+        "Java_com_tencent_mm_weapp_1core_WeAppDownloader_nativeDispose",
+        "Java_com_tencent_mm_weapp_1core_FileDigestUtil_JUpoCjCx7",
+        "Java_com_tencent_mm_weapp_1core_FileOperationUtil_JIW1wXHWK",
+        "Java_com_tencent_mm_weapp_1core_JsThreadMonitor_nativeDispose"
+      ],
+      "js_related_exports": [
+        "Java_com_tencent_mm_weapp_1core_JsBridge_JqjmLmwx5",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_J8jq2sicQ",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_J8GVTuuXS",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_JG3Q3Jh9U",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_nativeInit",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_JdYcpoA0m",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_nativeDispose",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_JpOdP8mF0",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_JQFrEE9TY",
+        "Java_com_tencent_mm_weapp_1core_JsBridge_JrS9uWFEU"
+      ]
+    },
+    "libjs_inspector.so": {
+      "bytes": 472224,
+      "sha256": "b1c7d802835e98652a0139175ca9f49690ec8ef0258c4dd68bfa642b7b719c20",
+      "dynsym_total": 119,
+      "exported_defined_total": 32,
+      "inspector_symbol_count": 32,
+      "inspector_symbols_sample": [
+        "_ZN12js_inspector15DevToolsServiceC1Ev",
+        "_ZN12js_inspector15DevToolsService8InstanceEv",
+        "_ZN12js_inspector15DevToolsServiceD1Ev",
+        "_ZN12js_inspector15DevToolsServiceC2Ev",
+        "_ZN12js_inspector15DevToolsService16removeAttachableEm",
+        "_ZN12js_inspector17V8InspectorClient20notifyContextCreatedEPN2mm13ScriptContextERKNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE",
+        "_ZN12js_inspector3log16GetLogDelegateFnEv",
+        "_ZN12js_inspector15DevToolsServiceD2Ev",
+        "_ZN12js_inspector15DevToolsService13addAttachableENSt6__ndk110shared_ptrINS_18DevToolsAttachableEEE",
+        "_ZN12js_inspector18DevToolsAttachable12onSocketOpenEv",
+        "_ZN12js_inspector17V8InspectorClient13stopInspectorEv",
+        "_ZN12js_inspector17V8InspectorClient20notifyContextDestroyEPN2mm13ScriptContextE",
+        "_ZN12js_inspector17V8InspectorClient22quitMessageLoopOnPauseEv",
+        "_ZTVN12js_inspector18DevToolsAttachableE",
+        "_ZN12js_inspector18DevToolsAttachableD0Ev",
+        "_ZN12js_inspector17V8InspectorClient14startInspectorEv",
+        "_ZN12js_inspector17V8InspectorClientC1EPN2mm8JSEngineENSt6__ndk110shared_ptrINS_25V8InspectorClientDelegateEEE",
+        "_ZN12js_inspector18DevToolsAttachableC2Ev",
+        "_ZN12js_inspector18DevToolsAttachableD1Ev",
+        "_ZN12js_inspector17V8InspectorClientC2EPN2mm8JSEngineENSt6__ndk110shared_ptrINS_25V8InspectorClientDelegateEEE",
+        "_ZN12js_inspector18DevToolsAttachableD2Ev",
+        "_ZN12js_inspector15DevToolsService16sendInspectorMsgEmRKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+        "_ZN12js_inspector18DevToolsAttachable15onSocketMessageERKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+        "_ZTVN12js_inspector17V8InspectorClientE",
+        "_ZN12js_inspector17V8InspectorClientD0Ev"
+      ]
+    }
+  },
+  "lsposed": {
+    "queried": true,
+    "modules_registered": 30,
+    "scope_app": "com.tencent.mm",
+    "scope_modules": [
+      {
+        "module": "xiaojw.wxcode",
+        "enabled": 1
+      },
+      {
+        "module": "io.github.wauxv.v1",
+        "enabled": 0
+      }
+    ]
+  },
+  "limitations": [
+    "Static symbol/class evidence only; no live process inspection was performed.",
+    "Presence of a hookable API does not prove an injection path is stable or undetectable by WeChat.",
+    "WeChat version binding (8.0.81 / 3240) comes from the device dumpsys output recorded in the Stage222 report, not from this APK scan."
+  ]
+}
