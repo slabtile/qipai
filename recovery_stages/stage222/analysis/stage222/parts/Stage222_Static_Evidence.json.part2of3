@@ -1,0 +1,1081 @@
+          "size": 4094
+        },
+        {
+          "name": "/assets/internal/import/6f/6f801092-0c37-4f30-89ef-c8d960825b36.85108.json",
+          "size": 149
+        },
+        {
+          "name": "/assets/internal/import/ec/eca5d2f2-8ef6-41c2-bbe6-f9c79d09c432.380a4.json",
+          "size": 187
+        },
+        {
+          "name": "/assets/internal/native/02/0275e94c-56a7-410f-bd1a-fc7483f7d14a.cea68.png",
+          "size": 82
+        },
+        {
+          "name": "/assets/main/config.4aff1.json",
+          "size": 222
+        },
+        {
+          "name": "/assets/resources/config.378b7.json",
+          "size": 403
+        },
+        {
+          "name": "/assets/resources/import/07/074835e1f.c4672.json",
+          "size": 12129
+        },
+        {
+          "name": "/images/background.jpg",
+          "size": 49125
+        },
+        {
+          "name": "/images/unity_logo.png",
+          "size": 10206
+        },
+        {
+          "name": "/res/custom.cur",
+          "size": 4286
+        },
+        {
+          "name": "/subContext/res/UI/jiazai/jiazai00.plist",
+          "size": 6916
+        },
+        {
+          "name": "/subContext/res/UI/jiazai/jiazai10.plist",
+          "size": 4920
+        },
+        {
+          "name": "/subContext/res/UI/jiazai/jiazai20.plist",
+          "size": 3591
+        },
+        {
+          "name": "/subContext/res/UI/jiazai/jiazai30.plist",
+          "size": 4612
+        },
+        {
+          "name": "/subContext/resMd5/Icon/HeadFrame/32010000-e682e5.png",
+          "size": 3761
+        },
+        {
+          "name": "/subContext/resMd5/Icon/Misc/defaultHeader-c5a617.png",
+          "size": 4458
+        },
+        {
+          "name": "/subContext/resMd5/Icon/Misc/playerbg100-f2228c.png",
+          "size": 2387
+        },
+        {
+          "name": "/subContext/resMd5/Icon/Misc/playerbg100_6pixelCorner-ea5849.png",
+          "size": 272
+        },
+        {
+          "name": "/subContext/resMd5/UI/RankList/Common_Popup_Bg-455c3f.png",
+          "size": 15430
+        },
+        {
+          "name": "/subContext/resMd5/UI/RankList/RankList00-bc282f.png",
+          "size": 96498
+        },
+        {
+          "name": "/subContext/resMd5/UI/RankList/num_paiming_tx-a6f0ab.png",
+          "size": 4424
+        },
+        {
+          "name": "/subContext/resMd5/UI/RankList/rankList_mySelf-4d3be6.png",
+          "size": 2811
+        },
+        {
+          "name": "/subContext/resMd5/UI/RankingUI/touminggaudian-72ec80.png",
+          "size": 922
+        },
+        {
+          "name": "/subContext/resMd5/UI/RankingUI/touminggaudian2-6d738d.png",
+          "size": 1058
+        },
+        {
+          "name": "/subContext/resMd5/UI/RankingUI/toumingguadian3-99f4ac.png",
+          "size": 1049
+        },
+        {
+          "name": "/subContext/resMd5/UI/chaoyue/Cjph_digital_txt-f8159d.png",
+          "size": 7954
+        },
+        {
+          "name": "/subContext/resMd5/UI/chaoyue/Cjph_digital_txt_2-0e86fd.png",
+          "size": 8002
+        },
+        {
+          "name": "/subContext/resMd5/UI/chaoyue/Cyhy_light_bg-5d62f4.png",
+          "size": 42228
+        },
+        {
+          "name": "/subContext/resMd5/UI/chaoyue/button/button0-742ffc.png",
+          "size": 14865
+        },
+        {
+          "name": "/subContext/resMd5/UI/chaoyue/chaoyue0-d6cb70.png",
+          "size": 81360
+        },
+        {
+          "name": "/subContext/resMd5/UI/select_scene/challenge/challenge0-f3612f.png",
+          "size": 92217
+        },
+        {
+          "name": "/subContext/resMd5/UI/select_scene/endgame/endgame0-002cae.png",
+          "size": 45817
+        },
+        {
+          "name": "/game.js",
+          "size": 1426426
+        },
+        {
+          "name": "/app-config.json",
+          "size": 12459
+        },
+        {
+          "name": "/workers.js",
+          "size": 2127
+        },
+        {
+          "name": "/subContext.js",
+          "size": 541721
+        }
+      ]
+    },
+    {
+      "file": "_53256342_482.wxapkg",
+      "bytes": 1258809,
+      "md5": "93b13f184408aa926a75fa3bee024578",
+      "sha256": "320147b265e6851ef9167f52b9c2eb028c79fc03a4a4ec57b8a06c9dd44ab6c3",
+      "wxapkg": {
+        "idx_len": 38,
+        "data_len": 1258757,
+        "member_count": 1,
+        "data_start": 52
+      },
+      "members": [
+        {
+          "name": "/src/MainCocos/game.js",
+          "size": 1258757
+        }
+      ]
+    },
+    {
+      "file": "_63611552_482.wxapkg",
+      "bytes": 2717887,
+      "md5": "3d95ff4926ca5a6313f43616dea4159c",
+      "sha256": "cd405bb66c8a802c431ec02d9314fba2bdac250d0369d63c5f1565800f7302cf",
+      "wxapkg": {
+        "idx_len": 190,
+        "data_len": 2717683,
+        "member_count": 3,
+        "data_start": 204
+      },
+      "members": [
+        {
+          "name": "/wasmcode/ea47216f2e6d309b.webgl.wasm.code.unityweb.wasm.br",
+          "size": 2716580
+        },
+        {
+          "name": "/wasmcode/ea47216f2e6d309b.webgl.wasm.code.unityweb.wasm.br.precompile.txt",
+          "size": 0
+        },
+        {
+          "name": "/wasmcode/game.js",
+          "size": 1103
+        }
+      ]
+    },
+    {
+      "file": "_644899262_482.wxapkg",
+      "bytes": 4428,
+      "md5": "f5fbe765eb0d63a54ce280d37e8a674b",
+      "sha256": "98f47d6b6c30efba096f62f995c03013d4e2f02f4b727001bfbcd66dce2a4e30",
+      "wxapkg": {
+        "idx_len": 70,
+        "data_len": 4344,
+        "member_count": 1,
+        "data_start": 84
+      },
+      "members": [
+        {
+          "name": "/src/Merged_TwoVTwo_JSFX_WZTF_JWXSL_JumpIOSPay/game.js",
+          "size": 4344
+        }
+      ]
+    },
+    {
+      "file": "_852740682_482.wxapkg",
+      "bytes": 122206,
+      "md5": "7b6f611654cf3b3dcfc6b55b6a80af9f",
+      "sha256": "9cf2df3671b66c855e74e8ec62c96d42c338226755ba14922d49ed26fa886c2c",
+      "wxapkg": {
+        "idx_len": 42,
+        "data_len": 122150,
+        "member_count": 1,
+        "data_start": 56
+      },
+      "members": [
+        {
+          "name": "/src/ShopPanel2024/game.js",
+          "size": 122150
+        }
+      ]
+    },
+    {
+      "file": "_922214676_482.wxapkg",
+      "bytes": 11769,
+      "md5": "e7aac85d8cad390db1570546636f471b",
+      "sha256": "f4f6020afb802c84dc614e77789b9676518507fa691dfa2e9ae3ac124d505c2c",
+      "wxapkg": {
+        "idx_len": 93,
+        "data_len": 11662,
+        "member_count": 1,
+        "data_start": 107
+      },
+      "members": [
+        {
+          "name": "/src/Merged_ActivityCenter_Profile_ThreeKingdom_LianZha_GuideDownList/game.js",
+          "size": 11662
+        }
+      ]
+    },
+    {
+      "file": "_972570_482.wxapkg",
+      "bytes": 94845,
+      "md5": "c105143908f1194c5d24ce7dabf00042",
+      "sha256": "20eafbe0b3c070d20eb6da9047f02585674f0803439533315bb8eeedd84ebc52",
+      "wxapkg": {
+        "idx_len": 86,
+        "data_len": 94745,
+        "member_count": 1,
+        "data_start": 100
+      },
+      "members": [
+        {
+          "name": "/src/Merged_OneYuanGift_BeanBank_ReloginBP_Setting_DaLiCardAct/game.js",
+          "size": 94745
+        }
+      ]
+    }
+  ],
+  "keyword_matrix": {
+    "SetLoadDefs": {
+      "total_occurrences": 1,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1215781
+          ]
+        }
+      ]
+    },
+    "InGameAsyncLoadUIManager": {
+      "total_occurrences": 13,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 13,
+          "offsets_sample": [
+            1214812,
+            1215591,
+            1217061,
+            1217144,
+            1217262,
+            1217367,
+            1217500,
+            1217696,
+            1217762,
+            1217975,
+            1218960,
+            1219372
+          ]
+        }
+      ]
+    },
+    "AsyncLoadEventHook": {
+      "total_occurrences": 4,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 4,
+          "offsets_sample": [
+            1185251,
+            1185712,
+            1185887,
+            1185989
+          ]
+        }
+      ]
+    },
+    "AsyncLoadMgr": {
+      "total_occurrences": 9,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 9,
+          "offsets_sample": [
+            1100167,
+            1185556,
+            1258363,
+            1258484,
+            1316635,
+            1316710,
+            1316969,
+            1686816,
+            1686840
+          ]
+        }
+      ]
+    },
+    "SetAsyncLoadMgr": {
+      "total_occurrences": 1,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1258360
+          ]
+        }
+      ]
+    },
+    "GetAsyncLoadMgr": {
+      "total_occurrences": 7,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 7,
+          "offsets_sample": [
+            1100164,
+            1185553,
+            1258481,
+            1316632,
+            1316966,
+            1686813,
+            1686837
+          ]
+        }
+      ]
+    },
+    "dependentOnEvents": {
+      "total_occurrences": 4,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 4,
+          "offsets_sample": [
+            1185055,
+            1185082,
+            1185112,
+            1216017
+          ]
+        }
+      ]
+    },
+    "AsyncLoadDefs": {
+      "total_occurrences": 3,
+      "packages": [
+        {
+          "package": "_-2103025393_482.wxapkg",
+          "member": "/src/Unity/ModuleBase/game.js",
+          "occurrences": 3,
+          "offsets_sample": [
+            552426,
+            552470,
+            554577
+          ]
+        }
+      ]
+    },
+    "m_asyncLoadDefs": {
+      "total_occurrences": 8,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 6,
+          "offsets_sample": [
+            1184707,
+            1184804,
+            1185025,
+            1214019,
+            1215708,
+            1215890
+          ]
+        },
+        {
+          "package": "_-2103025393_482.wxapkg",
+          "member": "/src/Unity/ModuleBase/game.js",
+          "occurrences": 2,
+          "offsets_sample": [
+            552448,
+            552498
+          ]
+        }
+      ]
+    },
+    "CreateStageEntriesCfg": {
+      "total_occurrences": 20,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 3,
+          "offsets_sample": [
+            1082299,
+            1260515,
+            1261892
+          ]
+        },
+        {
+          "package": "_-2012656767_482.wxapkg",
+          "member": "/src/Unity/ModuleCPGame/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            41988
+          ]
+        },
+        {
+          "package": "_-2103025393_482.wxapkg",
+          "member": "/src/Unity/ModuleBase/game.js",
+          "occurrences": 3,
+          "offsets_sample": [
+            552521,
+            1309619,
+            3853502
+          ]
+        },
+        {
+          "package": "_1212887198_482.wxapkg",
+          "member": "/src/Unity/ModuleOutGame/game.js",
+          "occurrences": 13,
+          "offsets_sample": [
+            959802,
+            992941,
+            998347,
+            999377,
+            1351837,
+            1841278,
+            2618151,
+            2716614,
+            2780185,
+            2873293,
+            3006338,
+            3007257
+          ]
+        }
+      ]
+    },
+    "GetStageEntriesCfg": {
+      "total_occurrences": 41,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 7,
+          "offsets_sample": [
+            1082266,
+            1082489,
+            1260477,
+            1261029,
+            1261575,
+            1261860,
+            1263087
+          ]
+        },
+        {
+          "package": "_-2012656767_482.wxapkg",
+          "member": "/src/Unity/ModuleCPGame/game.js",
+          "occurrences": 2,
+          "offsets_sample": [
+            41955,
+            42137
+          ]
+        },
+        {
+          "package": "_-2103025393_482.wxapkg",
+          "member": "/src/Unity/ModuleBase/game.js",
+          "occurrences": 6,
+          "offsets_sample": [
+            553818,
+            554829,
+            1309586,
+            1310841,
+            3853467,
+            3854049
+          ]
+        },
+        {
+          "package": "_1212887198_482.wxapkg",
+          "member": "/src/Unity/ModuleOutGame/game.js",
+          "occurrences": 26,
+          "offsets_sample": [
+            959770,
+            960093,
+            992909,
+            997380,
+            998315,
+            998678,
+            999345,
+            999718,
+            1351804,
+            1352091,
+            1841245,
+            1841799
+          ]
+        }
+      ]
+    },
+    "AddSplitMsg(": {
+      "total_occurrences": 10,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 10,
+          "offsets_sample": [
+            547582,
+            547604,
+            547628,
+            547652,
+            547676,
+            547699,
+            547723,
+            547748,
+            547768,
+            1185373
+          ]
+        }
+      ]
+    },
+    "PauseForever(": {
+      "total_occurrences": 7,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 7,
+          "offsets_sample": [
+            551269,
+            660154,
+            1030890,
+            1185792,
+            1272956,
+            4222815,
+            4227748
+          ]
+        }
+      ]
+    },
+    "LoadGameRes": {
+      "total_occurrences": 5,
+      "packages": [
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 5,
+          "offsets_sample": [
+            532068,
+            532086,
+            551397,
+            1185809,
+            1186066
+          ]
+        }
+      ]
+    },
+    "puer": {
+      "total_occurrences": 201,
+      "packages": [
+        {
+          "package": "_-1246739020_482.wxapkg",
+          "member": "/src/Unity/Framework/game.js",
+          "occurrences": 12,
+          "offsets_sample": [
+            191603,
+            191733,
+            191850,
+            191966,
+            192089,
+            192209,
+            192325,
+            192438,
+            192553,
+            192667,
+            192789,
+            328013
+          ]
+        },
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 2,
+          "offsets_sample": [
+            1280956,
+            1281088
+          ]
+        },
+        {
+          "package": "_-885060785_482.wxapkg",
+          "member": "/framework/game.js",
+          "occurrences": 77,
+          "offsets_sample": [
+            193799,
+            268738,
+            305232,
+            305696,
+            306160,
+            306620,
+            307070,
+            307520,
+            307982,
+            308444,
+            308906,
+            309372
+          ]
+        },
+        {
+          "package": "_1212887198_482.wxapkg",
+          "member": "/src/Unity/ModuleOutGame/game.js",
+          "occurrences": 6,
+          "offsets_sample": [
+            800080,
+            800259,
+            806256,
+            806415,
+            810269,
+            810368
+          ]
+        },
+        {
+          "package": "_468376753_482.wxapkg",
+          "member": "/game.js",
+          "occurrences": 104,
+          "offsets_sample": [
+            70285,
+            70442,
+            70659,
+            71170,
+            71519,
+            85499,
+            87380,
+            92523,
+            98980,
+            99256,
+            99305,
+            99690
+          ]
+        }
+      ]
+    },
+    "launcher": {
+      "total_occurrences": 178,
+      "packages": [
+        {
+          "package": "_-1081621921_482.wxapkg",
+          "member": "/src/Unity/ModuleCardAlgorithm/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1082
+          ]
+        },
+        {
+          "package": "_-1246739020_482.wxapkg",
+          "member": "/src/Unity/Framework/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            3248
+          ]
+        },
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 5,
+          "offsets_sample": [
+            1685,
+            1100468,
+            1214972,
+            1259098,
+            1686935
+          ]
+        },
+        {
+          "package": "_-1658550005_482.wxapkg",
+          "member": "/src/SelectTabPlay/game.js",
+          "occurrences": 5,
+          "offsets_sample": [
+            101366,
+            151907,
+            152035,
+            152109,
+            152707
+          ]
+        },
+        {
+          "package": "_-1754949209_482.wxapkg",
+          "member": "/src/Merged_BuyBeans_ShareOp/game.js",
+          "occurrences": 2,
+          "offsets_sample": [
+            105436,
+            105468
+          ]
+        },
+        {
+          "package": "_-176048744_482.wxapkg",
+          "member": "/src/Unity/ModuleJSMinaLiteRoot/game.js",
+          "occurrences": 3,
+          "offsets_sample": [
+            1288,
+            5442,
+            6394
+          ]
+        },
+        {
+          "package": "_-2012656767_482.wxapkg",
+          "member": "/src/Unity/ModuleCPGame/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1280
+          ]
+        },
+        {
+          "package": "_-2103025393_482.wxapkg",
+          "member": "/src/Unity/ModuleBase/game.js",
+          "occurrences": 19,
+          "offsets_sample": [
+            1738,
+            88735,
+            88763,
+            88830,
+            88858,
+            88962,
+            88990,
+            89057,
+            89085,
+            89191,
+            89219,
+            89296
+          ]
+        },
+        {
+          "package": "_-540842315_482.wxapkg",
+          "member": "/src/Unity/ModuleBaseDDZ/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1293
+          ]
+        },
+        {
+          "package": "_-885060785_482.wxapkg",
+          "member": "/framework/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1166813
+          ]
+        },
+        {
+          "package": "_1212887198_482.wxapkg",
+          "member": "/src/Unity/ModuleOutGame/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1773
+          ]
+        },
+        {
+          "package": "_1252569603_482.wxapkg",
+          "member": "/src/GameBase/game.js",
+          "occurrences": 45,
+          "offsets_sample": [
+            204112,
+            204183,
+            204215,
+            204386,
+            204450,
+            205496,
+            207819,
+            208021,
+            292703,
+            403383,
+            446718,
+            447929
+          ]
+        },
+        {
+          "package": "_1481313678_482.wxapkg",
+          "member": "/src/Unity/ModuleCardAlgorithmBase/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1086
+          ]
+        },
+        {
+          "package": "_1534791206_482.wxapkg",
+          "member": "/src/Unity/ModuleJSMinaRoot/game.js",
+          "occurrences": 13,
+          "offsets_sample": [
+            1284,
+            5651,
+            8925,
+            8964,
+            9043,
+            9346,
+            9415,
+            9494,
+            9669,
+            9842,
+            9892,
+            13839
+          ]
+        },
+        {
+          "package": "_1622847350_482.wxapkg",
+          "member": "/src/Unity/ModuleGameUpdateMina/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1083
+          ]
+        },
+        {
+          "package": "_1866173507_482.wxapkg",
+          "member": "/src/Merged_CooperationActivities_FreeBeansZFB_Theme_XunDengJianLi_ShakeCoupon/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            17024
+          ]
+        },
+        {
+          "package": "_202536007_482.wxapkg",
+          "member": "/src/Unity/ModuleActivityIconBase/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1085
+          ]
+        },
+        {
+          "package": "_400978107_482.wxapkg",
+          "member": "/src/Common/game.js",
+          "occurrences": 2,
+          "offsets_sample": [
+            350952,
+            835539
+          ]
+        },
+        {
+          "package": "_410025211_482.wxapkg",
+          "member": "/src/Merged_HappyOrchard_SocialTeam_DailySign_SelectCollectionScene_MysteryShop/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            29650
+          ]
+        },
+        {
+          "package": "_436591330_482.wxapkg",
+          "member": "/src/Unity/GVoiceSDKWX/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            3414
+          ]
+        },
+        {
+          "package": "_466078532_482.wxapkg",
+          "member": "/src/OutGameUI/game.js",
+          "occurrences": 11,
+          "offsets_sample": [
+            153923,
+            154037,
+            154110,
+            213865,
+            543920,
+            543941,
+            648269,
+            679029,
+            696399,
+            706389,
+            738231
+          ]
+        },
+        {
+          "package": "_468376753_482.wxapkg",
+          "member": "/game.js",
+          "occurrences": 25,
+          "offsets_sample": [
+            103922,
+            103995,
+            258729,
+            258883,
+            261128,
+            269609,
+            287066,
+            289819,
+            289844,
+            290144,
+            290495,
+            499545
+          ]
+        },
+        {
+          "package": "_53256342_482.wxapkg",
+          "member": "/src/MainCocos/game.js",
+          "occurrences": 36,
+          "offsets_sample": [
+            5026,
+            11259,
+            11635,
+            11722,
+            14442,
+            16403,
+            16424,
+            20105,
+            1180209,
+            1181403,
+            1239689,
+            1239982
+          ]
+        }
+      ]
+    },
+    "wx.loadSubpackage": {
+      "total_occurrences": 6,
+      "packages": [
+        {
+          "package": "_1252569603_482.wxapkg",
+          "member": "/src/GameBase/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            22063
+          ]
+        },
+        {
+          "package": "_468376753_482.wxapkg",
+          "member": "/game.js",
+          "occurrences": 2,
+          "offsets_sample": [
+            258792,
+            1398343
+          ]
+        },
+        {
+          "package": "_53256342_482.wxapkg",
+          "member": "/src/MainCocos/game.js",
+          "occurrences": 3,
+          "offsets_sample": [
+            16590,
+            1165417,
+            1250696
+          ]
+        }
+      ]
+    },
+    "registerBuildinModule": {
+      "total_occurrences": 20,
+      "packages": [
+        {
+          "package": "_-1081621921_482.wxapkg",
+          "member": "/src/Unity/ModuleCardAlgorithm/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1091
+          ]
+        },
+        {
+          "package": "_-1246739020_482.wxapkg",
+          "member": "/src/Unity/Framework/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            3257
+          ]
+        },
+        {
+          "package": "_-1565087784_482.wxapkg",
+          "member": "/src/Unity/ModuleInGameBase/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1694
+          ]
+        },
+        {
+          "package": "_-176048744_482.wxapkg",
+          "member": "/src/Unity/ModuleJSMinaLiteRoot/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1297
+          ]
+        },
+        {
+          "package": "_-2012656767_482.wxapkg",
+          "member": "/src/Unity/ModuleCPGame/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1289
+          ]
+        },
+        {
+          "package": "_-2103025393_482.wxapkg",
+          "member": "/src/Unity/ModuleBase/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1747
+          ]
+        },
+        {
+          "package": "_-540842315_482.wxapkg",
+          "member": "/src/Unity/ModuleBaseDDZ/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1302
+          ]
+        },
+        {
+          "package": "_1212887198_482.wxapkg",
+          "member": "/src/Unity/ModuleOutGame/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1782
+          ]
+        },
+        {
+          "package": "_1481313678_482.wxapkg",
+          "member": "/src/Unity/ModuleCardAlgorithmBase/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1095
+          ]
+        },
+        {
+          "package": "_1534791206_482.wxapkg",
+          "member": "/src/Unity/ModuleJSMinaRoot/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1293
+          ]
+        },
+        {
+          "package": "_1622847350_482.wxapkg",
+          "member": "/src/Unity/ModuleGameUpdateMina/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1092
+          ]
+        },
+        {
+          "package": "_202536007_482.wxapkg",
+          "member": "/src/Unity/ModuleActivityIconBase/game.js",
+          "occurrences": 1,
+          "offsets_sample": [
+            1094
+          ]
+        },
+        {
+          "package": "_436591330_482.wxapkg",
+          "member": "/src/Unity/GVoiceSDKWX/game.js",
+          "occurrences": 1,
