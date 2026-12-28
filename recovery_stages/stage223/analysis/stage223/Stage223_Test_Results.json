@@ -1,0 +1,65 @@
+{
+  "stage": 223,
+  "schema": "stage223.test_results.v1",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "all_passed": true,
+  "tests": [
+    {
+      "name": "test_real_runtime_capture_baseline",
+      "status": "pass",
+      "error": ""
+    },
+    {
+      "name": "test_p3_split_map_and_resources",
+      "status": "pass",
+      "error": ""
+    },
+    {
+      "name": "test_hash_and_source_baseline",
+      "status": "pass",
+      "error": ""
+    },
+    {
+      "name": "test_3713_static_findings",
+      "status": "pass",
+      "error": ""
+    },
+    {
+      "name": "test_109076_static_findings",
+      "status": "pass",
+      "error": ""
+    },
+    {
+      "name": "test_key_source_logic_evidence",
+      "status": "pass",
+      "error": ""
+    },
+    {
+      "name": "test_stage221_crosswalk_and_stage218_counts",
+      "status": "pass",
+      "error": ""
+    },
+    {
+      "name": "test_newbie_global_bus_correction",
+      "status": "pass",
+      "error": ""
+    },
+    {
+      "name": "test_analyzer_outputs_and_determinism",
+      "status": "pass",
+      "error": ""
+    },
+    {
+      "name": "test_stage222_validator_regression",
+      "status": "pass",
+      "error": ""
+    },
+    {
+      "name": "test_kit_layout_and_no_production_source_mix",
+      "status": "pass",
+      "error": ""
+    }
+  ]
+}

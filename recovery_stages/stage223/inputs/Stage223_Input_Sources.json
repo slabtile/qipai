@@ -1,0 +1,51 @@
+{
+  "schema": "stage223.input_sources.v1",
+  "stage": 223,
+  "note": "Read-only inputs used by Stage223; no phone/wxapkg/Stage220-222 files were modified.",
+  "inputs": [
+    {
+      "id": "stage222_p3_real_capture",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/stage222_kit/analysis/stage222/runtime_p3/DDZ_Stage222_P3_Real_Capture.json",
+      "sha256": "5eed4e4a93c612d046b79985be5bdfa0ee0fe7fda0927d0c294cdc02d9cd156a",
+      "data_origin": "wechat_runtime",
+      "capture_id": "stage222-runtime-my7101jd-1"
+    },
+    {
+      "id": "stage221_real_crosswalk",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/stage222_kit/analysis/stage222/runtime_p3/stage221_crosswalk/DDZ_Stage221_PurePB_AsyncLoad_Gate_Crosswalk.csv",
+      "sha256": "942c0630a5fc20ab261dc45a8a2691eed9ec2beb32a52bb4a2a522ab61c82ae8",
+      "rows": 191
+    },
+    {
+      "id": "stage218_purepb_listener_coverage_191",
+      "kind": "file",
+      "path": "F:/下载/DDZ/运行/DDZ_Stage221_AsyncLoad_PurePB_Analyzer_Kit/inputs/DDZ_Stage218_PurePB_Network_Listener_Coverage_191.csv",
+      "sha256": "c6b808a5693459f66c67dc6ad0078397d0db46424747bcc1e8aed409d8679070",
+      "rows": 191
+    },
+    {
+      "id": "stage223_extracted_packages",
+      "kind": "directory",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/stage223_p1/extracted",
+      "js_files": 49,
+      "total_js_bytes": 26751946,
+      "core_member": "_-1565087784_482/src/Unity/ModuleInGameBase/game.js",
+      "core_member_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758"
+    },
+    {
+      "id": "phone482_target_wxapkg",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/phone482/_-1565087784_482.wxapkg",
+      "sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3",
+      "matches_stage222_baseline": true
+    }
+  ],
+  "safety": {
+    "phone_modified": false,
+    "lsposed_redeployed": false,
+    "wxapkg_modified": false,
+    "stage220_221_222_inputs_overwritten": false
+  }
+}

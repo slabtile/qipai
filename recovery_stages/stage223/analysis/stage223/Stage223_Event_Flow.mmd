@@ -1,0 +1,69 @@
+flowchart TD
+    subgraph NET["网络事件 PurePB (Game Server)"]
+        N1["Server PurePB msg outer case 3713"] --> N2["GameSvrMsgDispatcher.OnGameSOMsg / OnRawGameSOMsg"]
+        N2 --> N3["SOMsgType2EventID(3713) = 3713 (identity)"]
+        N3 --> N4["OnGameSvrMsg(3713, msg, errNo)"]
+    end
+
+    subgraph TSDK["本地 TSDK/房间事件 (非 PurePB Schema)"]
+        T1["TSDK OnRoomNotify RoomNotify"] --> T2["decode GameEvent[]; EventID=5"]
+        T2 --> T3["OnGameStart(result==0, GameEvent)"]
+        T3 --> T4["OnGameSvrMsg(109076, GameEvent, undefined)"]
+        S1["Local Simulator NotifySimpleRoomEvent(5)"] --> T1
+    end
+
+    subgraph DISP["GameSvrMsgDispatcher (module 67313) 共享事件总线"]
+        D1["SplitGameSvrMsgIfNeed(source)"] --> D2["OnGameSvrMsgInternal(generated) + OnGameSvrMsgInternal(source)"]
+        D2 --> D3["DispatchMsg: IsPaused? queue"]
+        D3 --> D4["Framework ECenter.emit(evtID, msg, errNo) module 19102"]
+    end
+
+    N4 --> D1
+    T4 --> D1
+
+    subgraph ASYNC["AsyncLoadEventHook (module 7639)"]
+        H1["SetLoadDefs(d,c,g,S,T): async mode, T=[109076,3713]"] --> H2["addSplitMsgs: m_useEvtID++"]
+        H2 --> H3["109076 -> 331048 (34 res)"]
+        H2 --> H4["3713 -> 331049 (34 res)"]
+        H3 --> H5["AddSplitMsg(109076,[331048,109076])"]
+        H4 --> H6["AddSplitMsg(3713,[331049,3713])"]
+        H5 --> D0["m_eventSplitMap (dynamic)"]
+        H6 --> D0
+        D0 --> D1
+        H7["bindDependencyEvent onEvent(331048/331049)"] --> H8["IsResLoadFinish(def) false?"]
+        H8 -->|"yes"| H9["PauseForever(LoadGameRes=144)"]
+        H9 --> H10["WaitForLoadComplete(def) per def"]
+        H10 -->|"all done"| H11["Resume(144)"]
+        H8 -->|"no"| H12["return (no pause)"]
+    end
+
+    subgraph GATE["异步加载门控事件 (generated internal)"]
+        G1["331048: 109076 gate event"]
+        G2["331049: 3713 gate event"]
+        G1 --> H7
+        G2 --> H7
+    end
+    H3 -.-> G1
+    H4 -.-> G2
+    D4 -->|"emit 331048"| G1
+    D4 -->|"emit 331049"| G2
+
+    subgraph CONSUMERS["消费者"]
+        C0["Framework ECenter 3713: 0 static literal listeners"]
+        C1["109076: 16 static listeners (14 modules, payload ignored)"]
+        C2["UI/controllers e.g. ViewCtrlGameStartAnim / resetUI / Clear containers / group view hide"]
+        C1 --> C2
+    end
+    D4 -->|"emit 3713"| C0
+    D4 -->|"emit 109076"| C1
+
+    subgraph NEWBIE["独立遗留全局总线 GameGlobal.txHappy.w (非 Framework ECenter)"]
+        B1["NewbieAndBackflow CtrlNewbieAndBackflow.TTc"] --> B2["g.w.U(3713)"]
+        B2 --> B3["txHappy.w listeners: 0 literal .on(3713)"]
+    end
+
+    subgraph WAITMGR["WaitManager (module 55886, ModuleBase)"]
+        W1["waitForCfgsReload / waitForEventsEmit"] --> W2["config download wait; NOT AsyncLoad gate"]
+    end
+
+    LEGEND["类别图例: 网络PurePB | 本地TSDK/房间 | 本地UI/业务监听 | 异步加载门控 | 内部生成事件 | 定时器/任务调度(本阶段未见独立事件)"]

@@ -1,0 +1,85 @@
+{
+  "stage": 223,
+  "capture": {
+    "capture_id": "stage222-runtime-my7101jd-1",
+    "captured_at": "2026-12-28T16:39:14.377+08:00",
+    "data_origin": "wechat_runtime",
+    "observer_technique_verified": true,
+    "async_load_mode": true,
+    "dependent_on_events": [
+      109076,
+      3713
+    ],
+    "event_id_begin": 331047,
+    "event_id_end": 331067,
+    "definition_count": 34,
+    "resource_kinds": {
+      "view": 10,
+      "prefab": 23,
+      "task": 1
+    },
+    "generated_split_map": [
+      {
+        "source_event_id": 109076,
+        "generated_event_id": 331048,
+        "resource_count": 34
+      },
+      {
+        "source_event_id": 3713,
+        "generated_event_id": 331049,
+        "resource_count": 34
+      }
+    ]
+  },
+  "analysis_counts": {
+    "purepb_schema_events": 191,
+    "purepb_direct_listeners": 7,
+    "purepb_gate_only": 1,
+    "purepb_no_listener_or_gate": 183,
+    "listeners_109076": 16,
+    "listeners_109076_recognized": 16,
+    "services_109076": 4,
+    "views_109076": 10,
+    "controllers_109076": 2,
+    "unique_modules_109076": 14,
+    "static_listeners_3713": 0,
+    "global_bus_3713_emits": 1,
+    "on_3713_any_bus": 0,
+    "set_load_defs_files": [
+      {
+        "file": "_-1565087784_482/src/Unity/ModuleInGameBase/game.js",
+        "count": 1
+      }
+    ],
+    "generated_id_literal_hits": {
+      "331047": 0,
+      "331048": 0,
+      "331049": 0
+    },
+    "refs_3713_by_file": {
+      "_-1117166294_482/src/NewbieAndBackflow/game.js": 1,
+      "_-1565087784_482/src/Unity/ModuleInGameBase/game.js": 4
+    },
+    "refs_109076_by_file": {
+      "_-1565087784_482/src/Unity/ModuleInGameBase/game.js": 17
+    }
+  },
+  "hashes": {
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_js_expected": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_js_match": true,
+    "wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3",
+    "wxapkg_expected": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3",
+    "wxapkg_match": true
+  },
+  "outputs": {
+    "rows": {
+      "Stage223_Event_3713_Trace.csv": 12,
+      "Stage223_Event_109076_Trace.csv": 25,
+      "Stage223_AsyncLoad_Event_Relations.csv": 90,
+      "Stage223_Static_Runtime_Crosswalk.csv": 13,
+      "Stage223_Unresolved_Items.csv": 193
+    },
+    "mermaid_lines": 69
+  }
+}
