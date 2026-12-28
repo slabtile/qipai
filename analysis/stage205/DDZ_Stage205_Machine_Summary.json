@@ -1,0 +1,38 @@
+{
+  "stage": 205,
+  "baseline_stage": 204,
+  "status": "verified_test_package",
+  "repository": "slabtile/qipai",
+  "source_archive_sha256": "d21615a3624d20e254e40fc7647a2a8b3d3d6bded404c461c0387bfb7d1c2885",
+  "test_archive": {
+    "file": "ddz_stage204_config810_capture_test.zip",
+    "size_bytes": 10585067,
+    "sha256": "caa30fad0675255904bb73a7cc7e3b75c458ea1d296707d1b52c2dd941fd7f88",
+    "outer_zip_crc": "passed",
+    "member_order_preserved": true
+  },
+  "target_module": {
+    "outer_path": "general/_1252569603_481.wxapkg",
+    "inner_path": "src/GameBase/game.js",
+    "original_js_bytes": 1066445,
+    "patched_js_bytes": 1067601,
+    "original_js_sha256": "2fb4538c1fa0cb2369662d97b2958cdd759f80de98a12d96ad0cced802a9b7ab",
+    "patched_js_sha256": "a869da4fe019087182e4627bb8ddc1524dce4ac80ab07d76f5f63b1750f4253a",
+    "test_wxapkg_file": "general__1252569603_481__config810_capture_test.wxapkg",
+    "test_wxapkg_bytes": 1067652,
+    "test_wxapkg_sha256": "40d450d29ac5b987048b373c0eb6daff9d5e85e6ccc62c4fbe607ab419c936c0"
+  },
+  "wxapkg_validation": {
+    "packages_validated": 51,
+    "packages_modified": 1,
+    "non_target_packages_byte_identical": 50,
+    "target_package_member_count": 1,
+    "no_op_roundtrip_byte_identical": true,
+    "outer_zip_crc_passed": true,
+    "source_archive_overwritten": false
+  },
+  "runtime_capture_executed": false,
+  "real_config810_response_obtained": false,
+  "overall_project_progress_estimate_percent": 96,
+  "progress_note": "Engineering-scope weighted estimate; not runtime equivalence or final delivery completion."
+}
