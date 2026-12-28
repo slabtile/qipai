@@ -1,0 +1,1 @@
+OnEventStartGame(){this.start()}

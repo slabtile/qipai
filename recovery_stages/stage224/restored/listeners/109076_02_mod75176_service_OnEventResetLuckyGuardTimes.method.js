@@ -1,0 +1,1 @@
+OnEventResetLuckyGuardTimes(h){D.i.Instance.ResetLuckyGuardHasBoughtTimes()}

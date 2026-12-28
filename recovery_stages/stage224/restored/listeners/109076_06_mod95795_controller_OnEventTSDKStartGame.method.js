@@ -1,0 +1,1 @@
+OnEventTSDKStartGame(A){m.e.ViewChairAuto(_=>{var lt;(lt=this.m_vcReadyImgs)==null||lt.ShowImg(_,!1)})}

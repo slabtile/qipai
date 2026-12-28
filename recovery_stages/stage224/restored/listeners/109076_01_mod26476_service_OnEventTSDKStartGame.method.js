@@ -1,0 +1,1 @@
+OnEventTSDKStartGame(c){this.IsShareStart&&this.RequestShareCard(5)}

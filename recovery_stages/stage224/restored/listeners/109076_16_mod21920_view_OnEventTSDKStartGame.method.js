@@ -1,0 +1,1 @@
+OnEventTSDKStartGame(R){this.RefreshPlayerInfo()}

@@ -1,0 +1,1 @@
+11670:function(rn,be,t){t.d(be,{b:()=>y});var e=t(43751),C=t(91779);let y={taskName:"CardWidgetResLoadTasks",loadTask:G=>ia(null,null,function*(){let D=C.q.Instance.Init(),b=e.t.Instance.AsyncInit();yield D,yield b,G==null||G()})}},

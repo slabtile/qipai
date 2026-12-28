@@ -1,0 +1,1 @@
+OnEventGameStart(m){C.V.Instance.IsCurPlayingStage()&&y.h.getInstance().SceneBaseInfoIsReady()&&this.ShowTopMid()}

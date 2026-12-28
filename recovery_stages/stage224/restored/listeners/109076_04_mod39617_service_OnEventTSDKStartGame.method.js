@@ -1,0 +1,1 @@
+OnEventTSDKStartGame(){C.s.Instance.setStateAsBusy()}

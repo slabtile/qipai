@@ -1,0 +1,1 @@
+OnEventTSDKStartGame(d){this.TryTriggerBroadcast()}

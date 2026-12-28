@@ -1,0 +1,1 @@
+OnEventStartMatching(){this.m_cardContainer.Clear()}

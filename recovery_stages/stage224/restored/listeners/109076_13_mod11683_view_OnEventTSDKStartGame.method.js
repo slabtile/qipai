@@ -1,0 +1,1 @@
+OnEventTSDKStartGame(){this.CancelTimerAndClose()}

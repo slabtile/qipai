@@ -1,0 +1,1 @@
+OnEventTSDKStartGame(g){this.Show(!1)}
