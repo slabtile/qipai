@@ -109,6 +109,5 @@ def main():
                'output_dir': str(args.output_dir)}
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
-
 if __name__ == '__main__':
     main()
