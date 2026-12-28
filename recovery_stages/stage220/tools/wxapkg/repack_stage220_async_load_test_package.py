@@ -1,150 +1,135 @@
 #!/usr/bin/env python3
-"""Build a combined Stage220 test ZIP from the verified Stage204 test ZIP.
+"""Create a combined test-only ddz ZIP with Stage204 + Stage220 capture hooks.
 
-Only general/_-1565087784_481.wxapkg is rebuilt to carry the patched
-ModuleInGameBase/game.js. The baseline ZIP is never modified.
+Input is Stage205's config-810-instrumented archive. This script changes only
+ModuleInGameBase's WXAPKG (one member, game.js). It preserves Stage205's GameBase
+config-810 capture modification and every other package byte-for-byte relative
+to the input. The original ddz.zip is not modified.
 """
 from __future__ import annotations
-import argparse, hashlib, json, struct, zipfile
+import argparse, hashlib, importlib.util, json, subprocess, sys, tempfile, zipfile
 from pathlib import Path
+TARGET_PACKAGE='general/_-1565087784_481.wxapkg'
+TARGET_MEMBER='src/Unity/ModuleInGameBase/game.js'
 
-TARGET_WXAPKG = 'general/_-1565087784_481.wxapkg'
-TARGET_MEMBER = '/src/Unity/ModuleInGameBase/game.js'
-ORIGINAL_MEMBER_BYTES = 4340927
-ORIGINAL_MEMBER_SHA256 = '1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758'
-PATCHED_MEMBER_BYTES = 4344221
-PATCHED_MEMBER_SHA256 = '0be9c7146b06af5eab5963d23bd0dc90515f3dfa999c34bc428aa8a7e1d461c1'
+def load_parser(p):
+ spec=importlib.util.spec_from_file_location('wxapkg_parser',p)
+ if spec is None or spec.loader is None: raise RuntimeError(f'cannot load parser: {p}')
+ m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
+def split_package(data,parser):
+ entries,info=parser.parse_wxapkg(data)
+ members={}
+ for rel,off,size in entries: members[rel.as_posix()]=data[off:off+size]
+ return members,info
 
-def sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+def pack_package(original,members,parser):
+ parsed,_=parser.parse_wxapkg(original)
+ raw_entries=[]; cursor=18; count=int.from_bytes(original[14:18],'big')
+ for _ in range(count):
+  nlen=int.from_bytes(original[cursor:cursor+4],'big'); cursor+=4
+  raw=original[cursor:cursor+nlen]; cursor+=nlen
+  off=int.from_bytes(original[cursor:cursor+4],'big'); size=int.from_bytes(original[cursor+4:cursor+8],'big'); cursor+=8
+  norm=raw.decode('utf-8','strict').replace('\\','/').lstrip('/')
+  raw_entries.append((norm,raw))
+ names=[p.as_posix() for p,_,_ in parsed]
+ if set(names)!=set(members) or len(names)!=len(members): raise ValueError('member set changed')
+ raw_names=dict(raw_entries)
+ if set(raw_names)!=set(names): raise ValueError('raw index path map mismatch')
+ ilen=4+sum(4+len(raw_names[n])+8 for n in names)
+ dlen=sum(len(members[n]) for n in names)
+ offset=14+ilen; idx=bytearray(len(names).to_bytes(4,'big')); payload=bytearray()
+ for n in names:
+  raw=raw_names[n]; body=members[n]
+  idx += len(raw).to_bytes(4,'big')+raw+offset.to_bytes(4,'big')+len(body).to_bytes(4,'big')
+  payload += body; offset += len(body)
+ if len(idx)!=ilen or len(payload)!=dlen: raise AssertionError('size mismatch')
+ header=bytearray(original[:18]); header[0]=0xBE; header[5:9]=ilen.to_bytes(4,'big'); header[9:13]=dlen.to_bytes(4,'big'); header[13]=0xED
+ out=bytes(header[:14])+bytes(idx)+bytes(payload); parser.parse_wxapkg(out); return out
 
+def sha(b): return hashlib.sha256(b).hexdigest()
 
-def parse_wxapkg(data: bytes):
-    if len(data) < 18 or data[0] != 0xBE or data[13] != 0xED:
-        raise ValueError('invalid WXAPKG header')
-    index_len = struct.unpack_from('>I', data, 5)[0]
-    data_len = struct.unpack_from('>I', data, 9)[0]
-    count = struct.unpack_from('>I', data, 14)[0]
-    cursor = 18
-    entries = []
-    for _ in range(count):
-        name_len = struct.unpack_from('>I', data, cursor)[0]
-        cursor += 4
-        name = data[cursor:cursor + name_len].decode('utf-8', 'strict')
-        cursor += name_len
-        offset, size = struct.unpack_from('>II', data, cursor)
-        cursor += 8
-        entries.append((name, offset, size))
-    if cursor != 14 + index_len:
-        raise ValueError('index length mismatch')
-    if sum(size for _, _, size in entries) != data_len:
-        raise ValueError('data length mismatch')
-    return entries, {'member_count': count, 'index_length': index_len, 'data_length': data_len}
-
-
-def build_wxapkg(original: bytes, replacement: bytes, replace_name: str) -> bytes:
-    entries, _ = parse_wxapkg(original)
-    payloads = []
-    replaced = False
-    for name, offset, size in entries:
-        raw = original[offset:offset + size]
-        if name == replace_name:
-            payloads.append((name, replacement))
-            replaced = True
-        else:
-            payloads.append((name, raw))
-    if not replaced:
-        raise ValueError(f'member to replace not found: {replace_name}')
-    index_parts = [struct.pack('>I', len(payloads))]
-    data_parts = []
-    cursor = 0
-    for name, raw in payloads:
-        encoded = name.encode('utf-8')
-        index_parts.append(struct.pack('>I', len(encoded)))
-        index_parts.append(encoded)
-        index_parts.append(struct.pack('>II', cursor, len(raw)))
-        data_parts.append(raw)
-        cursor += len(raw)
-    index = b''.join(index_parts)
-    data = b''.join(data_parts)
-    header = b'\xBE' + b'\x00' * 4 + struct.pack('>I', len(index)) + struct.pack('>I', len(data)) + b'\xED'
-    return header + index + data
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--input-zip', required=True, type=Path)
-    ap.add_argument('--patched-js', required=True, type=Path)
-    ap.add_argument('--output-zip', required=True, type=Path)
-    ap.add_argument('--report', required=True, type=Path)
-    args = ap.parse_args()
-
-    patched = args.patched_js.read_bytes()
-    if len(patched) != PATCHED_MEMBER_BYTES or sha256(patched) != PATCHED_MEMBER_SHA256:
-        raise SystemExit('patched JS does not match verified Stage220 artifact')
-    with zipfile.ZipFile(args.input_zip) as zin:
-        bad = zin.testzip()
-        if bad:
-            raise SystemExit(f'input ZIP CRC failure: {bad}')
-        names = zin.namelist()
-        if len(names) != 51:
-            raise SystemExit(f'input member count mismatch: {len(names)}')
-        if TARGET_WXAPKG not in names:
-            raise SystemExit(f'target WXAPKG member not found: {TARGET_WXAPKG}')
-        target_bytes = zin.read(TARGET_WXAPKG)
-        entries, info = parse_wxapkg(target_bytes)
-        if info['member_count'] != 1 or entries[0][0] != TARGET_MEMBER:
-            raise SystemExit('target WXAPKG internal layout mismatch')
-        original_js = target_bytes[entries[0][1]:entries[0][1] + entries[0][2]]
-        if len(original_js) != ORIGINAL_MEMBER_BYTES or sha256(original_js) != ORIGINAL_MEMBER_SHA256:
-            raise SystemExit('original ModuleInGameBase member hash mismatch')
-        rebuilt = build_wxapkg(target_bytes, patched, TARGET_MEMBER)
-        args.output_zip.parent.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(args.output_zip, 'w') as zout:
-            for info_item in zin.infolist():
-                if info_item.filename == TARGET_WXAPKG:
-                    zout.writestr(info_item, rebuilt)
-                else:
-                    zout.writestr(info_item, zin.read(info_item.filename))
-    with zipfile.ZipFile(args.output_zip) as check:
-        bad = check.testzip()
-        if bad:
-            raise SystemExit(f'output ZIP CRC failure: {bad}')
-        if check.namelist() != names:
-            raise SystemExit('output member order mismatch')
-        for name in names:
-            if name != TARGET_WXAPKG and check.read(name) != zin.read(name):
-                raise SystemExit(f'non-target member changed: {name}')
-        new_entries, _ = parse_wxapkg(check.read(TARGET_WXAPKG))
-        new_js = check.read(TARGET_WXAPKG)[new_entries[0][1]:new_entries[0][1] + new_entries[0][2]]
-        if sha256(new_js) != PATCHED_MEMBER_SHA256:
-            raise SystemExit('rebuilt member verification failed')
-    report = {
-        'status': 'verified_combined_test_package',
-        'input_stage204_zip': str(args.input_zip),
-        'output_zip': str(args.output_zip),
-        'output_zip_sha256': sha256(args.output_zip.read_bytes()),
-        'wxapkg_count_validated': len(names),
-        'newly_modified_wxapkg': [TARGET_WXAPKG],
-        'stage204_config810_hook_preserved': True,
-        'stage220_async_load_hook_added': True,
-        'target_member': TARGET_MEMBER,
-        'target_member_original_bytes': ORIGINAL_MEMBER_BYTES,
-        'target_member_patched_bytes': PATCHED_MEMBER_BYTES,
-        'target_member_original_sha256': ORIGINAL_MEMBER_SHA256,
-        'target_member_patched_sha256': PATCHED_MEMBER_SHA256,
-        'target_package_member_count': 1,
-        'all_other_wxapkgs_byte_identical_to_stage204_input': True,
-        'outer_zip_crc': 'passed',
-        'patched_js_node_syntax': 'passed',
-        'original_ddz_zip_overwritten': False,
-    }
-    args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(json.dumps(report, ensure_ascii=False, indent=2))
-    return 0
-
-
-if __name__ == '__main__':
-    raise SystemExit(main())
+def main():
+ ap=argparse.ArgumentParser(description=__doc__)
+ ap.add_argument('--input-zip',type=Path,required=True)
+ ap.add_argument('--output-zip',type=Path,required=True)
+ ap.add_argument('--patcher',type=Path,required=True)
+ ap.add_argument('--parser',type=Path,required=True)
+ a=ap.parse_args()
+ src=a.input_zip.resolve(); out=a.output_zip.resolve()
+ if src==out: raise SystemExit('refusing to overwrite input archive')
+ if not src.is_file() or not a.patcher.is_file() or not a.parser.is_file(): raise SystemExit('missing input, patcher or parser')
+ parser=load_parser(a.parser)
+ with zipfile.ZipFile(src,'r') as zin:
+  if zin.testzip(): raise SystemExit('input outer ZIP CRC failed')
+  names=zin.namelist()
+  if names.count(TARGET_PACKAGE)!=1: raise SystemExit(f'target package count mismatch: {names.count(TARGET_PACKAGE)}')
+  pkg_originals={}; pkg_members={}; pkg_info={}
+  for name in names:
+   if name.lower().endswith('.wxapkg'):
+    raw=zin.read(name); mem,info=split_package(raw,parser)
+    pkg_originals[name]=raw; pkg_members[name]=mem; pkg_info[name]=info
+  if len(pkg_originals)!=51: raise SystemExit(f'expected 51 WXAPKGs, got {len(pkg_originals)}')
+  if TARGET_MEMBER not in pkg_members[TARGET_PACKAGE]: raise SystemExit('target member missing')
+  if len(pkg_members[TARGET_PACKAGE])!=1: raise SystemExit('unexpected target package members; refusing patch')
+  original_js=pkg_members[TARGET_PACKAGE][TARGET_MEMBER]
+  with tempfile.TemporaryDirectory(prefix='ddz_stage220_') as td:
+   td=Path(td); fsrc=td/'src'/'game.js'; fout=td/'out'/'game.js'; fsrc.parent.mkdir(parents=True)
+   fsrc.write_bytes(original_js)
+   proc=subprocess.run([sys.executable,str(a.patcher),'--source',str(fsrc),'--output',str(fout)],capture_output=True,text=True)
+   if proc.returncode: raise SystemExit('patcher failed:\n'+proc.stdout+proc.stderr)
+   patched_js=fout.read_bytes()
+   if patched_js==original_js: raise SystemExit('patcher output identical to input')
+   # Parse the patched full JS before repacking.
+   check=td/'out'/'syntax.js'; check.write_bytes(patched_js)
+   proc2=subprocess.run(['node','--check',str(check)],capture_output=True,text=True)
+   if proc2.returncode: raise SystemExit('patched JS syntax error:\n'+proc2.stderr[-3000:])
+  pkg_members[TARGET_PACKAGE][TARGET_MEMBER]=patched_js
+  rebuilt={}
+  for name,raw in pkg_originals.items():
+   rebuilt[name]=pack_package(raw,pkg_members[name],parser) if name==TARGET_PACKAGE else raw
+  # Byte-identical guard: relative to Stage205 input, only target package changes.
+  changed=[n for n in pkg_originals if rebuilt[n]!=pkg_originals[n]]
+  if changed!=[TARGET_PACKAGE]: raise SystemExit(f'unexpected modified packages: {changed}')
+  check_members,check_info=split_package(rebuilt[TARGET_PACKAGE],parser)
+  if check_members[TARGET_MEMBER]!=patched_js: raise SystemExit('target member verification mismatch')
+  out.parent.mkdir(parents=True,exist_ok=True)
+  with zipfile.ZipFile(out,'w') as zout:
+   zout.comment=zin.comment
+   for info in zin.infolist():
+    data=zin.read(info.filename)
+    if info.filename in rebuilt: data=rebuilt[info.filename]
+    zout.writestr(info,data)
+ with zipfile.ZipFile(out,'r') as z:
+  if z.testzip(): raise SystemExit('output outer ZIP CRC failed')
+  if z.namelist()!=names: raise SystemExit('outer ZIP member order changed')
+  for n in names:
+   if n in rebuilt and z.read(n)!=rebuilt[n]: raise SystemExit(f'outer member mismatch {n}')
+  # Stage205's config-810 hook must survive unchanged.
+  base_pkg, _=split_package(z.read('general/_1252569603_481.wxapkg'),parser)
+  gamebase=base_pkg['src/GameBase/game.js']
+  if b'[Stage204] config 810 captured' not in gamebase: raise SystemExit('Stage204 config810 hook was not preserved')
+  stage220_pkg=split_package(z.read(TARGET_PACKAGE),parser)[0]
+  if b'DDZ_Stage220_AsyncLoadEventHook_Capture.json' not in stage220_pkg[TARGET_MEMBER]: raise SystemExit('Stage220 capture hook missing after pack')
+ result={
+  'status':'verified_combined_test_package',
+  'input_stage205_zip':str(src),'input_sha256':sha(src.read_bytes()),
+  'output_zip':str(out),'output_sha256':sha(out.read_bytes()),
+  'wxapkg_count_validated':len(pkg_originals),
+  'newly_modified_wxapkg':[TARGET_PACKAGE],
+  'stage204_config810_hook_preserved':True,
+  'stage220_async_load_hook_added':True,
+  'target_member':TARGET_MEMBER,
+  'target_member_original_bytes':len(original_js),'target_member_patched_bytes':len(patched_js),
+  'target_member_original_sha256':sha(original_js),'target_member_patched_sha256':sha(patched_js),
+  'target_package_member_count':check_info['member_count'],
+  'all_other_wxapkgs_byte_identical_to_stage205_input':True,
+  'outer_zip_crc':'passed','patched_js_node_syntax':'passed',
+  'original_ddz_zip_overwritten':False,'runtime_capture_executed':False,
+  'capture_file':'wx.env.USER_DATA_PATH/DDZ_Stage220_AsyncLoadEventHook_Capture.json'
+ }
+ report=out.with_suffix(out.suffix+'.verification.json')
+ report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print(json.dumps(result,ensure_ascii=False,indent=2))
+ return 0
+if __name__=='__main__': raise SystemExit(main())
