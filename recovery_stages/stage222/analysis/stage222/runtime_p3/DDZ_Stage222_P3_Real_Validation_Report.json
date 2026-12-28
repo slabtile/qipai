@@ -1,0 +1,22 @@
+{
+  "schema": "stage222.capture_validation_report.v1",
+  "stage": 222,
+  "generated_at_utc": "2026-12-28T08:43:45Z",
+  "inputs": [
+    "stage222_kit\\analysis\\stage222\\runtime_p3\\DDZ_Stage222_P3_Real_Capture.json"
+  ],
+  "records_total": 1,
+  "valid_records": 1,
+  "invalid_records": 0,
+  "stage221_compatible_records": 1,
+  "records": [
+    {
+      "input_index": 0,
+      "capture_id": "stage222-runtime-my7101jd-1",
+      "invocation_index": 1,
+      "stage221_compatible": true,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

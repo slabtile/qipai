@@ -1,0 +1,50 @@
+{
+  "schema": "stage222.p3_device_integrity_check.v1",
+  "checked_at": "2026-12-28T16:43:00+08:00",
+  "device": {
+    "model": "23049RAD8C (marble)",
+    "adb_serial": "<redacted>",
+    "android_sdk": 33,
+    "abi": "arm64-v8a"
+  },
+  "selinux": "Enforcing",
+  "wxapkg": {
+    "path": "/data/user/0/com.tencent.mm/MicroMsg/appbrand/pkg/general/_-1565087784_482.wxapkg",
+    "md5": "3967f4e682c384be27b766cda5782b51",
+    "sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3",
+    "matches_baseline": true
+  },
+  "tombstones": {
+    "latest": [
+      "tombstone_31 (2026-12-18 18:12)",
+      "tombstone_31.pb (2026-12-18 18:12)"
+    ],
+    "new_during_stage222_p3": false
+  },
+  "wechat_processes_alive": [
+    "com.tencent.mm:push (18243)",
+    "com.tencent.mm (18269)",
+    "com.tencent.mm:appbrand1 (18692)"
+  ],
+  "device_capture_files": {
+    "DDZ_Stage222_AsyncLoadEventHook_Capture.json": {
+      "bytes": 33993,
+      "mtime": "2026-12-28 16:39"
+    },
+    "DDZ_Stage222_P3_Status.json": {
+      "bytes": 38505,
+      "mtime": "2026-12-28 16:42"
+    },
+    "DDZ_Stage222_Prelude_Marker.json": {
+      "bytes": 295,
+      "mtime": "2026-12-28 15:47"
+    }
+  },
+  "prohibitions_observed": {
+    "wxapkg_not_modified": true,
+    "zstd_not_modified_or_deleted": true,
+    "wechat_or_game_cache_not_cleared": true,
+    "selinux_not_disabled": true,
+    "no_test_hook_reinjected_into_game_package": true
+  }
+}

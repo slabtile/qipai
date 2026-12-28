@@ -1,0 +1,68 @@
+{
+  "schema": "stage222.input_sources.v1",
+  "stage": 222,
+  "note": "Stage222 inputs are read-only pulls/derived copies kept outside this kit (large binaries are not duplicated here). Paths are the local working copies used during Stage222 static analysis.",
+  "inputs": [
+    {
+      "id": "phone482_packages",
+      "kind": "directory",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/phone482",
+      "content": "47 files *_482.wxapkg pulled read-only from WeChat cache dir on device (appid wxd0e404d795ea6f80, cache 482)",
+      "used_by": ["tools/extract_stage222_js_evidence.py"],
+      "manifest": "analysis/stage222/Stage222_Phone482_Manifest.json",
+      "key_packages": [
+        {"file": "_-1565087784_482.wxapkg", "bytes": 4340992, "md5": "3967f4e682c384be27b766cda5782b51", "sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3", "contains": "/src/Unity/ModuleInGameBase/game.js (modules 144, 7639, 86939, 67313)"},
+        {"file": "_-1246739020_482.wxapkg", "bytes": 461752, "md5": "0038f630a73bfc659b05c9e7803d46ef", "sha256": "e41faccfba84d1d7c00c69c867768d5d1dae7c3c36ecad3fd075bd56679daeaf", "contains": "/src/Unity/Framework/game.js (module 52133)"},
+        {"file": "_-2103025393_482.wxapkg", "bytes": 4087539, "md5": "d7fcb267ff98bb5f97c3b7f07a7400ca", "sha256": "38f4c817714d7d488e1205b51ccb935bcb5ad92022babb4bf1f12f81a8bfbdc4", "contains": "/src/Unity/ModuleBase/game.js (modules 25209, 60205, 90494)"},
+        {"file": "_468376753_482.wxapkg", "bytes": 3315209, "md5": "e736f120cf1087659fefe03c57cd2102", "sha256": "70bbd5ba993b7537d985da7e0747f795b858e72a6bbd237b5951740ec829daae", "contains": "/game.js (host bridge strings)"},
+        {"file": "_-885060785_482.wxapkg", "bytes": 1174239, "md5": "428b96324fb2c110a3385d9f77e7cd89", "sha256": "9483462229eefad736c3b282608cd5e3224ffe5478393f985777daefd4da75c3", "contains": "/framework/game.js"},
+        {"file": "_63611552_482.wxapkg", "bytes": 2717887, "md5": "3d95ff4926ca5a6313f43616dea4159c", "sha256": "cd405bb66c8a802c431ec02d9314fba2bdac250d0369d63c5f1565800f7302cf", "contains": "/wasmcode/*.wasm.code.unityweb.wasm.br + /wasmcode/game.js"}
+      ]
+    },
+    {
+      "id": "wasmcode_decompressed",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/wasmcode.wasm",
+      "content": "decompressed wasmcode (Unity WebGL build) used only for engine version marker",
+      "bytes": 11148689,
+      "sha256": "bd3d80e8c5a17f691ff3bec8c18b3d2d9c180ed85281dedfca3eaec3c68c8a17",
+      "unity_version_marker": "2022.3.61t4_57c8835406f7",
+      "used_by": ["tools/extract_stage222_js_evidence.py"]
+    },
+    {
+      "id": "wechat_base_apk",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/wx_apk/base.apk",
+      "content": "WeChat 8.0.81 (versionCode 3240) base.apk pulled read-only from device",
+      "bytes": 296719575,
+      "md5": "9e6c27838de5ec996cf67f5843dcfc2f",
+      "sha256": "9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef",
+      "used_by": ["tools/scan_stage222_wechat_runtime.py"]
+    },
+    {
+      "id": "lsposed_modules_config_db_copy",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/lspd/modules_config.db",
+      "content": "read-only copy of /data/adb/lspd/config/modules_config.db (plus wal/shm if present at pull time)",
+      "bytes": 233472,
+      "used_by": ["tools/scan_stage222_wechat_runtime.py"]
+    },
+    {
+      "id": "stage221_analyzer_reference",
+      "kind": "external_kit",
+      "path": "F:/下载/DDZ/运行/DDZ_Stage221_AsyncLoad_PurePB_Analyzer_Kit",
+      "content": "Stage221 analyzer and 191-event PurePB coverage CSV used only for read-only compatibility checks of Stage222 synthetic fixtures",
+      "used_by": ["compatibility test only; not modified"]
+    }
+  ],
+  "phone_state_at_stage222": {
+    "modifications_performed": "none (read-only adb ls/cat/dumpsys/pull only)",
+    "selinux": "Enforcing",
+    "lsposed": "zygisk_lsposed v2.2.1 (7912)",
+    "wechat": "8.0.81 (3240)",
+    "android_sdk": 33,
+    "abi": "arm64-v8a",
+    "device": "23049RAD8C",
+    "adb_serial": "<redacted>"
+  }
+}

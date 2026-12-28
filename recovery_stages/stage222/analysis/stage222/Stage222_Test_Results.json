@@ -1,0 +1,70 @@
+{
+  "schema": "stage222.tool_selftest.v1",
+  "stage": 222,
+  "generated_at_utc": "2026-12-28T06:31:39Z",
+  "tests_total": 15,
+  "tests_passed": 15,
+  "tests_failed": 0,
+  "results": [
+    {
+      "name": "fixtures_are_synthetic_and_unverified",
+      "passed": true
+    },
+    {
+      "name": "valid_fixtures_pass_validation",
+      "passed": true
+    },
+    {
+      "name": "invalid_fixture_fails_with_expected_reasons",
+      "passed": true
+    },
+    {
+      "name": "stage221_compat_mirror",
+      "passed": true
+    },
+    {
+      "name": "payload_hash_stable_and_tamper_detected",
+      "passed": true
+    },
+    {
+      "name": "normalize_recomputes_counts_and_stamps",
+      "passed": true
+    },
+    {
+      "name": "dedup_collapses_duplicate_keeps_invocations",
+      "passed": true
+    },
+    {
+      "name": "dedup_flags_invocation_index_reuse",
+      "passed": true
+    },
+    {
+      "name": "real_runtime_flag_only_when_origin_is_wechat_runtime",
+      "passed": true
+    },
+    {
+      "name": "cli_valid_trio_exit0",
+      "passed": true
+    },
+    {
+      "name": "cli_invalid_exit1",
+      "passed": true
+    },
+    {
+      "name": "exported_fixture_outputs_match_design",
+      "passed": true
+    },
+    {
+      "name": "schema_file_matches_validator_constants",
+      "passed": true
+    },
+    {
+      "name": "static_evidence_invariants",
+      "passed": true
+    },
+    {
+      "name": "runtime_evidence_invariants",
+      "passed": true
+    }
+  ]
+}

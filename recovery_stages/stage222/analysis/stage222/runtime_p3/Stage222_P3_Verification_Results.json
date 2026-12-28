@@ -1,0 +1,132 @@
+{
+  "schema": "stage222.p3_verification_results.v1",
+  "stage": 222,
+  "generated_on": "2026-12-28",
+  "technique": "lsposed_java_v8_prelude_wrapper",
+  "technique_verified": true,
+  "device": {
+    "model": "23049RAD8C (marble)",
+    "adb_serial": "<redacted>",
+    "android_sdk": 33,
+    "abi": "arm64-v8a",
+    "wechat_version": "8.0.81",
+    "wechat_version_code": 3240,
+    "appid": "wxd0e404d795ea6f80",
+    "wxapkg_version": 482,
+    "lsposed": "zygisk_lsposed v2.2.1 (7912)",
+    "module_id": "ddz.stage222.observer"
+  },
+  "stages": {
+    "P0_baseline": {
+      "status": "passed",
+      "wxapkg_md5": "3967f4e682c384be27b766cda5782b51",
+      "wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3",
+      "module_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+      "selinux": "Enforcing"
+    },
+    "P1_host_hook_log_only": {
+      "status": "passed",
+      "evidence": "logs/lsposed_p3_pid18692_excerpt.log",
+      "target_script": "https://usr/src/Unity/ModuleInGameBase/game.js"
+    },
+    "P2_prelude_marker": {
+      "status": "passed",
+      "marker_bytes": 295,
+      "marker_time": "2026-12-28T15:47+08:00",
+      "user_data_path_writable": true
+    },
+    "P3_set_load_defs_capture": {
+      "status": "passed",
+      "capture_id": "stage222-runtime-my7101jd-1",
+      "captured_at": "2026-12-28T16:39:14.377+08:00",
+      "pid": 18692,
+      "capture_count": 1,
+      "elapsed_since_wrapper_install_ms": 34239,
+      "observer_technique_verified": true,
+      "game_loaded_and_entered_match": true,
+      "miniprogram_log_fatal_errors": false
+    }
+  },
+  "capture_summary": {
+    "data_origin": "wechat_runtime",
+    "synthetic": false,
+    "async_load_mode": true,
+    "event_id_begin": 331047,
+    "event_id_end": 331067,
+    "dependent_on_events_parameter": [
+      109076,
+      3713
+    ],
+    "async_load_definition_count": 34,
+    "async_load_definition_kinds": {
+      "prefab": 23,
+      "view": 10,
+      "task": 1
+    },
+    "generated_split_map_count": 2,
+    "generated_split_map": [
+      {
+        "source_event_id": 109076,
+        "generated_event_id": 331048,
+        "resource_count": 34
+      },
+      {
+        "source_event_id": 3713,
+        "generated_event_id": 331049,
+        "resource_count": 34
+      }
+    ]
+  },
+  "validator": {
+    "exit_code": 0,
+    "records_total": 1,
+    "valid_records": 1,
+    "invalid_records": 0,
+    "stage221_compatible_records": 1,
+    "unique_payload_count": 1,
+    "duplicate_record_count": 0,
+    "contains_real_runtime_data": true,
+    "errors": [],
+    "warnings": []
+  },
+  "stage221_crosswalk": {
+    "exit_code": 0,
+    "analyzer": "F:/下载/DDZ/运行/DDZ_Stage221_AsyncLoad_PurePB_Analyzer_Kit/tools/analyze_stage220_async_load_capture.py",
+    "purepb_schema_event_count": 191,
+    "purepb_events_with_async_resource_gate": 1,
+    "matched_event": {
+      "event_id": 3713,
+      "schema_module_id": 31633,
+      "schema_field_count": 12,
+      "generated_internal_event_id": 331049,
+      "interpretation": "async_gate_only_no_static_business_listener"
+    },
+    "dependency_event_ids_not_in_purepb_schema": [
+      109076
+    ],
+    "generated_event_id_range": {
+      "begin": 331047,
+      "end": 331067,
+      "valid": true
+    },
+    "generated_internal_ids_out_of_range_count": 0
+  },
+  "device_integrity": {
+    "selinux": "Enforcing",
+    "wxapkg_md5_unchanged": true,
+    "new_tombstones": false,
+    "new_avc_denials": false
+  },
+  "cleanup": {
+    "wechat_force_stopped": true,
+    "module_uninstalled": true,
+    "device_capture_files_removed": true,
+    "selinux_after": "Enforcing",
+    "wxapkg_md5_after": "3967f4e682c384be27b766cda5782b51"
+  },
+  "known_issue_fixed": {
+    "summary": "prelude wreg wrapper aliased cb via arguments[1]=wcb in non-strict mode, causing self-recursion in launcher.registerBuildinModule; fixed by saving origCb and calling origReg.call(this, name, wcb)",
+    "affected_stage": "P3 first attempt",
+    "after_fix": "passed"
+  }
+}

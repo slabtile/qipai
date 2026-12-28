@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ddz.local/schemas/stage222/Stage222_AsyncLoadEventHook_Capture.schema.json",
+  "title": "DDZ Stage222 AsyncLoadEventHook Lossless Runtime Capture (Stage221-analyzer compatible)",
+  "description": "One record per observed InGameAsyncLoadUIManager.SetLoadDefs(d,c,g,S,T) invocation. Core fields mirror the Stage220 capture schema so that tools/analyze_stage220_async_load_capture.py (Stage221) accepts the record; extension fields describe provenance, passthrough guarantees and dedup material.",
+  "type": "object",
+  "required": [
+    "stage",
+    "capture_type",
+    "captured_at",
+    "async_load_mode",
+    "event_id_begin",
+    "event_id_end",
+    "dependent_on_events_parameter",
+    "async_load_definition_count",
+    "async_load_definitions",
+    "generated_split_map_count",
+    "generated_split_map"
+  ],
+  "properties": {
+    "stage": { "enum": [220, 222], "description": "222 for Stage222 runtime observer records; 220 accepted for legacy Stage220 records" },
+    "schema_version": { "const": "stage222.capture.v1" },
+    "capture_type": { "const": "AsyncLoadEventHook.SetLoadDefs" },
+    "capture_id": { "type": "string", "minLength": 1, "description": "Unique id of this observed invocation record" },
+    "invocation_index": { "type": "integer", "minimum": 1, "description": "1-based ordinal of SetLoadDefs invocations observed by this wrapper instance in this process" },
+    "captured_at": { "type": "string", "description": "ISO-8601 timestamp of capture" },
+    "capture_source": { "type": "string", "description": "Producer identifier, e.g. stage222_runtime_observer" },
+    "data_origin": { "enum": ["wechat_runtime", "synthetic_fixture"] },
+    "synthetic": { "type": "boolean", "description": "Must be true only for fixtures; real captures omit it or set false" },
+    "capture_status": { "enum": ["ok", "error"] },
+    "capture_error": {
+      "type": ["object", "null"],
+      "properties": {
+        "stage": { "enum": ["prelude_install", "after_original", "serialize", "write"] },
+        "name": { "type": "string" },
+        "message": { "type": "string" },
+        "stack_head": { "type": "string" }
+      }
+    },
+    "original_threw": { "type": "boolean", "description": "True if the original SetLoadDefs threw; the wrapper rethrows the same error unchanged" },
+    "original_error": {
+      "type": ["object", "null"],
+      "properties": { "name": { "type": "string" }, "message": { "type": "string" } }
+    },
+    "truncated": { "type": "boolean" },
+    "truncation_notes": { "type": "array", "items": { "type": "string" } },
+    "async_load_mode": { "type": "boolean", "description": "this.m_isAsyncLoadMode as computed inside SetLoadDefs" },
+    "event_id_begin": { "type": ["integer", "string", "null"], "description": "this.m_eventHook.m_evtBegin (may be missing if hook construction failed)" },
+    "event_id_end": { "type": ["integer", "string", "null"], "description": "this.m_eventHook.m_evtEnd" },
+    "dependent_on_events_parameter": {
+      "type": "array",
+      "items": { "type": ["integer", "string", "boolean", "null"] },
+      "description": "Argument T of SetLoadDefs (global dependentOnEvents list)"
+    },
+    "async_load_definition_count": { "type": "integer", "minimum": 0 },
+    "async_load_definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "kind", "dependent_on_events"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "kind": { "enum": ["view", "prefab", "task", "unknown"] },
+          "name": { "type": "string", "description": "viewCtor.name for view definitions" },
+          "path": { "type": "string", "description": "PrefabPath for view / prefabPath for prefab definitions" },
+          "task_name": { "type": "string", "description": "taskName for task definitions" },
+          "description": { "type": "string", "description": "V.GetDescription(def)" },
+          "dependent_on_events": { "type": "array", "description": "def.dependentOnEvents after SetLoadDefs assigned T (async mode) or pre-existing value" }
+        }
+      }
+    },
+    "generated_split_map_count": { "type": "integer", "minimum": 0 },
+    "generated_split_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_event_id", "generated_event_id", "resource_count", "resources"],
+        "properties": {
+          "source_event_id": { "type": ["integer", "string", "null"], "description": "Original event id r (key of m_map)" },
+          "generated_event_id": { "type": ["integer", "string", "null"], "description": "Internal event id u.EvtID allocated by AsyncLoadEventHook.addSplitMsgs" },
+          "resource_count": { "type": "integer", "minimum": 0 },
+          "resources": { "type": "array", "items": { "type": "object" } }
+        }
+      }
+    },
+    "observer": {
+      "type": "object",
+      "description": "Injection technique metadata. technique_verified must stay false until the minimal verification plan passes on device.",
+      "required": ["technique", "technique_verified", "wrapper_calls_original", "modifies_arguments", "modifies_return_value"],
+      "properties": {
+        "technique": { "enum": ["lsposed_java_v8_prelude_wrapper", "frida_v8_native_hook", "devtools_inspector", "unknown"] },
+        "technique_verified": { "type": "boolean" },
+        "injected_before_game_script": { "type": ["boolean", "null"] },
+        "hook_style": { "type": "string" },
+        "module_id": { "type": "integer" },
+        "method_name": { "type": "string" },
+        "wrapper_calls_original": { "const": true },
+        "modifies_arguments": { "const": false },
+        "modifies_return_value": { "const": false }
+      }
+    },
+    "process": {
+      "type": "object",
+      "properties": {
+        "pid": { "type": ["integer", "null"] },
+        "wechat_version": { "type": "string" },
+        "wechat_version_code": { "type": "integer" },
+        "android_sdk": { "type": "integer" },
+        "abi": { "type": "string" },
+        "appid": { "type": "string" },
+        "wxapkg_version": { "type": "integer" },
+        "module_package": { "type": "string" },
+        "module_member": { "type": "string" },
+        "module_js_sha256": { "type": "string" }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "wall_time_ms": { "type": "integer" },
+        "elapsed_since_wrapper_install_ms": { "type": ["integer", "null"] }
+      }
+    },
+    "payload_sha256": { "type": "string", "description": "sha256 of canonical JSON of the Stage220-compatible core payload" },
+    "dedup_key": { "type": "string", "description": "sha256 of canonical JSON of {appid, wxapkg_version, module_js_sha256, payload_sha256}" },
+    "notes": { "type": "string" },
+    "source_note": { "type": "string" }
+  }
+}
