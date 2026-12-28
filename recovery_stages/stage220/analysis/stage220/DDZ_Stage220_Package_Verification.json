@@ -1,0 +1,23 @@
+{
+  "status": "verified_against_original_ddz_zip",
+  "original_ddz_zip": "/mnt/data/ddz_stage203_inputs/ddz.zip",
+  "original_ddz_zip_bytes": 10315893,
+  "original_ddz_zip_sha256": "d21615a3624d20e254e40fc7647a2a8b3d3d6bded404c461c0387bfb7d1c2885",
+  "test_ddz_zip": "/mnt/data/ddz_stage220_work/packages/ddz_stage220_config810_async_load_capture_test.zip",
+  "test_ddz_zip_bytes": 10586116,
+  "test_ddz_zip_sha256": "eed4712e5e771e96bfceb3b7a0658fc774cb3aa85472a23cd75935aac6784b47",
+  "outer_zip_member_order_identical": true,
+  "outer_zip_crc": "passed",
+  "wxapkg_count": 51,
+  "changed_wxapkg_count_vs_original": 2,
+  "changed_wxapkg_paths": [
+    "general/_-1565087784_481.wxapkg",
+    "general/_1252569603_481.wxapkg"
+  ],
+  "unchanged_wxapkg_count_vs_original": 49,
+  "direct_target_wxapkg": "/mnt/data/ddz_stage220_work/packages/general__-1565087784_481__stage220_async_load_capture_test.wxapkg",
+  "direct_target_wxapkg_bytes": 4344286,
+  "direct_target_wxapkg_sha256": "e934aa868218a394375ee384ebebb7a1d049b2be244184724496a1bfcaf4f8f5",
+  "source_ddz_zip_modified": false,
+  "runtime_capture_executed": false
+}

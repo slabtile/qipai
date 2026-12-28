@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DDZ Stage220 AsyncLoadEventHook Capture",
+  "type": "object",
+  "required": [
+    "stage",
+    "capture_type",
+    "async_load_mode",
+    "event_id_begin",
+    "event_id_end",
+    "dependent_on_events_parameter",
+    "async_load_definition_count",
+    "async_load_definitions",
+    "generated_split_map_count",
+    "generated_split_map"
+  ],
+  "properties": {
+    "stage": { "const": 220 },
+    "capture_type": { "const": "AsyncLoadEventHook.SetLoadDefs" },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "async_load_mode": { "type": "boolean" },
+    "event_id_begin": { "type": ["integer", "string", "null"] },
+    "event_id_end": { "type": ["integer", "string", "null"] },
+    "dependent_on_events_parameter": {
+      "type": "array",
+      "items": { "type": ["integer", "string", "boolean", "null"] }
+    },
+    "async_load_definition_count": { "type": "integer", "minimum": 0 },
+    "async_load_definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "kind", "dependent_on_events"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "kind": { "type": "string" },
+          "name": { "type": "string" },
+          "path": { "type": "string" },
+          "task_name": { "type": "string" },
+          "description": { "type": "string" },
+          "dependent_on_events": { "type": "array" }
+        }
+      }
+    },
+    "generated_split_map_count": { "type": "integer", "minimum": 0 },
+    "generated_split_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_event_id", "generated_event_id", "resource_count", "resources"],
+        "properties": {
+          "source_event_id": { "type": ["integer", "string", "null"] },
+          "generated_event_id": { "type": ["integer", "string", "null"] },
+          "resource_count": { "type": "integer", "minimum": 0 },
+          "resources": { "type": "array" }
+        }
+      }
+    },
+    "source_note": { "type": "string" }
+  }
+}

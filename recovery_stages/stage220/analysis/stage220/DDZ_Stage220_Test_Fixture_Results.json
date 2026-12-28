@@ -1,0 +1,18 @@
+{
+  "test": "test_stage220_capture_logic.js",
+  "status": "passed",
+  "mock_user_data_path": "/mock-user-data/DDZ_Stage220_AsyncLoadEventHook_Capture.json",
+  "synthetic_async_load_definitions": 3,
+  "synthetic_dependent_event_ids": [3501, 3502],
+  "synthetic_generated_split_map_entries": 2,
+  "assertions": [
+    "capture writes only to wx.env.USER_DATA_PATH",
+    "async load mode captured as boolean",
+    "event id begin/end preserved",
+    "dependentOnEvents IDs preserved",
+    "resource definition summaries serialized",
+    "generated split map captured",
+    "capture failure does not throw into original call path"
+  ],
+  "note": "Synthetic fixture only. It does not represent an actual WeChat runtime capture."
+}

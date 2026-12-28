@@ -1,0 +1,54 @@
+{
+  "stage": 220,
+  "title": "AsyncLoadEventHook host-parameter runtime capture",
+  "overall_static_reconstruction_estimate_percent": 98.0,
+  "estimate_definition": "Weighted static engineering-scope estimate only; not byte-for-byte source recovery, runtime equivalence, or delivery completion.",
+  "source": {
+    "original_ddz_zip": "ddz.zip",
+    "original_bytes": 10315893,
+    "original_sha256": "d21615a3624d20e254e40fc7647a2a8b3d3d6bded404c461c0387bfb7d1c2885"
+  },
+  "target": {
+    "wxapkg": "general/_-1565087784_481.wxapkg",
+    "member": "src/Unity/ModuleInGameBase/game.js",
+    "original_member_bytes": 4340927,
+    "patched_member_bytes": 4344221,
+    "original_member_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "patched_member_sha256": "0be9c7146b06af5eab5963d23bd0dc90515f3dfa999c34bc428aa8a7e1d461c1"
+  },
+  "capture": {
+    "path": "wx.env.USER_DATA_PATH/DDZ_Stage220_AsyncLoadEventHook_Capture.json",
+    "fields": [
+      "async_load_mode",
+      "event_id_begin",
+      "event_id_end",
+      "dependent_on_events_parameter",
+      "async_load_definitions",
+      "generated_split_map"
+    ],
+    "runtime_executed": false
+  },
+  "validation": {
+    "patch_insertion_points": 1,
+    "python_compile": "passed",
+    "node_syntax_check": "passed",
+    "synthetic_capture_fixture": "passed",
+    "wxapkg_count": 51,
+    "outer_zip_crc": "passed",
+    "outer_zip_member_order_preserved": true,
+    "changed_wxapkg_vs_original_count": 2,
+    "changed_wxapkg_vs_original": [
+      "general/_-1565087784_481.wxapkg",
+      "general/_1252569603_481.wxapkg"
+    ],
+    "unchanged_wxapkg_vs_original_count": 49,
+    "original_ddz_zip_modified": false
+  },
+  "unfinished": [
+    "Obtain real Stage220 JSON from WeChat USER_DATA_PATH",
+    "Obtain real Stage204 config810 JSON and capture manifest",
+    "Resolve remaining 184 PurePB event IDs without static direct network listeners",
+    "Trace remaining 2439 Legacy Value nested schema fields without direct field reads",
+    "Complete missing bundles/audio assets and runtime verification"
+  ]
+}
