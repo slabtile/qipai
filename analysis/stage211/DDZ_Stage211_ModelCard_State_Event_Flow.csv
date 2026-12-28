@@ -1,0 +1,13 @@
+flow,webpack_module_id,event_or_pipeline,handler_methods,ModelCard_mutation_chain,meaning,evidence_level
+deal,17094,109118 / 109091,OnEventDealCardOther / OnDealCardImpl / OnDealCardOtherImpl,SetHandCards → SetHandCardNum,全量同步手牌；转换椅子映射；通知发牌/他人发牌 UI,直接调用证据
+bottom cards,17124,7 / 803 / 25 / 809 / 611 / 612 / 613,OnGiveBottomCard / OnEventGiveBottomCard* / OnEventNotifyPlayerSelectBeneath*,SetBottomCards → SaveSelfOriginHandCards；InsertBottomCard2LordHand → AddCardsToHand + ModifyHandCardNum；OnBottomDiscardCards,底牌集合、地主手牌增量、底牌弃牌轨迹,直接调用证据
+classic give-card notify,46781,109089 / 109090,OnEventNotifyGiveCard / LogicGiveCardWithoutCheck / OnSyncHandCards / OnSyncHandCardChars,SetLastGiveCards → RemoveCardsFromHand / ModifyHandCardNum；SetHandCards / SetHandCardChars,经典出牌通知；同步手牌；更新最近出牌和自己手牌,直接调用证据
+V2 give-card notify,69617,89 / 92 / 93 / 104 / 2482,OnEventNotifyGiveCardV2 / OnEventNotifyGiveCardV2Vec / OnEventNotifyPlayerReplayV2 / UIGiveCardV2* / LogicGiveCardV2*,SetLastGiveCards → RemoveCardsFromHand / ModifyHandCardNum；特殊技能分支；临时手牌归还,新版技能出牌流水线；上下文缓存技能/隐藏牌/多段出牌状态,直接调用证据
+hand update operation,63712,pipeline operation slot UPDATE_HAND_CARDS,execute / handleSelfGiveCard / handleOtherGiveCard / updateCardsToRemove,RemoveCardsFromHand / SetHandCardNum / ModifyHandCardNum / SetLastGiveCards,根据实际应删除牌集合更新自己或其他玩家手牌,直接调用证据
+common hand sync,12298,3501 / 3502 / 3507,OnEventNotifyPlayerHandCards,SetHandCardChars；或转交旧同步处理器,SyncType=0 时根据开关走 common sync；否则直接更新字符手牌,直接调用证据
+shared-card mode,26476,9 / 3510,OnEventNotifyShareCardRsp / OnEventNotifyShareCardPb,SetHandCards / SetHandCardChars,共享牌阶段将服务器返回的牌更新到对应玩家手牌,直接调用证据
+replay restore,84479,replay helper entrypoints,SetPlayerReplayInfoInner / SetPlayerReplayGiveCardInfo / SetPlayerReplayInfo*,SetHandCards / SetLastGiveCardsBuf / SetLastGiveCardBitFlag,回放恢复各座位的手牌、出牌和特殊标记,直接调用证据
+wild-card event,61339,29,OnEventNotifyWildCard,reset / UpdateCardAfterWildCard,更新癞子参数后重新计算 ModelCard 手牌牌型属性,直接调用证据
+pre-give correction,87454,called before/around give validation,CheckPreGiveCardValid,AddCardsToHand → RemoveCardsFromHand → SetHandCardNum → SetLastGiveCards,服务器校正与客户端预出牌不一致时回滚/重设,直接调用证据
+left hand count sync,34666,result notification,OnEventNotifyResult,SetLeftHandCards,将 CardLeft 的数量和牌字符快照同步到 ModelCard 对应座位,直接调用证据
+replay/give-card side effects,17382,replay player events,OnEventNotifyPlayerReplay / OnEventNotifyPlayerReplayWild,UpdateCardAfterBombCard / UpdateCardAfterWildCard,回放中更新炸弹/万能牌派生属性,直接调用证据
