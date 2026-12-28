@@ -1,0 +1,46 @@
+{
+  "schema": "stage224.tool_selftest.v1",
+  "stage": 224,
+  "generated_at_utc": "2026-12-28T15:38:25Z",
+  "tests_total": 9,
+  "tests_passed": 9,
+  "tests_failed": 0,
+  "results": [
+    {
+      "name": "input_hashes_match_baseline",
+      "passed": true
+    },
+    {
+      "name": "restore_is_deterministic_and_matches_kit",
+      "passed": true
+    },
+    {
+      "name": "restored_slices_match_source_offsets",
+      "passed": true
+    },
+    {
+      "name": "restored_js_syntax_valid",
+      "passed": true
+    },
+    {
+      "name": "listeners_109076_count_structure_and_payload_unused",
+      "passed": true
+    },
+    {
+      "name": "card_widget_res_load_tasks_closure",
+      "passed": true
+    },
+    {
+      "name": "newbie_3713_emit_and_gate_restored",
+      "passed": true
+    },
+    {
+      "name": "setloaddefs_caller_trace_invariants",
+      "passed": true
+    },
+    {
+      "name": "previous_stage_sentinels_unchanged",
+      "passed": true
+    }
+  ]
+}

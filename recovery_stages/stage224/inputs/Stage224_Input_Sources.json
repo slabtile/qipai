@@ -1,0 +1,77 @@
+{
+  "schema": "stage224.input_sources.v1",
+  "stage": 224,
+  "note": "Stage224 source restoration only reads local extracted 482 package copies and static verification files. No phone access, no wxapkg modification, no Stage220/221/222/223 overwrite.",
+  "inputs": [
+    {
+      "id": "extracted_482_packages",
+      "kind": "directory",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/stage223_p1/extracted",
+      "content": "47 wxapkg packages already extracted in Stage223 P1 (read-only input for Stage224)",
+      "used_by": ["tools/stage224_restore.py"],
+      "key_member_hashes": {
+        "_-1565087784_482/src/Unity/ModuleInGameBase/game.js": {
+          "bytes": 4340927,
+          "sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+          "role": "core: modules 144/7639/86939/11670/31633 + 16 listeners of 109076"
+        },
+        "_-2103025393_482/src/Unity/ModuleBase/game.js": {
+          "sha256": "ce2875c69e637e8d80afefa790f94e60a80de5df88e06972feba3bfe02ed675b",
+          "role": "modules 60205/25209/90494 + 91958 (AsyncLoadDefs read)"
+        },
+        "_-1246739020_482/src/Unity/Framework/game.js": {
+          "sha256": "6e4636e1a19f08de3e0d9b745e5791af0beb74002f44d04a799a8fd81c0fa115",
+          "role": "module 52133 event bus base classes"
+        },
+        "_1212887198_482/src/Unity/ModuleOutGame/game.js": {
+          "sha256": "9f43476f6e5f013cb67f4ac3714bb87373f7e1a6bbcd443cd10383056e2eff55",
+          "role": "modules 91779 CardResLoader.Init / 43751 DDZPool.AsyncInit (CardWidgetResLoadTasks dependencies)"
+        },
+        "_-1117166294_482/src/Unity/NewbieAndBackflow/game.js": {
+          "sha256": "85664681fb5baf19a4c627441797619efe900895596a545d43dd90d62610edce",
+          "role": "Newbie CtrlNewbieAndBackflow.TTc() -> g.w.U(3713) on txHappy global bus"
+        }
+      }
+    },
+    {
+      "id": "wasmcode_decompressed",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/wasmcode.wasm",
+      "bytes": 11148689,
+      "sha256": "bd3d80e8c5a17f691ff3bec8c18b3d2d9c180ed85281dedfca3eaec3c68c8a17",
+      "used_by": ["tools/stage224_restore.py"],
+      "role": "negative literal search: 0 occurrences of SetLoadDefs / InGameAsyncLoadUIManager"
+    },
+    {
+      "id": "core_wxapkg_baseline",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/phone482/_-1565087784_482.wxapkg",
+      "bytes": 4340992,
+      "sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3",
+      "role": "hash baseline check only (unchanged since Stage222 P0)"
+    },
+    {
+      "id": "stage223_lib_reference",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/stage223_kit/tools/stage223_lib.py",
+      "sha256": "daa18702dab417ea443b9bf2355094460fb36088c7d68c471a222acb8ee28bd8",
+      "role": "reused read-only helper extract_3713_static for 3713 cross-check counts"
+    }
+  ],
+  "upstream_sentinels_unchanged": {
+    "stage222_runtime_p3_real_capture": {
+      "path": "scratch/stage222_kit/analysis/stage222/runtime_p3/DDZ_Stage222_P3_Real_Capture.json",
+      "sha256": "5eed4e4a93c612d046b79985be5bdfa0ee0fe7fda0927d0c294cdc02d9cd156a"
+    },
+    "stage223_progress_report": {
+      "path": "scratch/stage223_kit/analysis/stage223/Stage223_Progress_Report.md",
+      "sha256": "e2c0a00275af2361240501902330297dadcd270fa19851ff33dfdbc9c73adf5a"
+    }
+  },
+  "safety": {
+    "phone_touched": false,
+    "wxapkg_modified": false,
+    "lsposed_redeployed": false,
+    "stage220_221_222_223_modified": false
+  }
+}
