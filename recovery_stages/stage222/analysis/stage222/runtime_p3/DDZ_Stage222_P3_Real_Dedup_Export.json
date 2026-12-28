@@ -1,0 +1,982 @@
+{
+  "schema": "stage222.dedup_export.v1",
+  "stage": 222,
+  "generated_at_utc": "2026-12-28T08:43:45Z",
+  "records_total": 1,
+  "unique_payload_count": 1,
+  "duplicate_record_count": 0,
+  "unique_captures": [
+    {
+      "dedup_key": "4021220b6396cc2f3498dbaa059300668c3bcd01905103d09404368b07311f24",
+      "payload_sha256": "b1ef9e470fc8e8d4741d939535c1973ebe2cdffe9129fc661ce76b55185e35dd",
+      "first_capture_id": "stage222-runtime-my7101jd-1",
+      "seen_count": 1,
+      "invocation_indices": [
+        1
+      ],
+      "data_origin": "wechat_runtime",
+      "capture": {
+        "stage": 222,
+        "schema_version": "stage222.capture.v1",
+        "capture_type": "AsyncLoadEventHook.SetLoadDefs",
+        "capture_id": "stage222-runtime-my7101jd-1",
+        "invocation_index": 1,
+        "captured_at": "2026-12-28T16:39:14.377+08:00",
+        "capture_source": "stage222_runtime_observer",
+        "data_origin": "wechat_runtime",
+        "capture_status": "ok",
+        "capture_error": null,
+        "original_threw": false,
+        "original_error": null,
+        "truncated": false,
+        "truncation_notes": [],
+        "process": {
+          "pid": 18692,
+          "wechat_version": "8.0.81",
+          "wechat_version_code": 3240,
+          "android_sdk": 33,
+          "abi": "arm64-v8a",
+          "appid": "wxd0e404d795ea6f80",
+          "wxapkg_version": 482,
+          "module_package": "_-1565087784_482.wxapkg",
+          "module_member": "/src/Unity/ModuleInGameBase/game.js",
+          "module_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758"
+        },
+        "observer": {
+          "technique": "lsposed_java_v8_prelude_wrapper",
+          "technique_verified": true,
+          "injected_before_game_script": true,
+          "hook_style": "js_monkey_patch_wrapper_passthrough",
+          "module_id": 144,
+          "method_name": "SetLoadDefs",
+          "wrapper_calls_original": true,
+          "modifies_arguments": false,
+          "modifies_return_value": false
+        },
+        "timing": {
+          "wall_time_ms": 1798447154377,
+          "elapsed_since_wrapper_install_ms": 34239
+        },
+        "async_load_mode": true,
+        "event_id_begin": 331047,
+        "event_id_end": 331067,
+        "dependent_on_events_parameter": [
+          109076,
+          3713
+        ],
+        "async_load_definition_count": 34,
+        "async_load_definitions": [
+          {
+            "index": 0,
+            "kind": "view",
+            "name": "X",
+            "path": "PlayingDLC/SubCommon/UI/ToptitleInGame/TopTitleInGame.prefab",
+            "task_name": "",
+            "description": "ViewCtrlTopTitleInGame",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 1,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/PanelDealCardHeap.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/PanelDealCardHeap.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 2,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/EnterRoom/Panel_TableInfo_inner.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/EnterRoom/Panel_TableInfo_inner.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 3,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/Common/UI/EnterRoom/PanelStartGame.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/Common/UI/EnterRoom/PanelStartGame.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 4,
+            "kind": "task",
+            "name": "",
+            "path": "",
+            "task_name": "CardWidgetResLoadTasks",
+            "description": "CardWidgetResLoadTasks",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 5,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/PlayBackDouXian.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/PlayBackDouXian.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 6,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/PlayingDibuDouXian.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/PlayingDibuDouXian.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 7,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/PanelWaterMark.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/PanelWaterMark.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 8,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/Common/UI/Mahjong2DGameStart/Mahjong2D_GameStart.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/Common/UI/Mahjong2DGameStart/Mahjong2D_GameStart.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 9,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/Common/Scene/InGame3DHalfAvatar/InGame3DAvatar.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/Common/Scene/InGame3DHalfAvatar/InGame3DAvatar.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 10,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/Common/Scene/LightShadow/Avatarduiju_Light.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/Common/Scene/LightShadow/Avatarduiju_Light.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 11,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/PanelSelfCardTips.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/PanelSelfCardTips.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 12,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/PanelRoomTicket.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/PanelRoomTicket.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 13,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/Common/UI/EnterRoom/SelfTrustAreaRoot.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/Common/UI/EnterRoom/SelfTrustAreaRoot.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 14,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/Common/UI/InGamePlayerInfo/Panel2DPlayerInfo4p.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/Common/UI/InGamePlayerInfo/Panel2DPlayerInfo4p.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 15,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/Common/UI/InGamePlayerInfo/Panel3DPlayerInfo4P.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/Common/UI/InGamePlayerInfo/Panel3DPlayerInfo4P.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 16,
+            "kind": "view",
+            "name": "We",
+            "path": "PlayingDLC/DouXian/UI/Playing/PanelDouXianBeanAnim.prefab",
+            "task_name": "",
+            "description": "ViewCtrlDouXianBeanAnim",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 17,
+            "kind": "view",
+            "name": "ot",
+            "path": "PlayingDLC/DouXian/UI/Playing/Panel_2DChatBubbles4PDouXian.prefab",
+            "task_name": "",
+            "description": "ViewCtrl2DPlayerChatBubbles4PDouXian",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 18,
+            "kind": "view",
+            "name": "E",
+            "path": "PlayingDLC/Common/UI/EnterRoom/Panel_EmojAnimHolder.prefab",
+            "task_name": "",
+            "description": "ViewCtrlInteractiveEmojFly",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 19,
+            "kind": "view",
+            "name": "dt",
+            "path": "PlayingDLC/DouXian/UI/Playing/ViewCtrlDouXianMatchMakingDisplayLayer.prefab",
+            "task_name": "",
+            "description": "ViewCtrlDouXianMatchMakingDisplayLayer",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 20,
+            "kind": "view",
+            "name": "lt",
+            "path": "PlayingDLC/DouXian/UI/Playing/PanelCurrentRoundTop.prefab",
+            "task_name": "",
+            "description": "ViewCtrlDouXianCurrentRoundTop",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 21,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/PanelDouXianSelfGiveCardBtns.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/PanelDouXianSelfGiveCardBtns.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 22,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/ButtonNextGame.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/ButtonNextGame.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 23,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/Panel_chupai_self.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/Panel_chupai_self.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 24,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/Panel_chupai_other.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/Panel_chupai_other.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 25,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/PanelPlayerStatusAll.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/PanelPlayerStatusAll.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 26,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/SubCommon/UI/ClassicEnterRoom/2D/Panel_Ready_4_2D.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/SubCommon/UI/ClassicEnterRoom/2D/Panel_Ready_4_2D.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 27,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/PanelStartComparingCards.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/PanelStartComparingCards.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 28,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/ViewCtrlCardLeftRoot3D.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/ViewCtrlCardLeftRoot3D.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 29,
+            "kind": "prefab",
+            "name": "",
+            "path": "PlayingDLC/DouXian/UI/Playing/PanelPlayerDeDaoYinRen.prefab",
+            "task_name": "",
+            "description": "PlayingDLC/DouXian/UI/Playing/PanelPlayerDeDaoYinRen.prefab",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 30,
+            "kind": "view",
+            "name": "at",
+            "path": "PlayingDLC/DouXian/UI/Playing/playing_dibu_tips.prefab",
+            "task_name": "",
+            "description": "ViewCtrlBottomTipsDouXian",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 31,
+            "kind": "view",
+            "name": "Ze",
+            "path": "PlayingDLC/DouXian/UI/Playing/PanelDouXianCardTypeAnim.prefab",
+            "task_name": "",
+            "description": "ViewCtrlDouXianCardTypeAnim",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 32,
+            "kind": "view",
+            "name": "ht",
+            "path": "PlayingDLC/DouXian/UI/Playing/ViewCtrlDouXianDouFaFeiShengLayer.prefab",
+            "task_name": "",
+            "description": "ViewCtrlDouXianDouFaLayer",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          },
+          {
+            "index": 33,
+            "kind": "view",
+            "name": "mt",
+            "path": "PlayingDLC/DouXian/UI/Playing/ViewCtrlDouXianRoundStartLayer.prefab",
+            "task_name": "",
+            "description": "ViewCtrlDouXianRoundStartLayer",
+            "dependent_on_events": [
+              109076,
+              3713
+            ]
+          }
+        ],
+        "generated_split_map_count": 2,
+        "generated_split_map": [
+          {
+            "source_event_id": 109076,
+            "generated_event_id": 331048,
+            "resource_count": 34,
+            "resources": [
+              {
+                "kind": "view",
+                "name": "X",
+                "path": "PlayingDLC/SubCommon/UI/ToptitleInGame/TopTitleInGame.prefab",
+                "task_name": "",
+                "description": "ViewCtrlTopTitleInGame"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelDealCardHeap.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelDealCardHeap.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/EnterRoom/Panel_TableInfo_inner.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/EnterRoom/Panel_TableInfo_inner.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/UI/EnterRoom/PanelStartGame.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/UI/EnterRoom/PanelStartGame.prefab"
+              },
+              {
+                "kind": "task",
+                "name": "",
+                "path": "",
+                "task_name": "CardWidgetResLoadTasks",
+                "description": "CardWidgetResLoadTasks"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PlayBackDouXian.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PlayBackDouXian.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PlayingDibuDouXian.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PlayingDibuDouXian.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelWaterMark.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelWaterMark.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/UI/Mahjong2DGameStart/Mahjong2D_GameStart.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/UI/Mahjong2DGameStart/Mahjong2D_GameStart.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/Scene/InGame3DHalfAvatar/InGame3DAvatar.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/Scene/InGame3DHalfAvatar/InGame3DAvatar.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/Scene/LightShadow/Avatarduiju_Light.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/Scene/LightShadow/Avatarduiju_Light.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelSelfCardTips.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelSelfCardTips.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelRoomTicket.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelRoomTicket.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/UI/EnterRoom/SelfTrustAreaRoot.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/UI/EnterRoom/SelfTrustAreaRoot.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/UI/InGamePlayerInfo/Panel2DPlayerInfo4p.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/UI/InGamePlayerInfo/Panel2DPlayerInfo4p.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/UI/InGamePlayerInfo/Panel3DPlayerInfo4P.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/UI/InGamePlayerInfo/Panel3DPlayerInfo4P.prefab"
+              },
+              {
+                "kind": "view",
+                "name": "We",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelDouXianBeanAnim.prefab",
+                "task_name": "",
+                "description": "ViewCtrlDouXianBeanAnim"
+              },
+              {
+                "kind": "view",
+                "name": "ot",
+                "path": "PlayingDLC/DouXian/UI/Playing/Panel_2DChatBubbles4PDouXian.prefab",
+                "task_name": "",
+                "description": "ViewCtrl2DPlayerChatBubbles4PDouXian"
+              },
+              {
+                "kind": "view",
+                "name": "E",
+                "path": "PlayingDLC/Common/UI/EnterRoom/Panel_EmojAnimHolder.prefab",
+                "task_name": "",
+                "description": "ViewCtrlInteractiveEmojFly"
+              },
+              {
+                "kind": "view",
+                "name": "dt",
+                "path": "PlayingDLC/DouXian/UI/Playing/ViewCtrlDouXianMatchMakingDisplayLayer.prefab",
+                "task_name": "",
+                "description": "ViewCtrlDouXianMatchMakingDisplayLayer"
+              },
+              {
+                "kind": "view",
+                "name": "lt",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelCurrentRoundTop.prefab",
+                "task_name": "",
+                "description": "ViewCtrlDouXianCurrentRoundTop"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelDouXianSelfGiveCardBtns.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelDouXianSelfGiveCardBtns.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/ButtonNextGame.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/ButtonNextGame.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/Panel_chupai_self.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/Panel_chupai_self.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/Panel_chupai_other.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/Panel_chupai_other.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelPlayerStatusAll.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelPlayerStatusAll.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/SubCommon/UI/ClassicEnterRoom/2D/Panel_Ready_4_2D.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/SubCommon/UI/ClassicEnterRoom/2D/Panel_Ready_4_2D.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelStartComparingCards.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelStartComparingCards.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/ViewCtrlCardLeftRoot3D.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/ViewCtrlCardLeftRoot3D.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelPlayerDeDaoYinRen.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelPlayerDeDaoYinRen.prefab"
+              },
+              {
+                "kind": "view",
+                "name": "at",
+                "path": "PlayingDLC/DouXian/UI/Playing/playing_dibu_tips.prefab",
+                "task_name": "",
+                "description": "ViewCtrlBottomTipsDouXian"
+              },
+              {
+                "kind": "view",
+                "name": "Ze",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelDouXianCardTypeAnim.prefab",
+                "task_name": "",
+                "description": "ViewCtrlDouXianCardTypeAnim"
+              },
+              {
+                "kind": "view",
+                "name": "ht",
+                "path": "PlayingDLC/DouXian/UI/Playing/ViewCtrlDouXianDouFaFeiShengLayer.prefab",
+                "task_name": "",
+                "description": "ViewCtrlDouXianDouFaLayer"
+              },
+              {
+                "kind": "view",
+                "name": "mt",
+                "path": "PlayingDLC/DouXian/UI/Playing/ViewCtrlDouXianRoundStartLayer.prefab",
+                "task_name": "",
+                "description": "ViewCtrlDouXianRoundStartLayer"
+              }
+            ]
+          },
+          {
+            "source_event_id": 3713,
+            "generated_event_id": 331049,
+            "resource_count": 34,
+            "resources": [
+              {
+                "kind": "view",
+                "name": "X",
+                "path": "PlayingDLC/SubCommon/UI/ToptitleInGame/TopTitleInGame.prefab",
+                "task_name": "",
+                "description": "ViewCtrlTopTitleInGame"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelDealCardHeap.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelDealCardHeap.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/EnterRoom/Panel_TableInfo_inner.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/EnterRoom/Panel_TableInfo_inner.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/UI/EnterRoom/PanelStartGame.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/UI/EnterRoom/PanelStartGame.prefab"
+              },
+              {
+                "kind": "task",
+                "name": "",
+                "path": "",
+                "task_name": "CardWidgetResLoadTasks",
+                "description": "CardWidgetResLoadTasks"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PlayBackDouXian.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PlayBackDouXian.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PlayingDibuDouXian.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PlayingDibuDouXian.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelWaterMark.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelWaterMark.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/UI/Mahjong2DGameStart/Mahjong2D_GameStart.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/UI/Mahjong2DGameStart/Mahjong2D_GameStart.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/Scene/InGame3DHalfAvatar/InGame3DAvatar.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/Scene/InGame3DHalfAvatar/InGame3DAvatar.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/Scene/LightShadow/Avatarduiju_Light.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/Scene/LightShadow/Avatarduiju_Light.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelSelfCardTips.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelSelfCardTips.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelRoomTicket.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelRoomTicket.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/UI/EnterRoom/SelfTrustAreaRoot.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/UI/EnterRoom/SelfTrustAreaRoot.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/UI/InGamePlayerInfo/Panel2DPlayerInfo4p.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/UI/InGamePlayerInfo/Panel2DPlayerInfo4p.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/Common/UI/InGamePlayerInfo/Panel3DPlayerInfo4P.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/Common/UI/InGamePlayerInfo/Panel3DPlayerInfo4P.prefab"
+              },
+              {
+                "kind": "view",
+                "name": "We",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelDouXianBeanAnim.prefab",
+                "task_name": "",
+                "description": "ViewCtrlDouXianBeanAnim"
+              },
+              {
+                "kind": "view",
+                "name": "ot",
+                "path": "PlayingDLC/DouXian/UI/Playing/Panel_2DChatBubbles4PDouXian.prefab",
+                "task_name": "",
+                "description": "ViewCtrl2DPlayerChatBubbles4PDouXian"
+              },
+              {
+                "kind": "view",
+                "name": "E",
+                "path": "PlayingDLC/Common/UI/EnterRoom/Panel_EmojAnimHolder.prefab",
+                "task_name": "",
+                "description": "ViewCtrlInteractiveEmojFly"
+              },
+              {
+                "kind": "view",
+                "name": "dt",
+                "path": "PlayingDLC/DouXian/UI/Playing/ViewCtrlDouXianMatchMakingDisplayLayer.prefab",
+                "task_name": "",
+                "description": "ViewCtrlDouXianMatchMakingDisplayLayer"
+              },
+              {
+                "kind": "view",
+                "name": "lt",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelCurrentRoundTop.prefab",
+                "task_name": "",
+                "description": "ViewCtrlDouXianCurrentRoundTop"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelDouXianSelfGiveCardBtns.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelDouXianSelfGiveCardBtns.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/ButtonNextGame.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/ButtonNextGame.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/Panel_chupai_self.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/Panel_chupai_self.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/Panel_chupai_other.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/Panel_chupai_other.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelPlayerStatusAll.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelPlayerStatusAll.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/SubCommon/UI/ClassicEnterRoom/2D/Panel_Ready_4_2D.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/SubCommon/UI/ClassicEnterRoom/2D/Panel_Ready_4_2D.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelStartComparingCards.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelStartComparingCards.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/ViewCtrlCardLeftRoot3D.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/ViewCtrlCardLeftRoot3D.prefab"
+              },
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelPlayerDeDaoYinRen.prefab",
+                "task_name": "",
+                "description": "PlayingDLC/DouXian/UI/Playing/PanelPlayerDeDaoYinRen.prefab"
+              },
+              {
+                "kind": "view",
+                "name": "at",
+                "path": "PlayingDLC/DouXian/UI/Playing/playing_dibu_tips.prefab",
+                "task_name": "",
+                "description": "ViewCtrlBottomTipsDouXian"
+              },
+              {
+                "kind": "view",
+                "name": "Ze",
+                "path": "PlayingDLC/DouXian/UI/Playing/PanelDouXianCardTypeAnim.prefab",
+                "task_name": "",
+                "description": "ViewCtrlDouXianCardTypeAnim"
+              },
+              {
+                "kind": "view",
+                "name": "ht",
+                "path": "PlayingDLC/DouXian/UI/Playing/ViewCtrlDouXianDouFaFeiShengLayer.prefab",
+                "task_name": "",
+                "description": "ViewCtrlDouXianDouFaLayer"
+              },
+              {
+                "kind": "view",
+                "name": "mt",
+                "path": "PlayingDLC/DouXian/UI/Playing/ViewCtrlDouXianRoundStartLayer.prefab",
+                "task_name": "",
+                "description": "ViewCtrlDouXianRoundStartLayer"
+              }
+            ]
+          }
+        ],
+        "notes": "Captured via lsposed_java_v8_prelude_wrapper passthrough after original SetLoadDefs invocation.",
+        "source_note": "Captured after InGameAsyncLoadUIManager.SetLoadDefs invocation; original method executed unchanged."
+      }
+    }
+  ],
+  "duplicates": [],
+  "data_origin_summary": {
+    "wechat_runtime": 1
+  },
+  "contains_real_runtime_data": true,
+  "real_runtime_record_count": 1
+}
