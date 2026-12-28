@@ -27,7 +27,7 @@
           "sha256": "9f43476f6e5f013cb67f4ac3714bb87373f7e1a6bbcd443cd10383056e2eff55",
           "role": "modules 91779 CardResLoader.Init / 43751 DDZPool.AsyncInit (CardWidgetResLoadTasks dependencies)"
         },
-        "_-1117166294_482/src/Unity/NewbieAndBackflow/game.js": {
+        "_-1117166294_482/src/NewbieAndBackflow/game.js": {
           "sha256": "85664681fb5baf19a4c627441797619efe900895596a545d43dd90d62610edce",
           "role": "Newbie CtrlNewbieAndBackflow.TTc() -> g.w.U(3713) on txHappy global bus"
         }
