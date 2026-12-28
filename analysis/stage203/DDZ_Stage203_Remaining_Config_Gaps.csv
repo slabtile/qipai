@@ -1,0 +1,4 @@
+config_name,config_id,runtime_loader,runtime_consumer,purpose,present_in_Device_Cache_Targeted_Collection,present_in_Device_Cache_Collection,required_next_action
+GameDecorationNewCfg_H5.json,810,g.Tk.J7e,UOa -> Gc.rHa,"Custom decoration / voice package table; ItemID or DecorationItemID records may expose PackageFileName, DownloadUrl and EffectFiles.",no,no,Capture/cache this JSON config or its direct server response; then resolve 32014156 against rHa.
+QuickChatVoiceCfg.pbbin.mina,114,GameBase config loader,CQuickChatDetail/CQuickChatDisplay,ChatID -> SoundID / display group / DialectItemID,yes,listed_as_remote_path_only,already parsed in Stage203
+UIGameDecorationCfg3D.pbbin.app3d,,config pbbin,findUiGameDecorationDialect,Legacy OGG and Mina package metadata for known dialect items,yes,listed_as_remote_path_only,already parsed in Stage203; 32014156 has no record here
