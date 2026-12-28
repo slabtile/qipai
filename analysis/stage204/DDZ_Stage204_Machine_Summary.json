@@ -1,0 +1,53 @@
+{
+  "stage": 204,
+  "baseline_stage": 203,
+  "repository": "slabtile/qipai",
+  "config": {
+    "id": 810,
+    "name": "GameDecorationNewCfg_H5.json",
+    "registered_in": "_1252569603_481/src/GameBase/game.js",
+    "loader": "g.Zk -> g.M.Z.eQd -> g.Th.prototype.eQd -> g.bna",
+    "network_message_id": 10401,
+    "network_sub_protocol": 104,
+    "response_payload_field": "q.ORf",
+    "response_config_id_field": "q.Flg.Elg.V",
+    "response_md5_field": "q.Flg.UYh.V",
+    "cache_update_flag_field": "q.RDj.V",
+    "runtime_initializer": "Uk case 810 -> UOa",
+    "runtime_table": "g.M.hc.Gc.rHa",
+    "lookup": "g.Sm(ItemID|DecorationItemID)"
+  },
+  "cache": {
+    "config_body_virtual_path": "/TsdkTransformCache/cfg_810.cfg",
+    "config_md5_virtual_path": "/TsdkTransformHashCache/cfg_md5.cfg",
+    "alternate_body_path": "/cfg_810.cfg",
+    "alternate_md5_path": "/cfg_md5.cfg",
+    "physical_host_mapping": "wx.env.USER_DATA_PATH + virtual absolute path, confirmed by Common FS adapter",
+    "config_body_physical_candidates": [
+      "USER_DATA_PATH/TsdkTransformCache/cfg_810.cfg",
+      "USER_DATA_PATH/cfg_810.cfg"
+    ],
+    "config_md5_physical_candidates": [
+      "USER_DATA_PATH/TsdkTransformHashCache/cfg_md5.cfg",
+      "USER_DATA_PATH/cfg_md5.cfg"
+    ],
+    "physical_file_presence_verified": false
+  },
+  "target_item": {
+    "id": 32014156,
+    "name": "语音包·英雄卡白泽",
+    "runtime_dynamic_record_captured": false,
+    "package_file_name": null,
+    "download_url": null,
+    "effect_files": null
+  },
+  "instrumentation": {
+    "script": "tools/wxapkg/capture_stage204_game_decoration_h5.py",
+    "capture_path": "wx.env.USER_DATA_PATH/GameDecorationNewCfg_H5_810.json",
+    "capture_manifest": "wx.env.USER_DATA_PATH/GameDecorationNewCfg_H5_810.capture.json",
+    "source_overwrite": false,
+    "tested_against_current_GameBase_source": true
+  },
+  "overall_project_progress_estimate_percent": 96,
+  "overall_progress_note": "Engineering-scope weighted estimate; not runtime equivalence, source fidelity or final delivery completion."
+}
