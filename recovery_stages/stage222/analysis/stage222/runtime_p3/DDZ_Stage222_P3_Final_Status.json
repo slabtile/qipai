@@ -1,0 +1,1612 @@
+{
+  "schema": "stage222.p3_status.v1",
+  "pid": 18692,
+  "installedAt": 1798447120136,
+  "lastUpdate": "2026-12-28T16:42:30.556+08:00",
+  "info": {
+    "installed": true,
+    "rt": true,
+    "cWrapped": true,
+    "dWrapped": true,
+    "m144wrapped": false,
+    "err": null,
+    "rtC": "function",
+    "rtD": "function",
+    "m144before": false,
+    "rtMCount0": 15,
+    "rtKeys": [
+      "m",
+      "n",
+      "d",
+      "f",
+      "e",
+      "hmd",
+      "u",
+      "o",
+      "r",
+      "X",
+      "C",
+      "s"
+    ],
+    "reqKeys": [],
+    "reqHead": "function P(e,t,r,n=\"\",c,u){if(!o()&&m.isBlocking())return k.saveAndClear(e),void m.queue(P,[e,t,r,n,c,u]);if(void 0===t&&(t=!0),\"string\"!=typeof e)throw new Error(\"require args must be a string\");var ",
+    "launcherType": "object",
+    "launcherKeys": [
+      "SettingProperties",
+      "getSettingProperty",
+      "setSettingProperty",
+      "setSceneID2PlayModeDelegate",
+      "loginTask",
+      "lobbyTask",
+      "personalInfoTask",
+      "profileTask",
+      "switchToCocos",
+      "switchToUnity",
+      "onSwitchToCocos",
+      "onSwitchToUnity",
+      "getSwitchToCocosCallBack",
+      "getSwitchToUnityCallBack",
+      "begProfile",
+      "endProfile",
+      "registerBuildinModule",
+      "require",
+      "setUnityLaunchParam",
+      "getUnityLaunchParam",
+      "getLastSwitchParams",
+      "setLastSwitchParams",
+      "checkCanEnterUnity",
+      "onReportLaunchUnity",
+      "notifySNSReport",
+      "setRecordEntryId",
+      "getRecordEntryId",
+      "setRecordSceneId",
+      "getRecordSceneId",
+      "isDownloadIng"
+    ],
+    "defineType": "function",
+    "defineType2": "function",
+    "defineWrapped": true,
+    "launcherRegWrapped": true,
+    "launcherReqWrapped": true,
+    "switchUnityWrapped": true,
+    "switchCocosWrapped": true,
+    "puertsInited": false
+  },
+  "wrapped": true,
+  "clsName": "o",
+  "captureCount": 1,
+  "events": [
+    {
+      "t": "2026-12-28T16:38:40.136+08:00",
+      "ev": "define_wrapped",
+      "ok": true
+    },
+    {
+      "t": "2026-12-28T16:38:40.137+08:00",
+      "ev": "install",
+      "installed": true
+    },
+    {
+      "t": "2026-12-28T16:38:40.247+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleInGameBase/game.js"
+    },
+    {
+      "t": "2026-12-28T16:38:40.249+08:00",
+      "ev": "migb_define_factory",
+      "rqType": "function",
+      "rqSame": false,
+      "hasMod": true,
+      "hasEx": true
+    },
+    {
+      "t": "2026-12-28T16:38:40.249+08:00",
+      "ev": "real_rt",
+      "same": true,
+      "mCount": 15,
+      "hasC": "function",
+      "hasD": "function",
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:38:40.251+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleInGameBase",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:38:40.257+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleGameUpdateMina/game.js"
+    },
+    {
+      "t": "2026-12-28T16:38:40.258+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleGameUpdateMina",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:38:40.272+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/GVoiceSDKWX/game.js"
+    },
+    {
+      "t": "2026-12-28T16:38:40.273+08:00",
+      "ev": "reg_buildin",
+      "name": "GVoiceSDKWX",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:38:40.350+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleOutGame/game.js"
+    },
+    {
+      "t": "2026-12-28T16:38:40.352+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleOutGame",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:38:50.797+08:00",
+      "ev": "define_call",
+      "id": "src/InGameUI/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:01.114+08:00",
+      "ev": "switch_to_unity"
+    },
+    {
+      "t": "2026-12-28T16:39:01.323+08:00",
+      "ev": "define_call",
+      "id": "framework/binaryFileReader.js"
+    },
+    {
+      "t": "2026-12-28T16:39:01.324+08:00",
+      "ev": "define_call",
+      "id": "framework/dotnet.native.8.0.0.2orur7d3ib.js"
+    },
+    {
+      "t": "2026-12-28T16:39:01.325+08:00",
+      "ev": "define_call",
+      "id": "framework/dotnet.runtime.8.0.0.hc0eusz9o0.js"
+    },
+    {
+      "t": "2026-12-28T16:39:01.325+08:00",
+      "ev": "define_call",
+      "id": "framework/webgl.wasm.framework.unityweb.js"
+    },
+    {
+      "t": "2026-12-28T16:39:01.326+08:00",
+      "ev": "define_call",
+      "id": "framework/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:01.332+08:00",
+      "ev": "define_call",
+      "id": "wasmcode/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:01.351+08:00",
+      "ev": "define_call",
+      "id": "framework/binaryFileReader.js"
+    },
+    {
+      "t": "2026-12-28T16:39:01.352+08:00",
+      "ev": "define_call",
+      "id": "framework/dotnet.native.8.0.0.2orur7d3ib.js"
+    },
+    {
+      "t": "2026-12-28T16:39:01.352+08:00",
+      "ev": "define_call",
+      "id": "framework/dotnet.runtime.8.0.0.hc0eusz9o0.js"
+    },
+    {
+      "t": "2026-12-28T16:39:01.353+08:00",
+      "ev": "define_call",
+      "id": "framework/webgl.wasm.framework.unityweb.js"
+    },
+    {
+      "t": "2026-12-28T16:39:01.353+08:00",
+      "ev": "define_call",
+      "id": "framework/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:07.539+08:00",
+      "ev": "define_call",
+      "id": "src/Merged_HappyOrchard_SocialTeam_DailySign_SelectCollectionScene_MysteryShop/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:07.665+08:00",
+      "ev": "define_call",
+      "id": "wasmcode/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:09.177+08:00",
+      "ev": "reg_buildin",
+      "name": "csharp",
+      "cbType": "object"
+    },
+    {
+      "t": "2026-12-28T16:39:09.179+08:00",
+      "ev": "reg_buildin",
+      "name": "puer",
+      "cbType": "object"
+    },
+    {
+      "t": "2026-12-28T16:39:09.179+08:00",
+      "ev": "reg_buildin",
+      "name": "puerts",
+      "cbType": "object"
+    },
+    {
+      "t": "2026-12-28T16:39:09.248+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleJSAppRoot"
+    },
+    {
+      "t": "2026-12-28T16:39:09.249+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleJSAppRoot",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:09.446+08:00",
+      "ev": "launcher_require",
+      "name": "Framework"
+    },
+    {
+      "t": "2026-12-28T16:39:09.469+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:09.470+08:00",
+      "ev": "rtC",
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:09.576+08:00",
+      "ev": "launcher_require_ret",
+      "name": "Framework",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:09.577+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleBase"
+    },
+    {
+      "t": "2026-12-28T16:39:09.664+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:09.665+08:00",
+      "ev": "rtC",
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:09.803+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleBase",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:09.804+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleJSMinaRoot"
+    },
+    {
+      "t": "2026-12-28T16:39:09.805+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:09.805+08:00",
+      "ev": "rtC",
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:09.955+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleJSMinaRoot",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.007+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleCardAlgorithmBase"
+    },
+    {
+      "t": "2026-12-28T16:39:10.009+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:10.010+08:00",
+      "ev": "rtC",
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:10.015+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleCardAlgorithmBase",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.015+08:00",
+      "ev": "launcher_require",
+      "name": "GVoiceSDKWX"
+    },
+    {
+      "t": "2026-12-28T16:39:10.016+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "GVoiceSDKWX"
+    },
+    {
+      "t": "2026-12-28T16:39:10.023+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:10.024+08:00",
+      "ev": "rtC",
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:10.026+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "GVoiceSDKWX",
+      "mCount": 975,
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:10.027+08:00",
+      "ev": "launcher_require_ret",
+      "name": "GVoiceSDKWX",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.027+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleBaseDDZ"
+    },
+    {
+      "t": "2026-12-28T16:39:10.047+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:10.048+08:00",
+      "ev": "rtC",
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:10.072+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleBaseDDZ",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.073+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleGameUpdateMina"
+    },
+    {
+      "t": "2026-12-28T16:39:10.074+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleGameUpdateMina"
+    },
+    {
+      "t": "2026-12-28T16:39:10.075+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:10.075+08:00",
+      "ev": "rtC",
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:10.076+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleGameUpdateMina",
+      "mCount": 1062,
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:10.077+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleGameUpdateMina",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.077+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleCPGame"
+    },
+    {
+      "t": "2026-12-28T16:39:10.079+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:10.080+08:00",
+      "ev": "rtC",
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:10.082+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleCPGame",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.083+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleCardAlgorithm"
+    },
+    {
+      "t": "2026-12-28T16:39:10.094+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:10.095+08:00",
+      "ev": "rtC",
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:10.105+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleCardAlgorithm",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.106+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleOutGame"
+    },
+    {
+      "t": "2026-12-28T16:39:10.106+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleOutGame"
+    },
+    {
+      "t": "2026-12-28T16:39:10.175+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:10.183+08:00",
+      "ev": "rtC",
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:10.284+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleOutGame",
+      "mCount": 1671,
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:10.285+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleOutGame",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.286+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleActivityIconBase"
+    },
+    {
+      "t": "2026-12-28T16:39:10.287+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:10.288+08:00",
+      "ev": "rtC",
+      "has144": false
+    },
+    {
+      "t": "2026-12-28T16:39:10.290+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleActivityIconBase",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.291+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleInGameBase"
+    },
+    {
+      "t": "2026-12-28T16:39:10.291+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleInGameBase"
+    },
+    {
+      "t": "2026-12-28T16:39:10.386+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:10.387+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.388+08:00",
+      "ev": "m144_wrapped"
+    },
+    {
+      "t": "2026-12-28T16:39:10.440+08:00",
+      "ev": "getter_hit",
+      "cls": "o"
+    },
+    {
+      "t": "2026-12-28T16:39:10.441+08:00",
+      "ev": "hook_ok",
+      "cls": "o",
+      "already": false
+    },
+    {
+      "t": "2026-12-28T16:39:10.441+08:00",
+      "ev": "getter_hit",
+      "cls": "o"
+    },
+    {
+      "t": "2026-12-28T16:39:10.442+08:00",
+      "ev": "hook_ok",
+      "cls": "o",
+      "already": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.442+08:00",
+      "ev": "m144_factory",
+      "hasExp": false,
+      "hasEx": true,
+      "hasH": true,
+      "cls": "o"
+    },
+    {
+      "t": "2026-12-28T16:39:10.443+08:00",
+      "ev": "hook_ok",
+      "cls": "o",
+      "already": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.481+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleInGameBase",
+      "mCount": 2247,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.482+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleInGameBase",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.482+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleJSMinaLiteRoot"
+    },
+    {
+      "t": "2026-12-28T16:39:10.484+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:10.485+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:10.689+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleJSMinaLiteRoot",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:11.878+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleFightGift/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:11.879+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleFightGift",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:11.887+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleActivityBase/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:11.888+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleActivityBase",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:11.893+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleActivityBase"
+    },
+    {
+      "t": "2026-12-28T16:39:11.894+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleActivityBase"
+    },
+    {
+      "t": "2026-12-28T16:39:11.895+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:11.896+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:11.897+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleActivityBase",
+      "mCount": 2252,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:11.898+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleActivityBase",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:11.909+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleFightGift"
+    },
+    {
+      "t": "2026-12-28T16:39:11.910+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleFightGift"
+    },
+    {
+      "t": "2026-12-28T16:39:11.912+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:11.913+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:11.916+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleFightGift",
+      "mCount": 2253,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:11.917+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleFightGift",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:14.103+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleCardAlgorithmDouXian/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:14.105+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleCardAlgorithmDouXian",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:14.113+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleCardAlgorithmDouXian"
+    },
+    {
+      "t": "2026-12-28T16:39:14.114+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleCardAlgorithmDouXian"
+    },
+    {
+      "t": "2026-12-28T16:39:14.120+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:14.121+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:14.125+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleCardAlgorithmDouXian",
+      "mCount": 2255,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:14.127+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleCardAlgorithmDouXian",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:14.146+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleDouXian/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:14.147+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleDouXian",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:14.151+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleDouXian"
+    },
+    {
+      "t": "2026-12-28T16:39:14.151+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleDouXian"
+    },
+    {
+      "t": "2026-12-28T16:39:14.158+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:14.159+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:14.165+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleDouXian",
+      "mCount": 2257,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:14.166+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleDouXian",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:14.353+08:00",
+      "ev": "getter_hit",
+      "cls": "o"
+    },
+    {
+      "t": "2026-12-28T16:39:14.354+08:00",
+      "ev": "hook_ok",
+      "cls": "o",
+      "already": true
+    },
+    {
+      "t": "2026-12-28T16:39:14.379+08:00",
+      "ev": "capture_written",
+      "idx": 1,
+      "capture_status": "ok"
+    },
+    {
+      "t": "2026-12-28T16:39:17.323+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModulePiggyBank/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:17.325+08:00",
+      "ev": "reg_buildin",
+      "name": "ModulePiggyBank",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:17.331+08:00",
+      "ev": "launcher_require",
+      "name": "ModulePiggyBank"
+    },
+    {
+      "t": "2026-12-28T16:39:17.332+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModulePiggyBank"
+    },
+    {
+      "t": "2026-12-28T16:39:17.334+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:17.335+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:17.343+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModulePiggyBank",
+      "mCount": 2258,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:17.344+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModulePiggyBank",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:17.684+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleChuHanZhengBaAct/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:17.686+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleChuHanZhengBaAct",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:17.702+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleGamePlayActivityCommon/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:17.704+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleGamePlayActivityCommon",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:17.845+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleAutoChessAct/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:17.847+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleAutoChessAct",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:17.859+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleActivityRank/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:17.861+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleActivityRank",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:17.928+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleFight/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:17.930+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleFight",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:18.656+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleActivityRank"
+    },
+    {
+      "t": "2026-12-28T16:39:18.657+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleActivityRank"
+    },
+    {
+      "t": "2026-12-28T16:39:18.658+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:18.659+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.660+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleActivityRank",
+      "mCount": 2262,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.661+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleActivityRank",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.662+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleGamePlayActivityCommon"
+    },
+    {
+      "t": "2026-12-28T16:39:18.663+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleGamePlayActivityCommon"
+    },
+    {
+      "t": "2026-12-28T16:39:18.668+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:18.669+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.676+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleGamePlayActivityCommon",
+      "mCount": 2324,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.677+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleGamePlayActivityCommon",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.899+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleChuHanZhengBaAct"
+    },
+    {
+      "t": "2026-12-28T16:39:18.900+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleChuHanZhengBaAct"
+    },
+    {
+      "t": "2026-12-28T16:39:18.903+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:18.904+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.908+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleChuHanZhengBaAct",
+      "mCount": 2325,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.909+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleChuHanZhengBaAct",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.941+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleExperienceCardAndLoginBpCommon/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:18.943+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleExperienceCardAndLoginBpCommon",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:18.948+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleExperienceCardAndLoginBpCommon"
+    },
+    {
+      "t": "2026-12-28T16:39:18.949+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleExperienceCardAndLoginBpCommon"
+    },
+    {
+      "t": "2026-12-28T16:39:18.950+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:18.951+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.953+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleExperienceCardAndLoginBpCommon",
+      "mCount": 2329,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.954+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleExperienceCardAndLoginBpCommon",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.985+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleExperienceCardSupply2/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:18.986+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleExperienceCardSupply2",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:18.991+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleExperienceCardSupply2"
+    },
+    {
+      "t": "2026-12-28T16:39:18.992+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleExperienceCardSupply2"
+    },
+    {
+      "t": "2026-12-28T16:39:18.995+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:18.995+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:18.999+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleExperienceCardSupply2",
+      "mCount": 2330,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.000+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleExperienceCardSupply2",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.101+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleGiftOfDeparture/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:19.102+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleGiftOfDeparture",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:19.110+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleChallengeActCommon/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:19.112+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleChallengeActCommon",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:19.123+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleHongZhongMaJiangAct/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:19.124+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleHongZhongMaJiangAct",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:19.128+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleGiftOfDeparture"
+    },
+    {
+      "t": "2026-12-28T16:39:19.129+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleGiftOfDeparture"
+    },
+    {
+      "t": "2026-12-28T16:39:19.130+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:19.131+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.133+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleGiftOfDeparture",
+      "mCount": 2331,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.135+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleGiftOfDeparture",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.135+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleChallengeActCommon"
+    },
+    {
+      "t": "2026-12-28T16:39:19.136+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleChallengeActCommon"
+    },
+    {
+      "t": "2026-12-28T16:39:19.137+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:19.138+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.139+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleChallengeActCommon",
+      "mCount": 2332,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.140+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleChallengeActCommon",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.141+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleHongZhongMaJiangAct"
+    },
+    {
+      "t": "2026-12-28T16:39:19.142+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleHongZhongMaJiangAct"
+    },
+    {
+      "t": "2026-12-28T16:39:19.145+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:19.160+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.165+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleHongZhongMaJiangAct",
+      "mCount": 2333,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.166+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleHongZhongMaJiangAct",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.336+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleSanGuoActivity/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:19.337+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleSanGuoActivity",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:19.347+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleTongXingZhengCommon/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:19.348+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleTongXingZhengCommon",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:19.359+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleQDPGemstoneAct/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:19.360+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleQDPGemstoneAct",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:19.364+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleSanGuoActivity"
+    },
+    {
+      "t": "2026-12-28T16:39:19.365+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleSanGuoActivity"
+    },
+    {
+      "t": "2026-12-28T16:39:19.367+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:19.368+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.374+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleSanGuoActivity",
+      "mCount": 2334,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.375+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleSanGuoActivity",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.375+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleTongXingZhengCommon"
+    },
+    {
+      "t": "2026-12-28T16:39:19.376+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleTongXingZhengCommon"
+    },
+    {
+      "t": "2026-12-28T16:39:19.379+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:19.380+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.384+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleTongXingZhengCommon",
+      "mCount": 2346,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.385+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleTongXingZhengCommon",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.386+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleQDPGemstoneAct"
+    },
+    {
+      "t": "2026-12-28T16:39:19.387+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleQDPGemstoneAct"
+    },
+    {
+      "t": "2026-12-28T16:39:19.391+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:19.392+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.397+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleQDPGemstoneAct",
+      "mCount": 2347,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:19.398+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleQDPGemstoneAct",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:20.143+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleFight"
+    },
+    {
+      "t": "2026-12-28T16:39:20.144+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleFight"
+    },
+    {
+      "t": "2026-12-28T16:39:20.180+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:20.181+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:20.221+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleFight",
+      "mCount": 2688,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:20.222+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleFight",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.323+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleAutoChessAct"
+    },
+    {
+      "t": "2026-12-28T16:39:24.325+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleAutoChessAct"
+    },
+    {
+      "t": "2026-12-28T16:39:24.328+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:24.329+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.333+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleAutoChessAct",
+      "mCount": 2689,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.334+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleAutoChessAct",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.519+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleChasingDreamGoldCommon/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:24.520+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleChasingDreamGoldCommon",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:24.525+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleChasingDreamGoldCommon"
+    },
+    {
+      "t": "2026-12-28T16:39:24.526+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleChasingDreamGoldCommon"
+    },
+    {
+      "t": "2026-12-28T16:39:24.528+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:24.529+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.532+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleChasingDreamGoldCommon",
+      "mCount": 2702,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.534+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleChasingDreamGoldCommon",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.562+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleChasingDreamGold/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:24.563+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleChasingDreamGold",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:24.567+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleChasingDreamGold"
+    },
+    {
+      "t": "2026-12-28T16:39:24.568+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleChasingDreamGold"
+    },
+    {
+      "t": "2026-12-28T16:39:24.570+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:24.571+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.574+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleChasingDreamGold",
+      "mCount": 2703,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.575+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleChasingDreamGold",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.641+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleDouXianChasingDreamGold/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:24.642+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleDouXianChasingDreamGold",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:24.649+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleDouXianChasingDreamGold"
+    },
+    {
+      "t": "2026-12-28T16:39:24.650+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleDouXianChasingDreamGold"
+    },
+    {
+      "t": "2026-12-28T16:39:24.651+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:24.652+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.654+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleDouXianChasingDreamGold",
+      "mCount": 2704,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.655+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleDouXianChasingDreamGold",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.946+08:00",
+      "ev": "define_call",
+      "id": "src/Unity/ModuleSiXiangChasingDreamGold/game.js"
+    },
+    {
+      "t": "2026-12-28T16:39:24.949+08:00",
+      "ev": "reg_buildin",
+      "name": "ModuleSiXiangChasingDreamGold",
+      "cbType": "function"
+    },
+    {
+      "t": "2026-12-28T16:39:24.958+08:00",
+      "ev": "launcher_require",
+      "name": "ModuleSiXiangChasingDreamGold"
+    },
+    {
+      "t": "2026-12-28T16:39:24.961+08:00",
+      "ev": "buildin_cb_enter",
+      "name": "ModuleSiXiangChasingDreamGold"
+    },
+    {
+      "t": "2026-12-28T16:39:24.963+08:00",
+      "ev": "rtC_enter"
+    },
+    {
+      "t": "2026-12-28T16:39:24.965+08:00",
+      "ev": "rtC",
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.969+08:00",
+      "ev": "buildin_cb_exit",
+      "name": "ModuleSiXiangChasingDreamGold",
+      "mCount": 2705,
+      "has144": true
+    },
+    {
+      "t": "2026-12-28T16:39:24.970+08:00",
+      "ev": "launcher_require_ret",
+      "name": "ModuleSiXiangChasingDreamGold",
+      "rType": "object",
+      "has": true
+    },
+    {
+      "t": "2026-12-28T16:42:30.554+08:00",
+      "ev": "getter_hit",
+      "cls": "o"
+    },
+    {
+      "t": "2026-12-28T16:42:30.556+08:00",
+      "ev": "hook_ok",
+      "cls": "o",
+      "already": true
+    }
+  ]
+}
