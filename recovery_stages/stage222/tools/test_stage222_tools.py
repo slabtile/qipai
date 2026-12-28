@@ -280,7 +280,7 @@ def main() -> int:
     passed = sum(1 for r in RESULTS if r["passed"])
     failed = len(RESULTS) - passed
     for r in RESULTS:
-        print("PASS " if r["passed"] else "FAIL " + r["name"] + ("" if r["passed"] else " :: " + r["error"]))
+        print(("PASS " if r["passed"] else "FAIL ") + r["name"] + ("" if r["passed"] else " :: " + r["error"]))
     print("tests=%d passed=%d failed=%d" % (len(RESULTS), passed, failed))
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
