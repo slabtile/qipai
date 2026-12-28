@@ -1,0 +1,15 @@
+step,source_file,source_offset,symbol_or_protocol,evidence,recovered_meaning,confidence,limitation
+01,_1252569603_481/src/GameBase/game.js,497209,g.Tk.J7e,"J7e:{xc:810,vL:\"GameDecorationNewCfg_H5.json\",sL:!0,wL:0,kK:\"all\",LM:!1}",配置ID 810 的注册名和通用配置类型,high,注册表本身不包含运行时记录值
+02,_400978107_481/src/Common/game.js,1412497,FYb,"FYb=()=>{g.wIc||g.$k([g.Tk.bJ.xc,g.Tk.J7e.xc]).finally(()=>{g.HIc();...})}",进入游戏前统一加载 ItemInfo_H5 与 GameDecorationNewCfg_H5,high,实际回调是否成功仍取决于服务器响应
+03,_1252569603_481/src/GameBase/game.js,49334,g.Zk,"仅 bJ / Vda 两个 ID 走 g.Mj(file) 本地 JSON 文件；其他 ID 调 g.M.Z.eQd(a,false,callback)",ID810走游戏服务器动态配置接口而非本地 cfg 文件加载分支,high,不代表服务器端存储形态
+04,_1252569603_481/src/GameBase/game.js,49334,g.$k / g.al,"$k 对同 ID Promise 去重；al 检查 g.M.nt.nTb 后请求缺失配置",配置缓存位于运行时内存表，启动路径自动请求 810,high,具体预载重试由业务生命周期决定
+05,_1252569603_481/src/GameBase/game.js,456185,g.Th.prototype.eQd,"eQd -> LHa(id,force) -> bna(id,md5)；读取 q.Flg.Elg.V / q.Flg.UYh.V / q.ORf / q.RDj.V",服务器应答携带 config id、版本MD5、配置文本和缓存控制标志,high,未获得真实 810 响应包
+06,_468376753_481/game.js,484993,g.bna / 10401-104,"request appdir stuffid %d md5str %s; g.se(Zg,10401,104,...); return x.Shi",配置内容通过游戏服务器 AppDir 请求通道取得,high,当前源码未提供玩家会话中的实际网络响应正文
+07,_1252569603_481/src/GameBase/game.js,6060,FHa / GHa / HHa,"/cfg_<id>.cfg; if /TsdkTransformCache exists, use /TsdkTransformCache/cfg_<id>.cfg; write q.ORf when RDj != 0",客户端有按配置ID分文件的转换缓存，810正文候选为 cfg_810.cfg,high,物理映射经Common FS适配层确认；当前缓存文件本身未采集
+08,_1252569603_481/src/GameBase/game.js,6060,IHa / JHa / KHa,"/TsdkTransformHashCache/cfg_md5.cfg stores gcb; gcb[id] is populated from response MD5",缓存版本清单包含配置ID服务器MD5,high,当前归档未包含运行时MD5缓存目录
+09,_1252569603_481/src/GameBase/game.js,49334,g.Zk callback,"q is passed to g.zd(q) immediately before Uk; g.zd parses JSON",Zk回调中的q是JSON文本，可在解析前直接导出,high,仅实际服务器响应才能补齐记录值
+10,_1252569603_481/src/GameBase/game.js,69843,Uk case 810 -> UOa,"case g.Tk.J7e.xc: UOa(f)",配置810解析结果进入方言/装扮表初始化器,high,未取得810实际内容
+11,_1252569603_481/src/GameBase/game.js,69843,UOa / initDecorationCfg,"按表分组保留ItemID或DecorationItemID，过滤ShowVersion / VersionNum",初始化Gc.rHa动态装扮资源表,high,版本过滤结果依赖缺失的实际配置
+12,_1252569603_481/src/GameBase/game.js,73877,g.Sm,"遍历Gc.rHa并匹配ItemID或DecorationItemID",用物品/装扮ID查询完整H5配置记录,high,32014156的动态条目值仍未知
+13,_1252569603_481/src/GameBase/game.js,266704 / 267250,g2a / G2a,"读取PackageFileName、EffectFiles、DownloadUrl；检查engine-cache并按需下载",动态配置记录驱动专属MP3 ZIP包名、URL和缓存路径,high,实际32014156 PackageFileName / URL / EffectFiles未恢复
+14,_400978107_481/src/Common/game.js,350978,HLFlow_enterGame -> FYb,"进入游戏前调用FYb()，之后继续MZa进入游戏流程",可在进入实际对局/玩法前触发配置810加载,high,不保证每种入口都触发同一生命周期
