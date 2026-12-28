@@ -1,0 +1,267 @@
+{
+  "schema": "stage222.dedup_export.v1",
+  "stage": 222,
+  "generated_at_utc": "2026-12-28T06:31:08Z",
+  "records_total": 3,
+  "unique_payload_count": 2,
+  "duplicate_record_count": 1,
+  "unique_captures": [
+    {
+      "dedup_key": "a953b3167b8ab84344c9c73d761b0103a9b32753b3c6eddad2d520c365b7daa7",
+      "payload_sha256": "f7a2ca6c9acf49466405e4dbc3fd90121c0a3c3e665d3bf7648f306a7845d9f2",
+      "first_capture_id": "stage222-synthetic-0001",
+      "seen_count": 2,
+      "invocation_indices": [
+        1,
+        2
+      ],
+      "data_origin": "synthetic_fixture",
+      "capture": {
+        "stage": 222,
+        "schema_version": "stage222.capture.v1",
+        "capture_type": "AsyncLoadEventHook.SetLoadDefs",
+        "capture_id": "stage222-synthetic-0001",
+        "invocation_index": 1,
+        "captured_at": "2026-12-28T10:00:00+08:00",
+        "capture_source": "stage222_runtime_observer",
+        "data_origin": "synthetic_fixture",
+        "synthetic": true,
+        "capture_status": "ok",
+        "capture_error": null,
+        "original_threw": false,
+        "original_error": null,
+        "truncated": false,
+        "truncation_notes": [],
+        "process": {
+          "pid": null,
+          "wechat_version": "8.0.81",
+          "wechat_version_code": 3240,
+          "android_sdk": 33,
+          "abi": "arm64-v8a",
+          "appid": "wxd0e404d795ea6f80",
+          "wxapkg_version": 482,
+          "module_package": "_-1565087784_482.wxapkg",
+          "module_member": "/src/Unity/ModuleInGameBase/game.js",
+          "module_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758"
+        },
+        "observer": {
+          "technique": "lsposed_java_v8_prelude_wrapper",
+          "technique_verified": false,
+          "injected_before_game_script": null,
+          "hook_style": "js_monkey_patch_wrapper_passthrough",
+          "module_id": 144,
+          "method_name": "SetLoadDefs",
+          "wrapper_calls_original": true,
+          "modifies_arguments": false,
+          "modifies_return_value": false
+        },
+        "timing": {
+          "wall_time_ms": 1798413601000,
+          "elapsed_since_wrapper_install_ms": null
+        },
+        "async_load_mode": true,
+        "event_id_begin": 80000,
+        "event_id_end": 89999,
+        "dependent_on_events_parameter": [
+          3501,
+          "3601",
+          99999
+        ],
+        "async_load_definition_count": 2,
+        "async_load_definitions": [
+          {
+            "index": 0,
+            "kind": "view",
+            "name": "HandView",
+            "path": "UI/HandView",
+            "task_name": "",
+            "description": "synthetic fixture",
+            "dependent_on_events": [
+              3501
+            ]
+          },
+          {
+            "index": 1,
+            "kind": "prefab",
+            "name": "",
+            "path": "UI/Replay",
+            "task_name": "",
+            "description": "synthetic fixture",
+            "dependent_on_events": [
+              3601
+            ]
+          }
+        ],
+        "generated_split_map_count": 2,
+        "generated_split_map": [
+          {
+            "source_event_id": 3501,
+            "generated_event_id": 80001,
+            "resource_count": 1,
+            "resources": [
+              {
+                "kind": "view",
+                "name": "HandView",
+                "path": "UI/HandView",
+                "task_name": "",
+                "description": "synthetic fixture"
+              }
+            ]
+          },
+          {
+            "source_event_id": 3601,
+            "generated_event_id": 80002,
+            "resource_count": 1,
+            "resources": [
+              {
+                "kind": "prefab",
+                "name": "",
+                "path": "UI/Replay",
+                "task_name": "",
+                "description": "synthetic fixture"
+              }
+            ]
+          }
+        ],
+        "notes": "SYNTHETIC FIXTURE ONLY - not produced by WeChat runtime; used to test Stage222 validator/dedup tooling.",
+        "payload_sha256": "f7a2ca6c9acf49466405e4dbc3fd90121c0a3c3e665d3bf7648f306a7845d9f2",
+        "dedup_key": "a953b3167b8ab84344c9c73d761b0103a9b32753b3c6eddad2d520c365b7daa7"
+      }
+    },
+    {
+      "dedup_key": "3dcd5766a4d27d446eeea727eb83692ff8d641935a2f16d662a5ce9463f73db6",
+      "payload_sha256": "4e36ac8c96c4e658840ff10995dc14017e1dfa1a31be608876db13bc748a37a8",
+      "first_capture_id": "stage222-synthetic-0003",
+      "seen_count": 1,
+      "invocation_indices": [
+        3
+      ],
+      "data_origin": "synthetic_fixture",
+      "capture": {
+        "stage": 222,
+        "schema_version": "stage222.capture.v1",
+        "capture_type": "AsyncLoadEventHook.SetLoadDefs",
+        "capture_id": "stage222-synthetic-0003",
+        "invocation_index": 3,
+        "captured_at": "2026-12-28T10:00:05+08:00",
+        "capture_source": "stage222_runtime_observer",
+        "data_origin": "synthetic_fixture",
+        "synthetic": true,
+        "capture_status": "ok",
+        "capture_error": null,
+        "original_threw": false,
+        "original_error": null,
+        "truncated": false,
+        "truncation_notes": [],
+        "process": {
+          "pid": null,
+          "wechat_version": "8.0.81",
+          "wechat_version_code": 3240,
+          "android_sdk": 33,
+          "abi": "arm64-v8a",
+          "appid": "wxd0e404d795ea6f80",
+          "wxapkg_version": 482,
+          "module_package": "_-1565087784_482.wxapkg",
+          "module_member": "/src/Unity/ModuleInGameBase/game.js",
+          "module_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758"
+        },
+        "observer": {
+          "technique": "lsposed_java_v8_prelude_wrapper",
+          "technique_verified": false,
+          "injected_before_game_script": null,
+          "hook_style": "js_monkey_patch_wrapper_passthrough",
+          "module_id": 144,
+          "method_name": "SetLoadDefs",
+          "wrapper_calls_original": true,
+          "modifies_arguments": false,
+          "modifies_return_value": false
+        },
+        "timing": {
+          "wall_time_ms": 1798413603000,
+          "elapsed_since_wrapper_install_ms": null
+        },
+        "async_load_mode": true,
+        "event_id_begin": 80000,
+        "event_id_end": 89999,
+        "dependent_on_events_parameter": [
+          3501,
+          3701
+        ],
+        "async_load_definition_count": 2,
+        "async_load_definitions": [
+          {
+            "index": 0,
+            "kind": "view",
+            "name": "HandView",
+            "path": "UI/HandView",
+            "task_name": "",
+            "description": "synthetic fixture",
+            "dependent_on_events": [
+              3501
+            ]
+          },
+          {
+            "index": 1,
+            "kind": "task",
+            "name": "",
+            "path": "",
+            "task_name": "SyntheticTaskB",
+            "description": "synthetic fixture",
+            "dependent_on_events": [
+              3701
+            ]
+          }
+        ],
+        "generated_split_map_count": 2,
+        "generated_split_map": [
+          {
+            "source_event_id": 3501,
+            "generated_event_id": 80001,
+            "resource_count": 1,
+            "resources": [
+              {
+                "kind": "view",
+                "name": "HandView",
+                "path": "UI/HandView",
+                "task_name": "",
+                "description": "synthetic fixture"
+              }
+            ]
+          },
+          {
+            "source_event_id": 3701,
+            "generated_event_id": 80002,
+            "resource_count": 1,
+            "resources": [
+              {
+                "kind": "task",
+                "name": "",
+                "path": "",
+                "task_name": "SyntheticTaskB",
+                "description": "synthetic fixture"
+              }
+            ]
+          }
+        ],
+        "notes": "SYNTHETIC FIXTURE ONLY - not produced by WeChat runtime; used to test Stage222 validator/dedup tooling.",
+        "payload_sha256": "4e36ac8c96c4e658840ff10995dc14017e1dfa1a31be608876db13bc748a37a8",
+        "dedup_key": "3dcd5766a4d27d446eeea727eb83692ff8d641935a2f16d662a5ce9463f73db6"
+      }
+    }
+  ],
+  "duplicates": [
+    {
+      "kind": "duplicate_payload",
+      "capture_id": "stage222-synthetic-0002",
+      "invocation_index": 2,
+      "duplicate_of": "stage222-synthetic-0001",
+      "dedup_key": "a953b3167b8ab84344c9c73d761b0103a9b32753b3c6eddad2d520c365b7daa7",
+      "payload_sha256": "f7a2ca6c9acf49466405e4dbc3fd90121c0a3c3e665d3bf7648f306a7845d9f2"
+    }
+  ],
+  "data_origin_summary": {
+    "synthetic_fixture": 3
+  },
+  "contains_real_runtime_data": false,
+  "real_runtime_record_count": 0
+}

@@ -1,0 +1,26 @@
+{
+  "stage": 221,
+  "input_capture_stage": 220,
+  "purepb_schema_event_count": 191,
+  "static_direct_listener_count": 7,
+  "captured_global_dependency_event_count": 2,
+  "captured_resource_definition_dependency_event_count": 2,
+  "captured_split_map_source_event_count": 2,
+  "purepb_events_with_async_resource_gate": 2,
+  "purepb_events_with_static_listener_and_gate": 1,
+  "purepb_events_with_gate_but_no_static_listener": 1,
+  "purepb_events_without_static_listener_or_gate": 183,
+  "generated_event_id_range": {
+    "begin": 80000,
+    "end": 89999,
+    "valid": true
+  },
+  "generated_internal_ids_in_range_count": 2,
+  "generated_internal_ids_out_of_range_count": 0,
+  "generated_internal_ids_out_of_range": [],
+  "duplicate_split_map_source_event_ids": [],
+  "dependency_event_ids_not_in_purepb_schema": [],
+  "capture_timestamp": "2026-12-28T10:00:05+08:00",
+  "capture_is_real_runtime_data_only_when_user_supplies_wechat_export": true,
+  "interpretation_caveat": "An async resource gate hit proves interception/dependency linkage only; it does not prove a business listener reads the event payload."
+}

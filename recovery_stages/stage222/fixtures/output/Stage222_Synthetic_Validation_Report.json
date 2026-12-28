@@ -1,0 +1,40 @@
+{
+  "schema": "stage222.capture_validation_report.v1",
+  "stage": 222,
+  "generated_at_utc": "2026-12-28T06:31:08Z",
+  "inputs": [
+    "fixtures\\Stage222_Synthetic_Capture.json",
+    "fixtures\\Stage222_Synthetic_Capture_Duplicate.json",
+    "fixtures\\Stage222_Synthetic_Capture_SecondCall.json"
+  ],
+  "records_total": 3,
+  "valid_records": 3,
+  "invalid_records": 0,
+  "stage221_compatible_records": 3,
+  "records": [
+    {
+      "input_index": 0,
+      "capture_id": "stage222-synthetic-0001",
+      "invocation_index": 1,
+      "stage221_compatible": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "input_index": 1,
+      "capture_id": "stage222-synthetic-0002",
+      "invocation_index": 2,
+      "stage221_compatible": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "input_index": 2,
+      "capture_id": "stage222-synthetic-0003",
+      "invocation_index": 3,
+      "stage221_compatible": true,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "stage": 222,
+  "schema_version": "stage222.capture.v1",
+  "capture_type": "AsyncLoadEventHook.SetLoadDefs",
+  "capture_id": "stage222-invalid-0001",
+  "invocation_index": 4,
+  "captured_at": "2026-12-28T10:00:09+08:00",
+  "capture_source": "stage222_runtime_observer",
+  "data_origin": "synthetic_fixture",
+  "synthetic": true,
+  "capture_status": "ok",
+  "capture_error": null,
+  "original_threw": false,
+  "original_error": null,
+  "truncated": false,
+  "truncation_notes": [],
+  "process": {
+    "pid": null,
+    "wechat_version": "8.0.81",
+    "wechat_version_code": 3240,
+    "android_sdk": 33,
+    "abi": "arm64-v8a",
+    "appid": "wxd0e404d795ea6f80",
+    "wxapkg_version": 482,
+    "module_package": "_-1565087784_482.wxapkg",
+    "module_member": "/src/Unity/ModuleInGameBase/game.js",
+    "module_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758"
+  },
+  "observer": {
+    "technique": "lsposed_java_v8_prelude_wrapper",
+    "technique_verified": false,
+    "injected_before_game_script": null,
+    "hook_style": "js_monkey_patch_wrapper_passthrough",
+    "module_id": 144,
+    "method_name": "SetLoadDefs",
+    "wrapper_calls_original": true,
+    "modifies_arguments": true,
+    "modifies_return_value": false
+  },
+  "timing": {
+    "wall_time_ms": 1798413604000,
+    "elapsed_since_wrapper_install_ms": null
+  },
+  "async_load_mode": true,
+  "event_id_begin": 80000,
+  "event_id_end": 89999,
+  "async_load_definition_count": 2,
+  "async_load_definitions": [
+    {
+      "index": 0,
+      "kind": "view",
+      "name": "HandView",
+      "path": "UI/HandView",
+      "task_name": "",
+      "description": "synthetic fixture",
+      "dependent_on_events": [
+        3501
+      ]
+    },
+    {
+      "index": 1,
+      "kind": "prefab",
+      "name": "",
+      "path": "UI/Replay",
+      "task_name": "",
+      "description": "synthetic fixture",
+      "dependent_on_events": [
+        3601
+      ]
+    }
+  ],
+  "generated_split_map_count": 2,
+  "generated_split_map": [
+    {
+      "source_event_id": 3501,
+      "generated_event_id": 80001,
+      "resource_count": 1,
+      "resources": [
+        {
+          "kind": "view",
+          "name": "HandView",
+          "path": "UI/HandView",
+          "task_name": "",
+          "description": "synthetic fixture"
+        }
+      ]
+    },
+    {
+      "source_event_id": 3601,
+      "generated_event_id": 80002,
+      "resource_count": 1,
+      "resources": [
+        {
+          "kind": "prefab",
+          "name": "",
+          "path": "UI/Replay",
+          "task_name": "",
+          "description": "synthetic fixture"
+        }
+      ]
+    }
+  ],
+  "notes": "SYNTHETIC FIXTURE ONLY - not produced by WeChat runtime; used to test Stage222 validator/dedup tooling.",
+  "payload_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "dedup_key": "0000000000000000000000000000000000000000000000000000000000000000"
+}
