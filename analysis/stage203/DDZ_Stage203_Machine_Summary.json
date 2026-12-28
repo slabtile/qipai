@@ -1,0 +1,83 @@
+{
+  "stage": 203,
+  "baseline_stage": 202,
+  "repository": "slabtile/qipai",
+  "source_zip_sha256": "ca9f5fccf77c6a0634323f5f4e2305df948a8a7b2ed3b0d3e7c2350566465084",
+  "wxapkg_validation": {
+    "packages": 51,
+    "passed": 51,
+    "failed": 0,
+    "members": 147
+  },
+  "quickchat": {
+    "detail_rows": 1549,
+    "unique_nonempty_ids": 1548,
+    "missing_id_rows": 1,
+    "nonempty_sound_id_rows": 1503,
+    "blank_sound_id_rows": 46,
+    "empty_cdn_path_rows": 1549,
+    "display_rows": 127,
+    "display_relations": 3021,
+    "unique_situations": 125,
+    "dialect_item_ids": 185
+  },
+  "stage179_crosscheck": {
+    "common_nonempty_ids": 1548,
+    "text_mismatches": 0,
+    "sound_id_mismatches": 0,
+    "missing_ids_either_direction": 0
+  },
+  "dialect_resource": {
+    "ugd_records": 171,
+    "legacy_ogg_urls": 168,
+    "mina_mp3_urls": 57,
+    "both_url_types": 57,
+    "legacy_only": 111,
+    "no_url": 3,
+    "display_items_with_ugd": 164,
+    "without_ugd": 21
+  },
+  "voice_package_iteminfo": {
+    "unique_ids": 160,
+    "app3d_present": 159,
+    "mina_present": 160,
+    "with_ugd_record": 153,
+    "without_ugd_record": 7
+  },
+  "target_32014156": {
+    "name": "语音包·英雄卡白泽",
+    "iteminfo_mina_present": true,
+    "iteminfo_app3d_present": false,
+    "situation_id": 4024,
+    "quickchat_relations": 18,
+    "custom_ugd_legacy_record_present": false,
+    "chat_ids_21001_to_21011_sound_ids": "0..10",
+    "quickchat_86_sound_id": 86,
+    "quickchat_88_sound_id": 88,
+    "custom_h5_metadata": "unresolved; GameDecorationNewCfg_H5.json config 810 is absent from current device caches"
+  },
+  "dynamic_h5_config": {
+    "name": "GameDecorationNewCfg_H5.json",
+    "config_id": 810,
+    "present_in_targeted_cache": false,
+    "present_in_device_cache": false
+  },
+  "g8a": {
+    "man_keys": 74,
+    "woman_keys": 74,
+    "rows": 148,
+    "sound_id_union": 74
+  },
+  "cached_mp3": {
+    "files": 7,
+    "unique_sha256": 4,
+    "engine_cache_custom_package_present": false
+  },
+  "binary_limits": {
+    "bundle_game_common_audio_bundle_present": false,
+    "split_chat_audio_bundles_present": false,
+    "byte_identity_verified": false
+  },
+  "overall_project_progress_estimate_percent": 96,
+  "overall_progress_note": "Engineering-scope weighted estimate; not runtime equivalence, source fidelity or final delivery completion."
+}
