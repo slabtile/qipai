@@ -1,0 +1,13 @@
+{
+  "target_source": "_1252569603_481/src/GameBase/game.js",
+  "target_source_bytes": 1066445,
+  "patched_output_bytes": 1067572,
+  "matched_insertion_points": 1,
+  "source_file_overwritten": false,
+  "patcher_self_check": "passed",
+  "patched_javascript_node_syntax_check": "passed",
+  "synthetic_capture_analyzer_test": "passed",
+  "synthetic_test_warning": "The analyzer was tested only against a synthetic JSON fixture; it is not real config 810 evidence.",
+  "capture_runtime_executed": false,
+  "real_config_810_response_obtained": false
+}
