@@ -1,0 +1,25 @@
+{
+  "status": "verified_combined_test_package",
+  "input_stage205_zip": "/mnt/data/ddz_stage205_work/packages/ddz_stage204_config810_capture_test.zip",
+  "input_sha256": "caa30fad0675255904bb73a7cc7e3b75c458ea1d296707d1b52c2dd941fd7f88",
+  "output_zip": "/mnt/data/ddz_stage220_work/packages/ddz_stage220_config810_async_load_capture_test.zip",
+  "output_sha256": "eed4712e5e771e96bfceb3b7a0658fc774cb3aa85472a23cd75935aac6784b47",
+  "wxapkg_count_validated": 51,
+  "newly_modified_wxapkg": [
+    "general/_-1565087784_481.wxapkg"
+  ],
+  "stage204_config810_hook_preserved": true,
+  "stage220_async_load_hook_added": true,
+  "target_member": "src/Unity/ModuleInGameBase/game.js",
+  "target_member_original_bytes": 4340927,
+  "target_member_patched_bytes": 4344221,
+  "target_member_original_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+  "target_member_patched_sha256": "0be9c7146b06af5eab5963d23bd0dc90515f3dfa999c34bc428aa8a7e1d461c1",
+  "target_package_member_count": 1,
+  "all_other_wxapkgs_byte_identical_to_stage205_input": true,
+  "outer_zip_crc": "passed",
+  "patched_js_node_syntax": "passed",
+  "original_ddz_zip_overwritten": false,
+  "runtime_capture_executed": false,
+  "capture_file": "wx.env.USER_DATA_PATH/DDZ_Stage220_AsyncLoadEventHook_Capture.json"
+}
