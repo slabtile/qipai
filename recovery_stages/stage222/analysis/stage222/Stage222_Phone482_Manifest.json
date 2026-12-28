@@ -837,8 +837,8 @@
           "size": 786
         },
         {
-          "name": "/assets/BundleNewLetterLite/native/89/8966d208-c70c-4ae6-8056-c6bec3688499.935df.png",
-          "size": 50852
+          "name": "/assets/NewLetterLite/native/89",
+          "size": 0
         },
         {
           "name": "/assets/BundleNewLetterLite/native/92/927538b1-4efc-494d-a814-db7bf3ca9607.a9335.png",
@@ -1078,7 +1078,7 @@
         },
         {
           "name": "/subContext/resMd5/UI/select_scene/endgame/endgame0-002cae.png",
-          "size": 31858
+          "size": 45817
         },
         {
           "name": "/game.js",
