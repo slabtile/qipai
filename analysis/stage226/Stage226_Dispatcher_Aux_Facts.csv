@@ -1,0 +1,11 @@
+fact_id,symbol,value,evidence
+F-01,PAUSE_FOREVER / G.mm,2147483647,Framework module 69584: `n=2147483647` exported as `mm` (G=t(69584) in module 67313; u.PAUSE_FOREVER=G.mm)
+F-02,AddSplitMsg(,10,core package only: 1 definition (67313) + 8 calls in InitEventSplitMap + 1 external call in module 7639 addSplitMsgs -> no other registrant
+F-03,AddSplitMsgHandler(,1,definition only in 67313 (1) -> m_listGameSvrMsgSplitHandler is never populated statically
+F-04,OnSplitMsg(,"refs=1, impls=0",only call site in 67313 SplitGameSvrMsgIfNeed; no implementation anywhere -> dead branch
+F-05,AddNonHoldMsgWhitelist(,8,definition in 67313 + 7 caller methods restored under restored/methods/whitelist/
+F-06,SetReconnectSvrMsgAction(,2,definition in 67313 + 1 caller 25143 TryDealOrCacheLoginGameSvrRspInfo (restored in Stage225 module)
+F-07,TryDispatchMsgSync(,5,definition in 67313 + 4 caller methods restored under restored/methods/resume/
+F-08,GameEvent wire fields,7,Ge/ut/Re in module 22036: EventID(1)/PlayerID(2)/RoomID(3)/TableID(4)/SeatID(5)/OtherInfoNum(6)/OtherInfo(7)
+F-09,RoomNotify payload builders,"kTo=rt, o3l=ne","97711 NotifySimpleRoomEvent: n=(0,G.kTo)(); u=(0,G.o3l)(); u.EventID=Number(r), PlayerID=-1, RoomID, TableID, SeatID=-1"
+F-10,OtherInfo wire fields,"Type(1/8), Len(2/16), Value(3/26)",module 1584 (G=t(1584) in module 22036): aM encode / SI decode / NF normalize / OX default; Value via module 65333 gMK/kCg/V4p

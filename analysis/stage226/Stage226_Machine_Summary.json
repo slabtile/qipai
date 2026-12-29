@@ -1,0 +1,26 @@
+{
+  "schema": "stage226.machine_summary.v1",
+  "stage": 226,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "framework_js_sha256": "6e4636e1a19f08de3e0d9b745e5791af0beb74002f44d04a799a8fd81c0fa115",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3"
+  },
+  "restored": {
+    "modules": 2,
+    "functions": 7,
+    "caller_methods": 11,
+    "total_files": 20,
+    "total_bytes": 7452
+  },
+  "key_values": {
+    "PAUSE_FOREVER": 2147483647,
+    "G_mm_source": "Framework module 69584",
+    "AddSplitMsg_external_callers": 1,
+    "AddSplitMsgHandler_callers": 0,
+    "OnSplitMsg_implementations": 0,
+    "AddNonHoldMsgWhitelist_callers": 7,
+    "TryDispatchMsgSync_callers": 4
+  }
+}
