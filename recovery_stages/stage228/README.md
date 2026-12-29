@@ -21,7 +21,7 @@
     `16155 LeaveRoomForChangeScene`（`"ServiceRoomHelper.LeaveRoom"`）、`84129 UILeaveRoomHoldService`（`"UILeaveRoomHoldService"`）。
   - 状态探针：`70327 OnGiveCardTimeupCommon`（`IsPaused() && HasPendingHoldableMsg() && IsFightMode(...)` 时跳过超时处理并输出 `GetActivePauseReasonsStr()`）。
 - **reconnect_extra（2 个，2,579B）**：`25143 OnEnterRoomByQuickEnd`（2,305B；`m_sceneIdIfLockState=!1`、`m_pendingReconnectLoginAction=null`、emit 25004）；
-  `43213 LeaveRoom`（274B；`u.c.Instance.OnLeaveRoom()`，结果 123070027 时 `InGameListener.OnLeaveRoomEnd(0,null)`）。
+  `43213 LeaveRoom`（274B；`u.c.Instance.OnLeaveRoom()`，结果 `123070027` 时 `InGameListener.OnLeaveRoomEnd(0,null)`）。
 - **playback（1 个，918B）**：`65533 Next`（回放 `Next()`：`!IsPaused()||最后一条` → `super.Next()`；否则设置 `m_bSendMsgWithForceResume=!0`、
   `resumeEvent()`、必要时 `this.Resume()`）。
 - **调用映射表**（`Stage228_Pause_Resume_Call_Map.csv`，53 行 = 52 条 dispatcher 调用 + 1 条 state_clear）：自动按模块别名解析

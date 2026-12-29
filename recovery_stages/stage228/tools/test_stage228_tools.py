@@ -223,6 +223,7 @@ def _():
         assert by_id[cid]["reason_value"] == rv, (cid, by_id[cid]["reason_value"])
     for r in rows:
         assert (KIT / r["restored_ref"]).exists(), "missing " + r["restored_ref"]
+    # reason values must match module 67313 enum
     core = R24.read_text(R.DEFAULT_EXTRACTED / R.CORE)
     rng = {m: (s, e) for m, s, e in R24.module_index(core)}
     rmap = R.build_reason_map(core[rng[67313][0]:rng[67313][1]])
@@ -234,18 +235,19 @@ def _():
 
 @test("all_state_channel_callers_now_covered")
 def _():
+    # Stage228 counts + prior-stage counts must equal Stage227 alias-resolved totals
     rows = read_csv("Stage228_Pause_Resume_Call_Map.csv")
     ch = Counter(r["channel"] for r in rows)
-    assert ch["Pause"] + 1 == 17
-    assert ch["Resume"] + 9 == 28
+    assert ch["Pause"] + 1 == 17          # +1 Stage226 82924 RequestStartGame
+    assert ch["Resume"] + 9 == 28         # +9: Stage224 7639(1); Stage226 95795/4700/10656/86944(4); Stage227 33455 DoResume(1), 25143 OnEnterRoomEnd(1), 21920 x2(2)
     assert ch["PauseForTime"] == 4
-    assert ch["IsPauseBy"] + 5 == 9
-    assert ch["IsPaused"] + 2 == 5
+    assert ch["IsPauseBy"] + 5 == 9       # +5: Stage227 33455 x2, 21920 x3
+    assert ch["IsPaused"] + 2 == 5        # +2: Stage227 25143 x2
     assert ch["HasPendingHoldableMsg"] == 1
     assert ch["ForceResume"] == 3
     assert ch["GetActivePauseReasonsStr"] == 1
     assert ch["OnLeaveRoom"] == 1
-
+    # cross-check prior-stage Source Index files contain the referenced method starts
     def has(idx, mid, start):
         p = R24.SCRATCH / idx
         with open(p, encoding="utf-8-sig", newline="") as f:
