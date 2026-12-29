@@ -186,6 +186,7 @@ def _():
         ref = r["restored_ref"]
         if ref.startswith("restored/"):
             assert (KIT / ref).exists(), "missing " + ref
+    # pause reason values referenced in chain CSV
     text = (ANALYSIS / "Stage227_Pause_Resume_Chain.csv").read_text(encoding="utf-8-sig")
     for s in ("LoadModuleBySceneID=280", "ShowResult=25", "LoadGameRes=144", "TranningGuide=13"):
         assert s in text, s
@@ -213,6 +214,7 @@ def _():
     assert "ShowResult=25" in facts["F-01"]["evidence"] and "LoadGameRes=144" in facts["F-01"]["evidence"]
     assert "TranningGuide=13" in facts["F-01"]["evidence"] and "LoadModuleBySceneID=280" in facts["F-01"]["evidence"]
     assert "LoadModuleBySceneID(280)" in facts["F-02"]["evidence"]
+    # verify alias-resolved call counts recomputed by the tool helper
     rng = {m: (s, e) for m, s, e in R24.module_index(core)}
     assert R.alias_calls(core, rng, "Pause")["total"] == 17
     assert R.alias_calls(core, rng, "PauseForTime")["total"] == 4
