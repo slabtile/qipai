@@ -1,0 +1,51 @@
+{
+  "schema": "stage225.input_sources.v1",
+  "stage": 225,
+  "note": "Stage225 producer/dispatcher restoration only reads local extracted 482 package copies. No phone access, no wxapkg modification, no Stage220-224 overwrite.",
+  "inputs": [
+    {
+      "id": "extracted_482_packages",
+      "kind": "directory",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/stage223_p1/extracted",
+      "content": "47 wxapkg packages extracted in Stage223 P1 (read-only input)",
+      "used_by": ["tools/stage225_restore.py"],
+      "key_member_hashes": {
+        "_-1565087784_482/src/Unity/ModuleInGameBase/game.js": {
+          "bytes": 4340927,
+          "sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+          "role": "modules 25143, 97711, 67313, 73034 (producers/dispatcher)"
+        },
+        "_-2103025393_482/src/Unity/ModuleBase/game.js": {
+          "sha256": "ce2875c69e637e8d80afefa790f94e60a80de5df88e06972feba3bfe02ed675b",
+          "role": "module 91958 StageEntriesBuilder (u.AsyncLoadDefs read)"
+        }
+      }
+    },
+    {
+      "id": "core_wxapkg_baseline",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/phone482/_-1565087784_482.wxapkg",
+      "bytes": 4340992,
+      "sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3",
+      "role": "hash baseline check only (unchanged since Stage222 P0)"
+    },
+    {
+      "id": "stage224_helpers",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/stage224_kit/tools/stage224_restore.py",
+      "role": "reused read-only slice/brace helpers (module_index, find_method_slice, write_slice, write_csv)"
+    }
+  ],
+  "upstream_sentinels_unchanged": {
+    "stage222_runtime_p3_real_capture": "5eed4e4a93c612d046b79985be5bdfa0ee0fe7fda0927d0c294cdc02d9cd156a",
+    "stage223_progress_report": "e2c0a00275af2361240501902330297dadcd270fa19851ff33dfdbc9c73adf5a",
+    "stage224_progress_report": "544772a9c98e54033699deaceb1860bc2081833bfb38fcc82a16f435fba73f19",
+    "stage224_source_index": "0da0d1f8f3ebb0b12925c238db0130e094b28e6484f63bc289b119b205788085"
+  },
+  "safety": {
+    "phone_touched": false,
+    "wxapkg_modified": false,
+    "lsposed_redeployed": false,
+    "stage220_221_222_223_224_modified": false
+  }
+}
