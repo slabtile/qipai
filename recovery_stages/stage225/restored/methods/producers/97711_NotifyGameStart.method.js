@@ -1,0 +1,1 @@
+NotifyGameStart(){this.NotifySimpleRoomEvent(5)}

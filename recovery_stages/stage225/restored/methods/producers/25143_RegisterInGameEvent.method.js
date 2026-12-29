@@ -1,0 +1,1 @@
+RegisterInGameEvent(){h.xj.Instance.InGameListener=this}

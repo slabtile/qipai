@@ -1,0 +1,1 @@
+OnGameStart(z,Se){f.I.Info(`OnGameStart nResult:${z}`,m.j.TSDKServices),z==0&&Oe.c.Instance.OnGameSvrMsg(109076,Se,void 0)}

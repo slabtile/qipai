@@ -1,0 +1,1 @@
+NotifySimpleRoomEvent(r){let n=(0,G.kTo)(),u=(0,G.o3l)();u.EventID=Number(r),u.PlayerID=-1,u.RoomID=this.RoomID,u.TableID=this.TableID,u.SeatID=-1,n.GameEvent.push(u),n.GameEventNum=n.GameEvent.length,this.NotifyRoomEvent(n)}
