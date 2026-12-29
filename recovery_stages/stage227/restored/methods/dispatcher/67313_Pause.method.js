@@ -1,0 +1,1 @@
+Pause(o,l=8e3,d=null){this.PauseInner(o,l,d,!0)}

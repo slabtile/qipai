@@ -1,0 +1,1 @@
+ForceResume(o){var l;y.I.Event(`GameSvrMsgDispatcher.ForceResume reason=${o}`);for(let[d,c]of this.m_holdDict)(l=c.Item2)==null||l.call(c,2);this.m_holdDict.clear()}

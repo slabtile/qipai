@@ -1,0 +1,1 @@
+TryRecordMsgAfterReconnect(o,l,d){if(this.m_onSvrReconnectInfoAction==null)return!1;let c=this.m_nonHoldMsgWhitelist.get(o);return(c==null||!c)&&(C.u.assert(this.IsPaused(),"断线重回消息目前只可能因为有业务层Hold消息，所以才会延迟触发"),this.m_msgListAfterReconnect.push({evtID:o,msg:l,errNo:d}),y.I.Info(`OnGameSvrMsgInternal add to m_msgListAfterReconnect. evtID=${o}`),!0)}

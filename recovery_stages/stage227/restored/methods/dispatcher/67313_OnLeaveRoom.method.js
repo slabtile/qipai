@@ -1,0 +1,1 @@
+OnLeaveRoom(){this.DispatchTrialBeanMoneyBeforeLeave(),this.Reset("OnLeaveRoom",!1),this.ClearReconnectSvrMsgAction(),this.m_isLeavingRoom=!0}

@@ -1,0 +1,1 @@
+PauseForTime(o,l,d=null){this.PauseInner(o,l,d,!1)}

@@ -1,0 +1,1 @@
+HasPendingHoldableMsg(){return this.m_msgList.length>0}

@@ -1,0 +1,1 @@
+IsPaused(){return this.m_holdDict.size>0}

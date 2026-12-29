@@ -1,0 +1,1 @@
+IsPauseBy(o){return this.m_holdDict.has(o)}

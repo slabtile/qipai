@@ -1,0 +1,1 @@
+Reset(o,l=!0,d=!1){y.I.Event(`GameSvrMsgDispatcher.Reset reason=${o} keepHold=${d}`),this.m_msgList.clear(),d||this.m_holdDict.clear(),this.m_isDispatching=!1,this.m_isLeavingRoom=!1,this.m_nonHoldMsgList.clear(),l||this.m_nonHoldMsgWhitelist.clear()}
