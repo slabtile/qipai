@@ -1,0 +1,1 @@
+ResumeMsg(){r.c.Instance.Resume(r.n.GiveCardAnim)}

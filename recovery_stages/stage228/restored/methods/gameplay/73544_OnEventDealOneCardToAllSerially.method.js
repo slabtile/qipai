@@ -1,0 +1,1 @@
+OnEventDealOneCardToAllSerially(We,Ie){if(!this.m_cardDealer.DealOneCard)return void y.u.assert(!1);let Oe=this.m_cardDealer;a.c.Instance.Pause(a.n.DealCardAnim),Oe.DealOneCardToAllSerially(We,Ie,()=>a.c.Instance.Resume(a.n.DealCardAnim))}

@@ -1,0 +1,1 @@
+execute(d){return e.I.Info("HoldMessageOp: pause message queue"),b.c.Instance.Pause(b.n.GiveCardPipelineHold),f.F.CONTINUE}

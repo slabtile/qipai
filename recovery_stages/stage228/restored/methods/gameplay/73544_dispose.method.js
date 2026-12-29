@@ -1,0 +1,1 @@
+dispose(){let We=(0,X.$ref)(this.m_waitCoroutine);C.S.CancelWait(We),this.m_waitCoroutine=(0,X.$unref)(We),super.dispose(),this.m_cardDealer.StopDealAnim(),a.c.Instance.Resume(a.n.DealCardAnim)}

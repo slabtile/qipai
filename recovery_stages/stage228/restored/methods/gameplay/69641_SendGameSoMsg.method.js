@@ -1,0 +1,1 @@
+SendGameSoMsg(a,o=-1){if(a==null)return y.I.Error("SendGameSoMsg notifyData == null"),-1;D.c.Instance.IsPaused()&&this.m_context.m_bSendMsgWithForceResume&&D.c.Instance.ForceResume("PbGameSvrSimulatorBase SendGameSoMsg");let l=super.SendGameSoMsg(a,o);return e.H.Instance.emit(109073,this.m_context.m_bPlayingPreGiveCardMsg,this.GetCurrGiveIndex()),l}

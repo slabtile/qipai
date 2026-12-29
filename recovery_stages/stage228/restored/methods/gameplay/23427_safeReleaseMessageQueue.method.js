@@ -1,0 +1,1 @@
+safeReleaseMessageQueue(){C.c.Instance.IsPauseBy(C.n.GiveCardPipelineHold)&&(e.I.Info("GiveCardPipeline.safeReleaseMessageQueue: releasing held message queue"),C.c.Instance.Resume(C.n.GiveCardPipelineHold))}

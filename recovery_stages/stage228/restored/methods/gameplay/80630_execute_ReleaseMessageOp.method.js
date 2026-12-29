@@ -1,0 +1,1 @@
+execute(d){return e.I.Info(`ReleaseMessageOp[${this.slotName}]: resume message queue`),b.c.Instance.IsPauseBy(b.n.GiveCardPipelineHold)&&b.c.Instance.Resume(b.n.GiveCardPipelineHold),f.F.CONTINUE}
