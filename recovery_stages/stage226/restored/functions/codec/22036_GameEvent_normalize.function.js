@@ -1,0 +1,1 @@
+function Ge(Pt){var O,x,re,J,ht,Ht,Mt;let he=Ke();return he.EventID=(O=Pt.EventID)!=null?O:0,he.PlayerID=(x=Pt.PlayerID)!=null?x:0,he.RoomID=(re=Pt.RoomID)!=null?re:0,he.TableID=(J=Pt.TableID)!=null?J:0,he.SeatID=(ht=Pt.SeatID)!=null?ht:0,he.OtherInfoNum=(Ht=Pt.OtherInfoNum)!=null?Ht:0,he.OtherInfo=((Mt=Pt.OtherInfo)==null?void 0:Mt.map(At=>(0,G.NF)(At)))||[],he}

@@ -1,0 +1,1 @@
+function ne(Pt){return Ge(Pt!=null?Pt:{})}

@@ -1,0 +1,1 @@
+OnEventEnterRoomSuccess(c,g){m.c.Instance.AddNonHoldMsgWhitelist(64,!0)}

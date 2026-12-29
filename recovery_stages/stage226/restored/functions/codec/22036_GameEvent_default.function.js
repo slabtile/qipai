@@ -1,0 +1,1 @@
+function Ke(){return{EventID:0,PlayerID:0,RoomID:0,TableID:0,SeatID:0,OtherInfoNum:0,OtherInfo:[]}}

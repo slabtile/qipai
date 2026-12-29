@@ -1,0 +1,1 @@
+dispose(){h.Kv.IsPauseMsgCrossStageGameResult||(b.c.Instance.Resume(b.n.ShowResult),b.c.Instance.TryDispatchMsgSync(),m.A.ReleaseOthersAvatarIfLeave()),super.dispose()}

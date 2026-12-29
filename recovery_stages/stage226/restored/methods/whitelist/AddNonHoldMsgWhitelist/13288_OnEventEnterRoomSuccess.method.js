@@ -1,0 +1,1 @@
+OnEventEnterRoomSuccess(){m.n.Proxy.PbServiceProxy.Simulator.IsNewSimulator&&f.c.Instance.AddNonHoldMsgWhitelist(109088,!1)}
