@@ -1,0 +1,14 @@
+fact_id,symbol,value,evidence
+F-01,PauseReason enum (67313 r/n),379,"module 67313 head `(n=r||(r={}))[...]`: 379 entries 0..378; key values ShowResult=25, LoadGameRes=144, TranningGuide=13, LoadModuleBySceneID=280"
+F-02,PauseForever allowed reasons,8,"assert list: ShowResult(25), FinaResult(53), NewbieGuideJJP(12), TranningGuide(13), GuideJL(137), LoadGameRes(144), LoadModuleBySceneID(280), PlayMatchVS(149)"
+F-03,PauseForever( call sites,"total=7, external=6","67313 def + external: mod25143 x1, mod91761 x1, mod7639 x1, mod33455 x1, mod21920 x2"
+F-04,Pause / PauseForTime / ForceResume calls,"Pause=17, PauseForTime=4, ForceResume=3","alias-resolved `.c.Instance.<channel>(` calls in core excluding 67313; ForceResume callers: mod69641, mod16155, mod84129"
+F-05,Resume( calls,28,alias-resolved `.c.Instance.Resume(` calls in core excluding 67313 (23 modules)
+F-06,IsPauseBy / IsPaused / HasPendingHoldableMsg calls,"IsPauseBy=9, IsPaused=5, HasPendingHoldableMsg=1",alias-resolved calls (HasPendingHoldableMsg callers: mod70327)
+F-07,SetReconnectSvrMsgAction(,2,67313 def + 1 caller 25143 TryDealOrCacheLoginGameSvrRspInfo (IsPaused && IsCurGameStage)
+F-08,ClearReconnectSvrMsgAction(,4,67313 def + OnLeaveRoom call + 25143 OnEnterRoomDirectEnd + 25143 OnGameSvrReconnectInfo
+F-09,TryRecordMsgAfterReconnect(,2,67313 def + 1 call at top of OnGameSvrMsgInternal; non-whitelisted evt -> m_msgListAfterReconnect when m_onSvrReconnectInfoAction != null
+F-10,m_isLeavingRoom,4,ctor init false; Reset sets false; OnGameSvrMsgInternal guard evt!=109087; OnLeaveRoom sets true
+F-11,OnLeaveRoom(,2,67313 def + 1 external caller mod43213
+F-12,IsPauseMsgCrossStageGameResult,7,"3 defaults =!1 in module 20939 presets (offsets 1248001/1252708/1254924) + 4 checks (95795/4700 AutoStartGame, 10656/86944 dispose); no true assignment in core"
+F-13,m_pendingReconnectLoginAction,9,25143 only: ctor null; OnEnterRoomByQuickEnd/OnEnterRoomDirectEnd/OnGameSvrReconnectInfo/OnLeaveRoomEnd null; OnMainsvrInfo invokes once; OnEnterRoomEnd defers
