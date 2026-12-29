@@ -1,0 +1,50 @@
+{
+  "schema": "stage228.tool_selftest.v1",
+  "stage": 228,
+  "generated_at_utc": "2026-12-29T13:06:38Z",
+  "tests_total": 10,
+  "tests_passed": 10,
+  "tests_failed": 0,
+  "results": [
+    {
+      "name": "input_hashes_match_baseline",
+      "passed": true
+    },
+    {
+      "name": "restore_is_deterministic_and_matches_kit",
+      "passed": true
+    },
+    {
+      "name": "restored_slices_match_source_offsets",
+      "passed": true
+    },
+    {
+      "name": "restored_js_syntax_valid",
+      "passed": true
+    },
+    {
+      "name": "give_card_pipeline_and_anim_callers_restored",
+      "passed": true
+    },
+    {
+      "name": "force_resume_and_state_probe_callers_restored",
+      "passed": true
+    },
+    {
+      "name": "call_map_matches_channels_and_reasons",
+      "passed": true
+    },
+    {
+      "name": "all_state_channel_callers_now_covered",
+      "passed": true
+    },
+    {
+      "name": "stage228_facts_counted",
+      "passed": true
+    },
+    {
+      "name": "previous_stage_sentinels_unchanged",
+      "passed": true
+    }
+  ]
+}

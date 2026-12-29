@@ -1,0 +1,54 @@
+call_id,module_id,method,channel,call_expr,reason_name,reason_value,restored_ref
+D-01,23427,safeReleaseMessageQueue,IsPauseBy,IsPauseBy(C.n.GiveCardPipelineHold),GiveCardPipelineHold,364,restored/methods/gameplay/23427_safeReleaseMessageQueue.method.js
+D-02,23427,safeReleaseMessageQueue,Resume,Resume(C.n.GiveCardPipelineHold),GiveCardPipelineHold,364,restored/methods/gameplay/23427_safeReleaseMessageQueue.method.js
+D-03,36050,execute,IsPauseBy,IsPauseBy(c),,,restored/methods/gameplay/36050_execute.method.js
+D-04,80630,execute,Pause,Pause(b.n.GiveCardPipelineHold),GiveCardPipelineHold,364,restored/methods/gameplay/80630_execute_HoldMessageOp.method.js
+D-05,80630,execute,IsPauseBy,IsPauseBy(b.n.GiveCardPipelineHold),GiveCardPipelineHold,364,restored/methods/gameplay/80630_execute_ReleaseMessageOp.method.js
+D-06,80630,execute,Resume,Resume(b.n.GiveCardPipelineHold),GiveCardPipelineHold,364,restored/methods/gameplay/80630_execute_ReleaseMessageOp.method.js
+D-07,69641,SendGameSoMsg,IsPaused,IsPaused(),,,restored/methods/gameplay/69641_SendGameSoMsg.method.js
+D-08,69641,SendGameSoMsg,ForceResume,"ForceResume(""PbGameSvrSimulatorBase SendGameSoMsg"")",,,restored/methods/gameplay/69641_SendGameSoMsg.method.js
+D-09,74326,BeforeAnim,Pause,"Pause(r.n.GiveCardAnim, ...)",GiveCardAnim,30,restored/methods/gameplay/74326_BeforeAnim.method.js
+D-10,74326,ResumeMsg,Resume,Resume(r.n.GiveCardAnim),GiveCardAnim,30,restored/methods/gameplay/74326_ResumeMsg.method.js
+D-11,73544,dispose,Resume,Resume(a.n.DealCardAnim),DealCardAnim,20,restored/methods/gameplay/73544_dispose.method.js
+D-12,73544,OnEventDealCard,Pause,Pause(a.n.DealCardAnim),DealCardAnim,20,restored/methods/gameplay/73544_OnEventDealCard.method.js
+D-13,73544,OnEventDealCard,Resume,Resume(a.n.DealCardAnim),DealCardAnim,20,restored/methods/gameplay/73544_OnEventDealCard.method.js
+D-14,73544,OnEventDealOneCard,Pause,Pause(a.n.DealCardAnim),DealCardAnim,20,restored/methods/gameplay/73544_OnEventDealOneCard.method.js
+D-15,73544,OnEventDealOneCard,Resume,Resume(a.n.DealCardAnim),DealCardAnim,20,restored/methods/gameplay/73544_OnEventDealOneCard.method.js
+D-16,73544,OnEventDealOneCardToAllSerially,Pause,Pause(a.n.DealCardAnim),DealCardAnim,20,restored/methods/gameplay/73544_OnEventDealOneCardToAllSerially.method.js
+D-17,73544,OnEventDealOneCardToAllSerially,Resume,Resume(a.n.DealCardAnim),DealCardAnim,20,restored/methods/gameplay/73544_OnEventDealOneCardToAllSerially.method.js
+D-18,43092,PlayInsertSelf,Pause,Pause(f.n.BottomCardInsertHandAnim),BottomCardInsertHandAnim,21,restored/methods/gameplay/43092_PlayInsertSelf.method.js
+D-19,43092,PlayInsertSelf,Resume,Resume(f.n.BottomCardInsertHandAnim),BottomCardInsertHandAnim,21,restored/methods/gameplay/43092_PlayInsertSelf.method.js
+D-20,48755,PlayCardTypeAnim,IsPauseBy,IsPauseBy($e.n.GiveCardAnim),GiveCardAnim,30,restored/methods/gameplay/48755_PlayCardTypeAnim.method.js
+D-21,48755,PlayCardTypeAnim,Pause,Pause($e.n.GiveCardAnim),GiveCardAnim,30,restored/methods/gameplay/48755_PlayCardTypeAnim.method.js
+D-22,48755,PlayCardTypeAnim,Resume,Resume($e.n.GiveCardAnim),GiveCardAnim,30,restored/methods/gameplay/48755_PlayCardTypeAnim.method.js
+D-23,630,OnEventNotifyMultiUpResult,Pause,Pause(l.n.MultiUpEnd),MultiUpEnd,22,restored/methods/gameplay/630_OnEventNotifyMultiUpResult.method.js
+D-24,630,OnEventNotifyMultiUpResult,Resume,Resume(l.n.MultiUpEnd),MultiUpEnd,22,restored/methods/gameplay/630_OnEventNotifyMultiUpResult.method.js
+D-25,6874,PauseMsgIfAllPlayerDone,PauseForTime,"PauseForTime(d.n.BeforeOrderResult, ...)",BeforeOrderResult,23,restored/methods/gameplay/6874_PauseMsgIfAllPlayerDone.method.js
+D-26,6874,OnEventOrderResultRsp,PauseForTime,"PauseForTime(d.n.OnOrderResult, ...)",OnOrderResult,39,restored/methods/gameplay/6874_OnEventOrderResultRsp.method.js
+D-27,6874,ShowOrderResult,Pause,Pause(d.n.OrderResult),OrderResult,24,restored/methods/gameplay/6874_ShowOrderResult.method.js
+D-28,6874,ShowOrderResult,Resume,Resume(d.n.OrderResult),OrderResult,24,restored/methods/gameplay/6874_ShowOrderResult.method.js
+D-29,62995,OnEventNotifySelectBeneathResult,PauseForTime,"PauseForTime(G.n.OnNotifySelectBeneathResult, ...)",OnNotifySelectBeneathResult,27,restored/methods/gameplay/62995_OnEventNotifySelectBeneathResult.method.js
+D-30,11557,OnEventNofityUIShowWild,Pause,Pause(u.n.DelayShowWildCard),DelayShowWildCard,1,restored/methods/gameplay/11557_OnEventNofityUIShowWild.method.js
+D-31,11557,OnEventNofityUIShowWild,Resume,Resume(u.n.DelayShowWildCard),DelayShowWildCard,1,restored/methods/gameplay/11557_OnEventNofityUIShowWild.method.js
+D-32,16155,LeaveRoomForChangeScene,ForceResume,"ForceResume(""ServiceRoomHelper.LeaveRoom"")",,,restored/methods/gameplay/16155_LeaveRoomForChangeScene.method.js
+D-33,16155,EnterRoomSuccessImpl,Pause,Pause(i.n.LoadStageResDownload),LoadStageResDownload,372,restored/methods/gameplay/16155_EnterRoomSuccessImpl.method.js
+D-34,84129,UILeaveRoomHoldService,ForceResume,"ForceResume(""UILeaveRoomHoldService"")",,,restored/methods/gameplay/84129_UILeaveRoomHoldService.method.js
+D-35,29820,OnEventStageAssetsReady,Resume,Resume(G.n.TransitionAni),TransitionAni,32,restored/methods/gameplay/29820_OnEventStageAssetsReady.method.js
+D-36,95795,FinishWaitForUserEnter,Resume,Resume(d.n.InRoomLoadAvatar),InRoomLoadAvatar,35,restored/methods/gameplay/95795_FinishWaitForUserEnter.method.js
+D-37,95795,OnEventPreEnterRoom,Pause,Pause(d.n.InRoomLoadAvatar),InRoomLoadAvatar,35,restored/methods/gameplay/95795_OnEventPreEnterRoom.method.js
+D-38,86939,InitCommonSettings,Resume,Resume(b.n.LoadStageResDownload),LoadStageResDownload,372,restored/methods/gameplay/86939_InitCommonSettings.method.js
+D-39,38927,ShowMultiValue,Pause,"Pause(r.n.MultiUpAnim, ...)",MultiUpAnim,34,restored/methods/gameplay/38927_ShowMultiValue.method.js
+D-40,38927,ShowMultiValue,Resume,Resume(r.n.MultiUpAnim),MultiUpAnim,34,restored/methods/gameplay/38927_ShowMultiValue.method.js
+D-41,82602,ResumeRotationAnimHold,Resume,Resume(f.n.BottomCardsRotationAnim),BottomCardsRotationAnim,36,restored/methods/gameplay/82602_ResumeRotationAnimHold.method.js
+D-42,82602,PlayShowBottomCrdAnim,Pause,"Pause(f.n.BottomCardsRotationAnim, ...)",BottomCardsRotationAnim,36,restored/methods/gameplay/82602_PlayShowBottomCrdAnim.method.js
+D-43,63415,PlayTipsAnim,Resume,Resume(f.n.RunFastOrderAnim),RunFastOrderAnim,28,restored/methods/gameplay/63415_PlayTipsAnim.method.js
+D-44,63415,PlayAnim,Pause,Pause(f.n.RunFastOrderAnim),RunFastOrderAnim,28,restored/methods/gameplay/63415_PlayAnim.method.js
+D-45,77073,PlayTipsAnim,Resume,Resume(f.n.RunFastOrderAnim),RunFastOrderAnim,28,restored/methods/gameplay/77073_PlayTipsAnim.method.js
+D-46,77073,PlayAnim,Pause,Pause(f.n.RunFastOrderAnim),RunFastOrderAnim,28,restored/methods/gameplay/77073_PlayAnim.method.js
+D-47,70327,OnGiveCardTimeupCommon,IsPaused,IsPaused(),,,restored/methods/gameplay/70327_OnGiveCardTimeupCommon.method.js
+D-48,70327,OnGiveCardTimeupCommon,HasPendingHoldableMsg,HasPendingHoldableMsg(),,,restored/methods/gameplay/70327_OnGiveCardTimeupCommon.method.js
+D-49,70327,OnGiveCardTimeupCommon,GetActivePauseReasonsStr,GetActivePauseReasonsStr(),,,restored/methods/gameplay/70327_OnGiveCardTimeupCommon.method.js
+D-50,21920,OnEventTSDKStartGame,PauseForTime,"PauseForTime(l.n.MjpGameStart, ...)",MjpGameStart,92,restored/methods/gameplay/21920_OnEventTSDKStartGame.method.js
+D-51,43213,LeaveRoom,OnLeaveRoom,OnLeaveRoom(),,,restored/methods/reconnect_extra/43213_LeaveRoom.method.js
+D-52,65533,Next,IsPaused,IsPaused(),,,restored/methods/playback/65533_Next.method.js
+D-53,25143,OnEnterRoomByQuickEnd,state_clear,m_sceneIdIfLockState=!1; m_pendingReconnectLoginAction=null,m_pendingReconnectLoginAction,,restored/methods/reconnect_extra/25143_OnEnterRoomByQuickEnd.method.js

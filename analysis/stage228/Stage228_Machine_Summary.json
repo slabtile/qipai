@@ -1,0 +1,40 @@
+{
+  "schema": "stage228.machine_summary.v1",
+  "stage": 228,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3"
+  },
+  "restored": {
+    "methods": 38,
+    "gameplay": 35,
+    "reconnect_extra": 2,
+    "playback": 1,
+    "total_files": 38,
+    "total_bytes": 23110
+  },
+  "calls": {
+    "total": 52,
+    "by_channel": {
+      "PauseForTime": 4,
+      "PauseForever": 0,
+      "Pause": 16,
+      "Resume": 19,
+      "IsPauseBy": 4,
+      "IsPaused": 3,
+      "HasPendingHoldableMsg": 1,
+      "ForceResume": 3,
+      "GetActivePauseReasonsStr": 1,
+      "OnLeaveRoom": 1
+    },
+    "distinct_literal_reasons": 17
+  },
+  "key_values": {
+    "PauseReason_enum_entries": 379,
+    "ForceResume_callers": 3,
+    "HasPendingHoldableMsg_callers": 1,
+    "OnLeaveRoom_calls": 1,
+    "Stage227_remaining_actual": 35
+  }
+}
