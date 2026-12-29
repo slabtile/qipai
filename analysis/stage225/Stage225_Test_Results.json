@@ -1,0 +1,42 @@
+{
+  "schema": "stage225.tool_selftest.v1",
+  "stage": 225,
+  "generated_at_utc": "2026-12-29T09:36:23Z",
+  "tests_total": 8,
+  "tests_passed": 8,
+  "tests_failed": 0,
+  "results": [
+    {
+      "name": "input_hashes_match_baseline",
+      "passed": true
+    },
+    {
+      "name": "restore_is_deterministic_and_matches_kit",
+      "passed": true
+    },
+    {
+      "name": "restored_slices_match_source_offsets",
+      "passed": true
+    },
+    {
+      "name": "restored_js_syntax_valid",
+      "passed": true
+    },
+    {
+      "name": "109076_producers_restored",
+      "passed": true
+    },
+    {
+      "name": "3713_dispatch_and_split_map_restored",
+      "passed": true
+    },
+    {
+      "name": "modulebase_async_load_defs_reader_restored",
+      "passed": true
+    },
+    {
+      "name": "previous_stage_sentinels_unchanged",
+      "passed": true
+    }
+  ]
+}

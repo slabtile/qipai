@@ -1,0 +1,35 @@
+{
+  "schema": "stage225.machine_summary.v1",
+  "stage": 225,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3",
+    "package_js_sha256": {
+      "_-1565087784_482.wxapkg": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+      "_-2103025393_482.wxapkg": "ce2875c69e637e8d80afefa790f94e60a80de5df88e06972feba3bfe02ed675b"
+    }
+  },
+  "restored": {
+    "modules": 5,
+    "methods": 24,
+    "total_files": 29,
+    "total_bytes": 68577
+  },
+  "producer_chain": {
+    "109076_network": "25143 OnRoomNotify case 5 -> OnGameStart -> Oe(t(67313)).c.Instance.OnGameSvrMsg(109076, GameEvent, undefined)",
+    "109076_simulator": "97711 NotifyGameStart -> NotifySimpleRoomEvent(5) -> NotifyRoomEvent -> OnRoomNotify(0, bytes); imported by 21920 as t(97711)",
+    "3713_network": "67313 OnGameSOMsg: Type 888 PurePB op.$case=3713 -> SOMsgType2EventID(3713)=3713 -> OnGameSvrMsg(3713, value, Eno)",
+    "split_registration": "67313 AddSplitMsg(r,[n,r]) called by 7639 addSplitMsgs at SetLoadDefs; InitEventSplitMap only pre-registers 109089/109090 aliases",
+    "dispatch": "SplitGameSvrMsgIfNeed(r) iterates m_eventSplitMap[r] -> OnGameSvrMsgInternal per id -> m_msgList -> DispatchMsg emit(evtID,msg,errNo), halted while IsPaused()"
+  },
+  "facts": {
+    "25143_ongamestart_calls_GameSvrMsg_109076": 1,
+    "67313_init_split_pairs": 8,
+    "67313_AddSplitMsg_total": 9,
+    "67313_SplitGameSvrMsgIfNeed_refs": 2,
+    "67313_pause_forever_loadgameres": true,
+    "97711_notify_simple_room_event": true,
+    "25143_imports_67313": true
+  }
+}
