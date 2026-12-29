@@ -1,0 +1,1 @@
+AddSplitMsgHandler(o){this.m_listGameSvrMsgSplitHandler.push(o)}

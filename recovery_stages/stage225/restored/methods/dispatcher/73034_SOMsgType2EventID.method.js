@@ -1,0 +1,1 @@
+SOMsgType2EventID(n){return e.u.assert(1e4>Number(n)),n}

@@ -1,0 +1,1 @@
+PauseForever(o,l=null){C.u.assert(o==r.ShowResult||o==r.FinaResult||o==r.NewbieGuideJJP||o==r.TranningGuide||o==r.GuideJL||o==r.LoadGameRes||o==r.LoadModuleBySceneID||o==r.PlayMatchVS,`PauseForever not allow reason: ${r[o]}`),this.Pause(o,u.PAUSE_FOREVER,l)}

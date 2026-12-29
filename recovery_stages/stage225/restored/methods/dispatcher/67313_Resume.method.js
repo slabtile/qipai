@@ -1,0 +1,1 @@
+Resume(o){this.ResumeInner(o,0)}

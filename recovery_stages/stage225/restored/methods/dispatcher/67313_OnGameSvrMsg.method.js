@@ -1,0 +1,1 @@
+OnGameSvrMsg(o,l,d){this.SplitGameSvrMsgIfNeed(o,l,d)||this.OnGameSvrMsgInternal(o,l,d)}
