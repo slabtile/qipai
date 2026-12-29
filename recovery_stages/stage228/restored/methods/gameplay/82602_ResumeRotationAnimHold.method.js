@@ -1,0 +1,1 @@
+ResumeRotationAnimHold(){this.m_pausedForRotationAnim&&(this.m_pausedForRotationAnim=!1,f.c.Instance.Resume(f.n.BottomCardsRotationAnim))}

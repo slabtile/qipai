@@ -1,0 +1,1 @@
+PlayAnim(r,n=null){e.I.Info(`PlayAnim viewChair = ${r}`),f.c.Instance.Pause(f.n.RunFastOrderAnim),this.gameObject.SetActive(!0),this.CleanAnim(),this.m_finishCB=n,this.PlayCardAnim(r),this.PlayTipsAnim(r,this.m_imgTips,1),this.PlayFirstGiveSound(r)}

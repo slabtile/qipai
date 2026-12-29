@@ -1,0 +1,1 @@
+LeaveRoom(){u.c.Instance.OnLeaveRoom();let c=a.n.LeaveRoom();return G.I.Info(`LeaveRoom result=${c}`,D.j.Room),c==123070027&&(a.n.CancelEnterRoom(),C.S.WaitForFrames(1,()=>{var g;(g=b.xj.Instance.InGameListener)==null||g.OnLeaveRoomEnd(0,null)})),e.H.Instance.emit(25036),c}
