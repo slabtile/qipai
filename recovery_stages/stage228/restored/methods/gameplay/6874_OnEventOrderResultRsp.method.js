@@ -1,0 +1,1 @@
+OnEventOrderResultRsp(L){D.I.Debug("GamePieceOrder::OnEventOrderResultRsp"),r.k.getInstance().LastOrderNextChair=-1,r.k.getInstance().LastOrderType=0,T.Kv.OrderResultPauseTimeMS!=0&&d.c.Instance.PauseForTime(d.n.OnOrderResult,T.Kv.OrderResultPauseTimeMS),this.ShowOrderResultTips(L),C.H.Instance.emit(25067,!1),C.H.Instance.emit(109010)}

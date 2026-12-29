@@ -1,0 +1,1 @@
+LeaveRoomForChangeScene(){i.c.Instance.ForceResume("ServiceRoomHelper.LeaveRoom"),Lt.D.LeaveRoom()}

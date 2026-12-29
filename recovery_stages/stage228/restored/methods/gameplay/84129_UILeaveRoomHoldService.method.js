@@ -1,0 +1,1 @@
+UILeaveRoomHoldService(){G.u.assert(g.k.getInstance().IsPlaying()),this.LeaveGameScene(),this.m_cmdPlayingHandler=new ne.l,this.m_cmdPlayingHandler.init(),k.c.Instance.ForceResume("UILeaveRoomHoldService")}

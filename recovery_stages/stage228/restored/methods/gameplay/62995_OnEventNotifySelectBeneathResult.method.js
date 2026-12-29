@@ -1,0 +1,1 @@
+OnEventNotifySelectBeneathResult(){let h=y.k.getInstance().SelectBeneathViewChair==0?2e3:3e3;G.c.Instance.PauseForTime(G.n.OnNotifySelectBeneathResult,h),this.ShowSelectBeneathResult(!1)}

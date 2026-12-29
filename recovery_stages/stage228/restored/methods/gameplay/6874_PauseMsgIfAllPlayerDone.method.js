@@ -1,0 +1,1 @@
+PauseMsgIfAllPlayerDone(){let L=!0;f.e.ViewChairAuto(B=>{L=L&&r.k.getInstance().GetPlayerOrder(B)!=0}),L&&d.c.Instance.PauseForTime(d.n.BeforeOrderResult,500)}

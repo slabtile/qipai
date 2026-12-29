@@ -1,0 +1,1 @@
+OnEventStageAssetsReady(){y.V.Instance.IsCurPlayingStage()&&(D.n.ResumeCameraRender(),e.S.WaitTime(1,()=>{G.c.Instance.Resume(G.n.TransitionAni)}))}

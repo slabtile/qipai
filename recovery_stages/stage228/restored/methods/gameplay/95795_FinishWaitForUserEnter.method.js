@@ -1,0 +1,1 @@
+FinishWaitForUserEnter(){y.I.Event("GamePieceStartGame timeout or load finish"),m.e.ViewChairAuto(A=>{if(A!=0)try{e.H.Instance.emit(109115,A,0)}catch(_){y.I.Error(`${_}`)}}),this.m_timeoutFrame=-1,this.m_avatarsToLoad.clear(),this.m_vcMatchMakingDisplay&&this.m_vcMatchMakingDisplay.HideMatching(),d.c.Instance.Resume(d.n.InRoomLoadAvatar)}
