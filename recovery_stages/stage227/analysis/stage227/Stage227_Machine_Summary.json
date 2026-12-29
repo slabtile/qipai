@@ -1,0 +1,33 @@
+{
+  "schema": "stage227.machine_summary.v1",
+  "stage": 227,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3"
+  },
+  "restored": {
+    "methods": 26,
+    "dispatcher_methods": 13,
+    "reconnect_methods": 6,
+    "pause_forever_callers": 7,
+    "total_files": 26,
+    "total_bytes": 10078
+  },
+  "key_values": {
+    "PauseReason_enum_entries": 379,
+    "ShowResult": 25,
+    "LoadGameRes": 144,
+    "TranningGuide": 13,
+    "LoadModuleBySceneID": 280,
+    "PauseForever_external_callers": 6,
+    "Pause_calls": 17,
+    "PauseForTime_calls": 4,
+    "ForceResume_calls": 3,
+    "Resume_calls": 28,
+    "IsPauseMsgCrossStageGameResult_occurrences": 7,
+    "SetReconnectSvrMsgAction_total": 2,
+    "ClearReconnectSvrMsgAction_total": 4,
+    "TryRecordMsgAfterReconnect_total": 2
+  }
+}
