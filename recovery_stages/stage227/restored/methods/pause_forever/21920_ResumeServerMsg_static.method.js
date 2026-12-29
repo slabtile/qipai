@@ -1,0 +1,1 @@
+ResumeServerMsg(){Mn.m_msgPaused&&(Mn.m_msgPaused=!1,l.c.Instance.IsPauseBy(l.n.TranningGuide)&&l.c.Instance.Resume(l.n.TranningGuide))}

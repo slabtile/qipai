@@ -1,0 +1,1 @@
+PauseServerMsg(){Mn.m_msgPaused||l.c.Instance.IsPauseBy(l.n.TranningGuide)||(l.c.Instance.PauseForever(l.n.TranningGuide),Mn.m_msgPaused=!0)}

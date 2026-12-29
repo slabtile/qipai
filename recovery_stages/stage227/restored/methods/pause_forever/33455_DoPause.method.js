@@ -1,0 +1,1 @@
+DoPause(){r.c.Instance.IsPauseBy(r.n.TranningGuide)||r.c.Instance.PauseForever(r.n.TranningGuide)}

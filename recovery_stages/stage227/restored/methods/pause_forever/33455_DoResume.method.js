@@ -1,0 +1,1 @@
+DoResume(){r.c.Instance.IsPauseBy(r.n.TranningGuide)&&r.c.Instance.Resume(r.n.TranningGuide)}
