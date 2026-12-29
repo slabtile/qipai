@@ -108,7 +108,7 @@
 - **带超时的暂停**：`74326 BeforeAnim` 调用 `Pause(GiveCardAnim,8e3,cb)`（8s 超时回调 `AfterAnim(v,E)`，超时参数 `E=1`）；`6874 OnEventOrderResultRsp` 以 `T.Kv.OrderResultPauseTimeMS` 为时长；`62995` 按 `SelectBeneathViewChair` 选 2e3/3e3；`630`/`6874 ShowOrderResult`/`29820`/`21920` 使用 2s/1s/1s/动画时长。
 - **回放分支（65533 `Next`）**：`this.Pause()` 后 `!b.c.Instance.IsPaused()||a?(super.Next(),C.I.Info("PlayBack, SuperNext"))`，否则继续播放（`m_bSendMsgWithForceResume=!0`、`SuspendUIEvents()`、`emit(109123)`、`resumeEvent()`、`emit(109396)`、`emit(109073)`、必要时 `this.Resume()`、`resumeEvent()` + `ResumeMsgAll()`）。与 69641 `SendGameSoMsg` 的 `IsPaused()&&m_bSendMsgWithForceResume&&ForceResume(...)` 配对。
 - **超时保护（70327 `OnGiveCardTimeupCommon`）**：`IsPaused() && HasPendingHoldableMsg() && IsFightMode(GetPlayModeBySceneID($e.n.SceneID))` 时直接 return 并记录 `OnGiveCardTimeupCommon skip: dispatcher paused with pending msgs, reasons=${GetActivePauseReasonsStr()}`；这是 `HasPendingHoldableMsg()` 与 `GetActivePauseReasonsStr()` 的唯一调用点。
-- **离房（43213 `LeaveRoom`）**：`u.c.Instance.OnLeaveRoom()` → `a.n.LeaveRoom()`；结果 123070027 时 `CancelEnterRoom()` 并下一帧调用 `InGameListener.OnLeaveRoomEnd(0,null)`；最后 `emit(25036)`。
+- **离房（43213 `LeaveRoom`）**：`u.c.Instance.OnLeaveRoom()` → `a.n.LeaveRoom()`；结果 `123070027` 时 `CancelEnterRoom()` 并下一帧调用 `InGameListener.OnLeaveRoomEnd(0,null)`；最后 `emit(25036)`。
 - **快速进房结束（25143 `OnEnterRoomByQuickEnd`）**：先把 `m_sceneIdIfLockState=!1`、`m_pendingReconnectLoginAction=null`，通知 `m_pEvtRecord`，`emit(25004,z)`；后续成功路径解码 `EN3(Ye)` 等（与重连 pending 链在 Stage227 的清理路径互补）。
 
 ## 4. 状态通道调用全量闭合（与 Stage227 修正）
@@ -137,7 +137,7 @@
 | F-02 | Stage228 dispatcher state calls | 52 | 16/19/4/4/3/1/3/1/1（Pause/Resume/PauseForTime/IsPauseBy/IsPaused/HasPendingHoldableMsg/ForceResume/GetActivePauseReasonsStr/OnLeaveRoom）+ 1 state_clear |
 | F-03 | Stage227 remaining-count correction | 35（Stage227 报告写 43） | 49 唯一方法 = 已还原 14（224 1 + 226 5 + 227 8）+ 剩余 35 |
 | F-04 | ForceResume callers | 3 | 69641、16155、84129 |
-| F-05 | OnLeaveRoom callers | 2 total（67313 定义 + 1 调用） | 43213 LeaveRoom；结果 123070027 → `OnLeaveRoomEnd(0,null)` |
+| F-05 | OnLeaveRoom callers | 2 total（67313 定义 + 1 调用） | 43213 LeaveRoom；结果 `123070027` → `OnLeaveRoomEnd(0,null)` |
 | F-06 | GiveCardPipelineHold pairing | 364 | 80630 Hold/Release execute + 23427 safeReleaseMessageQueue |
 | F-07 | HasPendingHoldableMsg caller | 1 | 70327 OnGiveCardTimeupCommon |
 | F-08 | IsPaused callers total | 5 | 65533 Next、69641 SendGameSoMsg、25143 ×2、70327 OnGiveCardTimeupCommon |
