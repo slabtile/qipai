@@ -1,0 +1,1 @@
+OnPrivateRoomNeedReEnter(z,Se){var de,Be;let Ye=k.u.GetTLVValueByType(10067,Number(Se.OtherInfoNum),Se.OtherInfo),ze=(Be=(de=Ye==null?void 0:Ye.NextSceneInfo)==null?void 0:de.NextSceneID)!=null?Be:0;f.I.Info(`OnPrivateRoomNeedReEnter nextSceneID:${ze}`,m.j.TSDKServices),y.H.Instance.emit(109110,ze)}

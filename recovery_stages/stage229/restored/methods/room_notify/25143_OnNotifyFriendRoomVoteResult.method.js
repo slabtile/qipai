@@ -1,0 +1,1 @@
+OnNotifyFriendRoomVoteResult(z,Se){y.H.Instance.emit(109404,Se)}

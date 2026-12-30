@@ -1,0 +1,1 @@
+resolveHoldReason(d){var c;return(c=a.SLOT_HOLD_REASON_MAP[d])!=null?c:n.n.GiveCardAnim}

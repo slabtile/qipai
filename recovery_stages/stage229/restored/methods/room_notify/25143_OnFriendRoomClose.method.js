@@ -1,0 +1,1 @@
+OnFriendRoomClose(z,Se){y.H.Instance.emit(109106,Se)}

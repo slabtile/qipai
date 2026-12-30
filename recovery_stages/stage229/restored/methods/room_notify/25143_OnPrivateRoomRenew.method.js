@@ -1,0 +1,1 @@
+OnPrivateRoomRenew(z,Se){z==0&&Se!=null&&this.DispatchTLVFromGameSvr(Se.OtherInfoNum,Se.OtherInfo),y.H.Instance.emit(109107,Se)}
