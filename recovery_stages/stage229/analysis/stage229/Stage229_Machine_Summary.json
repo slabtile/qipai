@@ -1,0 +1,32 @@
+{
+  "schema": "stage229.machine_summary.v1",
+  "stage": 229,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3"
+  },
+  "restored": {
+    "total_files": 20,
+    "room_notify_handlers": 17,
+    "slot_hold": 2,
+    "codec": 1,
+    "total_bytes": 6029
+  },
+  "key_values": {
+    "on_room_notify_case_labels": 26,
+    "on_room_notify_handlers_restored": 17,
+    "slot_hold_map_entries": 8,
+    "value_default_fields": 104,
+    "slot_reasons": {
+      "WAIT_NVWA_SKILL_GIVE_ANIM": "165",
+      "WAIT_NVWA_LIANSHI_ANIM": "165",
+      "WAIT_NVWA_FINAL_CARDTYPE_ANIM": "165",
+      "WAIT_ZHOUYU_FIRE_ANIM": "171",
+      "WAIT_ZHOUYU_FINAL_CARDTYPE_ANIM": "171",
+      "WAIT_LIBAI_GIVE_ANIM": "167",
+      "WAIT_XIXI_POISON": "74",
+      "WAIT_XIAOQIAO_INFECT": "75"
+    }
+  }
+}
