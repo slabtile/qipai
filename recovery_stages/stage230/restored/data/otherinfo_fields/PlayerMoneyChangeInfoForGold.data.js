@@ -1,0 +1,1 @@
+Pe.PlayerMoneyChangeInfoForGold!==void 0&&re(Pe.PlayerMoneyChangeInfoForGold,Qt.uint32(698).fork()).ldelim()

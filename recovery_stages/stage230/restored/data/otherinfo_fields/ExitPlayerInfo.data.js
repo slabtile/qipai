@@ -1,0 +1,1 @@
+Pe.ExitPlayerInfo!==void 0&&(function(M,Qe=e.Writer.create()){return M.nStandUpReason!==0&&Qe.uint32(8).int32(M.nStandUpReason),Qe})(Pe.ExitPlayerInfo,Qt.uint32(162).fork()).ldelim()

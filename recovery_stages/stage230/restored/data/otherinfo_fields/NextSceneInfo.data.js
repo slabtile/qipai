@@ -1,0 +1,1 @@
+Pe.NextSceneInfo!==void 0&&(function(M,Qe=e.Writer.create()){return M.NextSceneID!==0&&Qe.uint32(8).int32(M.NextSceneID),Qe})(Pe.NextSceneInfo,Qt.uint32(834).fork()).ldelim()

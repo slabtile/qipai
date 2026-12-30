@@ -1,0 +1,1 @@
+Pe.RelationRoomServerInfo!==void 0&&(function(M,Qe=e.Writer.create()){return M.RoomNumber!==""&&Qe.uint32(10).string(M.RoomNumber),M.OwnerUin!==0&&Qe.uint32(16).uint32(M.OwnerUin),Qe})(Pe.RelationRoomServerInfo,Qt.uint32(730).fork()).ldelim()
