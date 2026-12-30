@@ -1,0 +1,11 @@
+fact_id,symbol,value,evidence
+F-01,OtherInfo outer fields,104,Ba (gMK) field guards `Pe.<Field>!==void 0&&` count = 104 = Value default _a fields (Stage229)
+F-02,outer tag range,10..834 (field 1..104),wire tags monotonic in declaration order: True; wire_type=2 (length-delimited) for all
+F-03,encoding styles,"inline=93, helper=11","helper functions in Ba: E, Et, Oe, V, Z, an, re, tn, u"
+F-04,OnRoomNotify 8 fields outer tags,114/666/730/834/122/162/98/698,"PlayerCountNormalItemChangeInfo=114, UpdateTransparentInfo=666, RelationRoomServerInfo=730, NextSceneInfo=834, PlayerAvatarChangeInfo=122, ExitPlayerInfo=162, PlayerMoneyChangeInfo=98, PlayerMoneyChangeInfoForGold=698"
+F-05,sub-fields extracted,25,"from 8 inline/re snippets: PlayerCountNormalItemChangeInfo 7, UpdateTransparentInfo 5, RelationRoomServerInfo 2, NextSceneInfo 1, PlayerAvatarChangeInfo 4, ExitPlayerInfo 1, re 5"
+F-06,MoneyChange int64 handling,MoneyChangeValue(16)/MoneyCurValue(24) int64 via BigInt.asIntN(64) range check,"re helper throws `value provided for field message.MoneyChangeValue of type int64 too large` when out of range, sends .int64(toString())"
+F-07,module 20939 config presets,12389 chars / 12393 bytes,"exports Kv:()=>Ie, mV:()=>We; We class constructor + 3 preset objects; IsPauseMsgCrossStageGameResult=!1 at abs 1248001/1252708/1254924"
+F-08,IsPauseMsgCrossStageGameResult true-assignment,0 in core,Stage227 F-12 recomputed: all 3 assignments are =!1; no `=!0` anywhere in extracted 47 packages (single-file scan)
+F-09,Ba/Ma/$a still unsliced,Ba 52832 / Ma 68333 / $a 37126 chars,Stage230 slices only the 8 outer field expressions; full codecs remain recorded facts (Stage229 F-08)
+F-10,Stage230 restored slices,10 slices / 15393 bytes,module 20939 + re(720B) + 8 field encoders
