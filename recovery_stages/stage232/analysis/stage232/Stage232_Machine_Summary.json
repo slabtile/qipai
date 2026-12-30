@@ -1,0 +1,33 @@
+{
+  "schema": "stage232.machine_summary.v1",
+  "stage": 232,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3"
+  },
+  "restored": {
+    "nested_field_encoders": 5,
+    "total_files": 5,
+    "total_bytes": 5755
+  },
+  "tables": {
+    "complete_subfield_rows": 559,
+    "delta_rows": 64,
+    "nested_rows": 62,
+    "qe_audit_fields": 93,
+    "qe_audit_match": 93
+  },
+  "key_values": {
+    "stage231_rows": 495,
+    "complete_rows": 559,
+    "delta": 64,
+    "delta_categories": {
+      "bytes_length_guard": 53,
+      "inline_message": 5,
+      "repeated_inline_message": 6
+    },
+    "nested_rows": 62,
+    "nested_max_depth": 5
+  }
+}

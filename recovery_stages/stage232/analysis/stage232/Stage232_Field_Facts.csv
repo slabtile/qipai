@@ -1,0 +1,11 @@
+fact_id,symbol,value,evidence
+F-01,nested inline submessage slices,5 slices / 5755 bytes,"PlayerDetailInfo.PlayerDetailTLV 2277B tag 226, VirtualMatchInfo.MatchInfo 1907B tag 10, TeamMatchInfo.TeamList 567B tag 42, ConfigCardInfo.ExtraInfo 621B tag 18, NtfSocailTeamInfoSyncInfo.SyncInfo 383B tag 18"
+F-02,complete top-level subfield rows,559,"Stage231 495 + Stage232 delta 64; 104/104 fields; by encoding: bigint=27, message=23, repeated_message=8, repeated_packed=7, scalar=494"
+F-03,Stage231 gap categories,64 rows,"bytes_length_guard=53, inline_message=5, repeated_inline_message=6; .length bytes scalar, inline message, repeated inline message were missing in Stage231 inline regexes"
+F-04,nested subfield rows,62,"5 nested submessages, max depth 5; by depth: d2=25, d3=14, d4=20, d5=3"
+F-05,Qe.uint32 call audit (inline fields),93 / 93 match,subfield count == `Qe.uint32(` occurrences in each inline Ba segment after completion; mismatches: 0
+F-06,complete wire_kind distribution,"int32=355, uint32=72, bytes=60, message=31, int64=20, repeated_packed=7, uint64=7, string=6, float=1",all 559 complete rows including bytes/inline-message/message(inline)
+F-07,ConfigCardInfo.ExtraInfo,10 subfields,"Title(8) Medal(16) Duan(24) Star(32) AvatarID(40) AvatarLevel(48) SkillNum(56) SkillID(66,repeated_packed) AvatarSkinID(72) AvatarType(80)"
+F-08,PlayerDetailTLV depth,depth 5,PlayerDetailInfo.PlayerDetailTLV(226) -> Value(26) -> HL3DMJ3DMJPlayInfo(10)/DNPlayInfo(18)/DDZPlayInfo(26)/SoPlayerInfo(34) -> SectionScoreInfo(34) ...
+F-09,TeamMatchInfo.TeamList,7 nested rows,TeamNum(8) TeamInfo(18) x TeamPlayerInfo(18): Uin(8)/TeamLeader(16)/SeatID(24) + PlayerNum(8)
+F-10,Stage232 restored slices,5 slices / 5755 bytes,5 nested inline submessage encoder expressions only (tables are analysis artifacts)
