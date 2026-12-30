@@ -13,7 +13,7 @@
 - **全量 104 字段子字段 tag 表（`Stage231_OtherInfo_Subfields_All.csv`，495 行）**：由 `Ba` inline 片段（93 字段）与 9 个 helper 函数体（11 字段）自动抽取；
   `encoding` 分布：`scalar=441`、`bigint=27`、`message=18`、`repeated_packed=7`、`repeated_message=2`；
   `wire_kind` 分布：`int32=355`、`uint32=72`、`int64=20`、`message=20`、`bytes=7`、`repeated_packed=7`、`uint64=7`、`string=6`、`float=1`；
-  **104/104 外层字段均至少解析出 1 个子字段**。
+  **104/104 外层字段均至少解析出 1 个子字段**（`ConfigCardInfo`/`MJCapability` 的 bigint 字段已修正大小写匹配）。
 - **`Ma` 解码器外层交叉校验（`Stage231_OtherInfo_Decoder_Crosscheck.csv`，104 行）**：从 `Ma`（`kCg`，68,333B）的
   `case N:if(mn!==TAG)break;gn.<Field>=` 抽取外层字段 tag，与 `Ba` 的 104 个外层 tag **104/104 完全一致**（0 失配）。
 - **典型子字段**：`PlayerDetailInfo`（Money 96 int64、Score 192 int64、AvatarSkillID 154 repeated_packed、AvatarNewSkinItems 290 repeated message(ct)、PaiWeiCardTeamInfo 274 message(ee)）；
