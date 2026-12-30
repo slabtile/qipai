@@ -1,0 +1,1 @@
+OnMoneyChange(z,Se){if(f.I.Info(`OnMoneyChange nResult:${z}`,m.j.TSDKServices),z==0){let Ye=Se.OtherInfoNum,ze=Se.OtherInfo;for(let de=0;de<Ye;de++){if(ze[de].Type==10006){let Be=ze[de].Value.PlayerMoneyChangeInfo;this.SendMoneyChangeMsg(Se,Be,0);break}if(ze[de].Type==10058){let Be=ze[de].Value.PlayerMoneyChangeInfoForGold;this.SendMoneyChangeMsg(Se,Be,1);break}}}}

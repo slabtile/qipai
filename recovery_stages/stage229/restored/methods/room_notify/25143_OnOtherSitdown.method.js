@@ -1,0 +1,1 @@
+OnOtherSitdown(z,Se){r.H.LogProtocol(Se),z==0&&Se!=null&&this.DispatchTLVFromGameSvr(Se.OtherInfoNum,Se.OtherInfo)}

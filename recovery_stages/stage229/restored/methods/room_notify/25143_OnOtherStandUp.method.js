@@ -1,0 +1,1 @@
+OnOtherStandUp(z,Se){if(f.I.Info(`OnOtherStandUp nResult:${z}`,m.j.TSDKServices),z==0){let Ye=null,ze=Se.OtherInfoNum,de=Se.OtherInfo;for(let Xe=0;Xe<ze;Xe++)if(de[Xe].Type==10013){Ye=de[Xe].Value.ExitPlayerInfo;break}let Be=new d.UK;Be.playerId=Se.PlayerID,Ye!=null?Be.reasonId=Ye.nStandUpReason:Be.reasonId=-1,Oe.c.Instance.OnGameSvrMsg(109084,Be,void 0)}}

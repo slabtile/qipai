@@ -1,0 +1,1 @@
+OnOtherReadyResult(z,Se){if(z==0){let Ye=new lt;Ye.ResultID=z,Ye.PlayerID=Se.PlayerID,Oe.c.Instance.OnGameSvrMsg(109083,Ye,void 0)}}

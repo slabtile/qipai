@@ -1,0 +1,1 @@
+OnKicked(z,Se){f.I.Info(`OnTSDKMsg:NotifyKicked nResult:${z}`,m.j.TSDKServices);let Ye=new d.UK;Ye.playerId=Se.PlayerID,Ye.reasonId=0,Oe.c.Instance.OnGameSvrMsg(109084,Ye,void 0)}
