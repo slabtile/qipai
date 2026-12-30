@@ -1,0 +1,11 @@
+fact_id,symbol,value,evidence
+F-01,helper encoder slices,8 functions / 2682 bytes,"u 182, E 213, Z 1282, Et 183, an 187, tn 187, V 281, Oe 167; unique `function <name>(` in module 65333"
+F-02,all-104 subfield rows,495,"104/104 outer fields have >=1 subfield; by encoding: bigint=27, message=18, repeated_message=2, repeated_packed=7, scalar=441"
+F-03,subfield kinds,"int32=355, uint32=72, int64=20, message=20, bytes=7, repeated_packed=7, uint64=7, string=6, float=1",scalar=int32/uint32/bytes/string; bigint=int64/uint64 (BigInt.asIntN/asUintN check); message=helper call; repeated_packed/repeated_message=for..of loops
+F-04,fields with subfields,104 / 104,"every outer field parsed: inline Ba snippets (93 fields) + helper bodies (11 fields: AppointmentKey, ClientTransparentInfo, ClientTransparentInfo3D, GameMsgInfo, PBGameMsgInfo, PlayerMoneyChangeInfo, PlayerMoneyChangeInfoForGold, PrivateRoomConfigInfo, PrivateRoomConfigInfoPBVersion, PrivateRoomConfigInfoV2, RelationRoomInfo)"
+F-05,helper-encoded outer fields,11,"AppointmentKey(u), PrivateRoomConfigInfo(E), PrivateRoomConfigInfoV2(Z), PlayerMoneyChangeInfo(re), GameMsgInfo(Et), ClientTransparentInfo(an), PBGameMsgInfo(Et), ClientTransparentInfo3D(tn), PlayerMoneyChangeInfoForGold(re), RelationRoomInfo(V), PrivateRoomConfigInfoPBVersion(Oe)"
+F-06,unused helper slices,0,helper slices with no parsed subfield rows: none
+F-07,Ma decoder cross-check,104 / 104 match,Ma (kCg) outer cases `case N:if(mn!==TAG)break;gn.<Field>=` vs Ba (gMK) outer tags; mismatches: 0
+F-08,message subfields,20,"helper calls: message(C.u5), message(D), message(E), message(Et), message(Lt), message(Oe), message(V), message(Z), message(ae), message(an), message(ct), message(ee), message(tn), message(u)"
+F-09,bigint subfields,27,int64/uint64 fields with BigInt range check (includes re MoneyChangeValue/MoneyCurValue = 2)
+F-10,Stage231 restored slices,8 slices / 2682 bytes,8 helper encoders only (tables are analysis artifacts)
