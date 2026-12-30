@@ -1,0 +1,23 @@
+case_label,handler,tlv_type,effect,restored_ref
+3,OnOtherSitdown,,LogProtocol + DispatchTLVFromGameSvr when z==0,restored/methods/room_notify/25143_OnOtherSitdown.method.js
+4,OnOtherStandUp,10013 ExitPlayerInfo,nStandUpReason -> OnGameSvrMsg(109084),restored/methods/room_notify/25143_OnOtherStandUp.method.js
+5,OnGameStart,,OnGameSvrMsg(109076) (Stage225),stage225_kit/restored/methods/producers/25143_OnGameStart.method.js
+6,OnGameEnd,,OnGameSvrMsg(109086),restored/methods/room_notify/25143_OnGameEnd.method.js
+7,OnOtherReadyResult,,z==0 -> OnGameSvrMsg(109083),restored/methods/room_notify/25143_OnOtherReadyResult.method.js
+9,OnRelogin,,empty,restored/methods/room_notify/25143_OnRelogin.method.js
+10,OnOffLine,,empty,restored/methods/room_notify/25143_OnOffLine.method.js
+11,OnMoneyChange,10006 PlayerMoneyChangeInfo; 10058 PlayerMoneyChangeInfoForGold,"SendMoneyChangeMsg(Se,Be,0/1)",restored/methods/room_notify/25143_OnMoneyChange.method.js
+12,OnKicked,,"OnGameSvrMsg(109084, reasonId 0)",restored/methods/room_notify/25143_OnKicked.method.js
+15,inline,10007 PlayerCountNormalItemChangeInfo,Storage.UpdateItemInfoWithTimeInner; emit(13026) if OnceRecordCardIDList; emit(109093),Stage225 OnRoomNotify (module_25143)
+20,OnFriendRoomClose,,"emit(109106, Se)",restored/methods/room_notify/25143_OnFriendRoomClose.method.js
+21,inline(no-op),,break,Stage225 OnRoomNotify (module_25143)
+22,OnPrivateRoomRenew,,DispatchTLVFromGameSvr (z==0) + emit(109107),restored/methods/room_notify/25143_OnPrivateRoomRenew.method.js
+23,OnAvatarChange,10031 PlayerAvatarChangeInfo,ChangeAvatarFromNotify (ViewChair==0),restored/methods/room_notify/25143_OnAvatarChange.method.js
+24,inline,20014 UpdateTransparentInfo,"emit(109094, UpdateTransparentInfo)",Stage225 OnRoomNotify (module_25143)
+25,inline,10060 RelationRoomServerInfo,SetRoomInfoRoomNum + emit(109095),Stage225 OnRoomNotify (module_25143)
+26-29,OnSocialTeamInfoChange,,"emit(109336, Se)",restored/methods/room_notify/25143_OnSocialTeamInfoChange.method.js
+30,OnNotifyFriendRoomVote,,"emit(109402, Se)",restored/methods/room_notify/25143_OnNotifyFriendRoomVote.method.js
+31,OnNotifyFriendRoomVoteResult,,"emit(109404, Se)",restored/methods/room_notify/25143_OnNotifyFriendRoomVoteResult.method.js
+32,OnAvatarTeamChange,,"emit(109422, Se)",restored/methods/room_notify/25143_OnAvatarTeamChange.method.js
+33-34,OnNotifySocialTeamSyncInfo,,"emit(109440, Se)",restored/methods/room_notify/25143_OnNotifySocialTeamSyncInfo.method.js
+35,OnPrivateRoomNeedReEnter,10067 NextSceneInfo,"NextSceneID -> emit(109110, ze)",restored/methods/room_notify/25143_OnPrivateRoomNeedReEnter.method.js
