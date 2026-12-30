@@ -170,7 +170,7 @@ a.SLOT_HOLD_REASON_MAP={
 
 ## 9. 未完成事项与下一阶段建议
 
-1. **运行时端到端验证（需新授权）**：捕获 `OnRoomNotify` 处理器实际触发、`PauseForever`/`Resume` 实际时序、`Value` TLV 编解码。
+1. **运行时端到端验证（需新授权）**：捕获 `OnRoomNotify` case 处理器实际触发、`PauseForever`/`Resume` 实际时序、`Value` TLV 编解码。
 2. **module 65333 `Ba/Ma/$a`**：52,832B / 68,333B / 37,126B 的逐字段 wire tag 未展开（可从 `_a` 字段表与 `Ba` 片段抽取 tag 映射作为文档，而非整函数切片）。
 3. **`IsPauseMsgCrossStageGameResult=!0` 来源**：module 20939 配置之外无静态赋值（沿用 D）。
 4. **Stage223 的 183 无监听事件清单与 Stage217/219/211/215-216 缺口**：沿用既有未决清单。
