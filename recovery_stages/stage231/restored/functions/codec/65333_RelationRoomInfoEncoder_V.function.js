@@ -1,0 +1,1 @@
+function V(Pe,Qt=e.Writer.create()){return Pe.Type!==0&&Qt.uint32(8).int32(Pe.Type),Pe.InviteSrc!==0&&Qt.uint32(16).int32(Pe.InviteSrc),Pe.RelationRoomKey!==void 0&&(0,C.u5)(Pe.RelationRoomKey,Qt.uint32(26).fork()).ldelim(),Pe.RoomNumber!==0&&Qt.uint32(32).int32(Pe.RoomNumber),Qt}

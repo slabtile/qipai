@@ -1,0 +1,1 @@
+function u(Pe,Qt=e.Writer.create()){return Pe.AppointmentKeyLen!==0&&Qt.uint32(8).int32(Pe.AppointmentKeyLen),Pe.AppointmentKey.length!==0&&Qt.uint32(18).bytes(Pe.AppointmentKey),Qt}

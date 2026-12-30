@@ -1,0 +1,1 @@
+function E(Pe,Qt=e.Writer.create()){return Pe.SupportOb!==0&&Qt.uint32(8).int32(Pe.SupportOb),Pe.MaxRoundNum!==0&&Qt.uint32(16).uint32(Pe.MaxRoundNum),Pe.LordMaxScore!==0&&Qt.uint32(24).uint32(Pe.LordMaxScore),Qt}

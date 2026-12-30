@@ -1,0 +1,1 @@
+function Oe(Pe,Qt=e.Writer.create()){return Pe.PBConfigLen!==0&&Qt.uint32(8).int32(Pe.PBConfigLen),Pe.PBConfigBuff.length!==0&&Qt.uint32(18).bytes(Pe.PBConfigBuff),Qt}

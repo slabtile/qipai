@@ -1,0 +1,1 @@
+function Et(Pe,Qt=e.Writer.create()){return Pe.GameMsgInfoLen!==0&&Qt.uint32(8).int32(Pe.GameMsgInfoLen),Pe.GameMsgInfoBuffer.length!==0&&Qt.uint32(18).bytes(Pe.GameMsgInfoBuffer),Qt}
