@@ -1,0 +1,66 @@
+{
+  "schema": "stage231.input_sources.v1",
+  "stage": 231,
+  "note": "Stage231 OtherInfo helper encoders + all-104 subfield tag table + Ma/Ba decoder crosscheck only reads local extracted 482 package copies. No phone access, no wxapkg modification, no Stage220-230 overwrite.",
+  "inputs": [
+    {
+      "id": "extracted_482_packages",
+      "kind": "directory",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/stage223_p1/extracted",
+      "content": "47 wxapkg packages extracted in Stage223 P1 (read-only input)",
+      "used_by": ["tools/stage231_restore.py"],
+      "key_member_hashes": {
+        "_-1565087784_482/src/Unity/ModuleInGameBase/game.js": {
+          "bytes": 4340927,
+          "sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+          "role": "module 65333 helper encoders (u/E/Z/Et/an/tn/V/Oe), Ba (gMK) inline snippets, Ma (kCg) decoder outer cases"
+        }
+      }
+    },
+    {
+      "id": "core_wxapkg_baseline",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/phone482/_-1565087784_482.wxapkg",
+      "bytes": 4340992,
+      "sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3",
+      "role": "hash baseline check only (unchanged since Stage222 P0)"
+    },
+    {
+      "id": "stage224_helpers",
+      "kind": "file",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/stage224_kit/tools/stage224_restore.py",
+      "role": "reused read-only slice/brace helpers (module_index, match_brace, write_slice, write_csv)"
+    },
+    {
+      "id": "stage230_tag_map",
+      "kind": "directory",
+      "path": "D:/Qoder/qoder/2026-12-28/6772c4c8/scratch/stage230_kit/analysis/stage230",
+      "content": "Stage230_OtherInfo_Tag_Map.csv (104 outer fields) cross-checked against Stage231 subfield parent set",
+      "used_by": ["tools/test_stage231_tools.py"]
+    }
+  ],
+  "upstream_sentinels_unchanged": {
+    "stage222_runtime_p3_real_capture": "5eed4e4a93c612d046b79985be5bdfa0ee0fe7fda0927d0c294cdc02d9cd156a",
+    "stage223_progress_report": "e2c0a00275af2361240501902330297dadcd270fa19851ff33dfdbc9c73adf5a",
+    "stage224_progress_report": "544772a9c98e54033699deaceb1860bc2081833bfb38fcc82a16f435fba73f19",
+    "stage224_source_index": "0da0d1f8f3ebb0b12925c238db0130e094b28e6484f63bc289b119b205788085",
+    "stage225_progress_report": "5dcb0980e8d9ffe886717053190c99cb45e9b5a85f7fa867339ee98ee3bc543e",
+    "stage225_source_index": "40d32e8de9614a7c708c794b98a52d7a505820a571e820d9bd166bcdb804a1ac",
+    "stage226_progress_report": "3fb4644ab760a75006e10a5c28c7e5325c6ea15f876cecf2ac4a01faa6055520",
+    "stage226_source_index": "d0ee0f7bdd4994c16700246f4795ddb22c07e3df66e48348e3c870882ae11b1c",
+    "stage227_progress_report": "914d035e4863475e4c28e7dac0f61b9d09005b1f837cccd94580800fabf2c258",
+    "stage227_source_index": "7ef149052c914150bfc07aef8fb8d7486e0fb9365ff9515c320de1b7957ef380",
+    "stage228_progress_report": "6b8f1ce8af426cf16b7ed6c90fac1802d9093415263778073761d28ff37e23c9",
+    "stage228_source_index": "90a109f2b988dec1325401541a04db9aa9137fb2028b9596b121350b73cd8bff",
+    "stage229_progress_report": "584e347661f3740cc2b2318cda452f4d4b40c91061ae0c6a665bfb9fa3731460",
+    "stage229_source_index": "063d361aeeef8acd4e941169f75f001675d16a99589a57ef33aa7c841871a535",
+    "stage230_progress_report": "00b1dfe1faf46df424b600e3d3b42f90d2f68ed2f3a340fd31888b417b1e0aaa",
+    "stage230_source_index": "0b714f8a4a7d55de88eb32def2ec9a0084080853644b5b15201a9375b1c0727b"
+  },
+  "safety": {
+    "phone_touched": false,
+    "wxapkg_modified": false,
+    "lsposed_redeployed": false,
+    "stage220_to_230_modified": false
+  }
+}
