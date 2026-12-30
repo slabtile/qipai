@@ -1,0 +1,26 @@
+parent,subfield,wire_tag,field_number,wire_kind,encoding
+PlayerCountNormalItemChangeInfo,ItemChangeReason,8,1,int32,scalar
+PlayerCountNormalItemChangeInfo,ItemID,16,2,int32,scalar
+PlayerCountNormalItemChangeInfo,ItemChangeCount,24,3,int32,scalar
+PlayerCountNormalItemChangeInfo,ItemCurCount,32,4,int32,scalar
+PlayerCountNormalItemChangeInfo,ItemValidTime,40,5,int32,scalar
+PlayerCountNormalItemChangeInfo,ItemSeq,48,6,int32,scalar
+PlayerCountNormalItemChangeInfo,IsAirDropBox,56,7,int32,scalar
+UpdateTransparentInfo,Uin,8,1,uint32,scalar
+UpdateTransparentInfo,IsUpdateTransParentData,16,2,int32,scalar
+UpdateTransparentInfo,IsUpdateTransParentData3D,32,4,int32,scalar
+UpdateTransparentInfo,ClientTransparentInfo,26,3,message(an),message
+UpdateTransparentInfo,ClientTransparentInfo3D,42,5,message(tn),message
+RelationRoomServerInfo,RoomNumber,10,1,string,scalar
+RelationRoomServerInfo,OwnerUin,16,2,uint32,scalar
+NextSceneInfo,NextSceneID,8,1,int32,scalar
+PlayerAvatarChangeInfo,ChangeType,8,1,int32,scalar
+PlayerAvatarChangeInfo,CurAvatar,18,2,message(ae),message
+PlayerAvatarChangeInfo,PreAvatar,26,3,message(ae),message
+PlayerAvatarChangeInfo,CurAvatarNewSkinInfo,34,4,message(ct),message
+ExitPlayerInfo,nStandUpReason,8,1,int32,scalar
+PlayerMoneyChangeInfo/ForGold(via re),MoneyChangeReason,8,1,int32,scalar(re)
+PlayerMoneyChangeInfo/ForGold(via re),MoneyChangeValue,16,2,int64,scalar(re)
+PlayerMoneyChangeInfo/ForGold(via re),MoneyCurValue,24,3,int64,scalar(re)
+PlayerMoneyChangeInfo/ForGold(via re),ServiceTag,32,4,int32,scalar(re)
+PlayerMoneyChangeInfo/ForGold(via re),NoNeedDiBao,40,5,uint32,scalar(re)

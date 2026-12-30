@@ -1,0 +1,38 @@
+{
+  "schema": "stage230.machine_summary.v1",
+  "stage": 230,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3"
+  },
+  "restored": {
+    "modules": 1,
+    "functions": 1,
+    "field_encoders": 8,
+    "total_files": 10,
+    "total_bytes": 15393
+  },
+  "tables": {
+    "outer_fields": 104,
+    "outer_inline": 93,
+    "outer_helper": 11,
+    "subfields": 25
+  },
+  "key_values": {
+    "IsPauseMsgCrossStageGameResult_true_assignments": 0,
+    "module_20939_chars": 12389,
+    "outer_tag_min": 10,
+    "outer_tag_max": 834,
+    "field_tags": {
+      "PlayerMoneyChangeInfo": 98,
+      "PlayerCountNormalItemChangeInfo": 114,
+      "PlayerAvatarChangeInfo": 122,
+      "ExitPlayerInfo": 162,
+      "UpdateTransparentInfo": 666,
+      "PlayerMoneyChangeInfoForGold": 698,
+      "RelationRoomServerInfo": 730,
+      "NextSceneInfo": 834
+    }
+  }
+}
