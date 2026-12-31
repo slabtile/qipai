@@ -1,0 +1,1 @@
+function yt(Pe){var M,Qe;let Qt=$();return Qt.DataLen=(M=Pe.DataLen)!=null?M:0,Qt.Data=(Qe=Pe.Data)!=null?Qe:new Uint8Array(0),Qt}

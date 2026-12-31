@@ -1,0 +1,1 @@
+function At(Pe){var M,Qe,gn,mn;let Qt=Ht();return Qt.Ability=(M=Pe.Ability)!=null?M:0,Qt.TsVersion=(Qe=Pe.TsVersion)!=null?Qe:0,Qt.AbilityV3=(gn=Pe.AbilityV3)!=null?gn:BigInt(0),Qt.AbilityV4=(mn=Pe.AbilityV4)!=null?mn:BigInt(0),Qt}

@@ -1,0 +1,1 @@
+function Xi(Pe){var M;let Qt=pi();return Qt.SupportVersion=(M=Pe.SupportVersion)!=null?M:0,Qt}

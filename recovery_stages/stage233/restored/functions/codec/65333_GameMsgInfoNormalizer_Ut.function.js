@@ -1,0 +1,1 @@
+function Ut(Pe){var M,Qe;let Qt=pt();return Qt.GameMsgInfoLen=(M=Pe.GameMsgInfoLen)!=null?M:0,Qt.GameMsgInfoBuffer=(Qe=Pe.GameMsgInfoBuffer)!=null?Qe:new Uint8Array(0),Qt}

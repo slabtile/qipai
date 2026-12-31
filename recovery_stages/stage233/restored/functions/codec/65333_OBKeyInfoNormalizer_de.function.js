@@ -1,0 +1,1 @@
+function de(Pe){var M,Qe;let Qt=Ye();return Qt.OBKeyLen=(M=Pe.OBKeyLen)!=null?M:0,Qt.OBKey=(Qe=Pe.OBKey)!=null?Qe:new Uint8Array(0),Qt}

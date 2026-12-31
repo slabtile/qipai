@@ -1,0 +1,1 @@
+function N(){return{RoomNumber:"",OwnerUin:0}}

@@ -1,0 +1,1 @@
+function ne(Pe){var M,Qe;let Qt=Ie();return Qt.PBConfigLen=(M=Pe.PBConfigLen)!=null?M:0,Qt.PBConfigBuff=(Qe=Pe.PBConfigBuff)!=null?Qe:new Uint8Array(0),Qt}

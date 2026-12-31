@@ -1,0 +1,1 @@
+function Wt(){return{ChangeType:0,CurAvatar:void 0,PreAvatar:void 0,CurAvatarNewSkinInfo:void 0}}

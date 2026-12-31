@@ -1,0 +1,1 @@
+function Ct(Pe){var M,Qe,gn;let Qt=K();return Qt.AvatarID=(M=Pe.AvatarID)!=null?M:0,Qt.AvatarType=(Qe=Pe.AvatarType)!=null?Qe:0,Qt.AvatarSeqNum=(gn=Pe.AvatarSeqNum)!=null?gn:0,Qt}

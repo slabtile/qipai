@@ -1,0 +1,1 @@
+function qe(Pe){var M,Qe;let Qt=Zt();return Qt.TransparentInfoLen=(M=Pe.TransparentInfoLen)!=null?M:0,Qt.TransparentInfo=(Qe=Pe.TransparentInfo)!=null?Qe:new Uint8Array(0),Qt}

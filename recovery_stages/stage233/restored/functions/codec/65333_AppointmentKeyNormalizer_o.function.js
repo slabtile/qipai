@@ -1,0 +1,1 @@
+function o(Pe){var M,Qe;let Qt=n();return Qt.AppointmentKeyLen=(M=Pe.AppointmentKeyLen)!=null?M:0,Qt.AppointmentKey=(Qe=Pe.AppointmentKey)!=null?Qe:new Uint8Array(0),Qt}

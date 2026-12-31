@@ -1,0 +1,1 @@
+function ht(Pe){var M,Qe,gn,mn,un;let Qt=x();return Qt.MoneyChangeReason=(M=Pe.MoneyChangeReason)!=null?M:0,Qt.MoneyChangeValue=(Qe=Pe.MoneyChangeValue)!=null?Qe:BigInt(0),Qt.MoneyCurValue=(gn=Pe.MoneyCurValue)!=null?gn:BigInt(0),Qt.ServiceTag=(mn=Pe.ServiceTag)!=null?mn:0,Qt.NoNeedDiBao=(un=Pe.NoNeedDiBao)!=null?un:0,Qt}

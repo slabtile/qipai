@@ -1,0 +1,1 @@
+function ye(Pe){var M,Qe,gn;let Qt=se();return Qt.Type=(M=Pe.Type)!=null?M:0,Qt.InviteSrc=(Qe=Pe.InviteSrc)!=null?Qe:0,Qt.RelationRoomKey=Pe.RelationRoomKey!==void 0&&Pe.RelationRoomKey!==null?(0,C.F4)(Pe.RelationRoomKey):void 0,Qt.RoomNumber=(gn=Pe.RoomNumber)!=null?gn:0,Qt}

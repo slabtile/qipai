@@ -1,0 +1,1 @@
+function B(Pe){var M,Qe,gn;let Qt=k();return Qt.SupportOb=(M=Pe.SupportOb)!=null?M:0,Qt.MaxRoundNum=(Qe=Pe.MaxRoundNum)!=null?Qe:0,Qt.LordMaxScore=(gn=Pe.LordMaxScore)!=null?gn:0,Qt}
