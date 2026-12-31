@@ -29,7 +29,7 @@ jobs:
           if ls .tmp/ai_enhance_4p_upload_bundle.part* >/dev/null 2>&1; then
             cat .tmp/ai_enhance_4p_upload_bundle.part* > /tmp/ai_enhance_4p_bundle.b64
             base64 -d /tmp/ai_enhance_4p_bundle.b64 > /tmp/ai_enhance_4p_bundle.tar.gz
-            tar -xzf /tmp/ai_enhance_4p_bundle.tar.gz -C .
+            tar -xzf /tmp/ai_enhance_4p_bundle.tar.gz --exclude='./.github/workflows/ai-enhance-4p.yml' --exclude='.github/workflows/ai-enhance-4p.yml' -C .
             rm -f .tmp/ai_enhance_4p_upload_bundle.part* /tmp/ai_enhance_4p_bundle.b64 /tmp/ai_enhance_4p_bundle.tar.gz
           fi
       - name: Generate injected JavaScript and Java source
@@ -59,7 +59,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -f .tmp/ai_enhance_4p_trigger
-          git add -A
+          git add -A android docs src tests tools analysis
+          git add -u .tmp
           if git diff --cached --quiet; then
             echo "No generated changes"
           else
