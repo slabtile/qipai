@@ -3,7 +3,7 @@ on:
   push:
     branches: [ai-enhance-4p-stage1]
     paths:
-      - '.tmp/ai_enhance_4p_upload_bundle.tar.gz'
+      - '.tmp/ai_enhance_4p_upload_bundle.part*'
       - 'src/**'
       - 'tools/**'
       - 'android/**'
@@ -25,9 +25,11 @@ jobs:
           python-version: '3.x'
       - name: Extract uploaded source bundle when present
         run: |
-          if [ -f .tmp/ai_enhance_4p_upload_bundle.tar.gz ]; then
-            tar -xzf .tmp/ai_enhance_4p_upload_bundle.tar.gz -C .
-            rm -f .tmp/ai_enhance_4p_upload_bundle.tar.gz
+          if ls .tmp/ai_enhance_4p_upload_bundle.part* >/dev/null 2>&1; then
+            cat .tmp/ai_enhance_4p_upload_bundle.part* > /tmp/ai_enhance_4p_bundle.b64
+            base64 -d /tmp/ai_enhance_4p_bundle.b64 > /tmp/ai_enhance_4p_bundle.tar.gz
+            tar -xzf /tmp/ai_enhance_4p_bundle.tar.gz -C .
+            rm -f .tmp/ai_enhance_4p_upload_bundle.part* /tmp/ai_enhance_4p_bundle.b64 /tmp/ai_enhance_4p_bundle.tar.gz
           fi
       - name: Generate injected JavaScript and Java source
         run: python tools/build_module.py
