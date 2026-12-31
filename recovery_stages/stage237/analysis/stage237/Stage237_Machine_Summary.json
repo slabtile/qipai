@@ -1,0 +1,57 @@
+{
+  "schema": "stage237.machine_summary.v1",
+  "stage": 237,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3"
+  },
+  "restored": {
+    "ctor_slices": 96,
+    "total_files": 96,
+    "total_bytes": 10446
+  },
+  "tables": {
+    "ctors": 96,
+    "ctor_fields": 544,
+    "normalizer_crosscheck": 104,
+    "normalizer_match": 104,
+    "decoder_match": 104,
+    "helper_crosscheck": 24,
+    "helper_match": 20,
+    "helper_literal": 4
+  },
+  "key_values": {
+    "ctor_union": 100,
+    "used_by_inline": 80,
+    "used_by_helpers": 20,
+    "already_sliced_stage233": [
+      "Wt",
+      "An",
+      "N",
+      "Zn"
+    ],
+    "new_slices": 96,
+    "inline_ctor_fields": 401,
+    "helper_ctor_fields": 151,
+    "defaults": {
+      "0": 420,
+      "bytes": 59,
+      "bigint": 25,
+      "array": 15,
+      "void0": 20,
+      "string": 5
+    },
+    "literal_inline_fields": [
+      "LogoutPlayerInfo",
+      "OBMatchInfo",
+      "RtiEventScope"
+    ],
+    "literal_helpers": [
+      "An",
+      "N",
+      "Wt",
+      "Zn"
+    ]
+  }
+}
