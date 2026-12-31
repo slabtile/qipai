@@ -1,0 +1,10 @@
+﻿field,outer_wire_tag,outer_field_number,tlv_type,onroomnotify_case,handler,normalizer_form,helper_or_ctor,expr_start,expr_length,expr_sha256,restored_in,kind,note
+ExitPlayerInfo,162,20,10013,4,OnOtherStandUp,inline,An,3412937,144,b8df87dd860365d410bc6595f4f12f25f90bc203b3e674d3d4dbd4ffb062cc93,65333_Value_normalizer__a.part1of2.function.js,onroomnotify_tlv,
+PlayerMoneyChangeInfo,98,12,10006,11,OnMoneyChange,helper,ht,3411063,102,0caa270c0a92bb2b38c189f88ab6393aacd8592c2463f57fd3eb6be848fab233,65333_Value_normalizer__a.part1of2.function.js,onroomnotify_tlv,
+PlayerMoneyChangeInfoForGold,698,87,10058,11,OnMoneyChange,helper,ht,3438132,123,19f4a0e2b71fa8ebb9d81785d0a6939899249004deb48ed50e996631a945fc38,65333_Value_normalizer__a.part2of2.function.js,onroomnotify_tlv,
+PlayerCountNormalItemChangeInfo,114,14,10007,15,inline,helper,me,3411557,132,22edf91334876470c4684fda37108cef86cb8b0aadc2f621f57267eb6b751041,65333_Value_normalizer__a.part1of2.function.js,onroomnotify_tlv,
+PlayerAvatarChangeInfo,122,15,10031,23,OnAvatarChange,inline,Wt,3411730,444,04046d34f31c1014751cfb873c7e0c49980a809b7b296886270dd64a722f92e5,65333_Value_normalizer__a.part1of2.function.js,onroomnotify_tlv,inline; default ctor Wt(); CurAvatar/PreAvatar nested normalized via Ct()
+UpdateTransparentInfo,666,83,20014,24,inline,helper,li,3437483,102,54f4fc7b26e40ce7f3ac7f74d24cd65b06e12a945990b3a44cf56695a5103cec,65333_Value_normalizer__a.part2of2.function.js,onroomnotify_tlv,
+RelationRoomServerInfo,730,91,10060,25,inline,inline,N,3438674,200,7dcfaffc97f776448239f21f1a1c9eb4729d8bd6f57f4299bad0d8dc913a46ad,65333_Value_normalizer__a.part2of2.function.js,onroomnotify_tlv,
+NextSceneInfo,834,104,10067,35,OnPrivateRoomNeedReEnter,inline,Zn,3443004,135,fb10ca1c7fd15e6771c7468bedcbadde4015902b3563abcd07d94651b8ff4210,65333_Value_normalizer__a.part2of2.function.js,onroomnotify_tlv,
+RelationRoomInfo,706,88,,,,helper,ye,3438276,87,9990081ecdef690d901f22345bbe8bde8d49876ae70f2ebad9a2d2a82884d3b6,65333_Value_normalizer__a.part2of2.function.js,related_relation_field,related relation-room field (not a Stage229 OnRoomNotify TLV); helper ye

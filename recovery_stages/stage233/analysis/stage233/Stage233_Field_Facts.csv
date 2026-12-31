@@ -1,0 +1,11 @@
+﻿fact_id,symbol,value,evidence
+F-01,$a (V4p) normalizer function restored,37126 bytes / 2 parts,module 65333 abs 3406017..3443143; part split at abs 3424229 (after top-level ';'); node --check ok; 104 Qt.<Field> assignments
+F-02,$a field normalizer expressions,104 fields (83 inline / 21 helper-form),expr bytes 32406; inline defaults: 80 distinct ctor() calls + 3 object-literal defaults; 21 helper-form fields use 19 distinct helpers
+F-03,normalizer helper functions sliced,24 functions / 9718 bytes,19 helper_form + 5 inline_helper; unique function definitions in module 65333; all node --check ok
+F-04,helper-form usage,21 helper-form fields / 19 helpers,"Ut x2, ht x2; 17 helpers used once"
+F-05,Ma nested decoder cross-check vs Stage232,62 / 62 match,"0 missing / 0 extra on (path, subfield, wire_tag); parser covers inline message, repeated message, helper message, bigint (int64/uint64), scalar, repeated packed"
+F-06,Ma nested kinds,"scalar=42, bigint=6, message=8, repeated_message=4, repeated_packed=2",identical distribution to Stage232_Nested_Subfields.csv encoding column
+F-07,Ma decoder wire detail,"int32=40, inline=11, int64=5, bytes=3, uint64=1, helper:en=1, uint32=1","40 int32 includes 2 repeated_packed element types (SkillID/AvatarList); inline=11 (7 message + 4 repeated_message); helper:en=1 (TransparentInfo, encoder helper an)"
+F-08,OnRoomNotify TLV fields with $a normalizers,8 fields,"ExitPlayerInfo(tlv 10013 case 4, inline An); PlayerMoneyChangeInfo(tlv 10006 case 11, helper ht); PlayerMoneyChangeInfoForGold(tlv 10058 case 11, helper ht); PlayerCountNormalItemChangeInfo(tlv 10007 case 15, helper me); PlayerAvatarChangeInfo(tlv 10031 case 23, inline Wt); UpdateTransparentInfo(tlv 20014 case 24, helper li); RelationRoomServerInfo(tlv 10060 case 25, inline N); NextSceneInfo(tlv 10067 case 35, inline Zn)"
+F-09,Stage233 restored slices,26 slices / 46844 bytes,$a parts 37126 bytes + 24 helper functions 9718 bytes; field expressions and tables are analysis artifacts inside the $a slice
+F-10,cross-stage closures,104/104 field order + 62/62 Ma rows + 9/9 key fields,$a field order == Stage229 _a default field order (104); Ma nested 62 == Stage232 nested 62; 8 OnRoomNotify TLVs (Stage229) + RelationRoomInfo covered with outer tags (Stage230)
