@@ -1,0 +1,6 @@
+﻿function,export,role,symbol,start,end_exclusive,length,fields_count,fields,note
+C,,default_ctor,RelationRoomKeyDefault_C,3443321,3443407,86,6,"CreateUin,ServerId,RoomId,TableId,CreateTs,CreateSeq",contiguous in module 72595; internal default ctor
+y,u5,encoder,RelationRoomKeyEncoder_u5,3443407,3443732,325,6,"CreateUin(8),ServerId(16),RoomId(24),TableId(32),CreateTs(40),CreateSeq(48)",contiguous in module 72595; export u5
+G,si,decoder,RelationRoomKeyDecoder_si,3443732,3444245,513,6,"CreateUin(8),ServerId(16),RoomId(24),TableId(32),CreateTs(40),CreateSeq(48)",contiguous in module 72595; export si
+D,F4,normalizer,RelationRoomKeyNormalizer_F4,3444245,3444508,263,6,"CreateUin,ServerId,RoomId,TableId,CreateTs,CreateSeq",contiguous in module 72595; export F4
+b,ms,decoder,RelationRoomInviteInfoDecoder_ms,3444508,3445265,757,8,"RelationRoomKey(10),SceneId(16),InviteSrc(24),NickLen(32),Nick(42),HeadUrlLen(48),HeadUrl(58),RoomNumber(64)",contiguous in module 72595; export ms

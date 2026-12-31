@@ -1,0 +1,11 @@
+﻿fact_id,symbol,value,evidence
+F-01,module 72595 (namespace C) restored,2031 bytes + 5 functions / 1944 bytes,module abs 3443236..3445267 exports F4/ms/si/u5; contiguous inner functions C(86B) y/u5(325B) G/si(513B) D/F4(263B) b/ms(757B); all node --check ok
+F-02,RelationRoomKey fields (encoder y u5 = decoder G si = normalizer D F4),6 fields,"CreateUin(8,uint32), ServerId(16,int32), RoomId(24,int32), TableId(32,int32), CreateTs(40,uint32), CreateSeq(48,uint32); ctor C defaults 0 for all 6; normalizer D copies all 6 with default 0"
+F-03,RelationRoomKey encoder/decoder type cross-check,6 / 6 match,"same field names, tags and wire types on both sides (uint32/int32/int32/int32/uint32/uint32)"
+F-04,RelationRoomInviteInfo decoder ms (b),8 fields,"RelationRoomKey(10,message(G)), SceneId(16,int32), InviteSrc(24,int32), NickLen(32,int32), Nick(42,bytes), HeadUrlLen(48,int32), HeadUrl(58,bytes), RoomNumber(64,int32); defaults from literal n={...}"
+F-05,ms consumer (single call site),module 22036 decoder Ze field 4 tag 34,"module 22036 (y=t(72595)) function Ze abs 3228934..3229729 (795B): `re.RelationRoomInviteInfo=(0,y.ms)(O,O.uint32())` at 3229462; no encoder for RelationRoomInviteInfo in this package"
+F-06,Stage235 unresolved root closed,2 instances / 12 extension rows / 12 match,"root RelationRoomInfo.RelationRoomKey (depth 2, 6 rows) + nested SvrSocailTeamInfo.Relation.RelationRoomKey (depth 3, 6 rows); all closed via C.u5/C.si"
+F-07,nested double-table totals after Stage236,192 + 12 = 204 rows; 31 / 31 roots expanded,Stage235 192 rows (30/31 roots) + Stage236 12 rows; unresolved_module_C 1 -> 0
+F-08,Stage236 restored slices,6 slices / 3975 bytes,"module 72595 (2031B) + 5 functions (1944B): C, y(u5), G(si), D(F4), b(ms)"
+F-09,module 72595 importers,module 65333 (C) + module 22036 (y) + bootstrap,"65333: C=t(72595) -> C.u5 at 3266887, C.si at 3267309, C.F4 at 3267645; 22036: y=t(72595) -> y.ms at 3229459; bootstrap t(72595) at 4335871"
+F-10,cross-stage closures,Stage235 192 + 12 = 204; pair map unchanged,Stage235_Nested_Pair_Map C.u5->helper:C.si row already derived; Stage236 closes its 0-row instances; Stage234/235 tables retained unchanged
