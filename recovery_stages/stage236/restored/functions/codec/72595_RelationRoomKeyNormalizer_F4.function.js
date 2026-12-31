@@ -1,0 +1,1 @@
+function D(f){var h,r,n,u,a,o;let m=C();return m.CreateUin=(h=f.CreateUin)!=null?h:0,m.ServerId=(r=f.ServerId)!=null?r:0,m.RoomId=(n=f.RoomId)!=null?n:0,m.TableId=(u=f.TableId)!=null?u:0,m.CreateTs=(a=f.CreateTs)!=null?a:0,m.CreateSeq=(o=f.CreateSeq)!=null?o:0,m}

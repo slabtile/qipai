@@ -1,0 +1,1 @@
+function C(){return{CreateUin:0,ServerId:0,RoomId:0,TableId:0,CreateTs:0,CreateSeq:0}}

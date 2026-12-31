@@ -1,0 +1,1 @@
+function y(f,m=e.Writer.create()){return f.CreateUin!==0&&m.uint32(8).uint32(f.CreateUin),f.ServerId!==0&&m.uint32(16).int32(f.ServerId),f.RoomId!==0&&m.uint32(24).int32(f.RoomId),f.TableId!==0&&m.uint32(32).int32(f.TableId),f.CreateTs!==0&&m.uint32(40).uint32(f.CreateTs),f.CreateSeq!==0&&m.uint32(48).uint32(f.CreateSeq),m}
