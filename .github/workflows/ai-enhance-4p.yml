@@ -1,0 +1,64 @@
+name: Validate DDZ four-player AI enhancement
+on:
+  push:
+    branches: [ai-enhance-4p-stage1]
+    paths:
+      - '.tmp/ai_enhance_4p_upload_bundle.tar.gz'
+      - 'src/**'
+      - 'tools/**'
+      - 'android/**'
+      - 'tests/**'
+      - 'docs/**'
+      - 'analysis/ai_enhance_4p/**'
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Extract uploaded source bundle when present
+        run: |
+          if [ -f .tmp/ai_enhance_4p_upload_bundle.tar.gz ]; then
+            tar -xzf .tmp/ai_enhance_4p_upload_bundle.tar.gz -C .
+            rm -f .tmp/ai_enhance_4p_upload_bundle.tar.gz
+          fi
+      - name: Generate injected JavaScript and Java source
+        run: python tools/build_module.py
+      - name: Validate JavaScript and bidding strategy
+        run: |
+          node --check src/bid_evaluator.js
+          node --check src/runtime_hook.js
+          node --check src/ai_prelude.js
+          node tests/test_bid_evaluator.js
+          node tests/test_runtime_hook.js
+      - name: Validate calibration and shell script
+        run: |
+          python tools/calibrate_bid_thresholds.py --samples 300000 --seed 2401
+          bash -n android/build.sh
+      - name: Compile Java entry with LSPosed API test stubs
+        run: |
+          mkdir -p /tmp/ddz-ai-classes
+          javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options -d /tmp/ddz-ai-classes \
+            $(find tests/java_stubs -name '*.java') \
+            android/src/ddz/aienhance/DDZAIEnhanceEntry.java \
+            android/src/ddz/aienhance/AIEnhancePrelude.java
+      - name: Generate reports and source index
+        run: python tools/finalize.py
+      - name: Commit generated sources and reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/ai_prelude.js android/src/ddz/aienhance/AIEnhancePrelude.java analysis/ai_enhance_4p
+          if git diff --cached --quiet; then
+            echo "No generated changes"
+          else
+            git commit -m "AI enhance 4P: generate runtime prelude and validation reports"
+            git push
+          fi
