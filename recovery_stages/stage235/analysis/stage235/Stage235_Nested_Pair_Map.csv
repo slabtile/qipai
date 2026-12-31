@@ -1,0 +1,5 @@
+﻿enc_helper,dec_target,dec_form,rows,roots,note
+C.u5,helper:C.si,helper,1,SvrSocailTeamInfo.Relation,encoder helper C.u5 -> decoder helper C.si
+Gt,helper:Fe,helper,4,PlayerAvatarTeamChangeInfo.PaiWeiCardTeamInfo;PlayerDetailInfo.PaiWeiCardTeamInfo,encoder helper Gt -> decoder helper Fe
+an,helper:en,helper,1,PlayerDetailInfo.PlayerDetailTLV,encoder helper an -> decoder helper en
+inline,inline,inline,21,NewVoteInfo.VoteInfo;NotifyVoteResult.VoteInfo;NtfSocailTeamInfoSyncInfo.SyncInfo;PlayerDetailInfo.PlayerDetailTLV;TeamMatchInfo.TeamList;VirtualMatchInfo.MatchInfo,inline encoder / inline decoder

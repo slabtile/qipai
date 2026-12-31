@@ -1,0 +1,50 @@
+{
+  "schema": "stage235.tool_selftest.v1",
+  "stage": 235,
+  "generated_at_utc": "2026-12-31T06:14:31Z",
+  "tests_total": 10,
+  "tests_passed": 10,
+  "tests_failed": 0,
+  "results": [
+    {
+      "name": "input_hashes_match_baseline",
+      "passed": true
+    },
+    {
+      "name": "restore_is_deterministic_and_matches_kit",
+      "passed": true
+    },
+    {
+      "name": "restored_slices_match_source_offsets",
+      "passed": true
+    },
+    {
+      "name": "restored_js_syntax_valid",
+      "passed": true
+    },
+    {
+      "name": "nested_helpers_and_adjacency",
+      "passed": true
+    },
+    {
+      "name": "nested_roots",
+      "passed": true
+    },
+    {
+      "name": "nested_encoder_subfields",
+      "passed": true
+    },
+    {
+      "name": "nested_decoder_and_crosscheck",
+      "passed": true
+    },
+    {
+      "name": "pair_map_and_facts",
+      "passed": true
+    },
+    {
+      "name": "previous_stage_sentinels_unchanged",
+      "passed": true
+    }
+  ]
+}

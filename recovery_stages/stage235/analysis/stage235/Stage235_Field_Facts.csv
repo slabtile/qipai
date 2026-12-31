@@ -1,0 +1,11 @@
+﻿fact_id,symbol,value,evidence
+F-01,nested message roots (Stage232 message/repeated_message rows),31 roots (23 message / 8 repeated_message),"encoder forms: inline 11, helper 20; decoder forms: inline 12, helper 19; helper-encoded roots use 14 enc helpers + 13 dec helpers"
+F-02,nested encoder subfields (Ba),192 rows / depth 2..5,"depth: d2=133, d3=24, d4=32, d5=3; encoding: scalar=148, bigint=11, message=19, repeated_message=8, repeated_packed=6; scalar types: int32=103, uint32=32, bytes=11, string=2"
+F-03,nested decoder subfields (Ma),192 rows / depth 2..5,"kind distribution identical to encoder side: scalar=148, bigint=11, message=19, repeated_message=8, repeated_packed=6"
+F-04,nested encoder vs decoder cross-check,192 / 192 match,"0 missing / 0 extra on (path, subfield, wire_tag); 0 kind mismatches; scalar/bigint types equal; mismatches: 0"
+F-05,Stage232 nested 62-row table subset,62 / 62 contained,the 5 nested roots of Stage232_Nested_Subfields.csv (62 rows) are a subset of the 192 encoder rows
+F-06,nested helper slices,10 functions / 5929 bytes,"6 encoder helpers (D,Lt,Gt,ee,ct,ae) 2398 bytes + 4 decoder helpers (i,Fe,Q,Nt) 3531 bytes"
+F-07,adjacent encoder->decoder pairs (Stage235 helpers),5 / 5 adjacent,"encoder end == decoder start: Lt->i, Gt->Fe, ee->Q, ct->Tt, ae->Nt; D has no decoder function (inline in NtfUpdateCamInfo)"
+F-08,nested message helper pair map,3 pairs + inline,C.u5->helper:C.si(1); Gt->helper:Fe(4); an->helper:en(1); inline->inline(21); total 27 message/repeated_message rows; conflicts: 0
+F-09,root expansion status,30 / 31 roots expanded,unresolved: RelationRoomInfo.RelationRoomKey (module C helpers C.u5/C.si are not in module 65333)
+F-10,cross-stage closures,62 subset + 31 roots + 10 new slices,Stage232 nested 62 subset of 192 encoder rows; Stage234 top-level 559 unchanged; nested pair map extends Stage234 with Gt->Fe; encoder/decoder sides 192 identical keys
