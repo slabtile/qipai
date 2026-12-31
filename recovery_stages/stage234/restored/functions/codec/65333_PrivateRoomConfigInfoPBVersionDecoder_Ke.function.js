@@ -1,0 +1,1 @@
+function Ke(Pe,Qt){let M=Pe instanceof e.Reader?Pe:e.Reader.create(Pe),Qe=Qt===void 0?M.len:M.pos+Qt,gn=Ie();for(;M.pos<Qe;){let mn=M.uint32();switch(mn>>>3){case 1:if(mn!==8)break;gn.PBConfigLen=M.int32();continue;case 2:if(mn!==18)break;gn.PBConfigBuff=M.bytes();continue}if((7&mn)==4||mn===0)break;M.skipType(7&mn)}return gn}
