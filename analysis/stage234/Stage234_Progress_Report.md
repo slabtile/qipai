@@ -46,7 +46,7 @@
 | ce | `65333_PrivateRoomConfigInfoV2Decoder_ce.function.js` | 3244161–3245576 | 1415 | Z (3242879–3244161) | yes | 19 | PrivateRoomConfigInfoV2 |
 | Ke | `65333_PrivateRoomConfigInfoPBVersionDecoder_Ke.function.js` | 3246941–3247269 | 328 | Oe (3246774–3246941) | yes | 2 | PrivateRoomConfigInfoPBVersion |
 | en | `65333_ClientTransparentInfoDecoder_en.function.js` | 3253884–3254222 | 338 | an (3253697–3253884) | yes | 2 | ClientTransparentInfo（+ 嵌套 TransparentInfo 消息 helper） |
-| ft | `65333_ClientTransparentInfo3DDecoder_ft.function.js` | 3254703–3255041 | 338 | tn (3253516–3254703) | yes | 2 | ClientTransparentInfo3D |
+| ft | `65333_ClientTransparentInfo3DDecoder_ft.function.js` | 3254703–3255041 | 338 | tn (3254516–3254703) | yes | 2 | ClientTransparentInfo3D |
 | Tt | `65333_AvatarNewSkinItemDecoder_Tt.function.js` | 3260259–3260640 | 381 | ct (3260053–3260259) | yes | 3 | （message_helper，非顶层字段） |
 | J | `65333_PlayerMoneyChangeInfoDecoder_J.function.js` | 3264878–3265398 | 520 | re (3264158–3264878) | yes | 5 | PlayerMoneyChangeInfo;PlayerMoneyChangeInfoForGold |
 | H | `65333_RelationRoomInfoDecoder_H.function.js` | 3267000–3267449 | 449 | V (3266719–3267000) | yes | 4 | RelationRoomInfo（+ 嵌套 Relation 消息 helper） |
