@@ -24,6 +24,7 @@ jobs:
           python recovery_stages/stage240/tools/finalize_stage240.py
       - name: Validate JavaScript and Java
         run: |
+          bash -n recovery_stages/stage222/analysis/stage222/runtime_p3/observer_module_src/build.sh
           node --check recovery_stages/stage240/observer_patch/p3_prelude_stage240.js
           node recovery_stages/stage240/tools/test_stage240_prelude.js
           mkdir -p /tmp/stage240-javac
