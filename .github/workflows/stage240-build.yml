@@ -23,6 +23,7 @@ jobs:
       - name: Validate JavaScript and Java
         run: |
           node --check recovery_stages/stage240/observer_patch/p3_prelude_stage240.js
+          node recovery_stages/stage240/tools/test_stage240_prelude.js
           mkdir -p /tmp/stage240-javac
           javac -d /tmp/stage240-javac recovery_stages/stage240/observer_patch/src/ddz/stage222/observer/P3Prelude.java
       - name: Validate privacy contract and hashes
