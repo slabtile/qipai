@@ -41,7 +41,7 @@ CORE = R24.CORE
 HELPER_MODULE = 65333
 ALREADY_SLICED = ["Wt", "An", "N", "Zn"]  # object-literal default ctors sliced in Stage233
 W = r"[A-Za-z0-9_$]+"
-DEFAULT_KINDS = {"0": "0", "new Uint8Array(0)": "bytes", "BigInt(0)": "bigint", "void 0": "void0", "[]": "array", '\"\"': "string"}
+DEFAULT_KINDS = {"0": "0", "new Uint8Array(0)": "bytes", "BigInt(0)": "bigint", "void 0": "void0", "[]": "array", '""': "string"}
 
 
 def sha256_hex(data: bytes) -> str:
@@ -65,7 +65,7 @@ def split_top(s: str):
             continue
         if ch in "([{":
             depth += 1
-        if ch in ")] }".replace(" ", ""):
+        if ch in ")]}":
             depth -= 1
         if ch == "," and depth == 0:
             out.append("".join(cur))
@@ -218,7 +218,7 @@ def build(extracted: Path, out_dir: Path, restored_dir: Path):
         if form == "inline":
             dc = r["default_ctor"]
             if dc == "{literal}":
-                m = re.match(r"^Pe\." + re.escape(field) + r"!==void 0&&Pe\." + re.escape(field) + r"!==null\?\(" + W + r"=Pe\." + re.escape(field) + r",\((" + W + r")=\{([^{}]*)\}\)\.(" + W + r")=", expr)
+                m = re.match(r"^Pe\." + re.escape(field) + r"!==void 0&&Pe\." + re.escape(field) + r"!==null\?\((" + W + r")=Pe\." + re.escape(field) + r",\((" + W + r")=\{([^{}]*)\}\)\.(" + W + r")=", expr)
                 if not m:
                     raise ValueError("literal inline expr unparsed: %s" % field)
                 obj = m.group(2)
@@ -233,7 +233,7 @@ def build(extracted: Path, out_dir: Path, restored_dir: Path):
                     "expr_fields": len(assigned), "norm_match": "yes(literal)",
                 })
             else:
-                m = re.match(r"^Pe\." + re.escape(field) + r"!==void 0&&Pe\." + re.escape(field) + r"!==null\?\(" + W + r"=Pe\." + re.escape(field) + r",\((" + W + r")=(" + W + r")\(\)\)\.(" + W + r")=", expr)
+                m = re.match(r"^Pe\." + re.escape(field) + r"!==void 0&&Pe\." + re.escape(field) + r"!==null\?\((" + W + r")=Pe\." + re.escape(field) + r",\((" + W + r")=(" + W + r")\(\)\)\.(" + W + r")=", expr)
                 if not m:
                     raise ValueError("inline expr unparsed: %s" % field)
                 obj, ctor, first = m.group(2), m.group(3), m.group(4)
@@ -335,7 +335,7 @@ def build(extracted: Path, out_dir: Path, restored_dir: Path):
     total_bytes = sum(r["length"] for r in idx_rows)
     total_fields = len(field_rows)
     kinds_all = Counter(DEFAULT_KINDS[r["default"]] for r in field_rows)
-    first_kind = {"0": "0", "bytes": "new Uint8Array(0)", "bigint": "BigInt(0)", "void0": "void 0", "array": "[]", "string": '\"\"'}
+    first_kind = {"0": "0", "bytes": "new Uint8Array(0)", "bigint": "BigInt(0)", "void0": "void 0", "array": "[]", "string": '""'}
     dist_str = ", ".join("%s=%d" % (first_kind[k], kinds_all[k]) for k in ("0", "bytes", "bigint", "void0", "array", "string") if kinds_all.get(k, 0))
     largest = sorted(((r["length"], r["ctor"], r["field_count"]) for r in ctor_rows), reverse=True)[:3]
     smallest = sorted((r["length"], r["ctor"]) for r in ctor_rows)[:4]
