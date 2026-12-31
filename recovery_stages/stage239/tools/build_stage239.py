@@ -20,8 +20,10 @@ def main():
     norm_rows = {r["field"]: r for r in read_csv(ROOT / "analysis/stage237/Stage237_Normalizer_Crosscheck.csv")}
     ctor_rows = read_csv(ROOT / "analysis/stage237/Stage237_Ctors.csv")
     helper_rows = read_csv(ROOT / "analysis/stage237/Stage237_Helper_Ctor_Crosscheck.csv")
+    stage233_helpers = read_csv(ROOT / "analysis/stage233/Stage233_Normalizer_Helpers.csv")
     ctor_counts = {r["ctor"]: r["field_count"] for r in ctor_rows}
-    ctor_counts.update({r["default_ctor"]: r["ctor_fields"] for r in helper_rows if r["default_ctor"]})
+    ctor_counts.update({r["helper"]: r["normalized_field_count"] for r in stage233_helpers})
+    ctor_counts.update({r["default_ctor"]: r["ctor_fields"] for r in helper_rows if r["default_ctor"] and r["default_ctor"] != "{literal}"})
     consumers = [
       ("10006","PlayerMoneyChangeInfo","OnMoneyChange","direct OtherInfo[i].Value property","recovery_stages/stage229/restored/methods/room_notify/25143_OnMoneyChange.method.js","static_handler_source"),
       ("10013","ExitPlayerInfo","OnOtherStandUp","direct OtherInfo[i].Value property","recovery_stages/stage229/restored/methods/room_notify/25143_OnOtherStandUp.method.js","static_handler_source"),
