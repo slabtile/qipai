@@ -13,12 +13,12 @@ PlayerKickOutInfo,11,90,2,inline,inline,he,5,yes,he,yes,,,,not_observed_in_stage
 PlayerMoneyChangeInfo,12,98,2,helper:re,helper:ht,x,5,yes,x,yes,10006,OnMoneyChange,direct OtherInfo[i].Value property,not_observed_in_stage222_capture
 TableSimpleInfo,13,106,2,inline,inline,O,5,yes,O,yes,,,,not_observed_in_stage222_capture
 PlayerCountNormalItemChangeInfo,14,114,2,inline,helper:me,Le,7,yes,Le,yes,,,,not_observed_in_stage222_capture
-PlayerAvatarChangeInfo,15,122,2,inline,inline,Wt,,yes,Wt,yes,10031,OnAvatarChange,direct OtherInfo[i].Value property,not_observed_in_stage222_capture
+PlayerAvatarChangeInfo,15,122,2,inline,inline,Wt,4,yes,Wt,yes,10031,OnAvatarChange,direct OtherInfo[i].Value property,not_observed_in_stage222_capture
 GameMsgInfo,16,130,2,helper:Et,helper:Ut,pt,2,yes,pt,yes,,,,not_observed_in_stage222_capture
 LockInfo,17,138,2,inline,inline,Xt,5,yes,Xt,yes,,,,not_observed_in_stage222_capture
 BaseGameCfgData,18,146,2,inline,helper:In,Rn,37,yes,Rn,yes,,,,not_observed_in_stage222_capture
 PlayerCapability,19,154,2,inline,inline,jn,1,yes,jn,yes,,,,not_observed_in_stage222_capture
-ExitPlayerInfo,20,162,2,inline,inline,An,,yes,An,yes,10013,OnOtherStandUp,direct OtherInfo[i].Value property,not_observed_in_stage222_capture
+ExitPlayerInfo,20,162,2,inline,inline,An,1,yes,An,yes,10013,OnOtherStandUp,direct OtherInfo[i].Value property,not_observed_in_stage222_capture
 GameLogicMsgValue,21,170,2,inline,inline,ri,2,yes,ri,yes,,,,not_observed_in_stage222_capture
 GameScoreValue,22,178,2,inline,inline,Yn,1,yes,Yn,yes,,,,not_observed_in_stage222_capture
 TDTMatchInfo,23,186,2,inline,inline,On,4,yes,On,yes,,,,not_observed_in_stage222_capture
@@ -89,7 +89,7 @@ PlayerMoneyChangeInfoForGold,87,698,2,helper:re,helper:ht,x,5,yes,x,yes,10058,On
 RelationRoomInfo,88,706,2,helper:V,helper:ye,se,4,yes,se,yes,,,,not_observed_in_stage222_capture
 ClientAbility,89,714,2,inline,helper:At,Ht,4,yes,Ht,yes,,,,not_observed_in_stage222_capture
 AiBotServerInfo,90,722,2,inline,inline,U,1,yes,U,yes,,,,not_observed_in_stage222_capture
-RelationRoomServerInfo,91,730,2,inline,inline,N,,yes,N,yes,,,,not_observed_in_stage222_capture
+RelationRoomServerInfo,91,730,2,inline,inline,N,2,yes,N,yes,,,,not_observed_in_stage222_capture
 SitDownInfo,92,738,2,inline,inline,Vt,1,yes,Vt,yes,,,,not_observed_in_stage222_capture
 NtfSocailTeamInfo,93,746,2,inline,inline,et,8,yes,et,yes,,,,not_observed_in_stage222_capture
 SvrSocailTeamInfo,94,754,2,inline,inline,xe,10,yes,xe,yes,,,,not_observed_in_stage222_capture
@@ -102,4 +102,4 @@ PlayerAvatarTeamChangeInfo,100,802,2,inline,inline,Ft,4,yes,Ft,yes,,,,not_observ
 NtfSocailTeamInfoSyncInfo,101,810,2,inline,inline,ge,2,yes,ge,yes,,,,not_observed_in_stage222_capture
 NtfUpdateCamInfo,102,818,2,inline,inline,Ve,1,yes,Ve,yes,,,,not_observed_in_stage222_capture
 FarmTLVPBInfo,103,826,2,inline,inline,ji,2,yes,ji,yes,,,,not_observed_in_stage222_capture
-NextSceneInfo,104,834,2,inline,inline,Zn,,yes,Zn,yes,10067,OnPrivateRoomNeedReEnter,GetTLVValueByType(10067) result; Value payload access,not_observed_in_stage222_capture
+NextSceneInfo,104,834,2,inline,inline,Zn,1,yes,Zn,yes,10067,OnPrivateRoomNeedReEnter,GetTLVValueByType(10067) result; Value payload access,not_observed_in_stage222_capture
