@@ -64,7 +64,10 @@
 | F-02 | ctor default fields | 544 fields | 0=420, new Uint8Array(0)=59, BigInt(0)=25, void 0=20, []=15, ""=5；96 新切片 544 + 4 旧 ctor 8 = 100 ctor union 552（inline 401 / helper 151） |
 | F-03 | ctor signature closure | 96 / 96 pure ctors | 全部匹配 `^function <name>\(\)\{return\{...\}\}$`；node --check ok |
 | F-04 | $a inline normalizer cross-check | 80 / 80 ctor fields == assigned fields (+3 literal) | 80 个 inline ctor 字段顺序一致；3 个字面量字段（LogoutPlayerInfo {Uin:0}、OBMatchInfo {Flag:0}、RtiEventScope {Scope:0}）双侧字面量 |
+| F-05 | Ma decoder default-ctor cross-check | 104 / 104 match | 104 外层字段（92 inline 解码体 + 12 helper 解码字段）解码器默认 ctor 名 == normalizer ctor 名；3 literal 字段解码侧亦 `{...}` |
+| F-06 | normalizer helper ctor cross-check | 20 / 24 helpers (4 literal) | 19 helper 形式 + Ct 的 ctor 字段 == normalized_fields；Wt/An/N/Zn 为字面量 helper |
 | F-07 | largest / smallest ctors | largest Rn(681B,37f); smallest Dn(31B) | 最大 Rn(681B,37f), bn(578B,36f), X(376B,19f)；最小 Dn(31B), Vt(31B), Ei(32B), Ni(33B) |
+| F-08 | ctor usage mapping | 1:1 (no shared ctor name) | 100 个 ctor 各只被一个 normalizer 站点引用；helper 级复用（Ut、ht）不形成 ctor 复用 |
 | F-09 | relation to Stage229 _a | _a top-level (104 fields void 0) + 100 per-message ctors | `_a()` 为顶层默认；Stage237 ctor 为 per-message 类型化默认 |
 | F-10 | cross-stage closures | 104/104 fields + 24/24 helpers + 96 new slices | Stage233/234/235/236 表保留不变；ctor 引用 100/100 解析 |
 
