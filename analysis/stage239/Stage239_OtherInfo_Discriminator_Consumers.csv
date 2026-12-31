@@ -1,0 +1,6 @@
+﻿type,value_field,consumer_method,access_pattern,evidence_file,evidence_level,runtime_payload_seen
+10006,PlayerMoneyChangeInfo,OnMoneyChange,direct OtherInfo[i].Value property,recovery_stages/stage229/restored/methods/room_notify/25143_OnMoneyChange.method.js,static_handler_source,no
+10013,ExitPlayerInfo,OnOtherStandUp,direct OtherInfo[i].Value property,recovery_stages/stage229/restored/methods/room_notify/25143_OnOtherStandUp.method.js,static_handler_source,no
+10031,PlayerAvatarChangeInfo,OnAvatarChange,direct OtherInfo[i].Value property,recovery_stages/stage229/restored/methods/room_notify/25143_OnAvatarChange.method.js,static_handler_source,no
+10058,PlayerMoneyChangeInfoForGold,OnMoneyChange,direct OtherInfo[i].Value property,recovery_stages/stage229/restored/methods/room_notify/25143_OnMoneyChange.method.js,static_handler_source,no
+10067,NextSceneInfo,OnPrivateRoomNeedReEnter,GetTLVValueByType(10067) result; Value payload access,recovery_stages/stage229/restored/methods/room_notify/25143_OnPrivateRoomNeedReEnter.method.js,static_handler_source,no

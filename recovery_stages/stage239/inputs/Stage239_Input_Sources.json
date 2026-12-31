@@ -1,0 +1,32 @@
+{
+  "schema": "stage239.input_sources.v1",
+  "stage": 239,
+  "baseline": "GitHub main Stage237 baseline (commit e9d430ea97d05c45da462a6cd4b566dd9e5d0f68)",
+  "inputs": [
+    {
+      "path": "analysis/stage230/Stage230_OtherInfo_Tag_Map.csv",
+      "role": "104 top-level OtherInfo field protobuf tag mapping"
+    },
+    {
+      "path": "analysis/stage237/Stage237_Normalizer_Crosscheck.csv",
+      "role": "104-field normalizer/decoder constructor cross-check"
+    },
+    {
+      "path": "analysis/stage237/Stage237_Ctors.csv",
+      "role": "restored default constructor inventory"
+    },
+    {
+      "path": "analysis/stage237/Stage237_Helper_Ctor_Crosscheck.csv",
+      "role": "literal and helper default constructor field counts"
+    },
+    {
+      "path": "recovery_stages/stage229/restored/methods/room_notify/",
+      "role": "static room-notify consumers of OtherInfo.Value"
+    },
+    {
+      "path": "recovery_stages/stage222/analysis/stage222/runtime_p3/DDZ_Stage222_P3_Real_Capture.json",
+      "role": "capture scope verification; resource async-load hook only"
+    }
+  ],
+  "scope_note": "Static crosswalk only; no live server OtherInfo payload capture or decoding is claimed."
+}

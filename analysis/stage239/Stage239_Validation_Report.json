@@ -1,0 +1,12 @@
+{
+  "schema": "stage239.validation.v1",
+  "status": "ok",
+  "top_level_fields": 104,
+  "unique_fields": 104,
+  "protobuf_tag_formula_checks": 104,
+  "normalizer_decoder_crosschecks": 104,
+  "static_discriminator_consumers": 5,
+  "runtime_otherinfo_payloads_observed": 0,
+  "runtime_capture_scope": "AsyncLoadEventHook.SetLoadDefs only",
+  "claim_boundary": "static contract crosswalk; no live OtherInfo payload decoding demonstrated"
+}
