@@ -36,12 +36,12 @@
   "device_validation": "pending",
   "files": {
     "recovery_stages/stage240/observer_patch/p3_prelude_stage240.js": {
-      "bytes": 29636,
-      "sha256": "19d3b0e06a7bc85dc14728340088e9f820a4f972146d3454436b09f32a6fe26f"
+      "bytes": 29724,
+      "sha256": "edb5c67077225ff4d3ff2cd976b69b5531e2cca7f0bcb1ba957082ea0b43096b"
     },
     "recovery_stages/stage240/observer_patch/src/ddz/stage222/observer/P3Prelude.java": {
-      "bytes": 41189,
-      "sha256": "e39adb2b3952bddfee8a42ddde7795bcdd9a1177ec26dfe008bcaf719589b3e1"
+      "bytes": 41277,
+      "sha256": "136cfcb3cfdcf48b4517b52e9ed209bd7308becd6c329882e544dbd6d3eea3b6"
     },
     "recovery_stages/stage240/observer_patch/Stage240_Observer_Patch_Instructions.md": {
       "bytes": 1080,

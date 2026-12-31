@@ -324,7 +324,7 @@ final class P3Prelude {
             + "        var now = Date.now();\n"
             + "        if (methodName === 'OnRoomNotify') {\n"
             + "          var bytes = (args && args.length > 1) ? args[1] : null, byteLen = null;\n"
-            + "          try { if (bytes && typeof bytes.length === 'number') { byteLen = bytes.length; } } catch(_) {}\n"
+            + "          try { if (bytes && typeof bytes.byteLength === 'number') { byteLen = bytes.byteLength; } else if (bytes && typeof bytes.length === 'number') { byteLen = bytes.length; } } catch(_) {}\n"
             + "          appendProtocolRecord({\n"
             + "            schema_version: 'stage240.otherinfo_record.v1', captured_at: isoLocal(now),\n"
             + "            data_origin: 'wechat_runtime', entry_point: 'OnRoomNotify',\n"
