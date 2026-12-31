@@ -1,0 +1,51 @@
+{
+  "schema": "stage240.observer_patch.v1",
+  "stage": 240,
+  "base": "Stage222 P3 prelude copied and extended; Stage222 source remains unchanged",
+  "capture_file": "DDZ_Stage240_OtherInfo_Protocol_Capture.json",
+  "hooks": [
+    "OnGameSvrMsg",
+    "OnRoomNotify",
+    "OnGameStart"
+  ],
+  "pass_through": true,
+  "privacy_fields": [
+    "OtherInfoNum",
+    "OtherInfo array length",
+    "Type",
+    "Value property names",
+    "OnRoomNotify result code",
+    "encoded payload byte length"
+  ],
+  "excluded_fields": [
+    "Value property values",
+    "PlayerID",
+    "RoomID",
+    "TableID",
+    "SeatID",
+    "chat text",
+    "tickets",
+    "raw bytes"
+  ],
+  "limits": {
+    "records": 100,
+    "other_info_items_per_record": 64,
+    "value_keys_per_item": 32,
+    "key_name_chars": 80
+  },
+  "device_validation": "pending",
+  "files": {
+    "recovery_stages/stage240/observer_patch/p3_prelude_stage240.js": {
+      "bytes": 29636,
+      "sha256": "19d3b0e06a7bc85dc14728340088e9f820a4f972146d3454436b09f32a6fe26f"
+    },
+    "recovery_stages/stage240/observer_patch/src/ddz/stage222/observer/P3Prelude.java": {
+      "bytes": 41189,
+      "sha256": "e39adb2b3952bddfee8a42ddde7795bcdd9a1177ec26dfe008bcaf719589b3e1"
+    },
+    "recovery_stages/stage240/observer_patch/Stage240_Observer_Patch_Instructions.md": {
+      "bytes": 1080,
+      "sha256": "950782c58344db57e2081ceb0b16ad2679dbbbf88d0f922f2301a601da13c089"
+    }
+  }
+}
