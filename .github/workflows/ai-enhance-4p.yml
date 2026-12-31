@@ -4,6 +4,7 @@ on:
     branches: [ai-enhance-4p-stage1]
     paths:
       - '.tmp/ai_enhance_4p_upload_bundle.part*'
+      - '.tmp/ai_enhance_4p_trigger'
       - 'src/**'
       - 'tools/**'
       - 'android/**'
@@ -57,7 +58,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/ai_prelude.js android/src/ddz/aienhance/AIEnhancePrelude.java analysis/ai_enhance_4p
+          rm -f .tmp/ai_enhance_4p_trigger
+          git add -A
           if git diff --cached --quiet; then
             echo "No generated changes"
           else
