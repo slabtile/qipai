@@ -1,0 +1,16 @@
+{
+  "model": "two_decks_108_cards_25_card_prebid_hand",
+  "samples": 300000,
+  "seed": 2401,
+  "thresholds": [
+    18.5,
+    20.8,
+    23.2
+  ],
+  "trigger_rates": [
+    0.11255,
+    0.040977,
+    0.011247
+  ],
+  "warning": "trigger frequencies only; not win probabilities or real-match performance"
+}
