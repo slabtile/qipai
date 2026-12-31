@@ -1,0 +1,37 @@
+{
+  "schema": "stage233.machine_summary.v1",
+  "stage": 233,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3"
+  },
+  "restored": {
+    "value_normalizer_parts": 2,
+    "normalizer_helpers": 24,
+    "total_files": 26,
+    "total_bytes": 46844
+  },
+  "tables": {
+    "normalizer_fields": 104,
+    "normalizer_inline": 83,
+    "normalizer_helper_form": 21,
+    "normalizer_helpers": 24,
+    "onroomnotify_fields": 9,
+    "ma_crosscheck_rows": 62,
+    "ma_crosscheck_match": 62
+  },
+  "key_values": {
+    "a_start": 3406017,
+    "a_end": 3443143,
+    "a_bytes": 37126,
+    "a_split": 3424229,
+    "fields_in_part1": 48,
+    "field_expr_bytes": 32406,
+    "helper_bytes": 9718,
+    "helper_form_helpers": 19,
+    "inline_helpers": 5,
+    "ma_missing": 0,
+    "ma_extra": 0
+  }
+}
