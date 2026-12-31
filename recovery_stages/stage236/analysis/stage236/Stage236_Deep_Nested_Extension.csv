@@ -1,0 +1,13 @@
+﻿root,path,depth,subfield,wire_tag,field_number,enc_wire_kind,dec_wire_kind,encoding,match,note
+RelationRoomInfo.RelationRoomKey,RelationRoomInfo.RelationRoomKey.CreateUin,2,CreateUin,8,1,uint32,uint32,scalar,yes,closed via module 72595 C.u5(encoder y) / C.si(decoder G)
+RelationRoomInfo.RelationRoomKey,RelationRoomInfo.RelationRoomKey.ServerId,2,ServerId,16,2,int32,int32,scalar,yes,closed via module 72595 C.u5(encoder y) / C.si(decoder G)
+RelationRoomInfo.RelationRoomKey,RelationRoomInfo.RelationRoomKey.RoomId,2,RoomId,24,3,int32,int32,scalar,yes,closed via module 72595 C.u5(encoder y) / C.si(decoder G)
+RelationRoomInfo.RelationRoomKey,RelationRoomInfo.RelationRoomKey.TableId,2,TableId,32,4,int32,int32,scalar,yes,closed via module 72595 C.u5(encoder y) / C.si(decoder G)
+RelationRoomInfo.RelationRoomKey,RelationRoomInfo.RelationRoomKey.CreateTs,2,CreateTs,40,5,uint32,uint32,scalar,yes,closed via module 72595 C.u5(encoder y) / C.si(decoder G)
+RelationRoomInfo.RelationRoomKey,RelationRoomInfo.RelationRoomKey.CreateSeq,2,CreateSeq,48,6,uint32,uint32,scalar,yes,closed via module 72595 C.u5(encoder y) / C.si(decoder G)
+SvrSocailTeamInfo.Relation,SvrSocailTeamInfo.Relation.RelationRoomKey.CreateUin,3,CreateUin,8,1,uint32,uint32,scalar,yes,closed via module 72595 C.u5(encoder y) / C.si(decoder G)
+SvrSocailTeamInfo.Relation,SvrSocailTeamInfo.Relation.RelationRoomKey.ServerId,3,ServerId,16,2,int32,int32,scalar,yes,closed via module 72595 C.u5(encoder y) / C.si(decoder G)
+SvrSocailTeamInfo.Relation,SvrSocailTeamInfo.Relation.RelationRoomKey.RoomId,3,RoomId,24,3,int32,int32,scalar,yes,closed via module 72595 C.u5(encoder y) / C.si(decoder G)
+SvrSocailTeamInfo.Relation,SvrSocailTeamInfo.Relation.RelationRoomKey.TableId,3,TableId,32,4,int32,int32,scalar,yes,closed via module 72595 C.u5(encoder y) / C.si(decoder G)
+SvrSocailTeamInfo.Relation,SvrSocailTeamInfo.Relation.RelationRoomKey.CreateTs,3,CreateTs,40,5,uint32,uint32,scalar,yes,closed via module 72595 C.u5(encoder y) / C.si(decoder G)
+SvrSocailTeamInfo.Relation,SvrSocailTeamInfo.Relation.RelationRoomKey.CreateSeq,3,CreateSeq,48,6,uint32,uint32,scalar,yes,closed via module 72595 C.u5(encoder y) / C.si(decoder G)

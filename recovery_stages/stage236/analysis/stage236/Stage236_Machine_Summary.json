@@ -1,0 +1,39 @@
+{
+  "schema": "stage236.machine_summary.v1",
+  "stage": 236,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3"
+  },
+  "restored": {
+    "module_slices": 1,
+    "function_slices": 5,
+    "total_files": 6,
+    "total_bytes": 3975
+  },
+  "tables": {
+    "c_functions": 5,
+    "relation_room_key_fields": 6,
+    "relation_room_key_match": 6,
+    "relation_room_invite_info_fields": 8,
+    "deep_nested_extension_rows": 12,
+    "deep_nested_extension_match": 12
+  },
+  "key_values": {
+    "module_id": 72595,
+    "module_start": 3443236,
+    "module_end": 3445267,
+    "module_bytes": 2031,
+    "function_bytes": 1944,
+    "stage235_nested_rows": 192,
+    "nested_rows_after": 204,
+    "stage235_unresolved_roots": 1,
+    "unresolved_roots_after": 0,
+    "ms_call_site": 3229462,
+    "ze_span": [
+      3228934,
+      3229729
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+﻿field,wire_tag,field_number,enc_wire_kind,dec_wire_kind,normalizer_default,in_ctor,match
+CreateUin,8,1,uint32,uint32,0,yes,yes
+ServerId,16,2,int32,int32,0,yes,yes
+RoomId,24,3,int32,int32,0,yes,yes
+TableId,32,4,int32,int32,0,yes,yes
+CreateTs,40,5,uint32,uint32,0,yes,yes
+CreateSeq,48,6,uint32,uint32,0,yes,yes

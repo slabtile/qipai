@@ -1,0 +1,9 @@
+﻿field,wire_tag,field_number,ma_kind,ma_detail,default,note
+RelationRoomKey,10,1,message,message(G),void 0,nested RelationRoomKey decoded via G (si); see Stage236_RelationRoomKey_Fields.csv
+SceneId,16,2,scalar,int32,0,
+InviteSrc,24,3,scalar,int32,0,
+NickLen,32,4,scalar,int32,0,
+Nick,42,5,scalar,bytes,new Uint8Array(0),
+HeadUrlLen,48,6,scalar,int32,0,
+HeadUrl,58,7,scalar,bytes,new Uint8Array(0),
+RoomNumber,64,8,scalar,int32,0,
