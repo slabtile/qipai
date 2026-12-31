@@ -48,7 +48,7 @@ code = r"""
         var now = Date.now();
         if (methodName === 'OnRoomNotify') {
           var bytes = (args && args.length > 1) ? args[1] : null, byteLen = null;
-          try { if (bytes && typeof bytes.length === 'number') { byteLen = bytes.length; } } catch(_) {}
+          try { if (bytes && typeof bytes.byteLength === 'number') { byteLen = bytes.byteLength; } else if (bytes && typeof bytes.length === 'number') { byteLen = bytes.length; } } catch(_) {}
           appendProtocolRecord({
             schema_version: 'stage240.otherinfo_record.v1', captured_at: isoLocal(now),
             data_origin: 'wechat_runtime', entry_point: 'OnRoomNotify',
