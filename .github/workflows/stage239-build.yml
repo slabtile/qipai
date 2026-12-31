@@ -1,0 +1,32 @@
+name: Build Stage239 artifacts
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'recovery_stages/stage239/**'
+      - '.github/workflows/stage239-build.yml'
+permissions:
+  contents: write
+jobs:
+  build-stage239:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Generate and validate Stage239
+        run: |
+          python recovery_stages/stage239/tools/build_stage239.py
+          python recovery_stages/stage239/tools/validate_stage239.py
+      - name: Commit generated artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/stage239 recovery_stages/stage239/inputs
+          if git diff --cached --quiet; then
+            echo "No generated changes"
+          else
+            git commit -m "Stage239: generate OtherInfo.Value contract and validation artifacts"
+            git push
+          fi
