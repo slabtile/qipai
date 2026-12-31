@@ -1,0 +1,16 @@
+﻿enc_helper,dec_target,dec_form,rows,fields,note
+C.u5,helper:C.si,helper,1,RelationRoomInfo,pair renamed (C.u5 -> C.si)
+D,inline,inline,1,NtfUpdateCamInfo,encoder helper D / decoder inline
+E,helper:L,helper,1,NewGameSvrPrivateTableInfo,pair renamed (E -> L)
+Et,helper:kt,helper,1,ViewGameMsgInfo,pair renamed (Et -> kt)
+Lt,helper:i,helper,2,NewVoteInfo;NotifyVoteResult,pair renamed (Lt -> i)
+Oe,helper:Ke,helper,1,NewGameSvrPrivateTableInfo,pair renamed (Oe -> Ke)
+V,helper:H,helper,1,SvrSocailTeamInfo,pair renamed (V -> H)
+Z,helper:ce,helper,1,NewGameSvrPrivateTableInfo,pair renamed (Z -> ce)
+ae,helper:Nt,helper,2,PlayerAvatarChangeInfo,pair renamed (ae -> Nt)
+an,helper:en,helper,1,UpdateTransparentInfo,pair renamed (an -> en)
+ct,helper:Tt,helper,3,PlayerAvatarChangeInfo;PlayerAvatarTeamChangeInfo;PlayerDetailInfo,pair renamed (ct -> Tt)
+ee,helper:Q,helper,2,PlayerAvatarTeamChangeInfo;PlayerDetailInfo,pair renamed (ee -> Q)
+tn,helper:ft,helper,2,HLDDZPlayerDetailInfoEx;UpdateTransparentInfo,pair renamed (tn -> ft)
+u,helper:a,helper,1,NewGameSvrPrivateTableInfo,pair renamed (u -> a)
+inline,inline,inline,11,ConfigCardInfo;MatchPersistVirtualFixRoundInfo;MatchTicket;NtfSocailTeamInfoSyncInfo;PlayerDetailInfo;StoryInfo;SvrSocailTeamInfo;TaoDouInfo;TeamMatchInfo;VirtualMatchInfo,inline encoder / inline decoder
