@@ -17,7 +17,7 @@
 - **递归嵌套子字段表**（`Stage232_Nested_Subfields.csv`，62 行）：5 个嵌套子消息递归展开（最大深度 5）：
   `ConfigCardInfo.ExtraInfo` 10 项（Title 8 … SkillID 66 repeated_packed … AvatarType 80）；`VirtualMatchInfo.MatchInfo`（PlayerCnt 8、MatchScore 24 int64、GameItem 42 重复、PrizeItem 66 重复、CarryScore 72）；
   `TeamMatchInfo.TeamList`（TeamNum 8、TeamInfo 18 重复 → TeamPlayerInfo 18 重复 → Uin 8/TeamLeader 16/SeatID 24）；`NtfSocailTeamInfoSyncInfo.SyncInfo`（SocialTeamUpdateCam 10 → TransParentDataLen 8/TransParentData 18 bytes）；
-  `PlayerDetailInfo.PlayerDetailTLV`（Value 26 → HL3DMJ3DMJPlayInfo 10 / DNPlayInfo 18 / DDZPlayInfo 26 / SoPlayerInfo 34 → SectionScoreInfo 34 …，深度 5）。
+  `PlayerDetailInfo.PlayerDetailTLV`（2226→2277B 表达式：Value 26 → HL3DMJ3DMJPlayInfo 10 / DNPlayInfo 18 / DDZPlayInfo 26 / SoPlayerInfo 34 → SectionScoreInfo 34 …，深度 5）。
 - **事实（`Stage232_Field_Facts.csv`，F-01..F-10）**：5 嵌套切片 5,755B / 559 行完整表 / 64 行增量 / 62 行嵌套 / Qe 审计 93/93 / wire_kind 分布 / ExtraInfo 10 项 / PlayerDetailTLV 深度 5 / TeamList 7 行。
 
 > **安全声明**：仅读取本地已解包 482 包副本；未连接设备、未部署 LSPosed、未修改任何 wxapkg/`.zstd`/缓存/SELinux。
