@@ -19,7 +19,7 @@ paths=[
 'tests/java_stubs/de/robv/android/xposed/XposedBridge.java',
 'tests/java_stubs/de/robv/android/xposed/callbacks/XC_LoadPackage.java',
 '.github/workflows/ai-enhance-4p.yml',
-'analysis/ai_enhance_4p/AI_Enhance_Progress_Report.md','analysis/ai_enhance_4p/AI_Bid_Heuristic_Calibration.json'
+'analysis/ai_enhance_4p/AI_Enhance_Progress_Report.md','analysis/ai_enhance_4p/AI_Bid_Heuristic_Calibration.json','analysis/ai_enhance_4p/AI_Original_Source_Evidence.csv'
 ]
 rows=[]
 for rel in paths:
