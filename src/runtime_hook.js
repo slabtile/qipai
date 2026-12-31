@@ -121,7 +121,13 @@
       }
       var counts = new Array(levelCount).fill(0);
       hand.GetLevelTuple(counts);
+      var countSum = 0;
+      for (var ci = 0; ci < counts.length; ci++) countSum += Number(counts[ci]) || 0;
+      if (countSum !== handSize) { record.reason = 'level_tuple_mismatch'; return record; }
       var levels = makeLevels(base);
+      if (levels.normal.length !== 13 || !Number.isFinite(levels.smallJoker) || !Number.isFinite(levels.bigJoker)) {
+        record.reason = 'invalid_rank_constants'; return record;
+      }
       var currentMaxOrder = Number(roundModule.k.getInstance().GetPlayerMaxOrderScore());
       var decision = evaluateFourPlayerBid({
         counts: counts,
