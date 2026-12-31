@@ -1,0 +1,27 @@
+{
+  "schema": "stage240.input_sources.v1",
+  "stage": 240,
+  "inputs": [
+    {
+      "path": "recovery_stages/stage222/analysis/stage222/runtime_p3/observer_module_src/p3_prelude.js",
+      "role": "verified Stage222 P3 base prelude"
+    },
+    {
+      "path": "recovery_stages/stage222/analysis/stage222/runtime_p3/observer_module_src/gen_p3_java.py",
+      "role": "Java string generation pattern"
+    },
+    {
+      "path": "recovery_stages/stage225/restored/modules/module_67313_GameSvrMsgDispatcher.module.js",
+      "role": "dispatcher class and OnGameSvrMsg export evidence"
+    },
+    {
+      "path": "recovery_stages/stage225/restored/modules/module_25143_TSDKInGameRoomHandler.module.js",
+      "role": "OnRoomNotify and OnGameStart class export evidence"
+    },
+    {
+      "path": "analysis/stage239/Stage239_OtherInfo_Value_Contract.csv",
+      "role": "104-field static OtherInfo contract"
+    }
+  ],
+  "scope_note": "Generated patch and mock-tested only; no device installation or real Stage240 payload observed."
+}
