@@ -1,0 +1,1 @@
+function x(){return{MoneyChangeReason:0,MoneyChangeValue:BigInt(0),MoneyCurValue:BigInt(0),ServiceTag:0,NoNeedDiBao:0}}

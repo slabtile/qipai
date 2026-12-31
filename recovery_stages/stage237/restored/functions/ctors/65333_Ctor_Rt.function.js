@@ -1,0 +1,1 @@
+function Rt(){return{RoundCnt:0,PlayerCnt:[],GamePerRound:0}}

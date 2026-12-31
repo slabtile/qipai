@@ -1,0 +1,1 @@
+function ta(){return{Result:0,Uin:0,Jeton:0,Status:0,Reserve0:0,Reserve1:0,Reserve2:0,Reserve3:0}}

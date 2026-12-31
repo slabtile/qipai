@@ -1,0 +1,1 @@
+function Ai(){return{CityCode:0,NationLen:0,Nation:new Uint8Array(0),ProvinceLen:0,Province:new Uint8Array(0),CityLen:0,City:new Uint8Array(0),DistrictLen:0,District:new Uint8Array(0),TownLen:0,Town:new Uint8Array(0),VillageLen:0,Village:new Uint8Array(0),StreetLen:0,Street:new Uint8Array(0),StreetNumLen:0,StreetNum:new Uint8Array(0)}}

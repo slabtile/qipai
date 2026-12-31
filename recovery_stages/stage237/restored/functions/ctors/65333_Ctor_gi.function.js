@@ -1,0 +1,1 @@
+function gi(){return{Owner:0,ServerID:0,RoomID:0,TokenLen:0,Token:new Uint8Array(0),Reserve0:0,Reserve1:0,Reserve2:0,Reserve3:0}}

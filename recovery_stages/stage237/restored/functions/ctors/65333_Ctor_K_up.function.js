@@ -1,0 +1,1 @@
+function K(){return{AvatarID:0,AvatarType:0,AvatarSeqNum:0}}

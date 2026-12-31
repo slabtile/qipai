@@ -1,0 +1,1 @@
+function k(){return{SupportOb:0,MaxRoundNum:0,LordMaxScore:0}}

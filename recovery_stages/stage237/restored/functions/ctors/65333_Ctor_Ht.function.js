@@ -1,0 +1,1 @@
+function Ht(){return{Ability:0,TsVersion:0,AbilityV3:BigInt(0),AbilityV4:BigInt(0)}}

@@ -1,0 +1,1 @@
+function Mi(){return{CreateUin:0,CreateTime:0,ExpTime:0,OwnerUin:0,RoomID:0,PlayMode:0,OwnerColor:0,Jeton:0,LeftSecond:0,Reserve0:0,Reserve1:0,Reserve2:0,Reserve3:0,Reserve4:0,Reserve5:0,Reserve6:0,Reserve7:0}}

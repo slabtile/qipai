@@ -1,0 +1,1 @@
+function X(){return{SupportOb:0,MaxRoundNum:0,LordMaxScore:0,OrderPlayMode:0,ForbidShare:0,ForbidMulti:0,CanUseRememberCard:0,Version:0,MaxGiveCardTime:0,LeftCardDisplay:0,MustOrderWhenDoubleKingFour2:0,PDKFirstGiveMode:0,PDKNotLoseWhenLeftSingleCard:0,PDKDealMode:0,GuandanRankMode:0,GuandanRankCard:0,GuandanShuffleMode:0,MaxPassNumIn2pddz:0,ReserveParam:new Uint8Array(0)}}

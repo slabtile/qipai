@@ -1,0 +1,1 @@
+function Qi(){return{Jeton:0,Reserve0:0,Reserve1:0,Reserve2:0,Reserve3:0}}

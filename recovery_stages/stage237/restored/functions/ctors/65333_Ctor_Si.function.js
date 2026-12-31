@@ -1,0 +1,1 @@
+function Si(){return{TableKeyLen:0,TableKey:new Uint8Array(0),TablePasswordLen:0,TablePassword:new Uint8Array(0),ReqRoundNum:0,RoomId:0,OwnerSeatID:0,LeftRoundNum:0,LeftPlayTime:0,PlayerScoreInfoNum:0,PlayerScoreInfo:[],MaxBeiNum:0,IsCreaterFriend:0,ReserveLen:0,Reserve:new Uint8Array(0),SelfPrivateRoomGradeScore:0}}

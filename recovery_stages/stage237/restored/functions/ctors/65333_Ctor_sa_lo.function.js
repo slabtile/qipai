@@ -1,0 +1,1 @@
+function sa(){return{Jeton:0,Reserve0:0,Reserve1:0,Reserve2:0,Reserve3:0,Reserve4:0,Reserve5:0,Reserve6:0,Reserve7:0}}

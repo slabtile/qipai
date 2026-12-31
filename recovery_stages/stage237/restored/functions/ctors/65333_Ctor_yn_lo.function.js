@@ -1,0 +1,1 @@
+function yn(){return{MatchSessionID:0,PlayerRoundStatus:0,PlayerStatus:0,FixRoundNum:0,GameIdx:0,FixRoundIdx:0,PlayerRankNum:0,PlayerMatchRankInfo:[]}}

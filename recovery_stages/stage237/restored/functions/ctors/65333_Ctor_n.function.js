@@ -1,0 +1,1 @@
+function n(){return{AppointmentKeyLen:0,AppointmentKey:new Uint8Array(0)}}

@@ -1,0 +1,1 @@
+function S(){return{EndGameId:0,SeasonId:0,EncryptStr:"",UniqID:BigInt(0)}}

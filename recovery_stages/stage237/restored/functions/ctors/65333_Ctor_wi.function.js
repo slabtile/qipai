@@ -1,0 +1,1 @@
+function wi(){return{AppointmentKey:void 0,CurRoundNum:0,OwnerPlayerGameUin:0,PrivateRoomConfigInfo:void 0,Finaltime:0,MaxViewer:0,MaxSwift:0,PrivateRoomConfigInfoV2:void 0,TableTopID:0,PrivateRoomConfigInfoPBVersion:void 0,CurMaxRoundNum:0}}

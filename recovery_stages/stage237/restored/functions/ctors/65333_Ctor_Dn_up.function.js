@@ -1,0 +1,1 @@
+function Dn(){return{GameID:0}}

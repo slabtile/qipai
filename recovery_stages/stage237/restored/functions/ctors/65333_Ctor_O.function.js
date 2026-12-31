@@ -1,0 +1,1 @@
+function O(){return{TableID:0,TableStatus:0,TableSeatNum:0,CurPlayerNum:0,CurViewerNum:0}}

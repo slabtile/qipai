@@ -1,0 +1,1 @@
+function ri(){return{Len:0,GameBuf:new Uint8Array(0)}}

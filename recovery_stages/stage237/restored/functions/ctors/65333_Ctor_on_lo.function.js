@@ -1,0 +1,1 @@
+function on(){return{SeatID:0,GameMsgInfo:void 0}}

@@ -1,0 +1,1 @@
+function Xt(){return{LockType:0,LockedSvrID:0,LockedRoomID:0,ExtendBufLen:0,ExtendBuf:new Uint8Array(0)}}

@@ -1,0 +1,1 @@
+function Ve(){return{UpdateCamInfo:void 0}}

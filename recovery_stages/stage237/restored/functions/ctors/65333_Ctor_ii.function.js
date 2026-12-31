@@ -1,0 +1,1 @@
+function ii(){return{LowerBean:BigInt(0),UpperBean:BigInt(0),LowerScore:BigInt(0),UpperScore:BigInt(0),MaxGameCnt:0,RebuyType:0,Flag:0,AllowSystemComplment:0,PerGameTicket:0}}

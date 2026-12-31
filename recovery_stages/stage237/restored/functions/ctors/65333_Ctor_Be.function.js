@@ -1,0 +1,1 @@
+function Be(){return{DeviceIDLen:0,DeviceID:new Uint8Array(0)}}

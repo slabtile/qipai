@@ -1,0 +1,1 @@
+function En(){return{MatchId:0,SeriesId:0,GameId:0,IsAntiCheat:0,IsDisplayScore:0,StartTime:0}}

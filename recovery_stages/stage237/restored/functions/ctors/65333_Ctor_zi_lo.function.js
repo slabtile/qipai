@@ -1,0 +1,1 @@
+function zi(){return{MJCapability:BigInt(0)}}

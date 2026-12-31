@@ -1,0 +1,1 @@
+function Ft(){return{ChangeType:0,PaiWeiCardTeamInfo:void 0,AvatarNewSkinCnt:0,AvatarNewSkinItems:[]}}

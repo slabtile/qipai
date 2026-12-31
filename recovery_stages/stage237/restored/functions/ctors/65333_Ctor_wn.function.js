@@ -1,0 +1,1 @@
+function wn(){return{BackGroupSceneId:0,UITableID:0}}

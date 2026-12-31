@@ -1,0 +1,1 @@
+function Sa(){return{Num:0,MoneyInBox:[]}}

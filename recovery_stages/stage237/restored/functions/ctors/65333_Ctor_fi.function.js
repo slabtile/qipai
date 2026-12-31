@@ -1,0 +1,1 @@
+function fi(){return{SeatID:0,ReplayInfoLen:0,ReplayInfo:new Uint8Array(0)}}

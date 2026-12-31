@@ -1,0 +1,1 @@
+function Pt(){return{PlayerID:0,PlayerUin:0,NickLen:0,Nick:new Uint8Array(0),Age:0,Gender:0,Level:0,Experience:0,Money:BigInt(0),TableID:0,SeatID:0,PlayerStatus:0,ClientType:0,AccountType:0,OpenIDLen:0,OpenID:new Uint8Array(0),HeadUrlLen:0,HeadUrl:new Uint8Array(0),Score:BigInt(0),MoneyForGold:BigInt(0)}}

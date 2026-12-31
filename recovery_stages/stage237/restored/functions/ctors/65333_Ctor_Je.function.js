@@ -1,0 +1,1 @@
+function Je(){return{MatchID:BigInt(0),StartTime:0,EndTime:0,GameStyle:0,TeamList:void 0,TransLen:0,TransParent:new Uint8Array(0)}}

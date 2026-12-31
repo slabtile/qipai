@@ -1,0 +1,1 @@
+function ke(){return{BaseScore:0}}

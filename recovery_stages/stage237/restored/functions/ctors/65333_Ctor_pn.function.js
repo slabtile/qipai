@@ -1,0 +1,1 @@
+function pn(){return{GameSvrIPLen:0,GameSvrIP:new Uint8Array(0),GameSvrPort:0,ConnectIPLen:0,ConnectIP:new Uint8Array(0),ConnectPort:0}}

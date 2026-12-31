@@ -1,0 +1,1 @@
+function _n(){return{TicketLen:0,Ticket:[]}}

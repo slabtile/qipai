@@ -1,0 +1,1 @@
+function et(){return{TeamType:0,TriggerEvent:0,TriggerSrcUin:0,TriggerDstUin:0,NtfResultID:0,ResultStrLen:0,ResultStr:new Uint8Array(0),IsAgreeChangePosition:0}}

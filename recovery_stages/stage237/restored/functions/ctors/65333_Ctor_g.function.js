@@ -1,0 +1,1 @@
+function g(){return{EndGameId:0,EnterType:0,SrcUin:0}}

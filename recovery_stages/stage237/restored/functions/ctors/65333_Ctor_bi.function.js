@@ -1,0 +1,1 @@
+function bi(){return{Result:0,Owner:0,Jeton:0,Status:0,ExpireTime:0,ServerID:0,RoomID:0,TokenLen:0,Token:new Uint8Array(0),Reserve0:0,Reserve1:0,Reserve2:0,Reserve3:0}}

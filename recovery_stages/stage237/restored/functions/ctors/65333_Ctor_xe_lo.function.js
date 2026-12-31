@@ -1,0 +1,1 @@
+function xe(){return{TeamType:0,ResultID:0,ResultStrLen:0,ResultStr:new Uint8Array(0),TeamID:BigInt(0),LeaderUin:0,MemberNum:0,Members:[],Relation:void 0,ArrangeFlag:0}}

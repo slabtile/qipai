@@ -1,0 +1,1 @@
+function _i(){return{MatchInfo:void 0,OpnCnt:0,OpnInfo:[]}}

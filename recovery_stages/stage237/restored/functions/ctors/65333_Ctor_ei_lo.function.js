@@ -1,0 +1,1 @@
+function ei(){return{SceneID:0,ReqRoundNum:0,Mode:0,UseRobot:0,ActorCnt:0,Actors:[],StoryRuleCnt:0,StoryRuleInfo:new Uint8Array(0)}}

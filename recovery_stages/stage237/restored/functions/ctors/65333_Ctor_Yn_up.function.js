@@ -1,0 +1,1 @@
+function Yn(){return{GameScore:[]}}

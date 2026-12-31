@@ -1,0 +1,1 @@
+function dn(){return{CurIdx:0,TotalPkg:0,GameMsgInfoLen:0,GameMsgInfoBuffer:new Uint8Array(0)}}

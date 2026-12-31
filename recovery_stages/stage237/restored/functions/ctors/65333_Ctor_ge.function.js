@@ -1,0 +1,1 @@
+function ge(){return{SyncInfoType:0,SyncInfo:void 0}}

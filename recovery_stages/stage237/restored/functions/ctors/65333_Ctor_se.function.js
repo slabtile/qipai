@@ -1,0 +1,1 @@
+function se(){return{Type:0,InviteSrc:0,RelationRoomKey:void 0,RoomNumber:0}}

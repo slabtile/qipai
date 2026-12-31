@@ -1,0 +1,1 @@
+function r(){return{NickLen:0,Nick:new Uint8Array(0),Age:0,Gender:0,AccountType:0,ClientType:0,PFKey:BigInt(0),Network:0,Operator:0,Channel:0,ClientVersion:0,OSVersionlLen:0,OSVersion:new Uint8Array(0),TerminalLen:0,Terminal:new Uint8Array(0),OpenIDLen:0,OpenID:new Uint8Array(0),HeadUrlLen:0,HeadUrl:new Uint8Array(0)}}

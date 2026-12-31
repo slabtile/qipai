@@ -1,0 +1,1 @@
+function Xe(){return{CompeteBufferLen:0,CompeteBuffer:new Uint8Array(0)}}

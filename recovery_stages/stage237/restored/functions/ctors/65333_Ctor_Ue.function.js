@@ -1,0 +1,1 @@
+function Ue(){return{WechatDynmsgIDLen:0,WechatDynmsgID:new Uint8Array(0)}}

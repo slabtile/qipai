@@ -1,0 +1,1 @@
+function ci(){return{IsFinished:0,CurScore:0,EndTimeStamp:0,TargetScore:0,RewardNum:0,RewardList:[]}}

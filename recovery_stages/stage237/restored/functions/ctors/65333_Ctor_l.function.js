@@ -1,0 +1,1 @@
+function l(){return{TimeStamp:0,Key:""}}

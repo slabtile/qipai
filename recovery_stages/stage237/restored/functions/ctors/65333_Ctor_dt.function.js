@@ -1,0 +1,1 @@
+function dt(){return{Result:0,BaseScore:0,MaxLoss:0}}

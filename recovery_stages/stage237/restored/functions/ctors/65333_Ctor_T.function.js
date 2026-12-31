@@ -1,0 +1,1 @@
+function T(){return{EndGameId:0,SessionIDLen:0,SessionID:new Uint8Array(0),LevelNameLen:0,LevelName:new Uint8Array(0),TimeOut:0,ChallengeTImes:0,TotalLevelNum:0,TotalPassNum:0,IsPassedBefore:0,Index:0,TotalNum:0,SeasonID:0}}

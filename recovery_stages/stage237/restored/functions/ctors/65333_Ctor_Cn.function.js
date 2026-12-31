@@ -1,0 +1,1 @@
+function Cn(){return{Uin:0,IsUpdateTransParentData:0,ClientTransparentInfo:void 0,IsUpdateTransParentData3D:0,ClientTransparentInfo3D:void 0}}

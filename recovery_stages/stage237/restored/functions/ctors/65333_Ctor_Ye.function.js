@@ -1,0 +1,1 @@
+function Ye(){return{OBKeyLen:0,OBKey:new Uint8Array(0)}}

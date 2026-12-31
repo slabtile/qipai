@@ -1,0 +1,1 @@
+function ha(){return{Uin:0,Bean:0,Score:0,NickLen:0,ProfileLen:0,Nick:new Uint8Array(0),Profile:new Uint8Array(0),Reserve0:0,Reserve1:0,Reserve2:0,Reserve3:0}}

@@ -1,0 +1,1 @@
+function pt(){return{GameMsgInfoLen:0,GameMsgInfoBuffer:new Uint8Array(0)}}

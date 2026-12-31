@@ -1,0 +1,1 @@
+function mi(){return{WxAppLetOpenID:"",WxAppLetOpenKey:""}}

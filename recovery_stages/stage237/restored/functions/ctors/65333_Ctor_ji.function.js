@@ -1,0 +1,1 @@
+function ji(){return{DataLen:0,Data:new Uint8Array(0)}}

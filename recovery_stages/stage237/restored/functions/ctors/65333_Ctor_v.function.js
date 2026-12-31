@@ -1,0 +1,1 @@
+function v(){return{BlackSeatID:0,Komi:0,BasicSecond:0,ByoyomiSecond:0,HandicapNum:0,AllowOverTimes:0,AllowTakeBack:0,AllowDraw:0,AllowPositionalJudgement:0,BoardSize:0,Rule:0,PlayType:0,AllowOffLineTime:0,GuidanceCost:0,InviteType:0}}

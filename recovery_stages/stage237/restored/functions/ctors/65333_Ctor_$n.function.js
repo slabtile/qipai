@@ -1,0 +1,1 @@
+function $n(){return{ClientChooseInfo:BigInt(0)}}

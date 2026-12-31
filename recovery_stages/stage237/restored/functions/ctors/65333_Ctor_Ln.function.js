@@ -1,0 +1,1 @@
+function Ln(){return{ConfigCardID:BigInt(0),ExtraInfo:void 0}}

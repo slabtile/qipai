@@ -1,0 +1,1 @@
+function lt(){return{VoteInfo:void 0}}

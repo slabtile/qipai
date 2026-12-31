@@ -1,0 +1,1 @@
+function Le(){return{ItemChangeReason:0,ItemID:0,ItemChangeCount:0,ItemCurCount:0,ItemValidTime:0,ItemSeq:0,IsAirDropBox:0}}

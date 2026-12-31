@@ -1,0 +1,1 @@
+function ai(){return{DelayTime:0,SeriesID:0,SceneID:0,GameID:0}}
