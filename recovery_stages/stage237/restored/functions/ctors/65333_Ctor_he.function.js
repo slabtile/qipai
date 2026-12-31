@@ -1,0 +1,1 @@
+function he(){return{SvrID:0,RoomID:0,ReasonID:0,ResultStrLen:0,ResultStr:new Uint8Array(0)}}
