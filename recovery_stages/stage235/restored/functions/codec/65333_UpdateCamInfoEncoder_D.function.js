@@ -1,0 +1,1 @@
+function D(Pe,Qt=e.Writer.create()){return Pe.TransParentDataLen!==0&&Qt.uint32(8).int32(Pe.TransParentDataLen),Pe.TransParentData.length!==0&&Qt.uint32(18).bytes(Pe.TransParentData),Qt}

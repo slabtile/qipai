@@ -1,0 +1,1 @@
+function Gt(Pe,Qt=e.Writer.create()){return Pe.ID!==0&&Qt.uint32(8).int32(Pe.ID),Pe.Seq!==0&&Qt.uint32(16).int32(Pe.Seq),Qt}

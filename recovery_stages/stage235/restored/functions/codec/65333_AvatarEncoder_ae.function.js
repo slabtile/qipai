@@ -1,0 +1,1 @@
+function ae(Pe,Qt=e.Writer.create()){return Pe.AvatarID!==0&&Qt.uint32(8).int32(Pe.AvatarID),Pe.AvatarType!==0&&Qt.uint32(16).int32(Pe.AvatarType),Pe.AvatarSeqNum!==0&&Qt.uint32(24).int32(Pe.AvatarSeqNum),Qt}

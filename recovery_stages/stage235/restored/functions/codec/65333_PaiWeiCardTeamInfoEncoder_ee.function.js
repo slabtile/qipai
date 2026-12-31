@@ -1,0 +1,1 @@
+function ee(Pe,Qt=e.Writer.create()){Pe.IsModeTrigger!==0&&Qt.uint32(8).int32(Pe.IsModeTrigger),Pe.UsedCardKey!==void 0&&Gt(Pe.UsedCardKey,Qt.uint32(18).fork()).ldelim(),Pe.HeroCardTeamCnt!==0&&Qt.uint32(24).int32(Pe.HeroCardTeamCnt);for(let M of Pe.HeroCardTeams)Gt(M,Qt.uint32(34).fork()).ldelim();return Qt}
