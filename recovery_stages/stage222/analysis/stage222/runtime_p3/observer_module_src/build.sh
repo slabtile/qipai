@@ -8,7 +8,7 @@ if [ -z "$SDK" ]; then
 fi
 BT="$SDK/build-tools/36.0.0"
 AJ="$SDK/platforms/android-35/android.jar"
-if [ ! -x "$BT/d8.bat" ] && [ ! -x "$BT/d8" ]; then
+if [ ! -f "$BT/d8.bat" ] && [ ! -f "$BT/d8" ]; then
   echo "ERROR: Android build-tools 36.0.0 not found under: $BT" >&2
   exit 2
 fi
@@ -19,10 +19,10 @@ fi
 rm -rf build/module_classes build/dex build/base-unsigned.apk build/base-aligned.apk build/stage222-observer-p1.apk build/stage222-observer-p1.apk.idsig
 mkdir -p build/module_classes build/dex
 javac -J-Duser.language=en -encoding UTF-8 -source 8 -target 8 -Xlint:-options -cp "$AJ;build/api_classes" -d build/module_classes src/ddz/stage222/observer/Stage222Entry.java src/ddz/stage222/observer/P3Prelude.java
-if [ -x "$BT/d8.bat" ]; then D8="$BT/d8.bat"; else D8="$BT/d8"; fi
-if [ -x "$BT/aapt2.exe" ]; then AAPT2="$BT/aapt2.exe"; else AAPT2="$BT/aapt2"; fi
-if [ -x "$BT/zipalign.exe" ]; then ZIPALIGN="$BT/zipalign.exe"; else ZIPALIGN="$BT/zipalign"; fi
-if [ -x "$BT/apksigner.bat" ]; then APKSIGNER="$BT/apksigner.bat"; else APKSIGNER="$BT/apksigner"; fi
+if [ -f "$BT/d8.bat" ]; then D8="$BT/d8.bat"; else D8="$BT/d8"; fi
+if [ -f "$BT/aapt2.exe" ]; then AAPT2="$BT/aapt2.exe"; else AAPT2="$BT/aapt2"; fi
+if [ -f "$BT/zipalign.exe" ]; then ZIPALIGN="$BT/zipalign.exe"; else ZIPALIGN="$BT/zipalign"; fi
+if [ -f "$BT/apksigner.bat" ]; then APKSIGNER="$BT/apksigner.bat"; else APKSIGNER="$BT/apksigner"; fi
 MSYS2_ARG_CONV_EXCL='*' "$D8" --release --lib "$AJ" --min-api 26 --output build/dex $(find build/module_classes -name '*.class')
 MSYS2_ARG_CONV_EXCL='*' "$AAPT2" link -o build/base-unsigned.apk -I "$AJ" --manifest AndroidManifest.xml -A assets --min-sdk-version 26 --target-sdk-version 34 --version-code 1 --version-name 1.0-p1
 PYTHONIOENCODING=utf-8 py -3 -c "
