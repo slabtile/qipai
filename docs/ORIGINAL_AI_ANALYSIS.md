@@ -83,6 +83,8 @@ v1 评分使用游戏自己的 `CNewCardSet.GetLevelTuple()` 和 `CARD_LEVEL_*` 
 
 模块不会尝试修改 `SvrTrust`，也不会绕过服务端叫牌规则。
 
+原始文件路径、行号和 SHA-256 已整理在 `analysis/ai_enhance_4p/AI_Original_Source_Evidence.csv`，便于回到 Stage123_snapshot 对照。
+
 ## 7. 目前边界
 
 - 已完成静态源码链路分析、评分器、V8/LSPosed 注入入口、模拟运行测试和 APK 构建脚本。
