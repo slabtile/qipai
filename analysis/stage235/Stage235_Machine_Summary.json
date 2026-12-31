@@ -1,0 +1,50 @@
+{
+  "schema": "stage235.machine_summary.v1",
+  "stage": 235,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3"
+  },
+  "restored": {
+    "encoder_helpers": 6,
+    "decoder_helpers": 4,
+    "total_files": 10,
+    "total_bytes": 5929
+  },
+  "tables": {
+    "nested_roots": 31,
+    "nested_encoder_rows": 192,
+    "nested_decoder_rows": 192,
+    "crosscheck_rows": 192,
+    "crosscheck_match": 192,
+    "pair_rows": 4,
+    "pair_conflicts": 0,
+    "stage232_nested_subset": 62
+  },
+  "key_values": {
+    "depth": {
+      "2": 133,
+      "3": 24,
+      "4": 32,
+      "5": 3
+    },
+    "kinds_enc": {
+      "scalar": 148,
+      "message": 19,
+      "repeated_message": 8,
+      "repeated_packed": 6,
+      "bigint": 11
+    },
+    "kinds_dec": {
+      "scalar": 148,
+      "message": 19,
+      "repeated_message": 8,
+      "repeated_packed": 6,
+      "bigint": 11
+    },
+    "adjacent_pairs": 5,
+    "unresolved_roots": 1,
+    "roots_expanded": 30
+  }
+}
