@@ -8,7 +8,7 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Collections;
-import java.util.IdentityHashMap;
+import java.util.WeakHashMap;
 import java.util.List;
 import java.util.Set;
 
@@ -20,7 +20,7 @@ public final class DDZAIEnhanceEntry implements IXposedHookLoadPackage {
     private static final String TAG = "DDZAIEnhance";
     private static final String TARGET_PACKAGE = "com.tencent.mm";
     private static final Set<Object> INJECTED = Collections.newSetFromMap(
-            new IdentityHashMap<Object, Boolean>());
+            new WeakHashMap<Object, Boolean>());
 
     @Override
     public void handleLoadPackage(final XC_LoadPackage.LoadPackageParam lpparam) {
