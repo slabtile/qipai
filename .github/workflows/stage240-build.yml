@@ -1,0 +1,40 @@
+name: Build Stage240 observer patch
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'recovery_stages/stage240/**'
+      - '.github/workflows/stage240-build.yml'
+permissions:
+  contents: write
+jobs:
+  build-stage240:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Generate observer patch
+        run: python recovery_stages/stage240/tools/build_stage240_observer.py
+      - name: Validate JavaScript and Java
+        run: |
+          node --check recovery_stages/stage240/observer_patch/p3_prelude_stage240.js
+          mkdir -p /tmp/stage240-javac
+          javac -d /tmp/stage240-javac recovery_stages/stage240/observer_patch/src/ddz/stage222/observer/P3Prelude.java
+      - name: Validate privacy contract and hashes
+        run: python recovery_stages/stage240/tools/validate_stage240.py
+      - name: Commit generated patch files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recovery_stages/stage240/observer_patch
+          if git diff --cached --quiet; then
+            echo "No generated changes"
+          else
+            git commit -m "Stage240: generate privacy-minimized OtherInfo runtime observer patch"
+            git push
+          fi
