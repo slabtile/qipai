@@ -1,0 +1,545 @@
+﻿ctor,seq,field,default
+Xe,1,CompeteBufferLen,0
+Xe,2,CompeteBuffer,new Uint8Array(0)
+r,1,NickLen,0
+r,2,Nick,new Uint8Array(0)
+r,3,Age,0
+r,4,Gender,0
+r,5,AccountType,0
+r,6,ClientType,0
+r,7,PFKey,BigInt(0)
+r,8,Network,0
+r,9,Operator,0
+r,10,Channel,0
+r,11,ClientVersion,0
+r,12,OSVersionlLen,0
+r,13,OSVersion,new Uint8Array(0)
+r,14,TerminalLen,0
+r,15,Terminal,new Uint8Array(0)
+r,16,OpenIDLen,0
+r,17,OpenID,new Uint8Array(0)
+r,18,HeadUrlLen,0
+r,19,HeadUrl,new Uint8Array(0)
+Be,1,DeviceIDLen,0
+Be,2,DeviceID,new Uint8Array(0)
+pn,1,GameSvrIPLen,0
+pn,2,GameSvrIP,new Uint8Array(0)
+pn,3,GameSvrPort,0
+pn,4,ConnectIPLen,0
+pn,5,ConnectIP,new Uint8Array(0)
+pn,6,ConnectPort,0
+Pt,1,PlayerID,0
+Pt,2,PlayerUin,0
+Pt,3,NickLen,0
+Pt,4,Nick,new Uint8Array(0)
+Pt,5,Age,0
+Pt,6,Gender,0
+Pt,7,Level,0
+Pt,8,Experience,0
+Pt,9,Money,BigInt(0)
+Pt,10,TableID,0
+Pt,11,SeatID,0
+Pt,12,PlayerStatus,0
+Pt,13,ClientType,0
+Pt,14,AccountType,0
+Pt,15,OpenIDLen,0
+Pt,16,OpenID,new Uint8Array(0)
+Pt,17,HeadUrlLen,0
+Pt,18,HeadUrl,new Uint8Array(0)
+Pt,19,Score,BigInt(0)
+Pt,20,MoneyForGold,BigInt(0)
+he,1,SvrID,0
+he,2,RoomID,0
+he,3,ReasonID,0
+he,4,ResultStrLen,0
+he,5,ResultStr,new Uint8Array(0)
+O,1,TableID,0
+O,2,TableStatus,0
+O,3,TableSeatNum,0
+O,4,CurPlayerNum,0
+O,5,CurViewerNum,0
+Xt,1,LockType,0
+Xt,2,LockedSvrID,0
+Xt,3,LockedRoomID,0
+Xt,4,ExtendBufLen,0
+Xt,5,ExtendBuf,new Uint8Array(0)
+jn,1,ClientCapability,BigInt(0)
+ri,1,Len,0
+ri,2,GameBuf,new Uint8Array(0)
+Yn,1,GameScore,[]
+On,1,MatchStartTime,0
+On,2,MatchStartLeftTime,0
+On,3,SeriesId,0
+On,4,GameId,0
+Si,1,TableKeyLen,0
+Si,2,TableKey,new Uint8Array(0)
+Si,3,TablePasswordLen,0
+Si,4,TablePassword,new Uint8Array(0)
+Si,5,ReqRoundNum,0
+Si,6,RoomId,0
+Si,7,OwnerSeatID,0
+Si,8,LeftRoundNum,0
+Si,9,LeftPlayTime,0
+Si,10,PlayerScoreInfoNum,0
+Si,11,PlayerScoreInfo,[]
+Si,12,MaxBeiNum,0
+Si,13,IsCreaterFriend,0
+Si,14,ReserveLen,0
+Si,15,Reserve,new Uint8Array(0)
+Si,16,SelfPrivateRoomGradeScore,0
+Sa,1,Num,0
+Sa,2,MoneyInBox,[]
+nn,1,DiamondNum,0
+la,1,OBPlayerUin,0
+on,1,SeatID,0
+on,2,GameMsgInfo,void 0
+wn,1,BackGroupSceneId,0
+wn,2,UITableID,0
+En,1,MatchId,0
+En,2,SeriesId,0
+En,3,GameId,0
+En,4,IsAntiCheat,0
+En,5,IsDisplayScore,0
+En,6,StartTime,0
+Ai,1,CityCode,0
+Ai,2,NationLen,0
+Ai,3,Nation,new Uint8Array(0)
+Ai,4,ProvinceLen,0
+Ai,5,Province,new Uint8Array(0)
+Ai,6,CityLen,0
+Ai,7,City,new Uint8Array(0)
+Ai,8,DistrictLen,0
+Ai,9,District,new Uint8Array(0)
+Ai,10,TownLen,0
+Ai,11,Town,new Uint8Array(0)
+Ai,12,VillageLen,0
+Ai,13,Village,new Uint8Array(0)
+Ai,14,StreetLen,0
+Ai,15,Street,new Uint8Array(0)
+Ai,16,StreetNumLen,0
+Ai,17,StreetNum,new Uint8Array(0)
+Dn,1,GameID,0
+ii,1,LowerBean,BigInt(0)
+ii,2,UpperBean,BigInt(0)
+ii,3,LowerScore,BigInt(0)
+ii,4,UpperScore,BigInt(0)
+ii,5,MaxGameCnt,0
+ii,6,RebuyType,0
+ii,7,Flag,0
+ii,8,AllowSystemComplment,0
+ii,9,PerGameTicket,0
+_i,1,MatchInfo,void 0
+_i,2,OpnCnt,0
+_i,3,OpnInfo,[]
+ci,1,IsFinished,0
+ci,2,CurScore,0
+ci,3,EndTimeStamp,0
+ci,4,TargetScore,0
+ci,5,RewardNum,0
+ci,6,RewardList,[]
+Rt,1,RoundCnt,0
+Rt,2,PlayerCnt,[]
+Rt,3,GamePerRound,0
+_n,1,TicketLen,0
+_n,2,Ticket,[]
+yn,1,MatchSessionID,0
+yn,2,PlayerRoundStatus,0
+yn,3,PlayerStatus,0
+yn,4,FixRoundNum,0
+yn,5,GameIdx,0
+yn,6,FixRoundIdx,0
+yn,7,PlayerRankNum,0
+yn,8,PlayerMatchRankInfo,[]
+fn,1,CancelReason,0
+g,1,EndGameId,0
+g,2,EnterType,0
+g,3,SrcUin,0
+S,1,EndGameId,0
+S,2,SeasonId,0
+S,3,EncryptStr,""""""
+S,4,UniqID,BigInt(0)
+T,1,EndGameId,0
+T,2,SessionIDLen,0
+T,3,SessionID,new Uint8Array(0)
+T,4,LevelNameLen,0
+T,5,LevelName,new Uint8Array(0)
+T,6,TimeOut,0
+T,7,ChallengeTImes,0
+T,8,TotalLevelNum,0
+T,9,TotalPassNum,0
+T,10,IsPassedBefore,0
+T,11,Index,0
+T,12,TotalNum,0
+T,13,SeasonID,0
+v,1,BlackSeatID,0
+v,2,Komi,0
+v,3,BasicSecond,0
+v,4,ByoyomiSecond,0
+v,5,HandicapNum,0
+v,6,AllowOverTimes,0
+v,7,AllowTakeBack,0
+v,8,AllowDraw,0
+v,9,AllowPositionalJudgement,0
+v,10,BoardSize,0
+v,11,Rule,0
+v,12,PlayType,0
+v,13,AllowOffLineTime,0
+v,14,GuidanceCost,0
+v,15,InviteType,0
+Je,1,MatchID,BigInt(0)
+Je,2,StartTime,0
+Je,3,EndTime,0
+Je,4,GameStyle,0
+Je,5,TeamList,void 0
+Je,6,TransLen,0
+Je,7,TransParent,new Uint8Array(0)
+oi,1,AdditionItemNum,0
+oi,2,AdditionItem,[]
+Mi,1,CreateUin,0
+Mi,2,CreateTime,0
+Mi,3,ExpTime,0
+Mi,4,OwnerUin,0
+Mi,5,RoomID,0
+Mi,6,PlayMode,0
+Mi,7,OwnerColor,0
+Mi,8,Jeton,0
+Mi,9,LeftSecond,0
+Mi,10,Reserve0,0
+Mi,11,Reserve1,0
+Mi,12,Reserve2,0
+Mi,13,Reserve3,0
+Mi,14,Reserve4,0
+Mi,15,Reserve5,0
+Mi,16,Reserve6,0
+Mi,17,Reserve7,0
+$n,1,ClientChooseInfo,BigInt(0)
+mi,1,WxAppLetOpenID,""""""
+mi,2,WxAppLetOpenKey,""""""
+Ci,1,RankItemCount,0
+Ci,2,RankItem,[]
+zi,1,MJCapability,BigInt(0)
+Kt,1,GameMsgInfoLen,0
+Kt,2,GameMsgInfoBuffer,new Uint8Array(0)
+dn,1,CurIdx,0
+dn,2,TotalPkg,0
+dn,3,GameMsgInfoLen,0
+dn,4,GameMsgInfoBuffer,new Uint8Array(0)
+sa,1,Jeton,0
+sa,2,Reserve0,0
+sa,3,Reserve1,0
+sa,4,Reserve2,0
+sa,5,Reserve3,0
+sa,6,Reserve4,0
+sa,7,Reserve5,0
+sa,8,Reserve6,0
+sa,9,Reserve7,0
+gi,1,Owner,0
+gi,2,ServerID,0
+gi,3,RoomID,0
+gi,4,TokenLen,0
+gi,5,Token,new Uint8Array(0)
+gi,6,Reserve0,0
+gi,7,Reserve1,0
+gi,8,Reserve2,0
+gi,9,Reserve3,0
+Qi,1,Jeton,0
+Qi,2,Reserve0,0
+Qi,3,Reserve1,0
+Qi,4,Reserve2,0
+Qi,5,Reserve3,0
+bi,1,Result,0
+bi,2,Owner,0
+bi,3,Jeton,0
+bi,4,Status,0
+bi,5,ExpireTime,0
+bi,6,ServerID,0
+bi,7,RoomID,0
+bi,8,TokenLen,0
+bi,9,Token,new Uint8Array(0)
+bi,10,Reserve0,0
+bi,11,Reserve1,0
+bi,12,Reserve2,0
+bi,13,Reserve3,0
+ta,1,Result,0
+ta,2,Uin,0
+ta,3,Jeton,0
+ta,4,Status,0
+ta,5,Reserve0,0
+ta,6,Reserve1,0
+ta,7,Reserve2,0
+ta,8,Reserve3,0
+Ga,1,Result,0
+Ga,2,Jeton,0
+Ga,3,Reserve0,0
+Ga,4,Reserve1,0
+Ga,5,Reserve2,0
+Ga,6,Reserve3,0
+ha,1,Uin,0
+ha,2,Bean,0
+ha,3,Score,0
+ha,4,NickLen,0
+ha,5,ProfileLen,0
+ha,6,Nick,new Uint8Array(0)
+ha,7,Profile,new Uint8Array(0)
+ha,8,Reserve0,0
+ha,9,Reserve1,0
+ha,10,Reserve2,0
+ha,11,Reserve3,0
+Ta,1,Uin,0
+Ta,2,Jeton,0
+Ta,3,Status,0
+Ta,4,ExpireTime,0
+Ta,5,ServerID,0
+Ta,6,RoomID,0
+Ta,7,TokenLen,0
+Ta,8,Token,new Uint8Array(0)
+Ta,9,Reserve0,0
+Ta,10,Reserve1,0
+Ta,11,Reserve2,0
+Ta,12,Reserve3,0
+Ta,13,Reserve4,0
+Ta,14,Reserve5,0
+Ta,15,Reserve6,0
+Ta,16,Reserve7,0
+Ca,1,Reserve0,0
+Ca,2,Reserve1,0
+Ca,3,Reserve2,0
+Ca,4,Reserve3,0
+Ca,5,Reserve4,0
+Ca,6,Reserve5,0
+Ca,7,Reserve6,0
+Ca,8,Reserve7,0
+Ri,1,Reason,0
+Ri,2,Reserve0,0
+Ri,3,Reserve1,0
+Ri,4,Reserve2,0
+Ri,5,Reserve3,0
+Ri,6,Reserve4,0
+Ri,7,Reserve5,0
+Ri,8,Reserve6,0
+Ri,9,Reserve7,0
+Zi,1,Uin,0
+Zi,2,Reserve0,0
+Zi,3,Reserve1,0
+Zi,4,Reserve2,0
+Zi,5,Reserve3,0
+Zi,6,Reserve4,0
+Zi,7,Reserve5,0
+Zi,8,Reserve6,0
+Zi,9,Reserve7,0
+di,1,ReplayInfoLen,0
+di,2,ReplayInfo,new Uint8Array(0)
+fi,1,SeatID,0
+fi,2,ReplayInfoLen,0
+fi,3,ReplayInfo,new Uint8Array(0)
+l,1,TimeStamp,0
+l,2,Key,""""""
+ai,1,DelayTime,0
+ai,2,SeriesID,0
+ai,3,SceneID,0
+ai,4,GameID,0
+Ei,1,SceneID,0
+d,1,DataLen,0
+d,2,Data,new Uint8Array(0)
+ke,1,BaseScore,0
+dt,1,Result,0
+dt,2,BaseScore,0
+dt,3,MaxLoss,0
+Ln,1,ConfigCardID,BigInt(0)
+Ln,2,ExtraInfo,void 0
+ei,1,SceneID,0
+ei,2,ReqRoundNum,0
+ei,3,Mode,0
+ei,4,UseRobot,0
+ei,5,ActorCnt,0
+ei,6,Actors,[]
+ei,7,StoryRuleCnt,0
+ei,8,StoryRuleInfo,new Uint8Array(0)
+zt,1,PlayerUin,0
+zt,2,ClientTransparentInfo3D,void 0
+c,1,GameStartType,0
+Ni,1,GroupId,""""""
+U,1,MaxAiBotNum,0
+Vt,1,Reason,0
+et,1,TeamType,0
+et,2,TriggerEvent,0
+et,3,TriggerSrcUin,0
+et,4,TriggerDstUin,0
+et,5,NtfResultID,0
+et,6,ResultStrLen,0
+et,7,ResultStr,new Uint8Array(0)
+et,8,IsAgreeChangePosition,0
+xe,1,TeamType,0
+xe,2,ResultID,0
+xe,3,ResultStrLen,0
+xe,4,ResultStr,new Uint8Array(0)
+xe,5,TeamID,BigInt(0)
+xe,6,LeaderUin,0
+xe,7,MemberNum,0
+xe,8,Members,[]
+xe,9,Relation,void 0
+xe,10,ArrangeFlag,0
+Ue,1,WechatDynmsgIDLen,0
+Ue,2,WechatDynmsgID,new Uint8Array(0)
+_,1,VoteInfo,void 0
+lt,1,VoteInfo,void 0
+Ft,1,ChangeType,0
+Ft,2,PaiWeiCardTeamInfo,void 0
+Ft,3,AvatarNewSkinCnt,0
+Ft,4,AvatarNewSkinItems,[]
+ge,1,SyncInfoType,0
+ge,2,SyncInfo,void 0
+Ve,1,UpdateCamInfo,void 0
+ji,1,DataLen,0
+ji,2,Data,new Uint8Array(0)
+Ht,1,Ability,0
+Ht,2,TsVersion,0
+Ht,3,AbilityV3,BigInt(0)
+Ht,4,AbilityV4,BigInt(0)
+k,1,SupportOb,0
+k,2,MaxRoundNum,0
+k,3,LordMaxScore,0
+Rn,1,MinMoneyLimit,0
+Rn,2,MaxMoneyLimit,BigInt(0)
+Rn,3,RcmdBuyCommodityType,0
+Rn,4,RoomMaxGameMoneyLimit,0
+Rn,5,RoomTicket,0
+Rn,6,ResultType,0
+Rn,7,DealMode,0
+Rn,8,CanMulti,0
+Rn,9,MultiCalcMode,0
+Rn,10,CanShare,0
+Rn,11,GiveRoleType,0
+Rn,12,HasEmptyBomb,0
+Rn,13,ReserveLen,0
+Rn,14,Reserve,new Uint8Array(0)
+Rn,15,CanDiscard,0
+Rn,16,CanPlayBack,0
+Rn,17,EnableLeftCardMulti,0
+Rn,18,LeftCardMultiConfigLen,0
+Rn,19,LeftCardMultiConfigInfo,new Uint8Array(0)
+Rn,20,CanPlayBackV3,0
+Rn,21,Flag,0
+Rn,22,IsSwapCard,0
+Rn,23,ScoreBeanScale,0
+Rn,24,GameType,0
+Rn,25,IsUseMatchItem,0
+Rn,26,SelfSelectCardAIAbility,0
+Rn,27,PlayerID,0
+Rn,28,IsTitleMode,0
+Rn,29,CanMaxLossUp,0
+Rn,30,CanMaxLossStart,0
+Rn,31,UseNewMoney,0
+Rn,32,MinHupaiMulti,0
+Rn,33,RoomMaxGameMoneyLimit64,BigInt(0)
+Rn,34,MinTheoryBeans,0
+Rn,35,MinTheoryBeans64,BigInt(0)
+Rn,36,CanRunFastBombMulti,0
+Rn,37,SupportDlcMode,0
+wi,1,AppointmentKey,void 0
+wi,2,CurRoundNum,0
+wi,3,OwnerPlayerGameUin,0
+wi,4,PrivateRoomConfigInfo,void 0
+wi,5,Finaltime,0
+wi,6,MaxViewer,0
+wi,7,MaxSwift,0
+wi,8,PrivateRoomConfigInfoV2,void 0
+wi,9,TableTopID,0
+wi,10,PrivateRoomConfigInfoPBVersion,void 0
+wi,11,CurMaxRoundNum,0
+Ne,1,TransparentInfoLen,0
+Ne,2,TransparentInfo,new Uint8Array(0)
+le,1,MatchTickKeyLen,0
+le,2,MatchTickKey,new Uint8Array(0)
+pt,1,GameMsgInfoLen,0
+pt,2,GameMsgInfoBuffer,new Uint8Array(0)
+X,1,SupportOb,0
+X,2,MaxRoundNum,0
+X,3,LordMaxScore,0
+X,4,OrderPlayMode,0
+X,5,ForbidShare,0
+X,6,ForbidMulti,0
+X,7,CanUseRememberCard,0
+X,8,Version,0
+X,9,MaxGiveCardTime,0
+X,10,LeftCardDisplay,0
+X,11,MustOrderWhenDoubleKingFour2,0
+X,12,PDKFirstGiveMode,0
+X,13,PDKNotLoseWhenLeftSingleCard,0
+X,14,PDKDealMode,0
+X,15,GuandanRankMode,0
+X,16,GuandanRankCard,0
+X,17,GuandanShuffleMode,0
+X,18,MaxPassNumIn2pddz,0
+X,19,ReserveParam,new Uint8Array(0)
+pi,1,SupportVersion,0
+bn,1,PlayerID,0
+bn,2,PlayerUin,0
+bn,3,PlayerStatus,0
+bn,4,TableID,0
+bn,5,SeatID,0
+bn,6,NickLen,0
+bn,7,Nick,new Uint8Array(0)
+bn,8,Age,0
+bn,9,Gender,0
+bn,10,Level,0
+bn,11,Experience,0
+bn,12,Money,BigInt(0)
+bn,13,HeartCount,0
+bn,14,OpenIDLen,0
+bn,15,OpenID,new Uint8Array(0)
+bn,16,AvatarID,0
+bn,17,AvatarLevel,0
+bn,18,AvatarSkillNum,0
+bn,19,AvatarSkillID,[]
+bn,20,ClientType,0
+bn,21,AccountType,0
+bn,22,HeadUrlLen,0
+bn,23,HeadUrl,new Uint8Array(0)
+bn,24,Score,BigInt(0)
+bn,25,IdentLen,0
+bn,26,IdentInfo,new Uint8Array(0)
+bn,27,UsingFaceItemID,0
+bn,28,PlayerDetailTLV,void 0
+bn,29,MoneyForGold,BigInt(0)
+bn,30,IsAIBot,0
+bn,31,TotalHeartCount,0
+bn,32,Ip,0
+bn,33,HasPaiweiTeamInfo,0
+bn,34,PaiWeiCardTeamInfo,void 0
+bn,35,AvatarNewSkinCnt,0
+bn,36,AvatarNewSkinItems,[]
+Ye,1,OBKeyLen,0
+Ye,2,OBKey,new Uint8Array(0)
+x,1,MoneyChangeReason,0
+x,2,MoneyChangeValue,BigInt(0)
+x,3,MoneyCurValue,BigInt(0)
+x,4,ServiceTag,0
+x,5,NoNeedDiBao,0
+Cn,1,Uin,0
+Cn,2,IsUpdateTransParentData,0
+Cn,3,ClientTransparentInfo,void 0
+Cn,4,IsUpdateTransParentData3D,0
+Cn,5,ClientTransparentInfo3D,void 0
+Le,1,ItemChangeReason,0
+Le,2,ItemID,0
+Le,3,ItemChangeCount,0
+Le,4,ItemCurCount,0
+Le,5,ItemValidTime,0
+Le,6,ItemSeq,0
+Le,7,IsAirDropBox,0
+Ie,1,PBConfigLen,0
+Ie,2,PBConfigBuff,new Uint8Array(0)
+n,1,AppointmentKeyLen,0
+n,2,AppointmentKey,new Uint8Array(0)
+Zt,1,TransparentInfoLen,0
+Zt,2,TransparentInfo,new Uint8Array(0)
+se,1,Type,0
+se,2,InviteSrc,0
+se,3,RelationRoomKey,void 0
+se,4,RoomNumber,0
+$,1,DataLen,0
+$,2,Data,new Uint8Array(0)
+K,1,AvatarID,0
+K,2,AvatarType,0
+K,3,AvatarSeqNum,0
