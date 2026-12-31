@@ -1,0 +1,54 @@
+{
+  "schema": "stage234.machine_summary.v1",
+  "stage": 234,
+  "inputs": {
+    "extracted_packages": 47,
+    "core_js_sha256": "1696afbb50b118690cdbcf81cb8d00575e5b13cccbb32f995e1826d058783758",
+    "core_wxapkg_sha256": "49ee32230a578ee155ecdd28cc48ed0304931c46dc224d8aa3675784bc9477b3"
+  },
+  "restored": {
+    "decoder_helpers": 11,
+    "field_decoder_helpers": 10,
+    "message_helper": 1,
+    "total_files": 11,
+    "total_bytes": 6223
+  },
+  "tables": {
+    "ma_top_rows": 559,
+    "ma_outer_fields": 104,
+    "inline_parents": 92,
+    "helper_parents": 12,
+    "crosscheck_rows": 559,
+    "crosscheck_match": 559,
+    "missing": 0,
+    "extra": 0,
+    "pair_rows": 15,
+    "pair_conflicts": 0
+  },
+  "key_values": {
+    "ma_start": 3337642,
+    "ma_end": 3405975,
+    "adjacent_pairs": 10,
+    "new_pattern_rows": 8,
+    "patterns": {
+      "scalar": 494,
+      "bigint": 27,
+      "repeated_packed_int32": 2,
+      "inline_message": 6,
+      "helper_message": 16,
+      "repeated_helper_message": 2,
+      "repeated_packed_single_field": 1,
+      "repeated_packed_bigint": 2,
+      "inline_repeated_message": 6,
+      "repeated_packed_int32_end": 2,
+      "qualified_helper_message": 1
+    },
+    "kinds": {
+      "scalar": 494,
+      "bigint": 27,
+      "repeated_packed": 7,
+      "message": 23,
+      "repeated_message": 8
+    }
+  }
+}
