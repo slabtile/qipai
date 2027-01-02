@@ -178,7 +178,7 @@ function readyEnv(opts = {}) {
 }
 
 function assertBaseState(state) {
-  assert.strictEqual(state.version, 'v2');
+  assert.strictEqual(state.version, 'v3');
   assert.strictEqual(state.preludeStarted, true);
   assert.strictEqual(state.installed, true);
 }
