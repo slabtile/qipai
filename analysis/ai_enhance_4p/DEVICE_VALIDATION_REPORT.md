@@ -1,4 +1,4 @@
-# DDZ AI Enhance v2 真机诊断与验证报告
+# DDZ AI Enhance v2 真机诊断与 Stage 3–8 出牌增强验证边界
 
 - 日期：2027-01-01 ~ 2027-01-02（UTC+8）
 - 分支：`ai-enhance-4p-stage1`（本地构建副本，基线 `52d39dc`）
@@ -34,10 +34,31 @@
 1. 最高只叫 1 分（`maxBidOrder=4`），不再出现 2/3 分。
 2. 门槛改为炸弹牌力：**5 个炸弹**，或 **4 个炸弹且至少 1 个多张炸（5/6/7/8 张）**；四王炸计 1 个炸弹。
 3. 若他人已叫 1 分或更高 → 放弃（`desired=4` 不大于 `currentMaxOrder` → 保持 `false`/3）。
-4. 出牌阶段仍是原版托管 AI（未增强）。
+4. 本报告中的真机样本发生在 Stage 3–8 出牌增强开发之前；不能作为新增策略的真机验证。
 
 ## 5. 尚未完成
 
 - 炸弹门槛与「只叫 1 分」策略的最终真机牌局复核（需新构建安装后实际牌局样本）。
-- 出牌阶段托管 AI 增强（原版 trustGive 出牌策略未改）。
+- Stage 3–8 源码已在 ai-enhance-4p-stage2 实现，但尚未在目标 Redmi 真机安装验证。
 - 手动叫牌 / 非目标玩法对照的正式样本。
+
+
+## 6. Stage 3–8 出牌增强：代码路径与真机验收状态（2027-01-02）
+
+### 已完成的代码改造
+
+- 新增 src/play_evaluator.js：手牌结构评分、拆牌成本、立即走完优先、队友保护及简单候选风险评分。
+- 新增 src/play_search.js：对原生候选牌型进行有深度/宽度/节点上限的同手牌分解搜索。
+- 更新 src/runtime_hook.js：仅在四人局、本地 ClientTrust（1/9）进入 Cocos w_() 托管时，包装原生 Otc.mIc；原版 mIc 先生成基线，新层修正输出，之后仍由原版 fJ 发送。
+- 原生候选来自 g.MH / g.Ltc，合法性使用 g.sA / g.Jtc 检查，并在提交前再次检查。
+- 新增 tests/test_play_evaluator.js、tests/test_play_search.js、tests/test_play_hook.js 和 tests/test_play_stress.js；stage2 CI 增加这些测试及 Java 假 V8 测试。
+
+### 仍需真机确认
+
+1. Otc.mIc 包装是否在 wxapkg 485 当前游戏会话中成功安装；状态对象应出现 cocos.mIcWrapped=true、cocos.wWrapped=true、cocos.playHooked=true。
+2. 日志是否出现 phase=cocos_play，并分别覆盖首出、跟牌、队友出牌、地主即将走完、地主身份托管和农民身份托管。
+3. 原版候选对象是否都能通过二次 g.sA / g.Jtc 校验；出现 hand_decode_mismatch、no_native_candidates 或 selected_candidate_revalidation_failed 时应保留原版输出。
+4. 观察 CPU/卡顿和连续多局 hook 重挂情况。采样默认每个候选 24 次、最大 64 次；搜索默认 120 节点，均可配置关闭。
+5. 用相同发牌样本与原版 AI 对照统计误压队友、错过一手走完、炸弹拆分、平均出牌次数和胜负结果。
+
+**状态：源码已提交；GitHub Actions 和真实设备验收结果需分别确认。本报告不声称 Stage 3–8 已完成真机验证或胜率提升。**
