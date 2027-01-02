@@ -1,5 +1,5 @@
 {
-  "schema": "ddz.ai_play_strategy.stage3_15.v1",
+  "schema": "ddz.ai_play_strategy.stage3_16.v1",
   "target": {
     "wxVersion": "8.0.81",
     "wxapkg": 485,
@@ -23,7 +23,8 @@
     "12": "first_lead_candidate_catalog_reuse_and_bounded_threat_sampling",
     "13": "authoritative_landlord_accessor_and_runtime_hook_state_recovery",
     "14": "current_turn_event_guard_before_trust_give_and_fj; native_xg_remaining_counts_when_history_mismatches; debounced_runtime_persistence",
-    "15": "team protection yields only when the next landlord has sampled chance to beat the lead; repair cyclic status snapshot"
+    "15": "team protection yields only when the next landlord has sampled chance to beat the lead; repair cyclic status snapshot",
+    "16": "target-aware native MH follow enumeration; intact four-of-a-kind bomb preservation on ordinary tricks; native rejection telemetry"
   },
   "defaults": {
     "playAiEnabled": true,
@@ -40,7 +41,8 @@
     "maxTurnEventAgeMs": 1500,
     "logWriteDebounceMs": 120,
     "statusWriteDebounceMs": 80,
-    "playTeammateThreatSamples": 64
+    "playTeammateThreatSamples": 64,
+    "preserveFourOfAKindBombs": true
   },
   "safety": {
     "nativeCandidateGeneration": true,
@@ -72,7 +74,11 @@
     "protectTeammateWhenLandlordNextCannotBeat": true,
     "bypassTeammateProtectionWhenNextLandlordCanBeat": true,
     "sampleTeammateLeadAgainstLandlordOnly": true,
-    "excludeCyclicTurnBusFromStatusSerialization": true
+    "excludeCyclicTurnBusFromStatusSerialization": true,
+    "preserveExistingFourOfAKindBombsForOrdinaryTricks": true,
+    "allowBombSplitWhenUrgentOrPressure": true,
+    "nativeMHFollowUsesActualTargetPlay": true,
+    "nativeCandidateRejectionReasonTelemetry": true
   },
   "validation": {
     "fixedHandUnitTests": "tests/test_play_evaluator.js",
@@ -91,7 +97,11 @@
     "debouncedRuntimePersistenceTests": "tests/test_runtime_hook.js",
     "teammateLeadLandlordThreatTests": "tests/test_play_evaluator.js",
     "teammateLeadHookIntegrationTests": "tests/test_play_hook.js",
-    "statusSnapshotCycleTests": "tests/test_play_hook.js"
+    "statusSnapshotCycleTests": "tests/test_play_hook.js",
+    "bombSplitPreservationTests": "tests/test_play_evaluator.js",
+    "targetAwareNativeFollowTests": "tests/test_pattern_generator.js",
+    "targetAwareCocosFollowIntegration": "tests/test_play_hook.js",
+    "nativeCandidateRejectionDiagnostics": "tests/test_play_hook.js"
   },
   "performanceClaims": "opening-turn candidate/search work remains bounded; persistence is cached and debounced away from synchronous trustGive/fJ; device latency must be remeasured"
 }

@@ -176,3 +176,17 @@ Stage 12/13 实现多全局根发现、wx/FS 长重试、50ms 首探测和 100ms
 - Logcat 未见微信 fatal exception / SIGSEGV；其他系统及第三方应用异常不属于本模块证据。
 
 Stage 15 仅在地主 seat 1、队友领先、历史牌池可信、牌型支持采样时，对地主做 64 次确定性隐藏牌抽样。如果风险大于 0，队友保护分支让位于正常候选评分；否则仍保护队友。真机验收见 LOCAL_AGENT_BUILD_STAGE15.md。
+
+## 13. Stage 15 三局对局与 Stage 16 修复依据（2027-01-02）
+
+日志：`analysis/ai_enhance_4p/device_logs/2027-01-02_stage15_session/`。
+- 三局共 40 条 `cocos_play`、7 条 `cocos_order`；40/40 本机轮次门禁接受，`wCalls/mIcCalls/HKj` 均有 40 次记录，Status 持续更新。
+- 第一局 `2027-01-02T11:44:25.318Z`：地主出对子 8；候选日志有对子 9 和对子 J，但没有用户指出的对子 10；最终选对子 J，从四张 J 中拆出两张。
+- 第三局 `2027-01-02T11:50:29.565Z`：地主出对子 9，进入评分的两个候选均为炸弹，AI 因 `bomb_saved` 过牌。该局起手 WPh 快照有两张 J，之前的出牌记录没有显示这两张 J 被打出。
+- wxapkg 485 原版 `Otc.ldb(a,b,e)` 明确以当前目标牌作为 `g.MH` 参数 `bxa`，本机手牌作为 `wG`；旧收集器误传整手牌。Stage 16 已修正并将该来源记录为 `native_MH_follow_target`。
+- Stage 16 加入四张同点炸弹损失计数、普通跟牌硬保护及候选拒绝原因遥测。
+- 15 次 no_legal 中，多条针对 5–7 张长炸，候选涉及四人模式未注册 CardType 7/13/14；不放宽白名单。
+- 12 次 protect_teammate 暂无充分证据认定为错过必压牌；地主座位为 2 或 3，没有触发 Stage15 的 landlord seat 1 下一手分支。
+- Status 的 `lastStage=module_poll_gave_up` 与 `playHooked=true`、`mIcWrapped=true` 并存，且有 40 次托管决策；这是通用 Runtime module poll 未找到另一入口，不代表 Cocos 斗地主 Hook 停止。
+
+Stage 16 GitHub Actions Run `53295557988` 已成功；目标手机尚未安装 Stage 16 APK。请重点复测对子 8→对子 10（保留 J 炸弹）及对子 9→对子 J，并检查新增候选来源/拒绝原因遥测。
