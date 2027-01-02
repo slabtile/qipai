@@ -4,9 +4,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 source = (ROOT / "src/bid_evaluator.js").read_text(encoding="utf-8")
 play_evaluator = (ROOT / "src/play_evaluator.js").read_text(encoding="utf-8")
+runtime_state = (ROOT / "src/runtime_state.js").read_text(encoding="utf-8")
+pattern_generator = (ROOT / "src/pattern_generator.js").read_text(encoding="utf-8")
 play_search = (ROOT / "src/play_search.js").read_text(encoding="utf-8")
 hook = (ROOT / "src/runtime_hook.js").read_text(encoding="utf-8")
-prelude = "(function(){\n" + "\n".join([source, play_evaluator, play_search, hook]) + "\n})();\n"
+prelude = "(function(){\n" + "\n".join([source, play_evaluator, runtime_state, pattern_generator, play_search, hook]) + "\n})();\n"
 (ROOT / "src/ai_prelude.js").write_text(prelude, encoding="utf-8")
 
 
