@@ -163,6 +163,9 @@ function makeEnv(opts = {}) {
     state: () => GameGlobal.__ddz_ai_enhance,
     readJson: (p) => JSON.parse(files[p]),
     records: () => {
+      // Play/bid records are written through a short debounce to keep the
+      // synchronous trust-give path free of full JSON read/serialize/write I/O.
+      runTimerSteps(10);
       if (!(LOG_PATH in files)) return [];
       const parsed = JSON.parse(files[LOG_PATH]);
       return Array.isArray(parsed.records) ? parsed.records : [];
