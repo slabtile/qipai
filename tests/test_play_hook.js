@@ -55,7 +55,7 @@ function makeFixture(options = {}) {
   const landlord = options.landlord === undefined ? 2 : options.landlord;
   const lastActor = options.lastActor === undefined ? 2 : options.lastActor;
   const hand = new CardSet(options.hand || [5, 5, 6]);
-  const lastGive = options.lastGive ? new CardSet(options.lastGive.cards, options.lastGive.type, options.lastGive.strength) : null;
+  const lastGive = options.lastGive ? new CardSet(options.lastGive.cards.map((card) => card.Number()), options.lastGive.type, options.lastGive.strength) : null;
   const catalog = (options.catalog || []).map(cloneSet);
   const responses = (options.responses || []).map(cloneSet);
   const original = options.original ? cloneSet(options.original) : (responses[0] ? cloneSet(responses[0]) : (catalog[0] ? cloneSet(catalog[0]) : new CardSet([])));
