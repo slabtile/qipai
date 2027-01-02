@@ -1,6 +1,6 @@
-# DDZ AI Enhance v2 描述文件（分支 ai-enhance-4p-stage2）
+# DDZ AI Enhance v3 描述文件（分支 ai-enhance-4p-stage2）
 
-> 本文件是 GitHub 仓库 `slabtile/qipai` 分支 `ai-enhance-4p-stage2` 的描述文件，记录 DDZ AI Enhance（LSPosed 模块）在微信 8.0.81 / wxapkg 485 上的 v2 诊断修复成果、进度、实现方式与随附的小程序分包代码。生成日期：2027-01-02（UTC+8）。
+> 本文件是 GitHub 仓库 `slabtile/qipai` 分支 `ai-enhance-4p-stage2` 的描述文件，记录 DDZ AI Enhance（LSPosed 模块）在微信 8.0.81 / wxapkg 485 上的 v2 真机注入修复及 Stage 3–8 托管出牌增强实现、进度和验证边界。生成日期：2027-01-02（UTC+8）。
 
 ## 0. 一句话概要
 
@@ -24,8 +24,8 @@
 | 485 Cocos 挂接（`GameGlobal.txHappy`） | ✅ 真机验证（`cocos_g_found` / `cocos_wph_wrapped` / `cocos_order_wrapped`） |
 | 叫分改写（`order(false)` → 叫 1 分） | ✅ 真机验证（2027-01-02 10:05 首次 `false→6`，随后按用户口径改为最高 1 分） |
 | 叫分门槛（炸弹规则） | ✅ 代码完成并真机记录到 1 次不达标保持不叫；需更多强牌样本 |
-| 出牌阶段托管 AI 增强 | ❌ 未做（仍是游戏原版托管 AI） |
-| 专项工程范围加权进度 | **约 80%**（非胜率/强度/成功率） |
+| 出牌阶段托管 AI 增强（Stage 3–8） | ✅ 源码、构建合并和自动化测试已接入；真实设备牌局验收待完成 |
+| 专项工程范围加权进度 | **约 92%**（代码与自动化验证范围估算，非胜率/强度/真机成功率） |
 
 ### 用户口径（2027-01-02 确定）
 
@@ -33,7 +33,7 @@
 - 门槛：**持有 5 个炸弹**，或 **4 个炸弹且其中至少 1 个为多张炸（5/6/7/8 张同点）**；四王炸（2 小王+2 大王）计 1 个炸弹。
 - 他人已叫 1 分或更高（`currentMaxOrder >= 4`）→ 直接放弃。
 - 随机发牌模型下该门槛触发率约 `0.065%`（详见 `analysis/ai_enhance_4p/AI_Bid_Heuristic_Calibration.json` 的 `bomb_rule_trigger_rate`）。
-- 出牌阶段不动（原版 AI）；已知缺陷：队友出对子、手里只剩能压上的对子可一手走完时，原版 `mIc` 的"上家是队友"保守分支不会出（无对子分支、无"能一手走完"检查）。
+- Stage 3–8 在原版 `mIc` 输出之后增加有限策略修正；保留原版牌型生成与发送链路，详细设计见 `docs/AI_PLAY_STRATEGY_STAGE3_8.md`。
 
 ## 3. 实现方式
 
@@ -44,27 +44,27 @@
 - 每个 V8 实例在**首个脚本批次**（或命中 `ModuleInGameBase` 目标批次时）通过 7 参 `V8.t(String, String, int, String, String, int, ExecuteDetails)` 注入 JS prelude 一次；失败可重试（`WeakReference` 身份列表，禁止对 V8 调 `hashCode`——会触发原生 `_identityHash` SIGSEGV）。
 - 分级日志：`[DDZAI][BOOT|V8|BATCH|INJECT]`。
 
-### 3.2 JS prelude（`src/runtime_hook.js` + `src/bid_evaluator.js`，由 `tools/build_module.py` 生成 `src/ai_prelude.js` / `AIEnhancePrelude.java`）
+### 3.2 JS prelude（`src/bid_evaluator.js`、`src/play_evaluator.js`、`src/play_search.js`、`src/runtime_hook.js`，由 `tools/build_module.py` 生成 `src/ai_prelude.js` / `AIEnhancePrelude.java`）
 
 - 阶段状态机 + 状态文件 `DDZ_AI_Enhance_Status.json`（`stageHistory`、`cocos.*`）；存储就绪重试；配置损坏回退默认。
 - Cocos 挂接（wxapkg 485 的 `GameGlobal.txHappy`）：
   - 记录 `g.S.Fh.WPh`（叫分发送，`CGa`）、`g.S.Fh.Ihg`（托管请求，`Jc`）、`g.S.Jb.CT`（托管状态）——仅观察；
   - 包装 `g.S.qa.Ja().order`（并包 `qa.Ja` 以覆盖每局新逻辑对象 `g.Hy`）：参数为 `false`/`0`（托管"不叫"）、`trustType ∈ {1,9}`、`g.pG().Jh === 7`、4 人局时，用 `g.OH.instance.xg(0)`（回退 `g.S.Xb.xg(0)`）读 25 张手牌 → `Number()` 映射 `1=A,2=2,3..13=3..K,14=小王,15=大王`（`NumberToLevel` 1..13/14/15）→ 调用评分器 → 达标时把 `false` 改为 `4`（叫 1 分），走原 `order(4)` 链路（`WPh(4)` + `DX(0,4)`，与手动点"1 分"等价）。
 - 旧 Unity runtime 路径（module 58597 `ReqOrder`）保留，同样走新评分规则。
-- 每次决策写 `DDZ_AI_Enhance_Log.json`（`phase=cocos_order`，字段：`reason/score/bombCount/longBombCount/fourJokerBomb/totalBombCount/desiredOrder/originalArg/finalOrder/changed` 等）。
+- 每次叫分决策写 `DDZ_AI_Enhance_Log.json`（`phase=cocos_order`）；新增出牌记录 `phase=cocos_play`，包括阵营、地主剩余张数、候选数、搜索节点、采样风险和最终选择。
 
 ### 3.3 构建与测试
 
 - 构建：Windows 11 + Git Bash、JDK 21（`-source 8 -target 8`，本机无 JDK17）、Android SDK Platform 35、Build Tools 36.0.0、官方 Xposed API `de.robv.android.xposed:api:82`（SHA-256 `f48c635f…`）、`bash android/build.sh` → `build/DDZ_AI_Enhance.apk`。
-- 测试：`node tests/test_bid_evaluator.js`（炸弹门槛）、`node tests/test_runtime_hook.js`（31 组：注入/重试/Cocos/门槛/放弃）、`bash tests/run_java_tests.sh`（45 项 Java 假 V8 功能测试，含"V8 不得 hashCode"回归防线）。
-- CI：`.github/workflows/ai-enhance-4p.yml`（仅 `ai-enhance-4p-stage1` 触发）。
+- 测试：保留 `tests/test_bid_evaluator.js`、`tests/test_runtime_hook.js` 和 Java 假 V8 测试；新增 `tests/test_play_evaluator.js`、`tests/test_play_search.js`、`tests/test_play_hook.js`、`tests/test_play_stress.js`。CI 固定测试 500 手牌并校验搜索节点预算。
+- CI：`.github/workflows/ai-enhance-4p.yml` 同时监听 `ai-enhance-4p-stage1` 与 `ai-enhance-4p-stage2`，先生成注入源码，再运行 JS/Java 回归测试。
 
 ## 4. 项目源码结构（分支根目录）
 
 | 路径 | 说明 |
 |---|---|
 | `android/` | LSPosed 模块源码（`DDZAIEnhanceEntry.java`、生成的 `AIEnhancePrelude.java`、AndroidManifest、build.sh） |
-| `src/` | `bid_evaluator.js`（评分/炸弹门槛）、`runtime_hook.js`（prelude 主体）、`ai_prelude.js`（生成物） |
+| `src/` | `bid_evaluator.js`（叫分及运行参数）、`play_evaluator.js`（出牌评估）、`play_search.js`（有界搜索）、`runtime_hook.js`（运行时挂接）、`ai_prelude.js`（生成物） |
 | `tests/` | JS 测试、Java 假 V8 功能测试（`java_test/`）、Xposed/Android stub（`java_stubs/`） |
 | `tools/` | `build_module.py`、`finalize.py`、`calibrate_bid_thresholds.py`、`wxapkg/extract_wxapkg.py` 等 |
 | `docs/` | `INSTALLATION.md`、`DEVICE_DIAGNOSTICS.md`、`ORIGINAL_AI_ANALYSIS.md` 等 |
@@ -156,7 +156,7 @@
 - `prelude_injected` 成功；`cocos_g_found → cocos_wph_wrapped → cocos_order_wrapped`；`order(false)` 决策 3 次命中托管过滤（trust=1、PlayingMethod=7、players=4）。
 - 2027-01-02 10:05 首次改写：`score=27.75 → finalOrder=6（3分）`；用户随后要求"最高 1 分 + 炸弹门槛"。
 - 10:51：新门槛下 `totalBombCount=2 → below_bid_threshold`，保持不叫（且 `currentMaxOrder=4` 已有人叫分 → 放弃）。
-- 已知原版托管出牌缺陷：`mIc` 对"上家是队友"只处理 `Sb() 1/3/5/7` 等分支、无对子分支、无"能一手走完"检查 → 队友出对子、自己能压完时不出（详见 `analysis/ai_enhance_4p/DEVICE_VALIDATION_REPORT.md`）。
+- Stage 3–8 已针对原版 `mIc` 的队友保守分支增加一手走完优先和队友保护修正；这一版尚无真实设备出牌样本，不能据此声称实战胜率提升。
 
 ## 7. 校验
 
@@ -166,7 +166,33 @@
 
 ## 8. 已知限制与待办
 
-1. 出牌阶段托管 AI 未增强（原版 `mIc` 偏保守，含"能一手走完不识别"缺陷）。
-2. 炸弹门槛（约 0.065% 触发）需更多强牌样本验证。
+1. Stage 3–8 已实现并纳入 CI；仍需在 Redmi 真机验证 485 Cocos `w_()`→`mIc()` 运行时挂接、候选对象形状和原版回退。
+2. 叫分炸弹门槛（约 0.065% 随机发牌触发）仍需更多真实强牌样本验证。
 3. 手动叫牌 / 非目标玩法对照的正式样本未收集。
 4. 真机完整 logcat 与状态文件仅保留在本地 `F:\下载\DDZ\运行\DDZ_AI_Enhance_v2_diag\`，未上传。
+
+
+## 9. Stage 3–8 托管出牌增强（2027-01-02）
+
+### 9.1 真实运行路径
+
+新策略只包装 485 Cocos 的原生托管路径：`T2c` 触发 `w_()` → 原版 `Otc.mIc(first, output)` → 新策略在原生结果上做修正 → 原版 `fJ(output)`。原版网络发送、校验和状态同步不替换。
+
+新层以 `g.MH` / `g.Ltc` 生成候选，以 `g.sA` / `g.Jtc` 做原生合法性判断，选中后再次校验。若新层不能获取手牌/桌面状态、候选生成出错或重验证失败，则保留原版 `mIc` 输出。
+
+### 9.2 Stage 3–8 实现清单
+
+| 阶段 | 内容 | 代码/测试 |
+|---|---|---|
+| Stage 3 | 能合法压过当前牌且一手出完时优先走完 | `src/play_evaluator.js` / `tests/test_play_hook.js` |
+| Stage 4 | 地主/农民阵营识别、保护队友、地主或农民即将走完时紧急拦截 | `cocosDecidePlay` |
+| Stage 5 | 对炸弹、长炸、对子、三张、顺子、连对的手牌结构与拆牌代价评分 | `scoreHandShape` / `scoreCandidate` |
+| Stage 6 | 根据未见牌池做确定性有限采样，估计简单牌型和炸弹被压风险 | `estimateSampledThreat` |
+| Stage 7 | 同手牌分解 beam search，深度/宽度/节点数均有硬上限 | `src/play_search.js` |
+| Stage 8 | 固定局面、Hook 集成、确定性压力测试和 CI | `tests/test_play_*.js` |
+
+默认参数：采样 24 次/候选、搜索深度 2、宽度 8、节点预算 120、搜索首选候选上限 10；均可在 `DDZ_AI_Enhance_Config.json` 中关闭或调整。
+
+### 9.3 当前验证边界
+
+GitHub Actions 需要运行新增 JS 测试、500 手牌确定性压力测试和 Java 假 V8 编译/回归；只有 CI 成功后才会生成更新后的源码索引和进度报告。该自动化测试仍不能代替真实设备牌局。Stage 3–8 的真实设备挂接、日志、运行时负载和胜率对照状态均标记为待验收。
