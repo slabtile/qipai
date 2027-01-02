@@ -111,6 +111,7 @@ function makeFixture(options = {}) {
     }
     a4() { return lastGive ? cloneSet(lastGive) : null; }
     h6e() { return lastActor; }
+    GB(chair) { return options.gb && options.gb[chair] !== undefined ? options.gb[chair] : -1; }
     mIc(first, output) {
       trustCalls.mIc++;
       if (options.changeTurnDuringMIc !== undefined) g.M.emit(2633, options.changeTurnDuringMIc, {});
@@ -563,6 +564,52 @@ function runPlay(options) {
   assert.strictEqual(changed.trustCalls.fJ, 0, 'fJ must be suppressed if the turn changes before submission');
   assert.strictEqual(changed.state.cocos.diag.turnGuardLateSubmitSuppressed, 1);
   assert.strictEqual(changed.state.cocos.diag.lastTurnGuard.reason, 'turn_changed_before_fJ');
+}
+
+// Stage 14: live native xg() seat counts survive stale/over-counted play history.
+{
+  const history = [{ Xi: 1, Gh: new CardSet(new Array(59).fill(3), 0, 0) }];
+  const landlordPressure = runPlay({
+    isLead: false,
+    hand: [5, 5, 6, 7, 8, 9, 10, 11, 12],
+    lastGive: new CardSet([4], 1, 2),
+    lastActor: 3,
+    landlord: 3,
+    dw: 3,
+    responses: [new CardSet([8], 1, 6)],
+    catalog: [new CardSet([8], 1, 6)],
+    original: new CardSet([8], 1, 6),
+    remaining: [9, 9, 24, 1],
+    history
+  });
+  assert.strictEqual(landlordPressure.record.remainingValid, true,
+    'all four native xg counts remain authoritative when history totals drift');
+  assert.strictEqual(landlordPressure.record.remainingReason, 'native_xg_counts_authoritative_history_mismatch');
+  assert.strictEqual(landlordPressure.record.landlordRoleKnown, true);
+  assert.strictEqual(landlordPressure.record.enemyRemaining, 1);
+  assert.strictEqual(landlordPressure.record.urgent, true);
+  assert.strictEqual(landlordPressure.record.unseenValid, false,
+    'invalid play history must still disable hidden-card sampling');
+  assert.strictEqual(landlordPressure.record.riskSamplingUsed, false);
+}
+
+// An empty xg() hand is authoritative; a stale positive GB() must not resurrect it.
+{
+  const f = runPlay({
+    isLead: false,
+    hand: [5, 5, 6],
+    lastGive: new CardSet([4], 1, 2),
+    lastActor: 2,
+    landlord: 3,
+    dw: 3,
+    responses: [new CardSet([5], 1, 3)],
+    catalog: [new CardSet([5], 1, 3)],
+    original: new CardSet([5], 1, 3),
+    remaining: [3, 9, 0, 13],
+    gb: [3, 9, 25, 13]
+  });
+  assert.strictEqual(f.record.remainingBySeat[2], 0,
+    'xg()=0 must not be overwritten by a stale positive GB()');
 }
 
 // Stage 10: apply the exact eRule4P CardType whitelist before scoring and output.
