@@ -318,29 +318,90 @@ var DDZAIPlayEvaluator = (function (root, factory) {
     return sameSide(ctx.selfSeat, ctx.lastActor, ctx.landlordSeat) === true;
   }
 
+  function hasConsecutivePattern(counts, multiplicity, length, minimumHigh) {
+    if (length < 1 || length > 12) return false;
+    for (var start = 1; start <= 13 - length; start++) {
+      var high = start + length - 1;
+      if (high <= minimumHigh) continue;
+      var valid = true;
+      for (var rank = start; rank <= high; rank++) {
+        if ((Number(counts[rank]) || 0) < multiplicity) { valid = false; break; }
+      }
+      if (valid) return true;
+    }
+    return false;
+  }
+
+  function hasBombBeating(candidate, enemyCounts) {
+    if (!candidate || candidate.fourJokerBomb) return false;
+    if (Number(enemyCounts[14]) >= 2 && Number(enemyCounts[15]) >= 2) return true;
+    for (var rank = 1; rank <= 13; rank++) {
+      var size = Number(enemyCounts[rank]) || 0;
+      if (size < 4) continue;
+      if (size > Number(candidate.size)
+          || (size === Number(candidate.size) && rank > (Number(candidate.strength) || 0))) return true;
+    }
+    return false;
+  }
+
+  // Model all registered eRule4P patterns. Unsupported complex types must not
+  // silently receive zero sampled threat.
   function sampleCanBeat(candidate, enemyCounts) {
     var c = candidate;
     if (!c || !c.size) return false;
-    var isSimple = c.size === 1 || c.size === 2 || c.size === 3 || c.isBomb;
-    if (!isSimple) return false;
-    if (c.fourJokerBomb) return false;
-    var candidateRank = Number(c.strength) || 0;
-    var enemyBomb = false;
-    for (var r = 1; r <= 15; r++) if (enemyCounts[r] >= 4) enemyBomb = true;
-    if (enemyCounts[14] >= 2 && enemyCounts[15] >= 2) enemyBomb = true;
-    if (!c.isBomb && enemyBomb) return true;
-    if (c.isBomb) {
-      for (var b = 1; b <= 15; b++) {
-        if (enemyCounts[b] >= 4) {
-          var size = enemyCounts[b];
-          if (size > c.size || (size === c.size && b > candidateRank)) return true;
+    enemyCounts = normalizeCounts(enemyCounts);
+    var rank = Number(c.strength) || 0;
+    if (c.fourJokerBomb || Number(c.type) === 28) return false;
+    if (c.isBomb || Number(c.type) === 15 || Number(c.type) === 26) return hasBombBeating(c, enemyCounts);
+    if (hasBombBeating(c, enemyCounts)) return true;
+
+    switch (Number(c.type)) {
+      case 1:
+        for (var single = rank + 1; single <= 15; single++) if (enemyCounts[single] >= 1) return true;
+        return false;
+      case 2:
+        return c.size >= 5 && hasConsecutivePattern(enemyCounts, 1, c.size, rank);
+      case 3:
+        for (var pair = rank + 1; pair <= 15; pair++) if (enemyCounts[pair] >= 2) return true;
+        return false;
+      case 4:
+        return c.size >= 6 && c.size % 2 === 0 && hasConsecutivePattern(enemyCounts, 2, c.size / 2, rank);
+      case 5:
+        for (var triple = rank + 1; triple <= 15; triple++) if (enemyCounts[triple] >= 3) return true;
+        return false;
+      case 6:
+        return c.size >= 6 && c.size % 3 === 0 && hasConsecutivePattern(enemyCounts, 3, c.size / 3, rank);
+      case 8:
+        for (var body = rank + 1; body <= 13; body++) {
+          if (enemyCounts[body] < 3) continue;
+          for (var wing = 1; wing <= 15; wing++) {
+            if (wing !== body && enemyCounts[wing] >= 2) return true;
+          }
         }
-      }
-      return false;
+        return false;
+      case 10:
+        if (c.size < 10 || c.size % 5 !== 0) return false;
+        var bodyLength = c.size / 5;
+        for (var bodyStart = 1; bodyStart <= 13 - bodyLength; bodyStart++) {
+          var bodyHigh = bodyStart + bodyLength - 1;
+          if (bodyHigh <= rank) continue;
+          var bodyValid = true;
+          for (var bodyRank = bodyStart; bodyRank <= bodyHigh; bodyRank++) {
+            if (enemyCounts[bodyRank] < 3) { bodyValid = false; break; }
+          }
+          if (!bodyValid) continue;
+          var pairRanks = 0;
+          for (var wingRank = 1; wingRank <= 13; wingRank++) {
+            if (wingRank < bodyStart || wingRank > bodyHigh) {
+              if (enemyCounts[wingRank] >= 2) pairRanks++;
+            }
+          }
+          if (pairRanks >= bodyLength) return true;
+        }
+        return false;
+      default:
+        return false;
     }
-    var need = c.size;
-    for (var i = candidateRank + 1; i <= 15; i++) if (enemyCounts[i] >= need) return true;
-    return false;
   }
 
   function estimateSampledThreat(candidate, unseenCounts, opponentSizes, sampleCount, seed) {
@@ -385,6 +446,19 @@ var DDZAIPlayEvaluator = (function (root, factory) {
     return { risk: beatSamples / samples, samples: samples, beatSamples: beatSamples, reason: 'sampled' };
   }
 
+  function chooseWeakestBombResponses(items) {
+    var bombs = items.filter(function (item) { return !!(item.candidate && item.candidate.isBomb); });
+    if (!bombs.length) return items;
+    var minSize = Infinity;
+    for (var i = 0; i < bombs.length; i++) minSize = Math.min(minSize, Number(bombs[i].candidate.size) || total(bombs[i].candidate.counts));
+    bombs = bombs.filter(function (item) {
+      return (Number(item.candidate.size) || total(item.candidate.counts)) === minSize;
+    });
+    var minStrength = Infinity;
+    for (var j = 0; j < bombs.length; j++) minStrength = Math.min(minStrength, Number(bombs[j].candidate.strength) || 0);
+    return bombs.filter(function (item) { return (Number(item.candidate.strength) || 0) === minStrength; });
+  }
+
   function choosePlay(input, config) {
     var cfg = config || {};
     var hand = normalizeCounts(input && input.handCounts);
@@ -405,63 +479,61 @@ var DDZAIPlayEvaluator = (function (root, factory) {
       finishers.sort(function (a, b) { return Number(b.candidate.size) - Number(a.candidate.size); });
       return { index: finishers[0].index, pass: false, reason: 'immediate_finish', ranked: [], urgent: !!ctx.urgent };
     }
-    // Teammate protection yields once the enemy is nearly out (urgent <=2 or
-    // pressure <=5): the score then picks the cheapest block instead of passing.
-    // Exception: when the teammate itself has <= 2 cards (about to win) keep
-    // protecting them even in the pressure zone.
+
+    var teammateProtection = shouldProtectTeammate(ctx);
     var teammateWinning = Number(ctx.teammateRemaining) >= 0 && Number(ctx.teammateRemaining) <= 2;
-    // When the next player is the landlord and sampling says they can beat the
-    // teammate's lead, taking the trick is a defensive block, not teammate abuse.
-    var landlordCanTakeTeammateLead = ctx.landlordNextAfterSelf === true
-      && Number(ctx.teammateLeadThreatRisk) > 0;
-    if (shouldProtectTeammate(ctx) && !landlordCanTakeTeammateLead
+    var threatRisk = Math.max(0, Math.min(1, Number(ctx.teammateLeadThreatRisk) || 0));
+    var threatThreshold = Number.isFinite(Number(ctx.teammateLeadThreatThreshold))
+      ? Math.max(0, Math.min(1, Number(ctx.teammateLeadThreatThreshold))) : 0.5;
+    var landlordCanTakeTeammateLead = teammateProtection
+      && ctx.landlordNextAfterSelf === true && threatRisk >= threatThreshold;
+    if (teammateProtection && !landlordCanTakeTeammateLead
         && !ctx.urgent && (!ctx.pressure || teammateWinning)) {
       return { index: -1, pass: true, reason: 'protect_teammate', ranked: [], urgent: false };
     }
-    // 2027-01-02 bomb discipline (user rule): do not answer a small lead with a
-    // bomb unless the enemy is nearly out (urgent/pressure), the target itself
-    // is a bomb, or we finish the hand (handled above). Otherwise pass one
-    // round and let the teammate or the next trick deal with it.
-    // Preserve an existing four-of-a-kind rather than using two of its cards
-    // to win an ordinary pair/single trick. Immediate finish was already handled.
-    var preserveBombs = !ctx.urgent && !ctx.pressure && !ctx.lastGiveIsBomb
-      && ctx.preserveBombs !== false;
-    var allowed = valid;
+
+    var preserveBombs = !ctx.urgent && !ctx.pressure && ctx.preserveBombs !== false;
+    var allowed = valid.slice();
     var bombSplitFiltered = 0;
     if (preserveBombs) {
-      var intactBombResponses = [];
-      for (var bs = 0; bs < valid.length; bs++) {
-        var afterBombFilter = subtractCounts(hand, valid[bs].candidate.counts);
-        if (!afterBombFilter || (!valid[bs].candidate.isBomb
-            && bombSplitLossCount(hand, afterBombFilter) > 0)) {
-          bombSplitFiltered++;
-        } else {
-          intactBombResponses.push(valid[bs]);
-        }
-      }
-      if (intactBombResponses.length > 0) {
-        allowed = intactBombResponses;
-      } else if (bombSplitFiltered > 0) {
-        return {
-          index: -1, pass: true, reason: 'bomb_split_saved', ranked: [], urgent: false,
-          bombSplitFilteredCandidates: bombSplitFiltered
-        };
+      // Filter by intersection: later policy stages must only narrow this list.
+      allowed = allowed.filter(function (item) {
+        var after = subtractCounts(hand, item.candidate.counts);
+        var splits = !item.candidate.isBomb && after && bombSplitLossCount(hand, after) > 0;
+        if (splits) bombSplitFiltered++;
+        return !!after && !splits;
+      });
+      if (!allowed.length && bombSplitFiltered > 0) {
+        return { index: -1, pass: true, reason: 'bomb_split_saved', ranked: [], urgent: false,
+          bombSplitFilteredCandidates: bombSplitFiltered };
       }
     }
-    var bombAllowed = !!ctx.urgent || !!ctx.pressure || !!ctx.lastGiveIsBomb;
-    if (!bombAllowed) {
-      var nonBomb = [];
-      for (var bf = 0; bf < valid.length; bf++) {
-        if (!valid[bf].candidate.isBomb) nonBomb.push(valid[bf]);
-      }
-      if (nonBomb.length !== valid.length) {
-        if (!nonBomb.length) {
-          return { index: -1, pass: true, reason: 'bomb_saved', ranked: [], urgent: false,
-            bombSplitFilteredCandidates: bombSplitFiltered };
+
+    var defensiveTeammateBomb = false;
+    if (landlordCanTakeTeammateLead && !ctx.urgent && !ctx.pressure) {
+      var safeNonBomb = allowed.filter(function (item) { return !item.candidate.isBomb; });
+      if (safeNonBomb.length) {
+        allowed = safeNonBomb;
+      } else {
+        allowed = allowed.filter(function (item) { return !!item.candidate.isBomb; });
+        defensiveTeammateBomb = allowed.length > 0;
+        if (!allowed.length) {
+          return { index: -1, pass: true, reason: bombSplitFiltered ? 'bomb_split_saved' : 'protect_teammate',
+            ranked: [], urgent: false, bombSplitFilteredCandidates: bombSplitFiltered };
         }
-        allowed = nonBomb;
+      }
+    } else if (!ctx.urgent && !ctx.pressure && !ctx.lastGiveIsBomb) {
+      var ordinaryResponses = allowed.filter(function (item) { return !item.candidate.isBomb; });
+      if (ordinaryResponses.length) {
+        allowed = ordinaryResponses;
+      } else {
+        return { index: -1, pass: true, reason: bombSplitFiltered ? 'bomb_split_saved' : 'bomb_saved',
+          ranked: [], urgent: false, bombSplitFilteredCandidates: bombSplitFiltered };
       }
     }
+
+    if (ctx.lastGiveIsBomb || defensiveTeammateBomb) allowed = chooseWeakestBombResponses(allowed);
+
     var ranked = [];
     for (var j = 0; j < allowed.length; j++) {
       var item = allowed[j];
@@ -476,12 +548,15 @@ var DDZAIPlayEvaluator = (function (root, factory) {
       return a.index - b.index;
     });
     return {
-      index: ranked[0].index, pass: false, reason: 'best_evaluated_candidate',
+      index: ranked[0].index, pass: false,
+      reason: defensiveTeammateBomb ? 'defensive_teammate_bomb_block' : 'best_evaluated_candidate',
+      defensiveBombOverride: defensiveTeammateBomb,
+      bombResponseMode: ctx.lastGiveIsBomb ? 'weakest_sufficient_bomb'
+        : (defensiveTeammateBomb ? 'defensive_teammate_bomb' : 'none'),
       ranked: ranked, urgent: !!ctx.urgent,
       bombSplitFilteredCandidates: bombSplitFiltered
     };
   }
-
   return {
     numberToLevel: numberToLevel,
     emptyCounts: emptyCounts,

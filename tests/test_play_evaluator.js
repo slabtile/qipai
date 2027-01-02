@@ -139,7 +139,7 @@ function candidate(numbers, type, strength) { return E.describeCandidate(numbers
   assert.strictEqual(safePass.pass, true);
   const defensiveBlock = E.choosePlay({
     handCounts: hand, candidates: [response],
-    context: Object.assign({}, context, { teammateLeadThreatRisk: 0.125 })
+    context: Object.assign({}, context, { teammateLeadThreatRisk: 0.75 })
   });
   assert.strictEqual(defensiveBlock.pass, false);
   assert.strictEqual(defensiveBlock.index, 0);
