@@ -6,17 +6,17 @@ source = (ROOT / "src/bid_evaluator.js").read_text(encoding="utf-8")
 play_evaluator = (ROOT / "src/play_evaluator.js").read_text(encoding="utf-8")
 play_search = (ROOT / "src/play_search.js").read_text(encoding="utf-8")
 hook = (ROOT / "src/runtime_hook.js").read_text(encoding="utf-8")
-prelude = "(function(){\\n" + "\\n".join([source, play_evaluator, play_search, hook]) + "\\n})();\\n"
+prelude = "(function(){\n" + "\n".join([source, play_evaluator, play_search, hook]) + "\n})();\n"
 (ROOT / "src/ai_prelude.js").write_text(prelude, encoding="utf-8")
 
 
 def java_escape(value: str) -> str:
     return (
-        value.replace("\\\\", "\\\\\\\\")
+        value.replace("\\", "\\\\")
         .replace('"', '\\"')
-        .replace("\\r", "\\\\r")
-        .replace("\\n", "\\\\n")
-        .replace("\\t", "\\\\t")
+        .replace("\r", "\\r")
+        .replace("\n", "\\n")
+        .replace("\t", "\\t")
     )
 
 
@@ -38,19 +38,19 @@ append_lines = [
     for index in range(len(chunks))
 ]
 java = (
-    "package ddz.aienhance;\\n\\n"
-    "/** Generated from src/*.js; do not edit by hand. */\\n"
-    "final class AIEnhancePrelude {\\n"
-    "    private AIEnhancePrelude() {}\\n\\n"
-    + "\\n".join(fields)
-    + "\\n\\n"
-    "    static final String JS = build();\\n\\n"
-    "    private static String build() {\\n"
-    "        StringBuilder out = new StringBuilder(" + str(len(prelude)) + ");\\n"
-    + "\\n".join(append_lines)
-    + "\\n        return out.toString();\\n"
-    "    }\\n"
-    "}\\n"
+    "package ddz.aienhance;\n\n"
+    "/** Generated from src/*.js; do not edit by hand. */\n"
+    "final class AIEnhancePrelude {\n"
+    "    private AIEnhancePrelude() {}\n\n"
+    + "\n".join(fields)
+    + "\n\n"
+    "    static final String JS = build();\n\n"
+    "    private static String build() {\n"
+    "        StringBuilder out = new StringBuilder(" + str(len(prelude)) + ");\n"
+    + "\n".join(append_lines)
+    + "\n        return out.toString();\n"
+    "    }\n"
+    "}\n"
 )
 (ROOT / "android/src/ddz/aienhance/AIEnhancePrelude.java").write_text(java, encoding="utf-8")
 print(
