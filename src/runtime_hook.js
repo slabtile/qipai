@@ -460,14 +460,16 @@
           }
         }
       } catch (_) {}
-      if (!(Number.isInteger(value) && value >= 0 && value <= 33)) {
-        value = NaN;
-        try {
-          if (proxy && typeof proxy.GB === 'function') {
-            value = Number(proxy.GB(i));
-            source = 'gb';
-          }
-        } catch (_) {}
+      if (!(Number.isInteger(value) && value >= 0 && value <= 33) || value === 0) {
+        var gb = NaN;
+        try { if (proxy && typeof proxy.GB === 'function') gb = Number(proxy.GB(i)); } catch (_) {}
+        if (Number.isInteger(gb) && gb > 0 && gb <= 33) {
+          value = gb;
+          source = 'gb';
+        } else if (!(Number.isInteger(value) && value >= 0 && value <= 33)) {
+          value = gb;
+          source = 'gb';
+        }
       }
       entries.push({ value: value, source: source });
     }
@@ -694,6 +696,16 @@
         record.originalStrength = original.strength;
         record.originalSignature = original.counts.join(',');
       }
+      record.generatedCandidates = candidates.slice(0, 128).map(function (item) {
+        return {
+          size: item.size,
+          type: item.type,
+          strength: item.strength,
+          signature: item.counts.join(','),
+          sources: Array.isArray(item.sources) ? item.sources.slice(0, 8) : []
+        };
+      });
+      record.generatedCandidateLogTruncated = Math.max(0, candidates.length - 128);
       if (!candidates.length) { record.reason = 'no_native_candidates'; return record; }
 
       var catalogResult = config.playSearchEnabled !== false
