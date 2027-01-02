@@ -23,7 +23,9 @@ const DEFAULT_CONFIG = Object.freeze({
   // Outgoing-play strategy controls. Search and sampling are bounded and can be disabled independently.
   playAiEnabled: true,
   playThreatSampling: true,
-  playMonteCarloSamples: 24,
+  // Stage 12: full hidden-hand sampling is restricted to a quick-score shortlist.
+  playMonteCarloSamples: 12,
+  playThreatCandidateLimit: 16,
   playSearchEnabled: true,
   playSearchDepth: 2,
   playSearchWidth: 8,
