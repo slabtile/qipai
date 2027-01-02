@@ -1,0 +1,6593 @@
+{
+  "schema": "ddz.ai_enhance_status.v2",
+  "at": "2027-01-02T10:23:27.909Z",
+  "version": "v3",
+  "preludeStarted": true,
+  "storageReady": true,
+  "storageError": null,
+  "configCorrupt": false,
+  "runtimeFound": true,
+  "factoryWrapped": false,
+  "serviceClassFound": false,
+  "hooked": false,
+  "lastStage": "module_poll_gave_up",
+  "stageHistory": [
+    "prelude_started",
+    "storage_ready",
+    "cocos_g_found",
+    "runtime_found",
+    "module_58597_missing",
+    "cocos_wph_wrapped",
+    "cocos_order_wrapped",
+    "cocos_play_hooked",
+    "module_poll_gave_up"
+  ],
+  "lastError": null,
+  "rtModuleCount": 0,
+  "serviceClassName": null,
+  "reqOrderModuleId": null,
+  "moduleCount": 0,
+  "scanRounds": 1,
+  "discovered": {},
+  "cocos": {
+    "gFound": true,
+    "wphWrapped": true,
+    "ihgWrapped": true,
+    "ctWrapped": true,
+    "jaWrapped": true,
+    "orderWrapped": true,
+    "orderWrapCount": 1,
+    "wphCalls": [
+      {
+        "at": "2027-01-02T10:10:42.121Z",
+        "note": "WPh",
+        "trustType": 9,
+        "maxOrder": 3,
+        "playingMethod": 4,
+        "gi": 9,
+        "cJ": 1798884653,
+        "jk": "undef",
+        "handSize": 25,
+        "cards": [
+          14,
+          2,
+          1,
+          1,
+          13,
+          13,
+          11,
+          11,
+          11,
+          11,
+          11,
+          10,
+          10,
+          10,
+          10,
+          9,
+          8,
+          8,
+          7,
+          7,
+          6,
+          6,
+          4,
+          4,
+          3
+        ],
+        "arg": "bool:false"
+      },
+      {
+        "at": "2027-01-02T10:10:49.949Z",
+        "note": "WPh",
+        "trustType": 1,
+        "maxOrder": 3,
+        "playingMethod": 4,
+        "gi": 9,
+        "cJ": 1798884664,
+        "jk": "undef",
+        "handSize": 25,
+        "cards": [
+          15,
+          14,
+          1,
+          1,
+          1,
+          1,
+          13,
+          13,
+          12,
+          12,
+          11,
+          11,
+          10,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          8,
+          7,
+          6,
+          6,
+          6
+        ],
+        "arg": "bool:false"
+      },
+      {
+        "at": "2027-01-02T10:11:01.462Z",
+        "note": "WPh",
+        "trustType": 1,
+        "maxOrder": 3,
+        "playingMethod": 4,
+        "gi": 9,
+        "cJ": 1798884676,
+        "jk": "undef",
+        "handSize": 25,
+        "cards": [
+          15,
+          2,
+          2,
+          1,
+          13,
+          13,
+          13,
+          13,
+          12,
+          12,
+          12,
+          8,
+          8,
+          7,
+          7,
+          6,
+          6,
+          5,
+          5,
+          5,
+          5,
+          4,
+          3,
+          3,
+          3
+        ],
+        "arg": "bool:false"
+      },
+      {
+        "at": "2027-01-02T10:16:42.770Z",
+        "note": "WPh",
+        "trustType": 9,
+        "maxOrder": 3,
+        "playingMethod": 4,
+        "gi": 9,
+        "cJ": 1798885011,
+        "jk": "undef",
+        "handSize": 25,
+        "cards": [
+          1,
+          1,
+          1,
+          13,
+          13,
+          13,
+          13,
+          12,
+          12,
+          12,
+          10,
+          10,
+          10,
+          10,
+          9,
+          7,
+          7,
+          6,
+          6,
+          5,
+          4,
+          4,
+          4,
+          3,
+          3
+        ],
+        "arg": "bool:false"
+      }
+    ],
+    "ihgCalls": [
+      {
+        "at": "2027-01-02T10:10:24.832Z",
+        "arg": "false"
+      },
+      {
+        "at": "2027-01-02T10:10:42.088Z",
+        "arg": "true"
+      },
+      {
+        "at": "2027-01-02T10:15:32.201Z",
+        "arg": "false"
+      },
+      {
+        "at": "2027-01-02T10:16:42.058Z",
+        "arg": "false"
+      },
+      {
+        "at": "2027-01-02T10:16:42.739Z",
+        "arg": "true"
+      },
+      {
+        "at": "2027-01-02T10:19:41.131Z",
+        "arg": "false"
+      },
+      {
+        "at": "2027-01-02T10:19:53.866Z",
+        "arg": "true"
+      }
+    ],
+    "ctCalls": [
+      {
+        "at": "2027-01-02T10:10:24.837Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:10:25.035Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:10:25.187Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:10:42.090Z",
+        "chair": 0,
+        "trust": 9
+      },
+      {
+        "at": "2027-01-02T10:10:42.181Z",
+        "chair": 0,
+        "trust": 1
+      },
+      {
+        "at": "2027-01-02T10:13:37.414Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:15:32.201Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:15:35.508Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:15:35.580Z",
+        "chair": 2,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:15:35.580Z",
+        "chair": 1,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:15:57.479Z",
+        "chair": 0,
+        "trust": 4
+      },
+      {
+        "at": "2027-01-02T10:16:20.538Z",
+        "chair": 0,
+        "trust": 4
+      },
+      {
+        "at": "2027-01-02T10:16:42.060Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:16:42.116Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:16:42.741Z",
+        "chair": 0,
+        "trust": 9
+      },
+      {
+        "at": "2027-01-02T10:16:42.820Z",
+        "chair": 0,
+        "trust": 1
+      },
+      {
+        "at": "2027-01-02T10:18:50.096Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:19:41.132Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:19:46.827Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:19:46.889Z",
+        "chair": 3,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T10:19:53.868Z",
+        "chair": 0,
+        "trust": 9
+      },
+      {
+        "at": "2027-01-02T10:19:53.918Z",
+        "chair": 0,
+        "trust": 1
+      },
+      {
+        "at": "2027-01-02T10:22:37.354Z",
+        "chair": 3,
+        "trust": 1
+      },
+      {
+        "at": "2027-01-02T10:23:25.520Z",
+        "chair": 0,
+        "trust": 0
+      }
+    ],
+    "orderDecisions": [
+      {
+        "at": "2027-01-02T10:10:42.097Z",
+        "phase": "cocos_order",
+        "order": 3,
+        "reason": "below_bid_threshold",
+        "trust": 9,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "currentMaxOrder": 3,
+        "score": 15.9,
+        "desiredOrder": 3,
+        "bombCount": 2,
+        "longBombCount": 1,
+        "fourJokerBomb": false,
+        "totalBombCount": 2,
+        "originalArg": "false",
+        "finalOrder": 3,
+        "changed": false
+      },
+      {
+        "at": "2027-01-02T10:10:49.926Z",
+        "phase": "cocos_order",
+        "order": 3,
+        "reason": "below_bid_threshold",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "currentMaxOrder": 3,
+        "score": 19.4,
+        "desiredOrder": 3,
+        "bombCount": 2,
+        "longBombCount": 1,
+        "fourJokerBomb": false,
+        "totalBombCount": 2,
+        "originalArg": "false",
+        "finalOrder": 3,
+        "changed": false
+      },
+      {
+        "at": "2027-01-02T10:11:01.444Z",
+        "phase": "cocos_order",
+        "order": 3,
+        "reason": "below_bid_threshold",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "currentMaxOrder": 3,
+        "score": 18.6,
+        "desiredOrder": 3,
+        "bombCount": 2,
+        "longBombCount": 0,
+        "fourJokerBomb": false,
+        "totalBombCount": 2,
+        "originalArg": "false",
+        "finalOrder": 3,
+        "changed": false
+      },
+      {
+        "at": "2027-01-02T10:16:42.743Z",
+        "phase": "cocos_order",
+        "order": 3,
+        "reason": "below_bid_threshold",
+        "trust": 9,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "currentMaxOrder": 3,
+        "score": 15.75,
+        "desiredOrder": 3,
+        "bombCount": 2,
+        "longBombCount": 0,
+        "fourJokerBomb": false,
+        "totalBombCount": 2,
+        "originalArg": "false",
+        "finalOrder": 3,
+        "changed": false
+      }
+    ],
+    "playHooked": true,
+    "mIcWrapped": true,
+    "wWrapped": true,
+    "playDecisions": [
+      {
+        "at": "2027-01-02T10:12:44.311Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 24,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 59,
+        "isLead": true,
+        "lastActor": -1,
+        "landlordSeat": 1,
+        "landlordRemaining": 5,
+        "enemyRemaining": 5,
+        "pressure": true,
+        "urgent": false,
+        "lastGiveSize": 0,
+        "lastGiveType": 0,
+        "lastGiveStrength": 0,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          24,
+          5,
+          9,
+          21
+        ],
+        "historyCount": 49,
+        "rawCandidateCount": 42,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 42,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 15,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 9,
+        "ruleRejectedTypes": {
+          "7": 5,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 0,
+        "originalRuleAllowed": true,
+        "originalSize": 5,
+        "originalType": 8,
+        "originalStrength": 1,
+        "originalSignature": "0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 1,
+            "signature": "0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 2,
+            "signature": "0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 15,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 1,
+            "signature": "0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 4,
+            "signature": "0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 5,
+            "signature": "0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 6,
+            "signature": "0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 13,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 2,
+            "strength": 5,
+            "signature": "0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 2,
+            "strength": 6,
+            "signature": "0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 2,
+            "strength": 6,
+            "signature": "0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 4,
+            "signature": "0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 5,
+            "signature": "0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 6,
+            "signature": "0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 13,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 1,
+            "signature": "0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 3,
+            "signature": "0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 5,
+            "signature": "0,0,0,2,2,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 6,
+            "signature": "0,0,0,0,2,2,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 8,
+            "type": 4,
+            "strength": 6,
+            "signature": "0,0,0,2,2,2,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 1,
+            "signature": "0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 3,
+            "signature": "0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 10,
+            "signature": "0,0,0,0,2,0,0,0,0,0,3,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 3,
+            "signature": "0,0,0,3,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 11,
+            "signature": "0,0,0,0,2,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 10,
+            "type": 10,
+            "strength": 11,
+            "signature": "0,0,0,0,2,2,0,0,0,0,3,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 3,
+            "signature": "0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 0,
+        "catalogReusedPlayCandidates": true,
+        "catalogSourceCounts": {
+          "reusedPlayCandidates": 33
+        },
+        "catalogGenerationMs": 0,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 35,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 16,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 7,
+        "teammateRemaining": 9,
+        "searchDurationMs": 2,
+        "teammateLead": false,
+        "candidateCount": 33,
+        "catalogCount": 33,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 15,
+        "ranked": [
+          {
+            "index": 15,
+            "score": 54.48,
+            "quickScore": 54.48,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 2
+          },
+          {
+            "index": 2,
+            "score": 54.91,
+            "quickScore": 54.66,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 24,
+            "score": 60.191,
+            "quickScore": 59.941,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 3
+          },
+          {
+            "index": 23,
+            "score": 61.263,
+            "quickScore": 61.013,
+            "lookaheadScore": 0.25,
+            "risk": 0.08333333333333333,
+            "size": 3
+          },
+          {
+            "index": 8,
+            "score": 65.708,
+            "quickScore": 65.458,
+            "lookaheadScore": 0.25,
+            "risk": 0.2916666666666667,
+            "size": 1
+          },
+          {
+            "index": 16,
+            "score": 65.992,
+            "quickScore": 65.742,
+            "lookaheadScore": 0.25,
+            "risk": 0.7083333333333334,
+            "size": 2
+          },
+          {
+            "index": 21,
+            "score": 66.088,
+            "quickScore": 65.838,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 6
+          },
+          {
+            "index": 3,
+            "score": 66.28,
+            "quickScore": 66.03,
+            "lookaheadScore": 0.25,
+            "risk": 1,
+            "size": 1
+          }
+        ],
+        "selectedSize": 2,
+        "selectedType": 3,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 13,
+        "selectedSignature": "0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0",
+        "action": "play",
+        "hookDurationMs": 29,
+        "nativeMIcMs": 5
+      },
+      {
+        "at": "2027-01-02T10:12:48.842Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 22,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 57,
+        "isLead": true,
+        "lastActor": -1,
+        "landlordSeat": 1,
+        "landlordRemaining": 5,
+        "enemyRemaining": 5,
+        "pressure": true,
+        "urgent": false,
+        "lastGiveSize": 0,
+        "lastGiveType": 0,
+        "lastGiveStrength": 0,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          22,
+          5,
+          9,
+          21
+        ],
+        "historyCount": 51,
+        "rawCandidateCount": 40,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 40,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 19,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 9,
+        "ruleRejectedTypes": {
+          "7": 5,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 0,
+        "originalRuleAllowed": true,
+        "originalSize": 5,
+        "originalType": 8,
+        "originalStrength": 1,
+        "originalSignature": "0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 1,
+            "signature": "0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 2,
+            "signature": "0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 15,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 1,
+            "signature": "0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 4,
+            "signature": "0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 5,
+            "signature": "0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 6,
+            "signature": "0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 2,
+            "strength": 5,
+            "signature": "0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 2,
+            "strength": 6,
+            "signature": "0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 2,
+            "strength": 6,
+            "signature": "0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 4,
+            "signature": "0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 5,
+            "signature": "0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 6,
+            "signature": "0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 1,
+            "signature": "0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 3,
+            "signature": "0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 5,
+            "signature": "0,0,0,2,2,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 6,
+            "signature": "0,0,0,0,2,2,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 8,
+            "type": 4,
+            "strength": 6,
+            "signature": "0,0,0,2,2,2,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 1,
+            "signature": "0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 3,
+            "signature": "0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 10,
+            "signature": "0,0,0,0,2,0,0,0,0,0,3,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 3,
+            "signature": "0,0,0,3,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 11,
+            "signature": "0,0,0,0,2,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 10,
+            "type": 10,
+            "strength": 11,
+            "signature": "0,0,0,0,2,2,0,0,0,0,3,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 3,
+            "signature": "0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 0,
+        "catalogReusedPlayCandidates": true,
+        "catalogSourceCounts": {
+          "reusedPlayCandidates": 31
+        },
+        "catalogGenerationMs": 0,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 35,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 16,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 10,
+        "teammateRemaining": 9,
+        "searchDurationMs": 3,
+        "teammateLead": false,
+        "candidateCount": 31,
+        "catalogCount": 31,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 2,
+        "ranked": [
+          {
+            "index": 2,
+            "score": 44.54,
+            "quickScore": 44.54,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 22,
+            "score": 50.071,
+            "quickScore": 49.821,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 3
+          },
+          {
+            "index": 21,
+            "score": 51.084,
+            "quickScore": 50.834,
+            "lookaheadScore": 0.25,
+            "risk": 0.041666666666666664,
+            "size": 3
+          },
+          {
+            "index": 14,
+            "score": 55.813,
+            "quickScore": 55.563,
+            "lookaheadScore": 0.25,
+            "risk": 0.6666666666666666,
+            "size": 2
+          },
+          {
+            "index": 19,
+            "score": 55.968,
+            "quickScore": 55.718,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 6
+          },
+          {
+            "index": 3,
+            "score": 56.16,
+            "quickScore": 55.91,
+            "lookaheadScore": 0.25,
+            "risk": 1,
+            "size": 1
+          },
+          {
+            "index": 30,
+            "score": 56.199,
+            "quickScore": 55.949,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 4
+          },
+          {
+            "index": 15,
+            "score": 56.653,
+            "quickScore": 56.403,
+            "lookaheadScore": 0.25,
+            "risk": 0.4166666666666667,
+            "size": 2
+          }
+        ],
+        "selectedSize": 1,
+        "selectedType": 1,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 15,
+        "selectedSignature": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1",
+        "action": "play",
+        "hookDurationMs": 37,
+        "nativeMIcMs": 3
+      },
+      {
+        "at": "2027-01-02T10:12:53.152Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 21,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 56,
+        "isLead": true,
+        "lastActor": -1,
+        "landlordSeat": 1,
+        "landlordRemaining": 5,
+        "enemyRemaining": 5,
+        "pressure": true,
+        "urgent": false,
+        "lastGiveSize": 0,
+        "lastGiveType": 0,
+        "lastGiveStrength": 0,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          21,
+          5,
+          9,
+          21
+        ],
+        "historyCount": 52,
+        "rawCandidateCount": 39,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 39,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 17,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 9,
+        "ruleRejectedTypes": {
+          "7": 5,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 0,
+        "originalRuleAllowed": true,
+        "originalSize": 5,
+        "originalType": 8,
+        "originalStrength": 1,
+        "originalSignature": "0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 1,
+            "signature": "0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 2,
+            "signature": "0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 1,
+            "signature": "0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 4,
+            "signature": "0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 5,
+            "signature": "0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 6,
+            "signature": "0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 2,
+            "strength": 5,
+            "signature": "0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 2,
+            "strength": 6,
+            "signature": "0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 2,
+            "strength": 6,
+            "signature": "0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 4,
+            "signature": "0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 5,
+            "signature": "0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 6,
+            "signature": "0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 1,
+            "signature": "0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 3,
+            "signature": "0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 5,
+            "signature": "0,0,0,2,2,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 6,
+            "signature": "0,0,0,0,2,2,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 8,
+            "type": 4,
+            "strength": 6,
+            "signature": "0,0,0,2,2,2,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 1,
+            "signature": "0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 3,
+            "signature": "0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 10,
+            "signature": "0,0,0,0,2,0,0,0,0,0,3,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 3,
+            "signature": "0,0,0,3,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 11,
+            "signature": "0,0,0,0,2,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 10,
+            "type": 10,
+            "strength": 11,
+            "signature": "0,0,0,0,2,2,0,0,0,0,3,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 3,
+            "signature": "0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 0,
+        "catalogReusedPlayCandidates": true,
+        "catalogSourceCounts": {
+          "reusedPlayCandidates": 30
+        },
+        "catalogGenerationMs": 0,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 35,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 16,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 9,
+        "teammateRemaining": 9,
+        "searchDurationMs": 3,
+        "teammateLead": false,
+        "candidateCount": 30,
+        "catalogCount": 30,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 21,
+        "ranked": [
+          {
+            "index": 21,
+            "score": 39.459,
+            "quickScore": 39.459,
+            "lookaheadScore": 0,
+            "risk": 0.041666666666666664,
+            "size": 3
+          },
+          {
+            "index": 20,
+            "score": 40.839,
+            "quickScore": 40.589,
+            "lookaheadScore": 0.25,
+            "risk": 0.16666666666666666,
+            "size": 3
+          },
+          {
+            "index": 13,
+            "score": 45.277,
+            "quickScore": 45.027,
+            "lookaheadScore": 0.25,
+            "risk": 0.5833333333333334,
+            "size": 2
+          },
+          {
+            "index": 18,
+            "score": 45.548,
+            "quickScore": 45.298,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 6
+          },
+          {
+            "index": 2,
+            "score": 45.74,
+            "quickScore": 45.49,
+            "lookaheadScore": 0.25,
+            "risk": 1,
+            "size": 1
+          },
+          {
+            "index": 29,
+            "score": 45.779,
+            "quickScore": 45.529,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 4
+          },
+          {
+            "index": 14,
+            "score": 46.525,
+            "quickScore": 46.275,
+            "lookaheadScore": 0.25,
+            "risk": 0.625,
+            "size": 2
+          },
+          {
+            "index": 19,
+            "score": 47.548,
+            "quickScore": 47.298,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 8
+          }
+        ],
+        "selectedSize": 3,
+        "selectedType": 5,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 10,
+        "selectedSignature": "0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0",
+        "action": "play",
+        "hookDurationMs": 34,
+        "nativeMIcMs": 3
+      },
+      {
+        "at": "2027-01-02T10:12:56.783Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 18,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 53,
+        "isLead": true,
+        "lastActor": -1,
+        "landlordSeat": 1,
+        "landlordRemaining": 5,
+        "enemyRemaining": 5,
+        "pressure": true,
+        "urgent": false,
+        "lastGiveSize": 0,
+        "lastGiveType": 0,
+        "lastGiveStrength": 0,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          18,
+          5,
+          9,
+          21
+        ],
+        "historyCount": 55,
+        "rawCandidateCount": 32,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 32,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 14,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 7,
+        "ruleRejectedTypes": {
+          "7": 3,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 0,
+        "originalRuleAllowed": true,
+        "originalSize": 5,
+        "originalType": 8,
+        "originalStrength": 1,
+        "originalSignature": "0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 1,
+            "signature": "0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 2,
+            "signature": "0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 1,
+            "signature": "0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 4,
+            "signature": "0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 5,
+            "signature": "0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 6,
+            "signature": "0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 2,
+            "strength": 5,
+            "signature": "0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 2,
+            "strength": 6,
+            "signature": "0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 2,
+            "strength": 6,
+            "signature": "0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 4,
+            "signature": "0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 5,
+            "signature": "0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 6,
+            "signature": "0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 1,
+            "signature": "0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 3,
+            "signature": "0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 5,
+            "signature": "0,0,0,2,2,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 6,
+            "signature": "0,0,0,0,2,2,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 8,
+            "type": 4,
+            "strength": 6,
+            "signature": "0,0,0,2,2,2,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 1,
+            "signature": "0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 3,
+            "signature": "0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 3,
+            "signature": "0,0,0,3,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 11,
+            "signature": "0,0,0,0,2,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 3,
+            "signature": "0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 0,
+        "catalogReusedPlayCandidates": true,
+        "catalogSourceCounts": {
+          "reusedPlayCandidates": 25
+        },
+        "catalogGenerationMs": 0,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 35,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 16,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 9,
+        "teammateRemaining": 9,
+        "searchDurationMs": 3,
+        "teammateLead": false,
+        "candidateCount": 25,
+        "catalogCount": 25,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 24,
+        "ranked": [
+          {
+            "index": 24,
+            "score": 35.188,
+            "quickScore": 35.188,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 4
+          },
+          {
+            "index": 18,
+            "score": 36.864,
+            "quickScore": 36.614,
+            "lookaheadScore": 0.25,
+            "risk": 0.041666666666666664,
+            "size": 3
+          },
+          {
+            "index": 12,
+            "score": 41.593,
+            "quickScore": 41.343,
+            "lookaheadScore": 0.25,
+            "risk": 0.6666666666666666,
+            "size": 2
+          },
+          {
+            "index": 16,
+            "score": 41.748,
+            "quickScore": 41.498,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 6
+          },
+          {
+            "index": 2,
+            "score": 41.94,
+            "quickScore": 41.69,
+            "lookaheadScore": 0.25,
+            "risk": 1,
+            "size": 1
+          },
+          {
+            "index": 14,
+            "score": 42.526,
+            "quickScore": 42.276,
+            "lookaheadScore": 0.25,
+            "risk": 0.20833333333333334,
+            "size": 2
+          },
+          {
+            "index": 20,
+            "score": 42.546,
+            "quickScore": 42.296,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 3
+          },
+          {
+            "index": 13,
+            "score": 42.667,
+            "quickScore": 42.417,
+            "lookaheadScore": 0.25,
+            "risk": 0.5833333333333334,
+            "size": 2
+          }
+        ],
+        "selectedSize": 4,
+        "selectedType": 15,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 11,
+        "selectedSignature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+        "action": "play",
+        "hookDurationMs": 30,
+        "nativeMIcMs": 4
+      },
+      {
+        "at": "2027-01-02T10:13:01.481Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 14,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 49,
+        "isLead": true,
+        "lastActor": -1,
+        "landlordSeat": 1,
+        "landlordRemaining": 5,
+        "enemyRemaining": 5,
+        "pressure": true,
+        "urgent": false,
+        "lastGiveSize": 0,
+        "lastGiveType": 0,
+        "lastGiveStrength": 0,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          14,
+          5,
+          9,
+          21
+        ],
+        "historyCount": 59,
+        "rawCandidateCount": 25,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 25,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 9,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 4,
+        "ruleRejectedTypes": {
+          "7": 2,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 0,
+        "originalRuleAllowed": true,
+        "originalSize": 5,
+        "originalType": 8,
+        "originalStrength": 1,
+        "originalSignature": "0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 1,
+            "signature": "0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 2,
+            "signature": "0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 1,
+            "signature": "0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 4,
+            "signature": "0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 5,
+            "signature": "0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 6,
+            "signature": "0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 2,
+            "strength": 5,
+            "signature": "0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 2,
+            "strength": 6,
+            "signature": "0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 2,
+            "strength": 6,
+            "signature": "0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 4,
+            "signature": "0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 5,
+            "signature": "0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 6,
+            "signature": "0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 1,
+            "signature": "0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 3,
+            "signature": "0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 5,
+            "signature": "0,0,0,2,2,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 6,
+            "signature": "0,0,0,0,2,2,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 8,
+            "type": 4,
+            "strength": 6,
+            "signature": "0,0,0,2,2,2,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 1,
+            "signature": "0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 3,
+            "signature": "0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 3,
+            "signature": "0,0,0,3,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 3,
+            "signature": "0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 0,
+        "catalogReusedPlayCandidates": true,
+        "catalogSourceCounts": {
+          "reusedPlayCandidates": 21
+        },
+        "catalogGenerationMs": 0,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 35,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 16,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 10,
+        "teammateRemaining": 9,
+        "searchDurationMs": 3,
+        "teammateLead": false,
+        "candidateCount": 21,
+        "catalogCount": 21,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 17,
+        "ranked": [
+          {
+            "index": 17,
+            "score": 26.396,
+            "quickScore": 26.396,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 3
+          },
+          {
+            "index": 12,
+            "score": 31.92522,
+            "quickScore": 31.125,
+            "lookaheadScore": 0.8002199999999999,
+            "risk": 0.625,
+            "size": 2
+          },
+          {
+            "index": 2,
+            "score": 32.08,
+            "quickScore": 31.53,
+            "lookaheadScore": 0.55,
+            "risk": 1,
+            "size": 1
+          },
+          {
+            "index": 15,
+            "score": 32.138220000000004,
+            "quickScore": 31.338,
+            "lookaheadScore": 0.8002199999999999,
+            "risk": 0,
+            "size": 6
+          },
+          {
+            "index": 13,
+            "score": 32.882220000000004,
+            "quickScore": 32.082,
+            "lookaheadScore": 0.8002199999999999,
+            "risk": 0.4583333333333333,
+            "size": 2
+          },
+          {
+            "index": 16,
+            "score": 34.138220000000004,
+            "quickScore": 33.338,
+            "lookaheadScore": 0.8002199999999999,
+            "risk": 0,
+            "size": 8
+          },
+          {
+            "index": 1,
+            "score": 36.232220000000005,
+            "quickScore": 35.432,
+            "lookaheadScore": 0.8002199999999999,
+            "risk": 1,
+            "size": 1
+          },
+          {
+            "index": 11,
+            "score": 36.89622,
+            "quickScore": 36.096,
+            "lookaheadScore": 0.8002199999999999,
+            "risk": 0.3333333333333333,
+            "size": 2
+          }
+        ],
+        "selectedSize": 3,
+        "selectedType": 5,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 1,
+        "selectedSignature": "0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+        "action": "play",
+        "hookDurationMs": 25,
+        "nativeMIcMs": 6
+      },
+      {
+        "at": "2027-01-02T10:13:06.158Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 11,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 43,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 1,
+        "landlordRemaining": 5,
+        "enemyRemaining": 5,
+        "pressure": true,
+        "urgent": false,
+        "lastGiveSize": 3,
+        "lastGiveType": 5,
+        "lastGiveStrength": 2,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          11,
+          5,
+          9,
+          18
+        ],
+        "historyCount": 65,
+        "rawCandidateCount": 17,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 17,
+          "native_Ltc": 2,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 2,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 6,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 3,
+        "ruleRejectedTypes": {
+          "7": 1,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 12,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 3,
+            "signature": "0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 3,
+            "signature": "0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 3,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 18,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 5,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 32,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 2,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 1,
+        "teammateRemaining": 9,
+        "searchDurationMs": 2,
+        "teammateLead": true,
+        "candidateCount": 2,
+        "catalogCount": 15,
+        "searchNodes": 98,
+        "searchDepth": 2,
+        "selectedIndex": 1,
+        "ranked": [
+          {
+            "index": 1,
+            "score": 38.269,
+            "quickScore": 38.269,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 4
+          },
+          {
+            "index": 0,
+            "score": 38.520999999999994,
+            "quickScore": 37.971,
+            "lookaheadScore": 0.55,
+            "risk": 0.041666666666666664,
+            "size": 3
+          }
+        ],
+        "selectedSize": 4,
+        "selectedType": 15,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 3,
+        "selectedSignature": "0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0",
+        "action": "play",
+        "hookDurationMs": 16,
+        "nativeMIcMs": 3
+      },
+      {
+        "at": "2027-01-02T10:13:25.700Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 7,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 39,
+        "isLead": true,
+        "lastActor": -1,
+        "landlordSeat": 1,
+        "landlordRemaining": 5,
+        "enemyRemaining": 5,
+        "pressure": true,
+        "urgent": false,
+        "lastGiveSize": 0,
+        "lastGiveType": 0,
+        "lastGiveStrength": 0,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          7,
+          5,
+          9,
+          18
+        ],
+        "historyCount": 69,
+        "rawCandidateCount": 8,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 8,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 3,
+        "candidateGenerationErrors": [],
+        "ruleRejectedTypes": {},
+        "nativeRejectedCandidates": 0,
+        "originalRuleAllowed": true,
+        "originalSize": 1,
+        "originalType": 1,
+        "originalStrength": 2,
+        "originalSignature": "0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 2,
+            "signature": "0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 4,
+            "signature": "0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 5,
+            "signature": "0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 6,
+            "signature": "0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 4,
+            "signature": "0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 5,
+            "signature": "0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 6,
+            "signature": "0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 6,
+            "signature": "0,0,0,0,2,2,2,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 0,
+        "catalogReusedPlayCandidates": true,
+        "catalogSourceCounts": {
+          "reusedPlayCandidates": 8
+        },
+        "catalogGenerationMs": 0,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 32,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 8,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 5,
+        "teammateRemaining": 9,
+        "searchDurationMs": 3,
+        "teammateLead": false,
+        "candidateCount": 8,
+        "catalogCount": 8,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 7,
+        "ranked": [
+          {
+            "index": 7,
+            "score": 9.813,
+            "quickScore": 9.813,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 6
+          },
+          {
+            "index": 0,
+            "score": 22.98,
+            "quickScore": 22.98,
+            "lookaheadScore": 0,
+            "risk": 1,
+            "size": 1
+          },
+          {
+            "index": 6,
+            "score": 31.935000000000002,
+            "quickScore": 31.181,
+            "lookaheadScore": 0.754,
+            "risk": 0.2916666666666667,
+            "size": 2
+          },
+          {
+            "index": 5,
+            "score": 32.169,
+            "quickScore": 31.415,
+            "lookaheadScore": 0.754,
+            "risk": 0.4583333333333333,
+            "size": 2
+          },
+          {
+            "index": 4,
+            "score": 32.285,
+            "quickScore": 31.531,
+            "lookaheadScore": 0.754,
+            "risk": 0.5416666666666666,
+            "size": 2
+          },
+          {
+            "index": 1,
+            "score": 44.542,
+            "quickScore": 43.253,
+            "lookaheadScore": 1.289,
+            "risk": 1,
+            "size": 1
+          },
+          {
+            "index": 2,
+            "score": 44.733760000000004,
+            "quickScore": 43.195,
+            "lookaheadScore": 1.53876,
+            "risk": 0.9583333333333334,
+            "size": 1
+          },
+          {
+            "index": 3,
+            "score": 44.79176,
+            "quickScore": 43.253,
+            "lookaheadScore": 1.53876,
+            "risk": 1,
+            "size": 1
+          }
+        ],
+        "selectedSize": 6,
+        "selectedType": 4,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 6,
+        "selectedSignature": "0,0,0,0,2,2,2,0,0,0,0,0,0,0,0,0",
+        "action": "play",
+        "hookDurationMs": 13,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:13:33.431Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_legal_4p_response_pass",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 1,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 29,
+        "isLead": false,
+        "lastActor": 1,
+        "landlordSeat": 1,
+        "landlordRemaining": 1,
+        "enemyRemaining": 1,
+        "pressure": true,
+        "urgent": true,
+        "lastGiveSize": 4,
+        "lastGiveType": 15,
+        "lastGiveStrength": 13,
+        "lastGiveIsBomb": true,
+        "remainingBySeat": [
+          1,
+          1,
+          9,
+          18
+        ],
+        "historyCount": 79,
+        "rawCandidateCount": 1,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 0,
+          "native_Ltc": 0,
+          "native_MH_follow_full": 1
+        },
+        "candidateDuplicateCount": 0,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 1,
+        "candidateGenerationErrors": [],
+        "ruleRejectedTypes": {},
+        "nativeRejectedCandidates": 1,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [],
+        "generatedCandidateLogTruncated": 0,
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 1,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:16:56.907Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 106,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 1,
+        "landlordRemaining": 32,
+        "enemyRemaining": 32,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 1,
+        "lastGiveType": 1,
+        "lastGiveStrength": 4,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          25,
+          32,
+          25,
+          24
+        ],
+        "historyCount": 2,
+        "rawCandidateCount": 39,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 39,
+          "native_Ltc": 6,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 7,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 25,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 13,
+        "ruleRejectedTypes": {
+          "0": 1,
+          "7": 8,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 21,
+        "originalRuleAllowed": false,
+        "originalSize": 1,
+        "originalType": 0,
+        "originalStrength": 7,
+        "originalSignature": "0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 5,
+            "signature": "0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 8,
+            "signature": "0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 12,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 46,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 30,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 81,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 5,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 7,
+        "teammateRemaining": 24,
+        "searchDurationMs": 3,
+        "teammateLead": true,
+        "candidateCount": 5,
+        "catalogCount": 34,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 69,
+        "nativeMIcMs": 5
+      },
+      {
+        "at": "2027-01-02T10:17:02.759Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 104,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 1,
+        "landlordRemaining": 31,
+        "enemyRemaining": 31,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 1,
+        "lastGiveType": 1,
+        "lastGiveStrength": 10,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          25,
+          31,
+          25,
+          23
+        ],
+        "historyCount": 4,
+        "rawCandidateCount": 32,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 32,
+          "native_Ltc": 3,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 3,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 22,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 12,
+        "ruleRejectedTypes": {
+          "7": 8,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 17,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 8,
+            "signature": "0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 12,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 46,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 16,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 79,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 3,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 3,
+        "teammateRemaining": 23,
+        "searchDurationMs": 2,
+        "teammateLead": true,
+        "candidateCount": 3,
+        "catalogCount": 34,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 46,
+        "nativeMIcMs": 4
+      },
+      {
+        "at": "2027-01-02T10:17:08.192Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 102,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 1,
+        "landlordRemaining": 30,
+        "enemyRemaining": 30,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 1,
+        "lastGiveType": 1,
+        "lastGiveStrength": 15,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          25,
+          30,
+          25,
+          22
+        ],
+        "historyCount": 6,
+        "rawCandidateCount": 29,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 29,
+          "native_Ltc": 2,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 2,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 21,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 12,
+        "ruleRejectedTypes": {
+          "7": 8,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 15,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 8,
+            "signature": "0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 12,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 46,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 25,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 77,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 2,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 3,
+        "teammateRemaining": 22,
+        "searchDurationMs": 2,
+        "teammateLead": true,
+        "candidateCount": 2,
+        "catalogCount": 34,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 56,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:17:18.232Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 96,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 1,
+        "landlordRemaining": 30,
+        "enemyRemaining": 30,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 6,
+        "lastGiveType": 4,
+        "lastGiveStrength": 9,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          25,
+          30,
+          25,
+          16
+        ],
+        "historyCount": 12,
+        "rawCandidateCount": 34,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 34,
+          "native_Ltc": 3,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 3,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 24,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 12,
+        "ruleRejectedTypes": {
+          "7": 8,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 19,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,2,2,2,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 8,
+            "signature": "0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 12,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 46,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 25,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 71,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 3,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 8,
+        "teammateRemaining": 16,
+        "searchDurationMs": 3,
+        "teammateLead": true,
+        "candidateCount": 3,
+        "catalogCount": 34,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 65,
+        "nativeMIcMs": 2
+      },
+      {
+        "at": "2027-01-02T10:17:31.313Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "bomb_saved",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 90,
+        "isLead": false,
+        "lastActor": 1,
+        "landlordSeat": 1,
+        "landlordRemaining": 24,
+        "enemyRemaining": 24,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 6,
+        "lastGiveType": 4,
+        "lastGiveStrength": 12,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          25,
+          24,
+          25,
+          16
+        ],
+        "historyCount": 18,
+        "rawCandidateCount": 29,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 29,
+          "native_Ltc": 2,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 2,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 27,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 12,
+        "ruleRejectedTypes": {
+          "7": 8,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 15,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 8,
+            "signature": "0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 12,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 46,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 30,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 65,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 2,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 4,
+        "teammateRemaining": 16,
+        "searchDurationMs": 2,
+        "teammateLead": false,
+        "candidateCount": 2,
+        "catalogCount": 34,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 68,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:17:36.016Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 89,
+        "isLead": false,
+        "lastActor": 1,
+        "landlordSeat": 1,
+        "landlordRemaining": 23,
+        "enemyRemaining": 23,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 1,
+        "lastGiveType": 1,
+        "lastGiveStrength": 10,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          25,
+          23,
+          25,
+          16
+        ],
+        "historyCount": 19,
+        "rawCandidateCount": 32,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 32,
+          "native_Ltc": 3,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 3,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 23,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 12,
+        "ruleRejectedTypes": {
+          "7": 8,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 17,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 8,
+            "signature": "0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 12,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 46,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 30,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 64,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 3,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 5,
+        "teammateRemaining": 16,
+        "searchDurationMs": 2,
+        "teammateLead": false,
+        "candidateCount": 3,
+        "catalogCount": 34,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 0,
+        "ranked": [
+          {
+            "index": 0,
+            "score": 82.661,
+            "quickScore": 82.411,
+            "lookaheadScore": 0.25,
+            "risk": 1,
+            "size": 1
+          }
+        ],
+        "selectedSize": 1,
+        "selectedType": 1,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 12,
+        "selectedSignature": "0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0",
+        "action": "play",
+        "hookDurationMs": 66,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:17:42.551Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 24,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 83,
+        "isLead": false,
+        "lastActor": 2,
+        "landlordSeat": 1,
+        "landlordRemaining": 22,
+        "enemyRemaining": 22,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 4,
+        "lastGiveType": 15,
+        "lastGiveStrength": 4,
+        "lastGiveIsBomb": true,
+        "remainingBySeat": [
+          24,
+          22,
+          21,
+          16
+        ],
+        "historyCount": 25,
+        "rawCandidateCount": 31,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 31,
+          "native_Ltc": 2,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 2,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 17,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 9,
+        "ruleRejectedTypes": {
+          "7": 5,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 20,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 8,
+            "signature": "0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 9,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 38,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 18,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 59,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 2,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 3,
+        "teammateRemaining": 16,
+        "searchDurationMs": 3,
+        "teammateLead": true,
+        "candidateCount": 2,
+        "catalogCount": 29,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 45,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:17:51.026Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 24,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 77,
+        "isLead": false,
+        "lastActor": 2,
+        "landlordSeat": 1,
+        "landlordRemaining": 22,
+        "enemyRemaining": 22,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 6,
+        "lastGiveType": 2,
+        "lastGiveStrength": 12,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          24,
+          22,
+          15,
+          16
+        ],
+        "historyCount": 31,
+        "rawCandidateCount": 21,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 21,
+          "native_Ltc": 2,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 2,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 16,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 9,
+        "ruleRejectedTypes": {
+          "7": 5,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 10,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 8,
+            "signature": "0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 9,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 38,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 27,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 53,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 2,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 4,
+        "teammateRemaining": 15,
+        "searchDurationMs": 2,
+        "teammateLead": true,
+        "candidateCount": 2,
+        "catalogCount": 29,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 51,
+        "nativeMIcMs": 2
+      },
+      {
+        "at": "2027-01-02T10:17:57.691Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 24,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 73,
+        "isLead": false,
+        "lastActor": 1,
+        "landlordSeat": 1,
+        "landlordRemaining": 18,
+        "enemyRemaining": 18,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 4,
+        "lastGiveType": 15,
+        "lastGiveStrength": 3,
+        "lastGiveIsBomb": true,
+        "remainingBySeat": [
+          24,
+          18,
+          15,
+          16
+        ],
+        "historyCount": 35,
+        "rawCandidateCount": 33,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 33,
+          "native_Ltc": 2,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 2,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 18,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 9,
+        "ruleRejectedTypes": {
+          "7": 5,
+          "13": 2,
+          "14": 2
+        },
+        "nativeRejectedCandidates": 22,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 8,
+            "signature": "0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 9,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 38,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 24,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 49,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 2,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 3,
+        "teammateRemaining": 15,
+        "searchDurationMs": 3,
+        "teammateLead": false,
+        "candidateCount": 2,
+        "catalogCount": 29,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 0,
+        "ranked": [
+          {
+            "index": 0,
+            "score": 79.225,
+            "quickScore": 79.225,
+            "lookaheadScore": 0,
+            "risk": 0.5,
+            "size": 4
+          },
+          {
+            "index": 1,
+            "score": 96.369,
+            "quickScore": 96.119,
+            "lookaheadScore": 0.25,
+            "risk": 0.5,
+            "size": 4
+          }
+        ],
+        "selectedSize": 4,
+        "selectedType": 15,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 8,
+        "selectedSignature": "0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0",
+        "action": "play",
+        "hookDurationMs": 52,
+        "nativeMIcMs": 2
+      },
+      {
+        "at": "2027-01-02T10:18:02.361Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 20,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 69,
+        "isLead": true,
+        "lastActor": -1,
+        "landlordSeat": 1,
+        "landlordRemaining": 18,
+        "enemyRemaining": 18,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 0,
+        "lastGiveType": 0,
+        "lastGiveStrength": 0,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          20,
+          18,
+          15,
+          16
+        ],
+        "historyCount": 39,
+        "rawCandidateCount": 31,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 31,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 14,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 6,
+        "ruleRejectedTypes": {
+          "7": 4,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 0,
+        "originalRuleAllowed": true,
+        "originalSize": 2,
+        "originalType": 3,
+        "originalStrength": 1,
+        "originalSignature": "0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 1,
+            "signature": "0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 3,
+            "signature": "0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 7,
+            "signature": "0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 1,
+            "signature": "0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 2,
+            "signature": "0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 4,
+            "signature": "0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 5,
+            "signature": "0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 2,
+            "strength": 5,
+            "signature": "0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 4,
+            "signature": "0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 5,
+            "signature": "0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 2,
+            "signature": "0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 4,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,2,2,2,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 2,
+            "signature": "0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 2,
+            "signature": "0,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 10,
+            "signature": "0,2,0,0,0,0,0,0,0,0,3,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 11,
+            "signature": "0,2,0,0,0,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 10,
+            "type": 10,
+            "strength": 11,
+            "signature": "0,2,0,0,2,0,0,0,0,0,3,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 0,
+        "catalogReusedPlayCandidates": true,
+        "catalogSourceCounts": {
+          "reusedPlayCandidates": 25
+        },
+        "catalogGenerationMs": 0,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 49,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 16,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 22,
+        "teammateRemaining": 15,
+        "searchDurationMs": 3,
+        "teammateLead": false,
+        "candidateCount": 25,
+        "catalogCount": 25,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 20,
+        "ranked": [
+          {
+            "index": 20,
+            "score": 56.056,
+            "quickScore": 56.056,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 5
+          },
+          {
+            "index": 2,
+            "score": 59.78,
+            "quickScore": 59.53,
+            "lookaheadScore": 0.25,
+            "risk": 1,
+            "size": 1
+          },
+          {
+            "index": 23,
+            "score": 64.52,
+            "quickScore": 64.27,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 10
+          },
+          {
+            "index": 1,
+            "score": 67.376,
+            "quickScore": 67.126,
+            "lookaheadScore": 0.25,
+            "risk": 1,
+            "size": 1
+          },
+          {
+            "index": 0,
+            "score": 67.396,
+            "quickScore": 67.146,
+            "lookaheadScore": 0.25,
+            "risk": 1,
+            "size": 2
+          },
+          {
+            "index": 17,
+            "score": 67.436,
+            "quickScore": 67.186,
+            "lookaheadScore": 0.25,
+            "risk": 1,
+            "size": 3
+          },
+          {
+            "index": 10,
+            "score": 67.496,
+            "quickScore": 67.246,
+            "lookaheadScore": 0.25,
+            "risk": 1,
+            "size": 2
+          },
+          {
+            "index": 11,
+            "score": 67.496,
+            "quickScore": 67.246,
+            "lookaheadScore": 0.25,
+            "risk": 1,
+            "size": 2
+          }
+        ],
+        "selectedSize": 5,
+        "selectedType": 8,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 2,
+        "selectedSignature": "0,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0",
+        "action": "play",
+        "hookDurationMs": 45,
+        "nativeMIcMs": 3
+      },
+      {
+        "at": "2027-01-02T10:18:14.266Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "bomb_saved",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 15,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 59,
+        "isLead": false,
+        "lastActor": 1,
+        "landlordSeat": 1,
+        "landlordRemaining": 13,
+        "enemyRemaining": 13,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 5,
+        "lastGiveType": 8,
+        "lastGiveStrength": 13,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          15,
+          13,
+          15,
+          16
+        ],
+        "historyCount": 49,
+        "rawCandidateCount": 12,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 12,
+          "native_Ltc": 1,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 11,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 5,
+        "ruleRejectedTypes": {
+          "7": 3,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 6,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 5,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 23,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 11,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 44,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 1,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 2,
+        "teammateRemaining": 15,
+        "searchDurationMs": 2,
+        "teammateLead": false,
+        "candidateCount": 1,
+        "catalogCount": 18,
+        "searchNodes": 87,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 27,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:18:27.821Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 15,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 53,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 1,
+        "landlordRemaining": 11,
+        "enemyRemaining": 11,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 2,
+        "lastGiveType": 3,
+        "lastGiveStrength": 13,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          15,
+          11,
+          13,
+          14
+        ],
+        "historyCount": 55,
+        "rawCandidateCount": 12,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 12,
+          "native_Ltc": 1,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 10,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 5,
+        "ruleRejectedTypes": {
+          "7": 3,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 6,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 5,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 23,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 10,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 38,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 1,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 2,
+        "teammateRemaining": 13,
+        "searchDurationMs": 1,
+        "teammateLead": true,
+        "candidateCount": 1,
+        "catalogCount": 18,
+        "searchNodes": 87,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 26,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:18:34.595Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 15,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 50,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 1,
+        "landlordRemaining": 11,
+        "enemyRemaining": 11,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 3,
+        "lastGiveType": 5,
+        "lastGiveStrength": 1,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          15,
+          11,
+          13,
+          11
+        ],
+        "historyCount": 58,
+        "rawCandidateCount": 23,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 23,
+          "native_Ltc": 3,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 4,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 11,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 5,
+        "ruleRejectedTypes": {
+          "7": 3,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 15,
+        "originalRuleAllowed": true,
+        "originalSize": 3,
+        "originalType": 5,
+        "originalStrength": 10,
+        "originalSignature": "0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 5,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 23,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 10,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 35,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 3,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 2,
+        "teammateRemaining": 11,
+        "searchDurationMs": 3,
+        "teammateLead": true,
+        "candidateCount": 3,
+        "catalogCount": 18,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 29,
+        "nativeMIcMs": 3
+      },
+      {
+        "at": "2027-01-02T10:18:39.845Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 15,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 49,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 1,
+        "landlordRemaining": 11,
+        "enemyRemaining": 11,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 1,
+        "lastGiveType": 1,
+        "lastGiveStrength": 14,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          15,
+          11,
+          13,
+          10
+        ],
+        "historyCount": 59,
+        "rawCandidateCount": 12,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 12,
+          "native_Ltc": 1,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 8,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 5,
+        "ruleRejectedTypes": {
+          "7": 3,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 6,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 5,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 23,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 10,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 34,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 1,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 1,
+        "teammateRemaining": 10,
+        "searchDurationMs": 1,
+        "teammateLead": true,
+        "candidateCount": 1,
+        "catalogCount": 18,
+        "searchNodes": 87,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 21,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:18:43.248Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 15,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 44,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 1,
+        "landlordRemaining": 11,
+        "enemyRemaining": 11,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 5,
+        "lastGiveType": 8,
+        "lastGiveStrength": 5,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          15,
+          11,
+          13,
+          5
+        ],
+        "historyCount": 64,
+        "rawCandidateCount": 18,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 18,
+          "native_Ltc": 3,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 3,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 13,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 5,
+        "ruleRejectedTypes": {
+          "7": 3,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 10,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 10,
+            "signature": "0,0,0,0,2,0,0,0,0,0,3,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 11,
+            "signature": "0,0,0,0,2,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 4,
+            "type": 15,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 5,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 23,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 11,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 29,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 3,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 3,
+        "teammateRemaining": 5,
+        "searchDurationMs": 3,
+        "teammateLead": true,
+        "candidateCount": 3,
+        "catalogCount": 18,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 32,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:20:32.287Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 103,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 3,
+        "landlordRemaining": 28,
+        "enemyRemaining": 28,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 5,
+        "lastGiveType": 8,
+        "lastGiveStrength": 1,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          25,
+          25,
+          25,
+          28
+        ],
+        "historyCount": 5,
+        "rawCandidateCount": 31,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 30,
+          "native_Ltc": 4,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 4,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 21,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 6,
+        "ruleRejectedTypes": {
+          "7": 4,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 21,
+        "originalRuleAllowed": true,
+        "originalSize": 5,
+        "originalType": 8,
+        "originalStrength": 7,
+        "originalSignature": "0,2,0,0,0,0,0,3,0,0,0,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 7,
+            "signature": "0,2,0,0,0,0,0,3,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 11,
+            "signature": "0,2,0,0,0,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 12,
+            "signature": "0,2,0,0,0,0,0,0,0,0,0,0,3,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 6,
+            "type": 26,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0",
+            "sources": [
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 6,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 32,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 16,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 78,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 4,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 7,
+        "teammateRemaining": 25,
+        "searchDurationMs": 4,
+        "teammateLead": false,
+        "candidateCount": 4,
+        "catalogCount": 26,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 0,
+        "ranked": [
+          {
+            "index": 0,
+            "score": 96.336,
+            "quickScore": 96.336,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 5
+          },
+          {
+            "index": 1,
+            "score": 104.087,
+            "quickScore": 103.837,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 5
+          },
+          {
+            "index": 2,
+            "score": 110.406,
+            "quickScore": 110.156,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 5
+          }
+        ],
+        "selectedSize": 5,
+        "selectedType": 8,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 7,
+        "selectedSignature": "0,2,0,0,0,0,0,3,0,0,0,0,0,0,0,0",
+        "action": "play",
+        "hookDurationMs": 52,
+        "nativeMIcMs": 6
+      },
+      {
+        "at": "2027-01-02T10:20:48.481Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 20,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 94,
+        "isLead": false,
+        "lastActor": 1,
+        "landlordSeat": 3,
+        "landlordRemaining": 28,
+        "enemyRemaining": 28,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 4,
+        "lastGiveType": 15,
+        "lastGiveStrength": 2,
+        "lastGiveIsBomb": true,
+        "remainingBySeat": [
+          20,
+          21,
+          25,
+          28
+        ],
+        "historyCount": 14,
+        "rawCandidateCount": 24,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 23,
+          "native_Ltc": 1,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 13,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 5,
+        "ruleRejectedTypes": {
+          "7": 3,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 18,
+        "originalRuleAllowed": true,
+        "originalSize": 6,
+        "originalType": 26,
+        "originalStrength": 12,
+        "originalSignature": "0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 6,
+            "type": 26,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 5,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 24,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 12,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 74,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 1,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 2,
+        "teammateRemaining": 21,
+        "searchDurationMs": 2,
+        "teammateLead": true,
+        "candidateCount": 1,
+        "catalogCount": 19,
+        "searchNodes": 119,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 33,
+        "nativeMIcMs": 3
+      },
+      {
+        "at": "2027-01-02T10:20:59.249Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "bomb_saved",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 20,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 91,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 3,
+        "landlordRemaining": 27,
+        "enemyRemaining": 27,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 1,
+        "lastGiveType": 1,
+        "lastGiveStrength": 13,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          20,
+          20,
+          24,
+          27
+        ],
+        "historyCount": 17,
+        "rawCandidateCount": 12,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 11,
+          "native_Ltc": 2,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 2,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 10,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 6,
+        "ruleRejectedTypes": {
+          "0": 1,
+          "7": 3,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 5,
+        "originalRuleAllowed": false,
+        "originalSize": 1,
+        "originalType": 0,
+        "originalStrength": 14,
+        "originalSignature": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0",
+        "generatedCandidates": [
+          {
+            "size": 6,
+            "type": 26,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0",
+            "sources": [
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 5,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 24,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 10,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 71,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 1,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 1,
+        "teammateRemaining": 20,
+        "searchDurationMs": 2,
+        "teammateLead": false,
+        "candidateCount": 1,
+        "catalogCount": 19,
+        "searchNodes": 119,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 23,
+        "nativeMIcMs": 4
+      },
+      {
+        "at": "2027-01-02T10:21:09.908Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 20,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 90,
+        "isLead": false,
+        "lastActor": 1,
+        "landlordSeat": 3,
+        "landlordRemaining": 27,
+        "enemyRemaining": 27,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 1,
+        "lastGiveType": 1,
+        "lastGiveStrength": 15,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          20,
+          19,
+          24,
+          27
+        ],
+        "historyCount": 18,
+        "rawCandidateCount": 11,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 10,
+          "native_Ltc": 1,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 0,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 11,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 5,
+        "ruleRejectedTypes": {
+          "7": 3,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 5,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [
+          {
+            "size": 6,
+            "type": 26,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0",
+            "sources": [
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 5,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 24,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 12,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 70,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 1,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 1,
+        "teammateRemaining": 19,
+        "searchDurationMs": 2,
+        "teammateLead": true,
+        "candidateCount": 1,
+        "catalogCount": 19,
+        "searchNodes": 119,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 29,
+        "nativeMIcMs": 3
+      },
+      {
+        "at": "2027-01-02T10:21:28.277Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 20,
+        "landlordRoleKnown": true,
+        "remainingValid": true,
+        "remainingReason": "deck_total_match",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 80,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 3,
+        "landlordRemaining": 23,
+        "enemyRemaining": 23,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 4,
+        "lastGiveType": 15,
+        "lastGiveStrength": 11,
+        "lastGiveIsBomb": true,
+        "remainingBySeat": [
+          20,
+          13,
+          24,
+          23
+        ],
+        "historyCount": 28,
+        "rawCandidateCount": 15,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 14,
+          "native_Ltc": 1,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 11,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 5,
+        "ruleRejectedTypes": {
+          "7": 3,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 9,
+        "originalRuleAllowed": true,
+        "originalSize": 6,
+        "originalType": 26,
+        "originalStrength": 12,
+        "originalSignature": "0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 6,
+            "type": 26,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 5,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 24,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 15,
+        "unseenValid": true,
+        "unseenReason": "ok",
+        "unseenTotal": 60,
+        "opponentSeatCount": 1,
+        "riskSamplingUsed": true,
+        "riskCandidatesEvaluated": 1,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 1,
+        "teammateRemaining": 13,
+        "searchDurationMs": 2,
+        "teammateLead": false,
+        "candidateCount": 1,
+        "catalogCount": 19,
+        "searchNodes": 119,
+        "searchDepth": 2,
+        "selectedIndex": 0,
+        "ranked": [
+          {
+            "index": 0,
+            "score": 106.781,
+            "quickScore": 106.781,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 6
+          }
+        ],
+        "selectedSize": 6,
+        "selectedType": 26,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 12,
+        "selectedSignature": "0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0",
+        "action": "play",
+        "hookDurationMs": 33,
+        "nativeMIcMs": 3
+      },
+      {
+        "at": "2027-01-02T10:21:40.455Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 20,
+        "landlordRoleKnown": false,
+        "remainingValid": false,
+        "remainingReason": "remaining_exceeds_deck_total",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 65,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "enemyRemaining": -1,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 5,
+        "lastGiveType": 26,
+        "lastGiveStrength": 6,
+        "lastGiveIsBomb": true,
+        "remainingBySeat": [
+          20,
+          9,
+          24,
+          18
+        ],
+        "historyCount": 43,
+        "rawCandidateCount": 19,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 18,
+          "native_Ltc": 1,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 12,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 5,
+        "ruleRejectedTypes": {
+          "7": 3,
+          "13": 1,
+          "14": 1
+        },
+        "nativeRejectedCandidates": 13,
+        "originalRuleAllowed": true,
+        "originalSize": 6,
+        "originalType": 26,
+        "originalStrength": 12,
+        "originalSignature": "0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 6,
+            "type": 26,
+            "strength": 12,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 5,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 24,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 11,
+        "unseenValid": false,
+        "unseenReason": "deck_count_exceeded",
+        "unseenTotal": -1,
+        "opponentSeatCount": 0,
+        "riskSamplingUsed": false,
+        "riskCandidatesEvaluated": 0,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 0,
+        "teammateRemaining": -1,
+        "searchDurationMs": 2,
+        "teammateLead": false,
+        "candidateCount": 1,
+        "catalogCount": 19,
+        "searchNodes": 119,
+        "searchDepth": 2,
+        "selectedIndex": 0,
+        "ranked": [
+          {
+            "index": 0,
+            "score": 106.781,
+            "quickScore": 106.781,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 6
+          }
+        ],
+        "selectedSize": 6,
+        "selectedType": 26,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 12,
+        "selectedSignature": "0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0",
+        "action": "play",
+        "hookDurationMs": 28,
+        "nativeMIcMs": 4
+      },
+      {
+        "at": "2027-01-02T10:21:44.940Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 14,
+        "landlordRoleKnown": false,
+        "remainingValid": false,
+        "remainingReason": "remaining_exceeds_deck_total",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 59,
+        "isLead": true,
+        "lastActor": -1,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "enemyRemaining": -1,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 0,
+        "lastGiveType": 0,
+        "lastGiveStrength": 0,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          14,
+          9,
+          24,
+          18
+        ],
+        "historyCount": 49,
+        "rawCandidateCount": 16,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 16,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "candidateDuplicateCount": 1,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 7,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 1,
+        "ruleRejectedTypes": {
+          "7": 1
+        },
+        "nativeRejectedCandidates": 0,
+        "originalRuleAllowed": true,
+        "originalSize": 1,
+        "originalType": 1,
+        "originalStrength": 2,
+        "originalSignature": "0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 2,
+            "signature": "0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_mIc",
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 4,
+            "signature": "0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 9,
+            "signature": "0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 14,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 3,
+            "signature": "0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 5,
+            "signature": "0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 13,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 3,
+            "signature": "0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 5,
+            "signature": "0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 13,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 2,
+            "type": 3,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 3,
+            "type": 5,
+            "strength": 11,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          },
+          {
+            "size": 5,
+            "type": 8,
+            "strength": 11,
+            "signature": "0,0,0,2,0,0,0,0,0,0,0,3,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 0,
+        "catalogReusedPlayCandidates": true,
+        "catalogSourceCounts": {
+          "reusedPlayCandidates": 15
+        },
+        "catalogGenerationMs": 0,
+        "unseenValid": false,
+        "unseenReason": "deck_count_exceeded",
+        "unseenTotal": -1,
+        "opponentSeatCount": 0,
+        "riskSamplingUsed": false,
+        "riskCandidatesEvaluated": 0,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 0,
+        "teammateRemaining": -1,
+        "searchDurationMs": 3,
+        "teammateLead": false,
+        "candidateCount": 15,
+        "catalogCount": 15,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 14,
+        "ranked": [
+          {
+            "index": 14,
+            "score": 72.4,
+            "quickScore": 72.4,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 5
+          },
+          {
+            "index": 0,
+            "score": 81.86,
+            "quickScore": 81.86,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 1,
+            "score": 82.11,
+            "quickScore": 81.86,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 2,
+            "score": 82.11,
+            "quickScore": 81.86,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 3,
+            "score": 82.11,
+            "quickScore": 81.86,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 9,
+            "score": 82.23,
+            "quickScore": 81.98,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 2
+          },
+          {
+            "index": 10,
+            "score": 82.23,
+            "quickScore": 81.98,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 2
+          },
+          {
+            "index": 13,
+            "score": 83.13,
+            "quickScore": 82.88,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 3
+          }
+        ],
+        "selectedSize": 5,
+        "selectedType": 8,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 11,
+        "selectedSignature": "0,0,0,2,0,0,0,0,0,0,0,3,0,0,0,0",
+        "action": "play",
+        "hookDurationMs": 13,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:21:55.307Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_legal_4p_response_pass",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9,
+        "landlordRoleKnown": false,
+        "remainingValid": false,
+        "remainingReason": "remaining_exceeds_deck_total",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 49,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "enemyRemaining": -1,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 5,
+        "lastGiveType": 26,
+        "lastGiveStrength": 7,
+        "lastGiveIsBomb": true,
+        "remainingBySeat": [
+          9,
+          9,
+          24,
+          13
+        ],
+        "historyCount": 59,
+        "rawCandidateCount": 5,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 5,
+          "native_Ltc": 0,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 0,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 2,
+        "candidateGenerationErrors": [],
+        "ruleRejectedTypes": {},
+        "nativeRejectedCandidates": 5,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [],
+        "generatedCandidateLogTruncated": 0,
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 4,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:22:06.542Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_legal_4p_response_pass",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9,
+        "landlordRoleKnown": false,
+        "remainingValid": false,
+        "remainingReason": "remaining_exceeds_deck_total",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 38,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "enemyRemaining": -1,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 6,
+        "lastGiveType": 26,
+        "lastGiveStrength": 10,
+        "lastGiveIsBomb": true,
+        "remainingBySeat": [
+          9,
+          4,
+          24,
+          7
+        ],
+        "historyCount": 70,
+        "rawCandidateCount": 3,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 3,
+          "native_Ltc": 0,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 0,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 3,
+        "candidateGenerationErrors": [],
+        "ruleRejectedTypes": {},
+        "nativeRejectedCandidates": 3,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [],
+        "generatedCandidateLogTruncated": 0,
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 3,
+        "nativeMIcMs": 2
+      },
+      {
+        "at": "2027-01-02T10:22:13.811Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9,
+        "landlordRoleKnown": false,
+        "remainingValid": false,
+        "remainingReason": "remaining_exceeds_deck_total",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 37,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "enemyRemaining": -1,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 1,
+        "lastGiveType": 1,
+        "lastGiveStrength": 2,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          9,
+          4,
+          24,
+          6
+        ],
+        "historyCount": 71,
+        "rawCandidateCount": 8,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 8,
+          "native_Ltc": 6,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 7,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 5,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 1,
+        "ruleRejectedTypes": {
+          "0": 1
+        },
+        "nativeRejectedCandidates": 2,
+        "originalRuleAllowed": false,
+        "originalSize": 1,
+        "originalType": 0,
+        "originalStrength": 4,
+        "originalSignature": "0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 9,
+            "signature": "0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 10,
+            "signature": "0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 14,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 5,
+            "signature": "0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 13,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 0,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 9,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 3,
+        "unseenValid": false,
+        "unseenReason": "deck_count_exceeded",
+        "unseenTotal": -1,
+        "opponentSeatCount": 0,
+        "riskSamplingUsed": false,
+        "riskCandidatesEvaluated": 0,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 0,
+        "teammateRemaining": -1,
+        "searchDurationMs": 2,
+        "teammateLead": false,
+        "candidateCount": 5,
+        "catalogCount": 9,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 0,
+        "ranked": [
+          {
+            "index": 0,
+            "score": 61.8,
+            "quickScore": 61.8,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 1,
+            "score": 61.8,
+            "quickScore": 61.8,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 2,
+            "score": 63.75,
+            "quickScore": 63.5,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 3,
+            "score": 73.25,
+            "quickScore": 73,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 4,
+            "score": 74.1,
+            "quickScore": 73.85,
+            "lookaheadScore": 0.25,
+            "risk": 0,
+            "size": 1
+          }
+        ],
+        "selectedSize": 1,
+        "selectedType": 1,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 9,
+        "selectedSignature": "0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0",
+        "action": "play",
+        "hookDurationMs": 12,
+        "nativeMIcMs": 2
+      },
+      {
+        "at": "2027-01-02T10:22:21.645Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_legal_4p_response_pass",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 8,
+        "landlordRoleKnown": false,
+        "remainingValid": false,
+        "remainingReason": "remaining_exceeds_deck_total",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 34,
+        "isLead": false,
+        "lastActor": 2,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "enemyRemaining": -1,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 1,
+        "lastGiveType": 1,
+        "lastGiveStrength": 14,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          8,
+          3,
+          23,
+          6
+        ],
+        "historyCount": 74,
+        "rawCandidateCount": 0,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 0,
+          "native_Ltc": 0,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 0,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 2,
+        "candidateGenerationErrors": [],
+        "ruleRejectedTypes": {},
+        "nativeRejectedCandidates": 0,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [],
+        "generatedCandidateLogTruncated": 0,
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 2,
+        "nativeMIcMs": 2
+      },
+      {
+        "at": "2027-01-02T10:22:37.735Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_legal_4p_response_pass",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 8,
+        "landlordRoleKnown": false,
+        "remainingValid": false,
+        "remainingReason": "remaining_exceeds_deck_total",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 29,
+        "isLead": false,
+        "lastActor": 2,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "enemyRemaining": -1,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 5,
+        "lastGiveType": 8,
+        "lastGiveStrength": 1,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          8,
+          3,
+          18,
+          6
+        ],
+        "historyCount": 79,
+        "rawCandidateCount": 8,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 8,
+          "native_Ltc": 0,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 0,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 3,
+        "candidateGenerationErrors": [],
+        "ruleRejectedTypes": {},
+        "nativeRejectedCandidates": 8,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [],
+        "generatedCandidateLogTruncated": 0,
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 4,
+        "nativeMIcMs": 2
+      },
+      {
+        "at": "2027-01-02T10:22:45.701Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_legal_4p_response_pass",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 8,
+        "landlordRoleKnown": false,
+        "remainingValid": false,
+        "remainingReason": "remaining_exceeds_deck_total",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 24,
+        "isLead": false,
+        "lastActor": 2,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "enemyRemaining": -1,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 5,
+        "lastGiveType": 8,
+        "lastGiveStrength": 6,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          8,
+          3,
+          13,
+          6
+        ],
+        "historyCount": 84,
+        "rawCandidateCount": 4,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 4,
+          "native_Ltc": 0,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 0,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 3,
+        "candidateGenerationErrors": [],
+        "ruleRejectedTypes": {},
+        "nativeRejectedCandidates": 4,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [],
+        "generatedCandidateLogTruncated": 0,
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 3,
+        "nativeMIcMs": 2
+      },
+      {
+        "at": "2027-01-02T10:23:03.812Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_legal_4p_response_pass",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 8,
+        "landlordRoleKnown": false,
+        "remainingValid": false,
+        "remainingReason": "remaining_exceeds_deck_total",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 23,
+        "isLead": false,
+        "lastActor": 2,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "enemyRemaining": -1,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 1,
+        "lastGiveType": 1,
+        "lastGiveStrength": 15,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          8,
+          3,
+          12,
+          6
+        ],
+        "historyCount": 85,
+        "rawCandidateCount": 0,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 0,
+          "native_Ltc": 0,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 0,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 3,
+        "candidateGenerationErrors": [],
+        "ruleRejectedTypes": {},
+        "nativeRejectedCandidates": 0,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [],
+        "generatedCandidateLogTruncated": 0,
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 3,
+        "nativeMIcMs": 2
+      },
+      {
+        "at": "2027-01-02T10:23:11.837Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 8,
+        "landlordRoleKnown": false,
+        "remainingValid": false,
+        "remainingReason": "remaining_exceeds_deck_total",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 21,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "enemyRemaining": -1,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 1,
+        "lastGiveType": 1,
+        "lastGiveStrength": 5,
+        "lastGiveIsBomb": false,
+        "remainingBySeat": [
+          8,
+          3,
+          11,
+          5
+        ],
+        "historyCount": 87,
+        "rawCandidateCount": 4,
+        "candidateSourceCounts": {
+          "native_mIc": 1,
+          "native_JG_Nuh": 4,
+          "native_Ltc": 3,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 4,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 4,
+        "candidateGenerationErrors": [],
+        "ruleRejectedCandidates": 1,
+        "ruleRejectedTypes": {
+          "0": 1
+        },
+        "nativeRejectedCandidates": 1,
+        "originalRuleAllowed": false,
+        "originalSize": 1,
+        "originalType": 0,
+        "originalStrength": 10,
+        "originalSignature": "0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0",
+        "generatedCandidates": [
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 14,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          },
+          {
+            "size": 1,
+            "type": 1,
+            "strength": 13,
+            "signature": "0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0",
+            "sources": [
+              "native_JG_Nuh",
+              "native_Ltc"
+            ]
+          }
+        ],
+        "generatedCandidateLogTruncated": 0,
+        "catalogRuleRejectedCount": 0,
+        "catalogSourceCounts": {
+          "native_JG_Nuh": 8,
+          "native_MH_lead": 0,
+          "native_MH_lead_full": 0
+        },
+        "catalogGenerationMs": 2,
+        "unseenValid": false,
+        "unseenReason": "deck_count_exceeded",
+        "unseenTotal": -1,
+        "opponentSeatCount": 0,
+        "riskSamplingUsed": false,
+        "riskCandidatesEvaluated": 0,
+        "riskCandidateLimit": 16,
+        "riskSampleCount": 24,
+        "riskSamplingMs": 0,
+        "teammateRemaining": -1,
+        "searchDurationMs": 2,
+        "teammateLead": false,
+        "candidateCount": 2,
+        "catalogCount": 8,
+        "searchNodes": 95,
+        "searchDepth": 2,
+        "selectedIndex": 0,
+        "ranked": [
+          {
+            "index": 0,
+            "score": 53.08,
+            "quickScore": 53.08,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 1,
+            "score": 63.996,
+            "quickScore": 63.43,
+            "lookaheadScore": 0.566,
+            "risk": 0,
+            "size": 1
+          }
+        ],
+        "selectedSize": 1,
+        "selectedType": 1,
+        "selectedRuleAllowed": true,
+        "selectedStrength": 14,
+        "selectedSignature": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0",
+        "action": "play",
+        "hookDurationMs": 10,
+        "nativeMIcMs": 2
+      },
+      {
+        "at": "2027-01-02T10:23:17.669Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_legal_4p_response_pass",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 7,
+        "landlordRoleKnown": false,
+        "remainingValid": false,
+        "remainingReason": "remaining_exceeds_deck_total",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 16,
+        "isLead": false,
+        "lastActor": 2,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "enemyRemaining": -1,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 4,
+        "lastGiveType": 15,
+        "lastGiveStrength": 4,
+        "lastGiveIsBomb": true,
+        "remainingBySeat": [
+          7,
+          3,
+          7,
+          5
+        ],
+        "historyCount": 92,
+        "rawCandidateCount": 5,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 5,
+          "native_Ltc": 0,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 0,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 3,
+        "candidateGenerationErrors": [],
+        "ruleRejectedTypes": {},
+        "nativeRejectedCandidates": 5,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [],
+        "generatedCandidateLogTruncated": 0,
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 4,
+        "nativeMIcMs": 1
+      },
+      {
+        "at": "2027-01-02T10:23:23.405Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_legal_4p_response_pass",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 7,
+        "landlordRoleKnown": false,
+        "remainingValid": false,
+        "remainingReason": "remaining_exceeds_deck_total",
+        "remainingInferredSeat": -1,
+        "remainingTargetTotal": 11,
+        "isLead": false,
+        "lastActor": 2,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "enemyRemaining": -1,
+        "pressure": false,
+        "urgent": false,
+        "lastGiveSize": 5,
+        "lastGiveType": 26,
+        "lastGiveStrength": 8,
+        "lastGiveIsBomb": true,
+        "remainingBySeat": [
+          7,
+          3,
+          2,
+          5
+        ],
+        "historyCount": 97,
+        "rawCandidateCount": 3,
+        "candidateSourceCounts": {
+          "native_JG_Nuh": 3,
+          "native_Ltc": 0,
+          "native_MH_follow_full": 0
+        },
+        "candidateDuplicateCount": 0,
+        "candidateTruncatedCount": 0,
+        "candidateGenerationMs": 2,
+        "candidateGenerationErrors": [],
+        "ruleRejectedTypes": {},
+        "nativeRejectedCandidates": 3,
+        "originalRuleAllowed": false,
+        "generatedCandidates": [],
+        "generatedCandidateLogTruncated": 0,
+        "selectedSize": 0,
+        "action": "pass",
+        "hookDurationMs": 2,
+        "nativeMIcMs": 2
+      }
+    ],
+    "playLastError": null,
+    "diag": {
+      "wCalls": 49,
+      "wContextSet": 49,
+      "wSkip": 0,
+      "mIcCalls": 49,
+      "mIcCtx": 49,
+      "mIcNoCtx": 0,
+      "mIcMismatch": 0,
+      "mIcBadOut": 0,
+      "wLast": {
+        "at": 1798885403403,
+        "trust": 1,
+        "method": 7,
+        "players": 4
+      },
+      "brCalls": 0,
+      "fJCalls": 0,
+      "rSaCalls": 93,
+      "rbeCalls": 0,
+      "brLast": null,
+      "env": {
+        "dD": 0,
+        "ui": 8,
+        "wkc": 0,
+        "pd": 13,
+        "gi": -1,
+        "jk": "undef"
+      },
+      "envJson": "{\"dD\":0,\"ui\":8,\"wkc\":0,\"pd\":13,\"gi\":-1,\"jk\":\"undef\"}",
+      "probeCalls": 1575,
+      "lastProbeAt": 1798885407909,
+      "wkcPatched": true,
+      "wkcReal": 0,
+      "wkcForceHits": 1600,
+      "wkcWrites": 3,
+      "rSaStack": "Error\n    at g.n3c.wrapped [as rSa] (<anonymous>:2025:49)\n    at g.xL.pO (https://usr/src/Common/game.js:4777:329)\n    at g.xL.yn (https://usr/src/Common/game.js:4774:281)\n    at g.hna (https://usr/game.js:2210:37)\n    at Object.emit (https://usr/game.js:2466:365)\n    at g.ov.emit (https://usr/src/GameBase/game.js:1373:842)\n    at g.ov.MM (https://usr/src/Common/game.js:2850:312)\n    at g.ov.Xz (https://usr/src/Common/game.js:2851:185)\n    at m3c.<anonymous> (https://usr/src/Common/game.js:4026:405)\n    at g.Z6c.Zfa (https://usr/src/Common/game.js:4815:247)",
+      "lastMIcAt": 1798885403405,
+      "lastMIcNativeMs": 2,
+      "lastContextMatch": true,
+      "lastDecision": {
+        "at": "2027-01-02T10:23:23.405Z",
+        "action": "pass",
+        "reason": "no_legal_4p_response_pass",
+        "hookDurationMs": 2,
+        "candidateCount": 0
+      },
+      "hfJCalls": 49,
+      "hkjCalls": 49,
+      "hkjStack": "Error\n    at A5f.hkj [as HKj] (<anonymous>:1315:34)\n    at m3c.fJ (https://usr/src/Common/game.js:4028:220)\n    at m3c.wrapped [as fJ] (<anonymous>:2028:21)\n    at m3c.w_ (https://usr/src/Common/game.js:4029:54)\n    at g.n3c.wrappedTrustGive [as w_] (<anonymous>:2135:42)\n    at https://usr/src/Common/game.js:3968:470\n    at Function.<anonymous> (https://usr/game.js:5541:19)\n    at h (https://lib/WAGameSubContext.js:1:151719)\n    at https://lib/WAGameSubContext.js:1:152162\n    at Function.<anonymous> (https://lib/WAGameSubContext.js:1:141572)",
+      "hkjFirst": {
+        "arg": "{\"type\":0,\"$Tc\":0,\"xi\":[]}"
+      },
+      "lastWDurationMs": 60
+    },
+    "lastState": {
+      "at": "2027-01-02T10:23:23.405Z",
+      "phase": "cocos_play",
+      "changed": false,
+      "reason": "no_legal_4p_response_pass",
+      "trust": 1,
+      "playingMethod": 7,
+      "players": 4,
+      "handSize": 7,
+      "landlordRoleKnown": false,
+      "remainingValid": false,
+      "remainingReason": "remaining_exceeds_deck_total",
+      "remainingInferredSeat": -1,
+      "remainingTargetTotal": 11,
+      "isLead": false,
+      "lastActor": 2,
+      "landlordSeat": 3,
+      "landlordRemaining": -1,
+      "enemyRemaining": -1,
+      "pressure": false,
+      "urgent": false,
+      "lastGiveSize": 5,
+      "lastGiveType": 26,
+      "lastGiveStrength": 8,
+      "lastGiveIsBomb": true,
+      "remainingBySeat": [
+        7,
+        3,
+        2,
+        5
+      ],
+      "historyCount": 97,
+      "rawCandidateCount": 3,
+      "candidateSourceCounts": {
+        "native_JG_Nuh": 3,
+        "native_Ltc": 0,
+        "native_MH_follow_full": 0
+      },
+      "candidateDuplicateCount": 0,
+      "candidateTruncatedCount": 0,
+      "candidateGenerationMs": 2,
+      "candidateGenerationErrors": [],
+      "ruleRejectedTypes": {},
+      "nativeRejectedCandidates": 3,
+      "originalRuleAllowed": false,
+      "generatedCandidates": [],
+      "generatedCandidateLogTruncated": 0,
+      "selectedSize": 0,
+      "action": "pass",
+      "hookDurationMs": 2,
+      "nativeMIcMs": 2
+    },
+    "lastError": null,
+    "dirty": 0
+  }
+}
