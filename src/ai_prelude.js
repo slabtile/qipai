@@ -695,6 +695,8 @@ var DDZAIPlaySearch = (function (root, factory) {
     wWrapped: false,
     playDecisions: [],
     playLastError: null,
+    diag: { wCalls: 0, wContextSet: 0, wSkip: 0, mIcCalls: 0, mIcCtx: 0, mIcNoCtx: 0, mIcMismatch: 0, mIcBadOut: 0, wLast: null,
+            brCalls: 0, fJCalls: 0, rSaCalls: 0, rbeCalls: 0, brLast: null, env: null, envJson: null },
     lastState: null,
     lastError: null,
     dirty: 0
@@ -838,6 +840,30 @@ var DDZAIPlaySearch = (function (root, factory) {
         };
         try { ct.__ddz_wrapped = true; } catch (_) {}
         try { jb.CT = ct; cocos.ctWrapped = true; cocos.dirty++; } catch (_) {}
+      }
+      if (fh && typeof fh.HKj === 'function' && !fh.HKj.__ddz_wrapped) {
+        var origHkj = fh.HKj;
+        var hkj = function(a) {
+          try {
+            cocos.diag.hkjCalls = (cocos.diag.hkjCalls || 0) + 1;
+            if (!cocos.diag.hkjStack) {
+              var st = '';
+              try { st = String((new Error()).stack || '').slice(0, 700); } catch (_) {}
+              cocos.diag.hkjStack = st;
+              var argInfo = '';
+              try {
+                argInfo = (a && typeof a === 'object')
+                  ? JSON.stringify({ type: a.type, $Tc: a.$Tc, xi: a.xi }).slice(0, 120)
+                  : String(a);
+              } catch (_) {}
+              cocos.diag.hkjFirst = { arg: argInfo };
+            }
+            cocos.dirty++;
+          } catch (_) {}
+          return origHkj.apply(this, arguments);
+        };
+        try { hkj.__ddz_wrapped = true; } catch (_) {}
+        try { fh.HKj = hkj; cocos.dirty++; } catch (_) {}
       }
       cocosWrapLogic(g);
     } catch (e) { cocos.lastError = errText(e); }
@@ -1240,6 +1266,28 @@ var DDZAIPlaySearch = (function (root, factory) {
     }
   }
 
+  function cocosWrapCounter(ja, name, counter) {
+    try {
+      if (!ja || typeof ja[name] !== 'function' || ja[name].__ddz_counted) return;
+      var orig = ja[name];
+      var wrapped = function() {
+        try {
+          cocos.diag[counter] = (cocos.diag[counter] || 0) + 1;
+          if (name === 'Br') {
+            var a = arguments.length > 0 ? arguments[0] : null;
+            cocos.diag.brLast = (a && typeof a.Size === 'function') ? ('set:' + a.Size()) : String(a);
+          }
+          if (name === 'rSa' && !cocos.diag.rSaStack) {
+            try { cocos.diag.rSaStack = String((new Error()).stack || '').slice(0, 700); } catch (_) {}
+          }
+        } catch (_) {}
+        return orig.apply(this, arguments);
+      };
+      try { wrapped.__ddz_counted = true; } catch (_) {}
+      ja[name] = wrapped;
+    } catch (_) {}
+  }
+
   function cocosWrapPlayProxy(g, ja) {
     try {
       var proxy = null;
@@ -1254,7 +1302,9 @@ var DDZAIPlaySearch = (function (root, factory) {
         var wrappedMIc = function(first, output) {
           var result = originalMIc.apply(this, arguments);
           var context = cocosPlayContext;
+          try { cocos.diag.mIcCalls++; } catch (_) {}
           if (context && context.proxy === this && output && typeof output.Clear === 'function') {
+            try { cocos.diag.mIcCtx++; } catch (_) {}
             var decision = cocosDecidePlay(context.g, this, !!first, output);
             try {
               if (cocos.playDecisions.length < 40) cocos.playDecisions.push(decision);
@@ -1264,6 +1314,16 @@ var DDZAIPlaySearch = (function (root, factory) {
               writeStatus();
               if (decision.changed) safeConsole('cocos_play_changed action=' + decision.action + ' reason=' + decision.reason
                 + ' cards=' + decision.selectedSize + ' candidates=' + decision.candidateCount);
+            } catch (_) {}
+          } else {
+            try {
+              if (!context) cocos.diag.mIcNoCtx++;
+              else if (context.proxy !== this) cocos.diag.mIcMismatch++;
+              else cocos.diag.mIcBadOut++;
+              if (cocos.diag.mIcCalls <= 3 || cocos.diag.mIcCalls % 30 === 0) {
+                cocos.dirty++;
+                writeStatus();
+              }
             } catch (_) {}
           }
           return result;
@@ -1281,11 +1341,18 @@ var DDZAIPlaySearch = (function (root, factory) {
           var method = cocosReadPlayingMethod(g);
           var players = -1;
           try { players = Number(g.S.Xb.te()); } catch (_) {}
+          try {
+            cocos.diag.wCalls++;
+            cocos.diag.wLast = { at: Date.now(), trust: trust, method: method, players: players };
+          } catch (_) {}
           if ((trust === 1 || trust === 9) && method === 7 && players === 4) {
             var activeProxy = this && this.Bd ? this.Bd : proxy;
             cocosPlayContext = { g: g, ja: this, proxy: activeProxy, at: Date.now() };
             cocos.playHooked = true;
             cocos.wWrapped = true;
+            try { cocos.diag.wContextSet++; } catch (_) {}
+          } else {
+            try { cocos.diag.wSkip++; } catch (_) {}
           }
           try { return originalTrustGive.apply(this, arguments); }
           finally { cocosPlayContext = previous; }
@@ -1297,6 +1364,22 @@ var DDZAIPlaySearch = (function (root, factory) {
         cocos.dirty++;
         setStage('cocos_play_hooked', { playHooked: !!cocos.playHooked, mIcWrapped: !!cocos.mIcWrapped });
       }
+      cocosWrapCounter(ja, 'Br', 'brCalls');
+      cocosWrapCounter(ja, 'fJ', 'fJCalls');
+      cocosWrapCounter(ja, 'rSa', 'rSaCalls');
+      cocosWrapCounter(ja, 'rbe', 'rbeCalls');
+      try {
+        var wj = ja && ja.WJ;
+        if (wj) {
+          for (var wjKey in wj) {
+            if (!Object.prototype.hasOwnProperty.call(wj, wjKey)) continue;
+            var handler = wj[wjKey];
+            if (!handler || typeof handler !== 'object') continue;
+            cocosWrapCounter(handler, 'Br', 'hBrCalls');
+            cocosWrapCounter(handler, 'fJ', 'hfJCalls');
+          }
+        }
+      } catch (_) {}
     } catch (e) {
       cocos.playLastError = 'play_hook_error:' + errText(e);
     }
@@ -1380,6 +1463,30 @@ var DDZAIPlaySearch = (function (root, factory) {
           setStage('cocos_g_found', {});
         }
         cocosWrap(cocosGRef);
+        try {
+          var envNow = null;
+          var envTrust = cocosReadTrustType(cocosGRef);
+          var envUi = -1;
+          try { envUi = Number(cocosGRef.S.qa.Ja().Ui()); } catch (_) {}
+          var envWkc = null;
+          try { envWkc = cocosGRef.S.Gaa ? cocosGRef.S.Gaa.Wkc : null; } catch (_) {}
+          var envPd = -1;
+          try { envPd = Number(cocosGRef.Ff.getInstance().pd(cocosGRef.tu)); } catch (_) {}
+          var envGi = -1;
+          var envJk = null;
+          try {
+            var envZ0 = cocosGRef.S.Xb.zx(0);
+            envGi = envZ0 ? envZ0.Gi : -1;
+            envJk = (envZ0 && envZ0.jk === undefined) ? 'undef' : String(envZ0 && envZ0.jk);
+          } catch (_) {}
+          envNow = { dD: envTrust, ui: envUi, wkc: envWkc, pd: envPd, gi: envGi, jk: envJk };
+          var envStr = JSON.stringify(envNow);
+          if (envStr !== cocos.diag.envJson) {
+            cocos.diag.envJson = envStr;
+            cocos.diag.env = envNow;
+            cocos.dirty++;
+          }
+        } catch (_) {}
         if (cocos.dirty > 0) {
           cocos.dirty = 0;
           writeStatus();

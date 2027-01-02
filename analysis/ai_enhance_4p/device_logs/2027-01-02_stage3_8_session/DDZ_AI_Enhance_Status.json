@@ -1,0 +1,227 @@
+{
+  "schema": "ddz.ai_enhance_status.v2",
+  "at": "2027-01-02T05:23:45.432Z",
+  "version": "v3",
+  "preludeStarted": true,
+  "storageReady": true,
+  "storageError": null,
+  "configCorrupt": false,
+  "runtimeFound": true,
+  "factoryWrapped": false,
+  "serviceClassFound": false,
+  "hooked": false,
+  "lastStage": "module_poll_gave_up",
+  "stageHistory": [
+    "prelude_started",
+    "storage_ready",
+    "runtime_found",
+    "module_58597_missing",
+    "cocos_g_found",
+    "cocos_wph_wrapped",
+    "cocos_order_wrapped",
+    "cocos_play_hooked",
+    "module_poll_gave_up"
+  ],
+  "lastError": null,
+  "rtModuleCount": 0,
+  "serviceClassName": null,
+  "reqOrderModuleId": null,
+  "moduleCount": 0,
+  "scanRounds": 1,
+  "discovered": {},
+  "cocos": {
+    "gFound": true,
+    "wphWrapped": true,
+    "ihgWrapped": true,
+    "ctWrapped": true,
+    "jaWrapped": true,
+    "orderWrapped": true,
+    "orderWrapCount": 1,
+    "wphCalls": [
+      {
+        "at": "2027-01-02T05:16:53.298Z",
+        "note": "WPh",
+        "trustType": 1,
+        "maxOrder": 3,
+        "playingMethod": 4,
+        "gi": 9,
+        "cJ": 1798867028,
+        "jk": "undef",
+        "handSize": 25,
+        "cards": [
+          15,
+          2,
+          2,
+          2,
+          2,
+          2,
+          13,
+          13,
+          13,
+          12,
+          11,
+          11,
+          11,
+          11,
+          8,
+          8,
+          8,
+          7,
+          7,
+          7,
+          7,
+          4,
+          4,
+          4,
+          4
+        ],
+        "arg": "number:4"
+      }
+    ],
+    "ihgCalls": [
+      {
+        "at": "2027-01-02T05:16:42.366Z",
+        "arg": "false"
+      },
+      {
+        "at": "2027-01-02T05:16:50.318Z",
+        "arg": "true"
+      },
+      {
+        "at": "2027-01-02T05:23:45.401Z",
+        "arg": "false"
+      }
+    ],
+    "ctCalls": [
+      {
+        "at": "2027-01-02T05:16:42.455Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T05:16:42.769Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T05:16:42.923Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T05:16:50.322Z",
+        "chair": 0,
+        "trust": 9
+      },
+      {
+        "at": "2027-01-02T05:16:50.354Z",
+        "chair": 0,
+        "trust": 1
+      },
+      {
+        "at": "2027-01-02T05:19:52.828Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T05:23:45.402Z",
+        "chair": 0,
+        "trust": 0
+      }
+    ],
+    "orderDecisions": [
+      {
+        "at": "2027-01-02T05:16:53.290Z",
+        "phase": "cocos_order",
+        "order": 4,
+        "reason": "strong_hand",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "currentMaxOrder": 3,
+        "score": 28.4,
+        "desiredOrder": 4,
+        "bombCount": 4,
+        "longBombCount": 1,
+        "fourJokerBomb": false,
+        "totalBombCount": 4,
+        "originalArg": "false",
+        "finalOrder": 4,
+        "changed": true
+      }
+    ],
+    "playHooked": true,
+    "mIcWrapped": true,
+    "wWrapped": true,
+    "playDecisions": [],
+    "playLastError": null,
+    "diag": {
+      "wCalls": 0,
+      "wContextSet": 0,
+      "wSkip": 0,
+      "mIcCalls": 0,
+      "mIcCtx": 0,
+      "mIcNoCtx": 0,
+      "mIcMismatch": 0,
+      "mIcBadOut": 0,
+      "wLast": null,
+      "brCalls": 0,
+      "fJCalls": 0,
+      "rSaCalls": 38,
+      "rbeCalls": 0,
+      "brLast": null,
+      "env": {
+        "dD": 0,
+        "ui": 1,
+        "wkc": 1,
+        "pd": 13,
+        "gi": -1,
+        "jk": "undef"
+      },
+      "envJson": "{\"dD\":0,\"ui\":1,\"wkc\":1,\"pd\":13,\"gi\":-1,\"jk\":\"undef\"}",
+      "rSaStack": "Error\n    at g.n3c.wrapped [as rSa] (<anonymous>:1281:49)\n    at g.xL.pO (https://usr/src/Common/game.js:4777:329)\n    at g.xL.yn (https://usr/src/Common/game.js:4774:281)\n    at g.hna (https://usr/game.js:2210:37)\n    at Object.emit (https://usr/game.js:2466:365)\n    at g.ov.emit (https://usr/src/GameBase/game.js:1373:842)\n    at g.ov.MM (https://usr/src/Common/game.js:2850:312)\n    at g.ov.Xz (https://usr/src/Common/game.js:2851:185)\n    at m3c.byb (https://usr/src/Common/game.js:4025:488)\n    at g.hna (https://usr/game.js:2210:37)"
+    },
+    "lastState": {
+      "at": "2027-01-02T05:16:53.298Z",
+      "note": "WPh",
+      "trustType": 1,
+      "maxOrder": 3,
+      "playingMethod": 4,
+      "gi": 9,
+      "cJ": 1798867028,
+      "jk": "undef",
+      "handSize": 25,
+      "cards": [
+        15,
+        2,
+        2,
+        2,
+        2,
+        2,
+        13,
+        13,
+        13,
+        12,
+        11,
+        11,
+        11,
+        11,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7,
+        4,
+        4,
+        4,
+        4
+      ],
+      "arg": "number:4"
+    },
+    "lastError": null,
+    "dirty": 0
+  }
+}

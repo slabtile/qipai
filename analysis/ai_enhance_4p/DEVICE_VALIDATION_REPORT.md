@@ -62,3 +62,34 @@
 5. 用相同发牌样本与原版 AI 对照统计误压队友、错过一手走完、炸弹拆分、平均出牌次数和胜负结果。
 
 **状态：源码已提交；GitHub Actions 和真实设备验收结果需分别确认。本报告不声称 Stage 3–8 已完成真机验证或胜率提升。**
+
+## 7. Stage 3–8 真机测试结果（2027-01-02，session 1–4）
+
+真机：Redmi 23049RAD8C / Android 13 / LSPosed v2.2.1 / 微信 8.0.81 / wxapkg 485。
+按 v3 任务完成：拉取 `ai-enhance-4p-stage2` @ `cbcdef8` → 生成（10 段字符串常量）→ 自动化测试全过 → 构建 `build/DDZ_AI_Enhance.apk` → 安装 → 4 轮 logcat/状态采集（含 4 次重装诊断版）。
+本轮日志已上传：`analysis/ai_enhance_4p/device_logs/2027-01-02_stage3_8_session/`。
+
+### 7.1 结果
+
+| 项 | 结果 |
+|---|---|
+| Java 注入（`prelude_injected`）、`cocos_g_found`、`cocos_order_wrapped`、`cocos_play_hooked` | ✅ 正常（`mIcWrapped=true, wWrapped=true, playHooked=true`） |
+| 叫分改写 | ✅ 正常（13:16:53 `score=28.4 → order=4`，炸弹门槛满足叫 1 分） |
+| Stage 3–8 出牌决策（`playDecisions`） | ❌ **0 条**——策略层从未被调用 |
+| 客户端出牌请求（`g.S.Fh.HKj`） | ❌ 从未调用（`hkjCalls` 空） |
+
+### 7.2 根因（diag 实测）
+
+- `env`: `wkc=1`（服务器 `setEnableClientTrustAI`），`pd=13`（四人斗地主），`dD∈{1,9}`。
+- 485 `T2c.yn`：`dD∈{1,9}` → 100ms 后 `Wkc || lG() || v_c()`；`Wkc=1` 时执行 `q.stop()`（停倒计时）且**不调用 `w_()`**。
+  （`lG()` 是 pd∈{7,200}，跑得快一类；pd=13/105 才是四人斗地主，故 `lG()` 为 false。）
+- `wCalls=0`、`mIcCalls=0`、`playDecisions=0`；`rSaCalls=38` 的调用栈为 UI `g.xL.pO → g.xL.yn → g.ov.MM → m3c.byb`（onGiveOp 查询），不是 T2c 托管分支。
+- 客户端未发任何出牌请求（HKj 未调）→ **本版托管的出牌由服务端托管执行**。
+- 由此：
+  1. v3 策略层（包在 `w_()`/`mIc()` 上）在 485 真机没有机会生效；用户看到的"托管 AI"仍是服务端原版托管。
+  2. "显示托管却不出牌，重开托管恢复" 与 `q.stop()` 停表 + `w_()` 不执行一致（原版 485 状态机行为，非 v3 策略错误）。
+
+### 7.3 结论与待办
+
+- **Stage 3–8 真机验收：未通过（阻塞于挂接点，非策略代码错误）**。需要通过 `Wkc=1` 路径重新定位客户端是否有其它本地托管出牌入口；若本版托管完全由服务端执行，则客户端 hook 无法影响出牌。
+- 需要补：手动出牌 / 非目标玩法 / 服务端托管 对照样本，以及原版 vs 增强的牌局对照统计（当前尚无可比样本）。

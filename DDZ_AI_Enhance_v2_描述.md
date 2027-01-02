@@ -24,8 +24,8 @@
 | 485 Cocos 挂接（`GameGlobal.txHappy`） | ✅ 真机验证（`cocos_g_found` / `cocos_wph_wrapped` / `cocos_order_wrapped`） |
 | 叫分改写（`order(false)` → 叫 1 分） | ✅ 真机验证（2027-01-02 10:05 首次 `false→6`，随后按用户口径改为最高 1 分） |
 | 叫分门槛（炸弹规则） | ✅ 代码完成并真机记录到 1 次不达标保持不叫；需更多强牌样本 |
-| 出牌阶段托管 AI 增强（Stage 3–8） | ✅ 源码、构建合并和自动化测试已接入；真实设备牌局验收待完成 |
-| 专项工程范围加权进度 | **约 92%**（代码与自动化验证范围估算，非胜率/强度/真机成功率） |
+| 出牌阶段托管 AI 增强（Stage 3–8） | ⚠️ 代码/自动化测试完成；**真机未生效**：485 `Wkc=1` 时 `T2c` 跳过 `w_()`（服务端托管出牌），`playDecisions=0` |
+| 专项工程范围加权进度 | **约 85%**（出牌增强真机挂接点失效，待重新定位；非胜率/强度/真机成功率） |
 
 ### 用户口径（2027-01-02 确定）
 
@@ -196,3 +196,34 @@
 ### 9.3 当前验证边界
 
 GitHub Actions 需要运行新增 JS 测试、500 手牌确定性压力测试和 Java 假 V8 编译/回归；只有 CI 成功后才会生成更新后的源码索引和进度报告。该自动化测试仍不能代替真实设备牌局。Stage 3–8 的真实设备挂接、日志、运行时负载和胜率对照状态均标记为待验收。
+
+
+## 10. Stage 3–8 真机测试结果（2027-01-02，session 1–4）
+
+本轮日志已上传：`analysis/ai_enhance_4p/device_logs/2027-01-02_stage3_8_session/`
+（`DDZ_AI_Enhance_Status.json`、`DDZ_AI_Enhance_Log.json`、`DDZ_AI_Enhance_Config.json`、`ddzai_logcat_excerpt.txt`、`README.md`）。
+
+| 项 | 结果 |
+|---|---|
+| Java 注入 / Cocos 挂接（`prelude_injected`、`cocos_order_wrapped`、`cocos_play_hooked`、`mIcWrapped=true` 等） | ✅ 正常 |
+| 叫分改写 | ✅ 正常（13:16:53 `score=28.4 → order=4`，炸弹门槛满足叫 1 分） |
+| Stage 3–8 出牌决策 `playDecisions` | ❌ **0 条**（策略层从未被调用） |
+| 客户端出牌请求 `g.S.Fh.HKj`（`diag.hkjCalls`） | ❌ 从未调用 |
+
+### 10.1 diag 实测（session 3/4）
+
+```
+wkc=1   (服务器 setEnableClientTrustAI → g.S.Gaa.Wkc)
+pd=13   (四人斗地主；pd∈{7,200} 才是 lG()，pd=13/105 是四人斗地主 → lG()=false)
+dD∈{1,9}（本地 ClientTrust）；wCalls=0；mIcCalls=0；playDecisions=0
+rSaCalls=38 → 调用栈来自 UI：g.xL.pO → g.xL.yn → g.ov.MM → m3c.byb（onGiveOp 查询，非 T2c 托管分支）
+hkjCalls=null（g.S.Fh.HKj 未调用）；hBrCalls/hfJCalls 未调用
+```
+
+### 10.2 结论
+
+- 485 `T2c.yn` 本地托管分支：`dD∈{1,9}` → 100ms 后 `Wkc || lG() || v_c()`；**`Wkc=1` → `q.stop()`（停倒计时）且不调用 `w_()`**。
+- 因此 485 四人斗地主的托管出牌**不走客户端 `w_()`/`mIc()`**，客户端也未发出任何出牌请求 —— **出牌由服务端托管 AI 执行**。
+- v3 Stage 3–8 策略层包在 `w_()`/`mIc()` 上，真机上**没有获得任何决策机会**；用户体感"托管不如原版"实际是在比较**服务端原版托管 AI**，不是 v3 策略输出。
+- 上一轮"显示托管却不出牌、重开托管恢复"与 `q.stop()` 停表 + `w_()` 不执行一致（原版 485 状态机行为，非 v3 策略错误）。
+- **Stage 3–8 真机验收：未通过（阻塞于挂接点）**。下一步需研究 `Wkc=1` 路径下客户端是否有其它本地托管出牌入口；若该版托管完全由服务端执行，则客户端 hook 无法影响出牌。
