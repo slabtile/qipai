@@ -161,7 +161,15 @@ function makeFixture(options = {}) {
         return 0;
       };
     },
-    MH(arg, out) { nativeCalls.mh++; for (const item of catalog) out.push(cloneSet(item)); return out.length > 0; },
+    MH(arg, out) {
+      nativeCalls.mh++;
+      const targetSize = arg && arg.bxa && typeof arg.bxa.Size === 'function'
+        ? Number(arg.bxa.Size()) : -1;
+      const selected = Array.isArray(options.followMH) && targetSize === Number(options.followMHTargetSize)
+        ? options.followMH : catalog;
+      for (const item of selected) out.push(cloneSet(item));
+      return out.length > 0;
+    },
     Ltc(arg, out) { nativeCalls.ltc++; for (const item of responses) out.push(cloneSet(item)); },
     sA: isSubset,
     Jtc(candidate, target) {
@@ -555,6 +563,47 @@ function runPlay(options) {
   assert.strictEqual(snapshot.cocos.turnListenerBusAttached, true);
   assert.strictEqual(Object.prototype.hasOwnProperty.call(snapshot.cocos, 'turnListenerBus'), false);
   assert.strictEqual(snapshot.cocos.diag.statusWriteFailures || 0, 0);
+}
+
+// Stage 16: target-aware native MH restores missing ordinary pair responses and
+// the evaluator keeps a J bomb intact when a pair of 10s is sufficient.
+{
+  const pairTen = new CardSet([10, 10], 3, 8);
+  const pairJack = new CardSet([11, 11], 3, 9);
+  const f = runPlay({
+    isLead: false,
+    hand: [11, 11, 11, 11, 10, 10, 8, 8],
+    lastGive: new CardSet([8, 8], 3, 6),
+    lastActor: 3, landlord: 3,
+    responses: [], catalog: [],
+    followMH: [pairJack, pairTen], followMHTargetSize: 2,
+    original: new CardSet([]),
+    remaining: [8, 12, 12, 12]
+  });
+  assert.ok((f.record.candidateSourceCounts.native_MH_follow_target || 0) >= 2);
+  assert.strictEqual(f.record.selectedType, 3);
+  assert.strictEqual(f.record.selectedStrength, 8,
+    'choose pair 10s rather than splitting the four J cards into pair J');
+  assert.strictEqual(f.result.Size(), 2);
+  assert.strictEqual(f.result.la(0).Number(), 10);
+  assert.ok(f.record.bombSplitFilteredCandidates >= 1);
+
+  // Third-game case: a pair of J that is not part of a four-of-a-kind must
+  // be generated and played over the landlord's pair of 9s.
+  const pairJOnly = runPlay({
+    isLead: false,
+    hand: [11, 11, 10, 8, 7, 6],
+    lastGive: new CardSet([9, 9], 3, 7),
+    lastActor: 3, landlord: 3,
+    responses: [], catalog: [],
+    followMH: [new CardSet([11, 11], 3, 9)], followMHTargetSize: 2,
+    original: new CardSet([]),
+    remaining: [6, 12, 12, 12]
+  });
+  assert.ok((pairJOnly.record.candidateSourceCounts.native_MH_follow_target || 0) >= 1);
+  assert.strictEqual(pairJOnly.record.selectedStrength, 9);
+  assert.strictEqual(pairJOnly.result.Size(), 2);
+  assert.strictEqual(pairJOnly.result.la(0).Number(), 11);
 }
 
 // Stage 14: only a fresh current-turn event for local view-chair 0 may enter trustGive.

@@ -29,8 +29,69 @@ function candidate(numbers, type, strength) { return E.describeCandidate(numbers
   const hand = counts([3, 3, 3, 3, 4]);
   const splitBomb = E.scoreCandidate(hand, candidate([3], 1, 1), {});
   const keepBomb = E.scoreCandidate(hand, candidate([4], 1, 2), {});
-  assert.ok(splitBomb.splitPenalty >= 2.4);
+  assert.ok(splitBomb.splitPenalty >= 18);
+  assert.strictEqual(splitBomb.bombSplitLosses, 1);
   assert.ok(splitBomb.score > keepBomb.score, 'the evaluator should preserve a four-card bomb when possible');
+}
+
+// Stage 16: never split a J bomb to beat an ordinary pair when a safe pair exists.
+{
+  const hand = counts([11, 11, 11, 11, 10, 10, 8, 8]);
+  const pairTen = candidate([10, 10], 3, 8);
+  const pairJack = candidate([11, 11], 3, 9);
+  const response = E.choosePlay({
+    handCounts: hand,
+    candidates: [pairJack, pairTen],
+    context: {
+      follow: true, playingMethod: 7, lastGiveIsBomb: false,
+      lastActor: 3, selfSeat: 0, landlordSeat: 3,
+      urgent: false, pressure: false
+    }
+  });
+  assert.strictEqual(response.pass, false);
+  assert.strictEqual(response.index, 1, 'use the ordinary pair of 10s and retain the four-J bomb');
+  assert.ok(response.bombSplitFilteredCandidates >= 1);
+
+  const onlyJackPair = E.choosePlay({
+    handCounts: hand,
+    candidates: [pairJack],
+    context: {
+      follow: true, playingMethod: 7, lastGiveIsBomb: false,
+      lastActor: 3, selfSeat: 0, landlordSeat: 3,
+      urgent: false, pressure: false
+    }
+  });
+  assert.strictEqual(onlyJackPair.pass, true);
+  assert.strictEqual(onlyJackPair.reason, 'bomb_split_saved');
+
+  const urgentJackPair = E.choosePlay({
+    handCounts: hand,
+    candidates: [pairJack],
+    context: {
+      follow: true, playingMethod: 7, lastGiveIsBomb: false,
+      lastActor: 3, selfSeat: 0, landlordSeat: 3,
+      urgent: true, pressure: true
+    }
+  });
+  assert.strictEqual(urgentJackPair.pass, false,
+    'urgency may override bomb preservation when an enemy is about to go out');
+}
+
+// Stage 16: a pair of J is a valid response to a pair of 9 when it is not a bomb split.
+{
+  const hand = counts([11, 11, 10, 8, 7, 6]);
+  const pairJack = candidate([11, 11], 3, 9);
+  const result = E.choosePlay({
+    handCounts: hand,
+    candidates: [pairJack],
+    context: {
+      follow: true, playingMethod: 7, lastGiveIsBomb: false,
+      lastActor: 3, selfSeat: 0, landlordSeat: 3,
+      urgent: false, pressure: false
+    }
+  });
+  assert.strictEqual(result.pass, false);
+  assert.strictEqual(result.index, 0);
 }
 
 {

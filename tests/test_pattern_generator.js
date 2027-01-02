@@ -31,6 +31,7 @@ const lead = new CardSet([3, 3], 2, 1);
 const response = new CardSet([4, 4], 2, 2);
 const original = new CardSet([3], 1, 1);
 let lastTargetSize = -1;
+let mhFollowTargetSize = -1;
 let nuhCalls = 0;
 const g = {
   Wo: CardSet,
@@ -44,7 +45,17 @@ const g = {
       return 0;
     };
   },
-  MH(arg, out) { out.push(new CardSet(lead)); return true; },
+  MH(arg, out) {
+    const targetSize = arg && arg.bxa && typeof arg.bxa.Size === 'function'
+      ? Number(arg.bxa.Size()) : -1;
+    if (targetSize === 2) {
+      mhFollowTargetSize = targetSize;
+      out.push(new CardSet(response));
+    } else {
+      out.push(new CardSet(lead));
+    }
+    return out.length > 0;
+  },
   Ltc(arg, out) { out.push(new CardSet(response)); },
   S: { Xb: { spa: () => false } }
 };
@@ -60,9 +71,13 @@ const proxy = { ns: new CardSet([]) };
 }
 {
   const result = P.collect(g, proxy, hand, false, new CardSet([3, 3], 2, 1), null, 32);
-  assert.strictEqual(lastTargetSize, 2, 'follow enumeration uses the actual target play');
+  assert.strictEqual(lastTargetSize, 2, 'follow JG enumeration uses the actual target play');
+  assert.strictEqual(mhFollowTargetSize, 2,
+    'follow MH enumeration must receive the target pair, not the whole hand');
+  assert.strictEqual(result.metrics.sourceCounts.native_MH_follow_target, 1);
   assert.ok(result.candidates.some((x) => x.sources.includes('native_Ltc')));
   assert.ok(result.candidates.some((x) => x.sources.includes('native_JG_Nuh')));
+  assert.ok(result.candidates.some((x) => x.sources.includes('native_MH_follow_target')));
 }
 {
   const result = P.collect(g, proxy, hand, true, null, null, 32);

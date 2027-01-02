@@ -157,12 +157,15 @@ var DDZAIPatternGenerator = (function (root, factory) {
         }
       } catch (e) { metrics.errors.push('native_Ltc:' + String(e).slice(0, 120)); }
       try {
-        if (typeof g.MH === 'function') {
-          var expandedFollow = [];
-          g.MH({ bxa: new g.Wo(hand), wG: hand, nYb: true }, expandedFollow);
-          add('native_MH_follow_full', expandedFollow);
+        if (typeof g.MH === 'function' && lastGive) {
+          // wxapkg 485 Otc.ldb(a,b,e) passes the current target as bxa and
+          // the local hand as wG. Passing the whole hand as bxa can omit legal
+          // same-shape follow responses (including higher pairs).
+          var expandedFollowTarget = [];
+          g.MH({ bxa: new g.Wo(lastGive), wG: hand, nYb: true }, expandedFollowTarget);
+          add('native_MH_follow_target', expandedFollowTarget);
         }
-      } catch (e) { metrics.errors.push('native_MH_follow_full:' + String(e).slice(0, 120)); }
+      } catch (e) { metrics.errors.push('native_MH_follow_target:' + String(e).slice(0, 120)); }
     }
 
     metrics.elapsedMs = Date.now() - started;

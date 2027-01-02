@@ -643,15 +643,23 @@
     }
   }
 
-  function cocosIsNativeLegal(g, candidate, hand, isLead, lastGive, knownInfo) {
+  function cocosNativeRejectReason(g, candidate, hand, isLead, lastGive, knownInfo) {
     try {
-      if (!candidate || !hand || typeof g.sA !== 'function') return false;
+      if (!candidate || !hand || typeof g.sA !== 'function') return 'native_subset_checker_unavailable';
       var info = knownInfo || cocosCandidateInfo(g, candidate);
-      if (!info || !DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(info)) return false;
-      if (!g.sA(candidate, hand)) return false;
-      if (!isLead && lastGive && typeof g.Jtc === 'function' && !g.Jtc(candidate, lastGive, hand)) return false;
-      return true;
-    } catch (_) { return false; }
+      if (!info) return 'candidate_decode_failed';
+      if (!DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(info)) return 'unregistered_card_type';
+      if (!g.sA(candidate, hand)) return 'candidate_not_in_hand';
+      if (!isLead && lastGive && typeof g.Jtc === 'function'
+          && !g.Jtc(candidate, lastGive, hand)) return 'native_response_rejected';
+      return '';
+    } catch (nativeCheckError) {
+      return 'native_check_error:' + errText(nativeCheckError).slice(0, 96);
+    }
+  }
+
+  function cocosIsNativeLegal(g, candidate, hand, isLead, lastGive, knownInfo) {
+    return cocosNativeRejectReason(g, candidate, hand, isLead, lastGive, knownInfo) === '';
   }
 
   function cocosDecidePlay(g, proxy, isLead, output) {
@@ -773,22 +781,45 @@
       var seenCandidateSigs = Object.create(null);
       var ruleRejectedTypes = Object.create(null);
       var nativeRejectedCount = 0;
+      var nativeRejectedReasons = Object.create(null);
+      var nativeRejectedSamples = [];
       function noteRuleRejected(info) {
         record.ruleRejectedCandidates = (Number(record.ruleRejectedCandidates) || 0) + 1;
         var rejectedType = info ? String(Number(info.type) || 0) : 'unknown';
         ruleRejectedTypes[rejectedType] = (ruleRejectedTypes[rejectedType] || 0) + 1;
       }
+      function noteNativeRejected(reason, info, rawEntry) {
+        nativeRejectedCount++;
+        nativeRejectedReasons[reason] = (nativeRejectedReasons[reason] || 0) + 1;
+        if (nativeRejectedSamples.length >= 16) return;
+        var rawSize = 0;
+        try {
+          var rawSet = rawEntry && rawEntry.set ? rawEntry.set : rawEntry;
+          rawSize = rawSet && typeof rawSet.Size === 'function' ? Number(rawSet.Size()) || 0 : 0;
+        } catch (_) {}
+        nativeRejectedSamples.push({
+          reason: reason,
+          size: info ? info.size : rawSize,
+          type: info ? info.type : 0,
+          strength: info ? info.strength : 0,
+          signature: info ? info.counts.join(',') : '',
+          sources: rawEntry && Array.isArray(rawEntry.sources)
+            ? rawEntry.sources.slice(0, 4)
+            : (rawEntry && rawEntry.source ? [String(rawEntry.source)] : [])
+        });
+      }
       for (var i = 0; i < candidatesRaw.length; i++) {
         var rawEntry = candidatesRaw[i];
         var nativeCandidate = rawEntry && rawEntry.set ? rawEntry.set : rawEntry;
         var info = cocosCandidateInfo(g, nativeCandidate, true);
-        if (!info) { nativeRejectedCount++; continue; }
+        if (!info) { noteNativeRejected('candidate_decode_failed', null, rawEntry); continue; }
         if (!DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(info)) {
           noteRuleRejected(info);
           continue;
         }
-        if (!cocosIsNativeLegal(g, nativeCandidate, hand, !!isLead, lastGive, info)) {
-          nativeRejectedCount++;
+        var nativeRejectReason = cocosNativeRejectReason(g, nativeCandidate, hand, !!isLead, lastGive, info);
+        if (nativeRejectReason) {
+          noteNativeRejected(nativeRejectReason, info, rawEntry);
           continue;
         }
         var candidateSig = info.size + '|' + info.counts.join(',');
@@ -807,6 +838,8 @@
       }
       record.ruleRejectedTypes = ruleRejectedTypes;
       record.nativeRejectedCandidates = nativeRejectedCount;
+      record.nativeRejectedReasons = nativeRejectedReasons;
+      record.nativeRejectedSamples = nativeRejectedSamples;
       // Keep the original mIc result only if it passes the 4P registry, hand
       // subset validation and native response comparator.
       var original = cocosCandidateInfo(g, output);
@@ -1060,6 +1093,7 @@
         context: context
       }, config);
       record.reason = decision.reason;
+      record.bombSplitFilteredCandidates = Number(decision.bombSplitFilteredCandidates) || 0;
       record.isLead = !!isLead;
       record.lastActor = lastActor;
       record.landlordSeat = landlordSeat;
@@ -1447,6 +1481,7 @@
       'selectedSize','selectedType','selectedStrength','selectedRuleAllowed','originalRuleAllowed','urgent','pressure',
       'teammateLead','teammateLeadThreatRisk','teammateLeadThreatSamples','teammateLeadThreatSampled',
       'teammateLeadThreatReason','teammateProtectionBypassed','riskSamplingUsed','riskCandidatesEvaluated',
+      'nativeRejectedCandidates','nativeRejectedReasons','bombSplitFilteredCandidates','candidateSourceCounts',
       'hookDurationMs','nativeMIcMs','searchDurationMs','riskSamplingMs','selectedSignature'];
     var out = {};
     for (var i = 0; i < keys.length; i++) if (record[keys[i]] !== undefined) out[keys[i]] = record[keys[i]];
