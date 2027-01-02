@@ -63,15 +63,16 @@ function readLandlordSeat(g) {
   // 1) 权威字段：lord view chair
   var dw = Number(g.S && g.S.Xb && g.S.Xb.Dw);
   if (Number.isInteger(dw) && dw >= 0 && dw < 4) return dw;
-  // 2) 其余情况一律当未知（-1），不做“最少余牌=敌人”之类的推断
-  return -1;
+  // 2) recovered getter of the same authoritative field
+  if ((!Number.isInteger(dw) || dw < 0 || dw > 3) && xb && typeof xb.ghd === 'function') dw = Number(xb.ghd());
+  return Number.isInteger(dw) && dw >= 0 && dw < 4 ? dw : -1;
 }
 ```
 
 - `-1` 时必须关闭一切依赖敌方座位的推断：`enemyRemaining=-1`、`urgent=false`、`pressure=false`、不按敌方座位做威胁采样、
   不要“把其他三个座位里余牌最少的人当敌人”。
 - **不要**因为 `kxa`/`YQh()` 有值就认定地主：它们可能残留上一局或全员不叫时为 0（真机 session 6 曾因只用 kxa 导致整局
-  `landlordSeat=-1` → `sameSide` 把所有人当队友 → 13 手全过牌）。当前实现以 `Dw` 优先、`kxa` 仅作无 Dw 时的弱回退。
+  `landlordSeat=-1` → `sameSide` 把所有人当队友 → 13 手全过牌）。当前实现只读 `Dw` 或 getter `ghd()`；两者均无有效值时保持未知，绝不回退叫分分值。
 
 ## 4. 真机日志印证
 
