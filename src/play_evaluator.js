@@ -1,8 +1,9 @@
 /* Four-player DDZ play strategy primitives. All card legality remains in the native Cocos engine. */
-(function (root, factory) {
+var DDZAIPlayEvaluator = (function (root, factory) {
   var api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.DDZAIPlayEvaluator = api;
+  return api;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof this !== 'undefined' ? this : null), function () {
   'use strict';
 
