@@ -108,7 +108,7 @@ function candidate(numbers, type, strength) { return E.describeCandidate(numbers
     candidates: [forbidden[0]],
     context: { lead: true, playingMethod: 7 }
   });
-  assert.strictEqual(restricted.reason, 'no_candidates', 'evaluator must reject forbidden 4P patterns defensively');
+  assert.strictEqual(restricted.reason, 'no_valid_candidates', 'evaluator must reject forbidden 4P patterns defensively');
 }
 
 // 2027-01-02 bomb discipline + role/threat context (user rules):
