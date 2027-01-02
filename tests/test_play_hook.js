@@ -427,4 +427,62 @@ function runPlay(options) {
   assert.strictEqual(recUnknown.action, 'play');
 }
 
+// Stage 10: apply the exact eRule4P CardType whitelist before scoring and output.
+{
+  const invalidTripleSingle = new CardSet([3, 3, 3, 4], 7, 1);
+  const validSingle = new CardSet([5], 1, 3);
+  const f = runPlay({
+    isLead: true,
+    hand: [3, 3, 3, 4, 5],
+    catalog: [invalidTripleSingle, validSingle],
+    original: invalidTripleSingle,
+    remaining: [5, 5, 5, 5]
+  });
+  assert.strictEqual(f.record.selectedType, 1, 'must never select 3+single in eRule4P');
+  assert.strictEqual(f.record.selectedRuleAllowed, true);
+  assert.strictEqual(f.result.Size(), 1);
+  assert.strictEqual(f.result.la(0).Number(), 5);
+  assert.ok((f.record.ruleRejectedCandidates || 0) > 0);
+
+  const twoJokerBomb = new CardSet([14, 15], 25, 15);
+  const validSingleResponse = new CardSet([5], 1, 3);
+  const g = runPlay({
+    isLead: false,
+    hand: [4, 4, 5, 14, 15],
+    lastGive: new CardSet([3], 1, 1),
+    lastActor: 2,
+    landlord: 2,
+    responses: [twoJokerBomb, validSingleResponse],
+    catalog: [twoJokerBomb, validSingleResponse],
+    original: twoJokerBomb,
+    remaining: [5, 5, 5, 5]
+  });
+  assert.strictEqual(g.record.selectedType, 1, 'two-joker bomb must be excluded while legal same-type responses remain');
+  assert.strictEqual(g.record.selectedRuleAllowed, true);
+  assert.ok((g.record.ruleRejectedCandidates || 0) > 0);
+
+  const invalidBombWing = new CardSet([6, 6, 6, 6, 7, 8], 13, 4);
+  const pass = runPlay({
+    isLead: false,
+    hand: [6, 6, 6, 6, 7, 8],
+    lastGive: new CardSet([5, 5], 3, 2),
+    lastActor: 2,
+    landlord: 2,
+    responses: [invalidBombWing],
+    catalog: [invalidBombWing],
+    original: invalidBombWing,
+    remaining: [6, 5, 5, 5]
+  });
+  assert.strictEqual(pass.result.Size(), 0, 'unregistered bomb-with-wings output must be cleared rather than animated');
+  assert.strictEqual(pass.record.reason, 'no_legal_4p_response_pass');
+  assert.strictEqual(pass.record.action, 'pass');
+}
+
+// Four jokers are separately registered by eRule4P; retain this special type.
+{
+  const fourJoker = new CardSet([14, 14, 15, 15], 28, 15);
+  const E = require('../src/play_evaluator');
+  assert.strictEqual(E.isFourPlayerCandidateAllowed(E.describeCandidate([14, 14, 15, 15], 28, 15)), true);
+}
+
 console.log('Cocos trusted-play hook tests passed');

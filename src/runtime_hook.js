@@ -543,9 +543,12 @@
     }
   }
 
-  function cocosIsNativeLegal(g, candidate, hand, isLead, lastGive) {
+  function cocosIsNativeLegal(g, candidate, hand, isLead, lastGive, knownInfo) {
     try {
-      if (!candidate || !hand || typeof g.sA !== 'function' || !g.sA(candidate, hand)) return false;
+      if (!candidate || !hand || typeof g.sA !== 'function') return false;
+      var info = knownInfo || cocosCandidateInfo(g, candidate);
+      if (!info || !DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(info)) return false;
+      if (!g.sA(candidate, hand)) return false;
       if (!isLead && lastGive && typeof g.Jtc === 'function' && !g.Jtc(candidate, lastGive, hand)) return false;
       return true;
     } catch (_) { return false; }
@@ -655,12 +658,26 @@
       record.candidateGenerationErrors = Array.isArray(generationMetrics.errors) ? generationMetrics.errors.slice(0, 8) : [];
       var candidates = [];
       var seenCandidateSigs = Object.create(null);
+      var ruleRejectedTypes = Object.create(null);
+      var nativeRejectedCount = 0;
+      function noteRuleRejected(info) {
+        record.ruleRejectedCandidates = (Number(record.ruleRejectedCandidates) || 0) + 1;
+        var rejectedType = info ? String(Number(info.type) || 0) : 'unknown';
+        ruleRejectedTypes[rejectedType] = (ruleRejectedTypes[rejectedType] || 0) + 1;
+      }
       for (var i = 0; i < candidatesRaw.length; i++) {
         var rawEntry = candidatesRaw[i];
         var nativeCandidate = rawEntry && rawEntry.set ? rawEntry.set : rawEntry;
-        if (!cocosIsNativeLegal(g, nativeCandidate, hand, !!isLead, lastGive)) continue;
         var info = cocosCandidateInfo(g, nativeCandidate);
-        if (!info) continue;
+        if (!info) { nativeRejectedCount++; continue; }
+        if (!DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(info)) {
+          noteRuleRejected(info);
+          continue;
+        }
+        if (!cocosIsNativeLegal(g, nativeCandidate, hand, !!isLead, lastGive, info)) {
+          nativeRejectedCount++;
+          continue;
+        }
         var candidateSig = info.size + '|' + info.counts.join(',');
         var sources = rawEntry && Array.isArray(rawEntry.sources) ? rawEntry.sources.slice()
           : [rawEntry && rawEntry.source ? String(rawEntry.source) : 'native_unknown'];
@@ -675,10 +692,15 @@
         seenCandidateSigs[candidateSig] = info;
         candidates.push(info);
       }
-      // Keep the original result separately for diagnostics and as an absolute
-      // safety fallback if a future collector implementation omits it.
+      record.ruleRejectedTypes = ruleRejectedTypes;
+      record.nativeRejectedCandidates = nativeRejectedCount;
+      // Keep the original mIc result only if it passes the 4P registry, hand
+      // subset validation and native response comparator.
       var original = cocosCandidateInfo(g, output);
-      if (original && cocosIsNativeLegal(g, output, hand, !!isLead, lastGive)) {
+      var originalRuleAllowed = !!(original && DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(original));
+      record.originalRuleAllowed = originalRuleAllowed;
+      if (original && originalRuleAllowed
+          && cocosIsNativeLegal(g, output, hand, !!isLead, lastGive, original)) {
         var originalSig = original.size + '|' + original.counts.join(',');
         if (seenCandidateSigs[originalSig]) {
           if (seenCandidateSigs[originalSig].sources.indexOf('native_mIc') < 0) {
@@ -706,7 +728,18 @@
         };
       });
       record.generatedCandidateLogTruncated = Math.max(0, candidates.length - 128);
-      if (!candidates.length) { record.reason = 'no_native_candidates'; return record; }
+      if (!candidates.length) {
+        // Do not leave an unregistered or natively rejected mIc selection in
+        // the output buffer: the game UI may animate it before final rejection.
+        if (output && typeof output.Clear === 'function') {
+          output.Clear();
+          record.changed = !!(original && original.size > 0);
+        }
+        record.selectedSize = 0;
+        record.action = follow ? 'pass' : 'no_legal_lead_candidate';
+        record.reason = follow ? 'no_legal_4p_response_pass' : 'no_legal_4p_lead_candidate';
+        return record;
+      }
 
       var catalogResult = config.playSearchEnabled !== false
         ? cocosNativeCatalog(g, proxy, hand)
@@ -716,11 +749,16 @@
       record.catalogGenerationMs = catalogResult && catalogResult.metrics ? Number(catalogResult.metrics.elapsedMs) || 0 : 0;
       var catalog = [];
       var catalogSigs = Object.create(null);
+      record.catalogRuleRejectedCount = 0;
       for (var ci = 0; ci < catalogRaw.length && ci < 512; ci++) {
         var catalogEntry = catalogRaw[ci];
         var catalogSet = catalogEntry && catalogEntry.set ? catalogEntry.set : catalogEntry;
         var catalogInfo = cocosCandidateInfo(g, catalogSet);
-        if (catalogInfo && DDZAIPlayEvaluator.subtractCounts(handCounts, catalogInfo.counts)) {
+        if (!catalogInfo || !DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(catalogInfo)) {
+          record.catalogRuleRejectedCount++;
+          continue;
+        }
+        if (DDZAIPlayEvaluator.subtractCounts(handCounts, catalogInfo.counts)) {
           var catalogSig = catalogInfo.size + '|' + catalogInfo.counts.join(',');
           if (!catalogSigs[catalogSig]) {
             catalogSigs[catalogSig] = true;
@@ -773,6 +811,7 @@
       var context = {
         follow: follow,
         lead: !!isLead,
+        playingMethod: method,
         selfSeat: 0,
         lastActor: lastActor,
         landlordSeat: remainingValid ? landlordSeat : -1,
@@ -831,7 +870,8 @@
         record.action = 'pass';
       } else if (decision.index >= 0 && decision.index < candidates.length) {
         var chosen = candidates[decision.index];
-        if (!chosen || !chosen.native || !cocosIsNativeLegal(g, chosen.native, hand, !!isLead, lastGive)) {
+        if (!chosen || !chosen.native || !DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(chosen)
+            || !cocosIsNativeLegal(g, chosen.native, hand, !!isLead, lastGive, chosen)) {
           record.reason = 'selected_candidate_revalidation_failed';
           return record;
         }
@@ -842,6 +882,7 @@
         output.cb(chosen.native);
         record.selectedSize = chosen.size;
         record.selectedType = chosen.type;
+        record.selectedRuleAllowed = DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(chosen);
         record.selectedStrength = chosen.strength;
         record.selectedSignature = chosenSignature;
         record.action = 'play';

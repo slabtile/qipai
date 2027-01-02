@@ -74,6 +74,82 @@ var DDZAIPlayEvaluator = (function (root, factory) {
     return Number(counts[14]) >= 2 && Number(counts[15]) >= 2;
   }
 
+  // Exact native eRule4P registry mapping (wxapkg 485 / Stage190-191).
+  // Algorithm IDs 1,4,6,8,9,10,12,15,21,27,32 map to CardTypes:
+  // 1,2,3,4,5,6,8,10,15,26,28 respectively.
+  // 3+single (7), 2-joker (25), 3-joker (27), and bomb-with-wings are not
+  // registered. Four jokers (28) is registered and remains legal.
+  var FOUR_PLAYER_ALLOWED_CARD_TYPES = Object.freeze({
+    1: true, 2: true, 3: true, 4: true, 5: true, 6: true,
+    8: true, 10: true, 15: true, 26: true, 28: true
+  });
+
+  function countRanks(counts, from, to, value) {
+    var found = 0;
+    for (var i = from; i <= to; i++) if (Number(counts[i]) === value) found++;
+    return found;
+  }
+
+  function isSingleRankRun(counts, multiplicity, minLength) {
+    var first = -1, last = -1, totalRanks = 0;
+    for (var i = 1; i <= 12; i++) {
+      var n = Number(counts[i]) || 0;
+      if (n > 0) {
+        if (n !== multiplicity) return false;
+        if (first < 0) first = i;
+        last = i;
+        totalRanks++;
+      }
+    }
+    for (var j = 13; j <= 15; j++) if ((Number(counts[j]) || 0) !== 0) return false;
+    return first >= 0 && last - first + 1 === totalRanks && totalRanks >= minLength;
+  }
+
+  function isFourPlayerAirplaneWithPairs(counts, size) {
+    if (size < 10 || size % 5 !== 0) return false;
+    var bodyLength = size / 5;
+    if (bodyLength < 2 || bodyLength > 12) return false;
+    for (var start = 1; start <= 13 - bodyLength; start++) {
+      var valid = true;
+      for (var r = 1; r <= 12; r++) {
+        var n = Number(counts[r]) || 0;
+        var inBody = r >= start && r < start + bodyLength;
+        if (inBody ? n !== 3 : (n !== 0 && n !== 2)) { valid = false; break; }
+      }
+      if (!valid) continue;
+      for (var j = 13; j <= 15; j++) if ((Number(counts[j]) || 0) !== 0) valid = false;
+      if (!valid) continue;
+      if (countRanks(counts, 1, 12, 2) === bodyLength) return true;
+    }
+    return false;
+  }
+
+  function isFourPlayerCandidateAllowed(candidate) {
+    if (!candidate || !candidate.counts) return false;
+    var type = Number(candidate.type);
+    var counts = normalizeCounts(candidate.counts);
+    var size = total(counts);
+    if (!FOUR_PLAYER_ALLOWED_CARD_TYPES[type] || size <= 0) return false;
+    if (candidate.size !== undefined && Number(candidate.size) !== size) return false;
+    switch (type) {
+      case 1: return size === 1;
+      case 2: return size >= 5 && isSingleRankRun(counts, 1, 5);
+      case 3: return size === 2 && countRanks(counts, 1, 15, 2) === 1;
+      case 4: return size >= 6 && size % 2 === 0 && isSingleRankRun(counts, 2, 3);
+      case 5: return size === 3 && countRanks(counts, 1, 15, 3) === 1;
+      case 6: return size >= 6 && size % 3 === 0 && isSingleRankRun(counts, 3, 2);
+      case 8:
+        return size === 5
+          && countRanks(counts, 1, 15, 3) === 1
+          && countRanks(counts, 1, 15, 2) === 1;
+      case 10: return isFourPlayerAirplaneWithPairs(counts, size);
+      case 15: return size === 4 && countRanks(counts, 1, 13, 4) === 1;
+      case 26: return size >= 5 && countRanks(counts, 1, 13, size) === 1;
+      case 28: return size === 4 && counts[14] === 2 && counts[15] === 2;
+      default: return false;
+    }
+  }
+
   function scoreHandShape(rawCounts) {
     var counts = normalizeCounts(rawCounts);
     var cards = total(counts);
@@ -298,6 +374,7 @@ var DDZAIPlayEvaluator = (function (root, factory) {
     for (var i = 0; i < candidates.length; i++) {
       var c = candidates[i];
       if (!c || !c.counts || total(c.counts) <= 0 || !subtractCounts(hand, c.counts)) continue;
+      if (Number(ctx.playingMethod) === 7 && !isFourPlayerCandidateAllowed(c)) continue;
       valid.push({ index: i, candidate: c });
     }
     if (!valid.length) return { index: -1, pass: false, reason: 'no_valid_candidates', ranked: [] };
@@ -355,6 +432,8 @@ var DDZAIPlayEvaluator = (function (root, factory) {
     countsFromNumbers: countsFromNumbers,
     normalizeCounts: normalizeCounts,
     subtractCounts: subtractCounts,
+    FOUR_PLAYER_ALLOWED_CARD_TYPES: FOUR_PLAYER_ALLOWED_CARD_TYPES,
+    isFourPlayerCandidateAllowed: isFourPlayerCandidateAllowed,
     scoreHandShape: scoreHandShape,
     describeCandidate: describeCandidate,
     scoreCandidate: scoreCandidate,

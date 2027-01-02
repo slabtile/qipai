@@ -75,6 +75,42 @@ function candidate(numbers, type, strength) { return E.describeCandidate(numbers
   assert.ok(a.risk >= 0 && a.risk <= 1);
 }
 
+// eRule4P is a restricted native registry, not the generic three-player DDZ type set.
+{
+  const allowed = [
+    candidate([3], 1, 1),
+    candidate([3, 4, 5, 6, 7], 2, 5),
+    candidate([3, 3], 3, 1),
+    candidate([3, 3, 4, 4, 5, 5], 4, 3),
+    candidate([3, 3, 3], 5, 1),
+    candidate([3, 3, 3, 4, 4, 4], 6, 2),
+    candidate([3, 3, 3, 4, 4], 8, 1),
+    candidate([3, 3, 3, 4, 4, 4, 5, 5, 6, 6], 10, 3),
+    candidate([3, 3, 3, 3], 15, 1),
+    candidate([3, 3, 3, 3, 3, 3], 26, 1),
+    candidate([14, 14, 15, 15], 28, 15)
+  ];
+  for (const c of allowed) assert.strictEqual(E.isFourPlayerCandidateAllowed(c), true, 'registered eRule4P type ' + c.type);
+
+  const forbidden = [
+    candidate([3, 3, 3, 4], 7, 1),
+    candidate([3, 3, 3, 4, 4, 4, 5, 5], 9, 1),
+    candidate([3, 3, 3, 4, 4], 11, 1),
+    candidate([3, 3, 3, 3, 4, 5], 13, 1),
+    candidate([3, 3, 3, 3, 4, 4, 5, 5], 14, 1),
+    candidate([14, 15], 25, 15),
+    candidate([14, 14, 15], 27, 15),
+    candidate([3, 3, 3, 3, 4], 26, 1)
+  ];
+  for (const c of forbidden) assert.strictEqual(E.isFourPlayerCandidateAllowed(c), false, 'unregistered/invalid eRule4P type ' + c.type);
+  const restricted = E.choosePlay({
+    handCounts: counts([3, 3, 3, 4]),
+    candidates: [forbidden[0]],
+    context: { lead: true, playingMethod: 7 }
+  });
+  assert.strictEqual(restricted.reason, 'no_candidates', 'evaluator must reject forbidden 4P patterns defensively');
+}
+
 // 2027-01-02 bomb discipline + role/threat context (user rules):
 // never answer a small lead with a bomb unless the enemy is nearly out,
 // the target itself is a bomb, or the move finishes the hand.
