@@ -4,6 +4,7 @@ const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
 const prelude = fs.readFileSync(path.join(__dirname, '../src/ai_prelude.js'), 'utf8');
+const { DEFAULT_CONFIG } = require('../src/bid_evaluator.js');
 
 const CONFIG_PATH = '/virtual/DDZ_AI_Enhance_Config.json';
 const LOG_PATH = '/virtual/DDZ_AI_Enhance_Log.json';
@@ -511,6 +512,16 @@ function runPlay(options) {
   assert.ok(f.record.riskSamplingMs >= 0);
   assert.ok(f.record.searchDurationMs >= 0);
   assert.ok(f.record.hookDurationMs >= 0);
+}
+
+// Stage 14 defaults must match the shipped device configuration.
+{
+  assert.strictEqual(DEFAULT_CONFIG.playMonteCarloSamples, 12);
+  assert.strictEqual(DEFAULT_CONFIG.playThreatCandidateLimit, 16);
+  assert.strictEqual(DEFAULT_CONFIG.turnEventId, 2633);
+  assert.strictEqual(DEFAULT_CONFIG.maxTurnEventAgeMs, 1500);
+  assert.strictEqual(DEFAULT_CONFIG.logWriteDebounceMs, 120);
+  assert.strictEqual(DEFAULT_CONFIG.statusWriteDebounceMs, 80);
 }
 
 // Stage 14: only a fresh current-turn event for local view-chair 0 may enter trustGive.
