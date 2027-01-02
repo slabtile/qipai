@@ -526,6 +526,7 @@
 
   function cocosReadRemainingBySeat(proxy) {
     var entries = [];
+    var allNativeXgValid = true;
     for (var i = 0; i < 4; i++) {
       var value = NaN;
       var source = 'unknown';
@@ -534,27 +535,45 @@
           var set = proxy.xg(i);
           if (set && typeof set.Size === 'function') {
             value = Number(set.Size());
-            source = 'xg';
+            if (Number.isInteger(value) && value >= 0 && value <= 33) source = 'xg';
           }
         }
       } catch (_) {}
-      if (!(Number.isInteger(value) && value >= 0 && value <= 33) || value === 0) {
+      // A native xg() size of zero is an exact empty hand, not a missing value.
+      // Only use GB() when xg is unavailable/invalid; GB can lag behind an empty hand.
+      if (source !== 'xg') {
+        allNativeXgValid = false;
         var gb = NaN;
         try { if (proxy && typeof proxy.GB === 'function') gb = Number(proxy.GB(i)); } catch (_) {}
-        if (Number.isInteger(gb) && gb > 0 && gb <= 33) {
-          value = gb;
-          source = 'gb';
-        } else if (!(Number.isInteger(value) && value >= 0 && value <= 33)) {
+        if (Number.isInteger(gb) && gb >= 0 && gb <= 33) {
           value = gb;
           source = 'gb';
         }
       }
       entries.push({ value: value, source: source });
     }
-    return DDZAIRuntimeState.reconcileRemainingBySeat(entries, cocosHistoryCount(proxy), {
+    var played = cocosHistoryCount(proxy);
+    var reconciled = DDZAIRuntimeState.reconcileRemainingBySeat(entries, played, {
       deckSize: 108,
       maxPerSeat: 33
     });
+    if (!reconciled.valid && allNativeXgValid) {
+      var observed = entries.reduce(function(sum, item) { return sum + Number(item.value || 0); }, 0);
+      // All four xg() values are live native hand counts. A mismatch can only
+      // invalidate history-based unseen-card inference, not these seat sizes.
+      return {
+        valid: true,
+        reason: 'native_xg_counts_authoritative_history_mismatch',
+        historyReason: reconciled.reason,
+        counts: entries.map(function(item) { return Number(item.value); }),
+        inferredSeat: -1,
+        targetTotal: reconciled.targetTotal,
+        observedTotal: observed,
+        playedCount: played,
+        sources: entries.map(function(item) { return item.source; })
+      };
+    }
+    return reconciled;
   }
 
   function cocosHistoryCount(proxy) {
