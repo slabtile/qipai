@@ -18,7 +18,16 @@ const DEFAULT_CONFIG = Object.freeze({
   // (5/6/7/8 cards of a kind). The four-joker bomb counts as one bomb.
   bombBidMinBombs: 5,
   bombBidLongBombMinBombs: 4,
-  logDecisions: true
+  logDecisions: true,
+  // Outgoing-play strategy controls. Search and sampling are bounded and can be disabled independently.
+  playAiEnabled: true,
+  playThreatSampling: true,
+  playMonteCarloSamples: 24,
+  playSearchEnabled: true,
+  playSearchDepth: 2,
+  playSearchWidth: 8,
+  playSearchNodeBudget: 120,
+  playSearchFirstMoves: 10
 });
 
 function finiteCount(counts, level) {
