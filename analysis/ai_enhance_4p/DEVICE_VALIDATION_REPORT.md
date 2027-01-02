@@ -142,3 +142,10 @@
 - Stage 11：庄家身份未知时关闭敌方余牌推断、urgent/pressure 和敌方风险采样。
 
 GitHub Actions #59 和 #60 均通过，包括完整 JS 测试、500 手牌压力测试、Java 测试及编译。**新 Stage 10/11 APK 尚未重新安装到目标手机，真机验收仍为 pending。**
+
+
+## 10. Stage 12/13：三局新日志与修复范围（2027-01-02）
+
+三局日志确认 Java V8 hook/注入发生，但无 [DDZAI][JS] 决策输出且状态 JSON 未更新；逆向证据确认 Dw/ghd() 是可信地主字段、kxa/YQh() 不能回退。
+
+Stage 12/13 实现多全局根发现、wx/FS 长重试、50ms 首探测和 100ms 等待态轮询、首出 catalog 复用、候选副本 clone 减少、Monte-Carlo shortlist 限额、地主源修正和 Hook 匹配/耗时诊断。设备验收仍 pending，必须由新 APK Status/Log 证明。
