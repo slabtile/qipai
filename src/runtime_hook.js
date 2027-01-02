@@ -329,14 +329,17 @@
     return numbers;
   }
 
-  function cocosCandidateInfo(set) {
+  function cocosCandidateInfo(g, set) {
     var numbers = cocosSafeSetNumbers(set);
     if (!numbers.length || !DDZAIPlayEvaluator) return null;
     var type = 0, strength = 0;
     try { if (set && typeof set.Sb === 'function') type = Number(set.Sb()); } catch (_) {}
     try { if (set && typeof set.bc === 'function') strength = Number(set.bc()); } catch (_) {}
     var info = DDZAIPlayEvaluator.describeCandidate(numbers, type, strength);
-    info.native = set;
+    // Never retain the mutable output buffer itself: it will be cleared before
+    // copying the selected move back into it.
+    try { info.native = (g && typeof g.Wo === 'function') ? new g.Wo(set) : set; }
+    catch (_) { info.native = set; }
     return info;
   }
 
@@ -497,12 +500,12 @@
       for (var i = 0; i < candidatesRaw.length; i++) {
         var nativeCandidate = candidatesRaw[i];
         if (!cocosIsNativeLegal(g, nativeCandidate, hand, !!isLead, lastGive)) continue;
-        var info = cocosCandidateInfo(nativeCandidate);
+        var info = cocosCandidateInfo(g, nativeCandidate);
         if (info) candidates.push(info);
       }
       // The original mIc result is already native-validated; keep it as a candidate
       // in case the native enumerator returns a narrower response list on this build.
-      var original = cocosCandidateInfo(output);
+      var original = cocosCandidateInfo(g, output);
       if (original && cocosIsNativeLegal(g, output, hand, !!isLead, lastGive)) {
         var seenOriginal = false;
         for (var oi = 0; oi < candidates.length; oi++) {
@@ -519,7 +522,7 @@
       if (catalogRaw.length > 160) catalogRaw.length = 160;
       var catalog = [];
       for (var ci = 0; ci < catalogRaw.length; ci++) {
-        var catalogInfo = cocosCandidateInfo(catalogRaw[ci]);
+        var catalogInfo = cocosCandidateInfo(g, catalogRaw[ci]);
         if (catalogInfo && DDZAIPlayEvaluator.subtractCounts(handCounts, catalogInfo.counts)) catalog.push(catalogInfo);
       }
       if (!catalog.length) catalog = candidates.slice();
