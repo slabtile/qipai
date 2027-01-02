@@ -480,7 +480,15 @@
       var landlordSeat = cocosReadLandlordSeat(g);
       var remainingBySeat = cocosReadRemainingBySeat(proxy);
       var landlordRemaining = landlordSeat >= 0 ? remainingBySeat[landlordSeat] : -1;
-      var urgent = landlordSeat >= 0 && landlordSeat !== 0 && landlordRemaining >= 0 && landlordRemaining <= 2;
+      var urgent = false;
+      if (landlordSeat > 0) {
+        urgent = landlordRemaining >= 0 && landlordRemaining <= 2;
+      } else if (landlordSeat === 0) {
+        for (var threatSeat = 1; threatSeat < 4; threatSeat++) {
+          var threatCards = remainingBySeat[threatSeat];
+          if (threatCards >= 0 && threatCards <= 2) { urgent = true; break; }
+        }
+      }
       var follow = !isLead;
       var candidatesRaw = cocosNativePlayCandidates(g, proxy, hand, !!isLead, lastGive);
       if (!Array.isArray(candidatesRaw)) candidatesRaw = [];
@@ -519,6 +527,9 @@
       var unseen = cocosBuildUnseenCounts(proxy, handNumbers);
       var opponentSizes = [];
       for (var os = 1; os < 4; os++) {
+        // Three farmers are one side: when self is a farmer, only the landlord
+        // is an unknown opponent; when self is landlord, all farmers are enemies.
+        if (landlordSeat > 0 && os !== landlordSeat) continue;
         if (remainingBySeat[os] > 0) opponentSizes.push(remainingBySeat[os]);
       }
       var risks = new Array(candidates.length).fill(0);
