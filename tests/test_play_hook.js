@@ -98,6 +98,7 @@ function makeFixture(options = {}) {
   const history = Array.isArray(options.history) && options.history.length
     ? options.history : makeSyntheticHistory();
   const nativeCalls = { jg: 0, mh: 0, ltc: 0 };
+  const trustCalls = { w: 0, mIc: 0, fJ: 0 };
 
   class ProxyCard {
     constructor() {
@@ -110,18 +111,25 @@ function makeFixture(options = {}) {
     }
     a4() { return lastGive ? cloneSet(lastGive) : null; }
     h6e() { return lastActor; }
-    mIc(first, output) { if (original.Size() > 0) output.cb(original); }
+    mIc(first, output) {
+      trustCalls.mIc++;
+      if (options.changeTurnDuringMIc !== undefined) g.M.emit(2633, options.changeTurnDuringMIc, {});
+      if (original.Size() > 0) output.cb(original);
+    }
   }
   const proxy = new ProxyCard();
   const logic = {
     Bd: proxy,
     order(a) { return a; },
     w_() {
+      trustCalls.w++;
       const output = new CardSet([]);
       proxy.mIc(!!options.isLead, output);
       this.lastOutput = output;
+      this.fJ(output);
       return output;
-    }
+    },
+    fJ(cards) { trustCalls.fJ++; this.lastFJ = cards; return 0; }
   };
   const g = {
     S: {
@@ -166,6 +174,18 @@ function makeFixture(options = {}) {
     g.Ff = { getInstance: () => ({ pd: () => (options.pd === undefined ? 13 : options.pd) }) };
   }
   if (options.dw !== undefined) g.S.Xb.Dw = options.dw;
+  const eventListeners = Object.create(null);
+  g.M = {
+    on(eventId, callback, context) {
+      const key = String(eventId);
+      if (!eventListeners[key]) eventListeners[key] = [];
+      eventListeners[key].push({ callback, context });
+    },
+    emit(eventId, ...args) {
+      const handlers = (eventListeners[String(eventId)] || []).slice();
+      for (const item of handlers) item.callback.apply(item.context, args);
+    }
+  };
   function fsManager() {
     return {
       readFileSync(p) { if (!(p in files)) throw new Error('ENOENT ' + p); return files[p]; },
@@ -186,7 +206,8 @@ function makeFixture(options = {}) {
   // First Cocos probe tick installs order + play hooks.
   const tick = timers.shift();
   if (tick) tick();
-  return { g, proxy, logic, hand, files, consoleLines, timers, nativeCalls, state: GameGlobal.__ddz_ai_enhance };
+  if (options.emitTurn !== false) g.M.emit(2633, options.turnChair === undefined ? 0 : options.turnChair, {});
+  return { g, proxy, logic, hand, files, consoleLines, timers, nativeCalls, trustCalls, eventListeners, state: GameGlobal.__ddz_ai_enhance };
 }
 
 function runPlay(options) {
@@ -489,6 +510,59 @@ function runPlay(options) {
   assert.ok(f.record.riskSamplingMs >= 0);
   assert.ok(f.record.searchDurationMs >= 0);
   assert.ok(f.record.hookDurationMs >= 0);
+}
+
+// Stage 14: only a fresh current-turn event for local view-chair 0 may enter trustGive.
+{
+  const nonLocal = makeFixture({ isLead: false, turnChair: 2, hand: [5, 5, 6] });
+  nonLocal.logic.w_();
+  assert.strictEqual(nonLocal.trustCalls.w, 0, 'non-local turn must not call original trustGive');
+  assert.strictEqual(nonLocal.trustCalls.mIc, 0, 'non-local turn must not invoke native mIc');
+  assert.strictEqual(nonLocal.trustCalls.fJ, 0, 'non-local turn must not submit through fJ');
+  assert.strictEqual(nonLocal.state.cocos.diag.turnGuardNonLocal, 1);
+  assert.strictEqual(nonLocal.state.cocos.diag.lastTurnGuard.reason, 'not_local_turn');
+}
+
+{
+  const unknown = makeFixture({ emitTurn: false });
+  unknown.logic.w_();
+  assert.strictEqual(unknown.trustCalls.w, 0, 'unknown turn must fail closed');
+  assert.strictEqual(unknown.trustCalls.mIc, 0);
+  assert.strictEqual(unknown.state.cocos.diag.turnGuardUnknown, 1);
+}
+
+{
+  const stale = makeFixture({ turnChair: 0 });
+  stale.state.cocos.diag.currentTurnAt = Date.now() - 5000;
+  stale.logic.w_();
+  assert.strictEqual(stale.trustCalls.w, 0, 'stale turn event must not authorize an old delayed callback');
+  assert.strictEqual(stale.trustCalls.fJ, 0);
+  assert.strictEqual(stale.state.cocos.diag.turnGuardStale, 1);
+}
+
+{
+  const duplicate = makeFixture({ turnChair: 0 });
+  duplicate.logic.w_();
+  duplicate.logic.w_();
+  assert.strictEqual(duplicate.trustCalls.w, 1, 'one turn sequence can submit at most once');
+  assert.strictEqual(duplicate.trustCalls.mIc, 1);
+  assert.strictEqual(duplicate.trustCalls.fJ, 1);
+  assert.strictEqual(duplicate.state.cocos.diag.turnGuardDuplicate, 1);
+  const decision = duplicate.state.cocos.playDecisions.slice(-1)[0];
+  assert.strictEqual(decision.turnChair, 0);
+  assert.strictEqual(decision.turnGuardAccepted, true);
+}
+
+// Last-moment race: the chair changes while native mIc is preparing the cards.
+// The second fJ gate must still prevent an outbound request.
+{
+  const changed = makeFixture({ turnChair: 0, changeTurnDuringMIc: 3 });
+  changed.logic.w_();
+  assert.strictEqual(changed.trustCalls.w, 1);
+  assert.strictEqual(changed.trustCalls.mIc, 1);
+  assert.strictEqual(changed.trustCalls.fJ, 0, 'fJ must be suppressed if the turn changes before submission');
+  assert.strictEqual(changed.state.cocos.diag.turnGuardLateSubmitSuppressed, 1);
+  assert.strictEqual(changed.state.cocos.diag.lastTurnGuard.reason, 'turn_changed_before_fJ');
 }
 
 // Stage 10: apply the exact eRule4P CardType whitelist before scoring and output.
