@@ -284,3 +284,25 @@ hkjCalls=null（g.S.Fh.HKj 未调用）；hBrCalls/hfJCalls 未调用
 
 - 目录：`analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/`（s5–s9 的 Status/Log JSON + README）。
 - 修复轨迹：s5 炸弹纪律/余牌读取 → s6 地主识别（`Dw`）/未知地主不保护 → s7 大牌成本 → s8 pressure 停保护 + `nYb` 尝试 → s9 队友将赢仍保护（本轮）。
+
+
+## 15. Stage 9：候选生成与运行时状态校验（2027-01-02）
+
+### 新增源码
+- `src/pattern_generator.js`：合并原版 mIc 结果、`g.MH`、`g.Ltc` 与原生 `g.JG().Nuh(target, hand, out)` 牌型枚举结果；按牌面多重集去重，记录来源和生成指标。
+- `src/runtime_state.js`：校验双副牌的每点数张数、未见牌数量和 108 张总量；校验四座位剩余牌数与已出牌历史的总量守恒。
+- `tools/build_module.py`：将以上两个模块打入 `src/ai_prelude.js` 和生成 Java Prelude。
+- 新增 `tests/test_runtime_state.js`、`tests/test_pattern_generator.js`；更新 Cocos hook fixture 以模拟 Nuh 原生枚举接口和双副牌真实数量。
+
+### Stage 9 决策路径
+1. 调用原生 `JG.Nuh` 获取模式枚举结果，再合并 MH/Ltc 与 mIc 原结果。
+2. 通过 `g.sA` 和 `g.Jtc` 二次验证，非法候选不进入评分和搜索。
+3. 以候选牌面签名去重，保留每个来源；默认最多 512 个候选，并记录候选生成耗时、来源、去重和截断信息。
+4. 依据 `xg()/GB()` 与历史出牌牌数验证剩余牌守恒。仅一个座位未知时才尝试用 108 张剩余数推导；多个未知或矛盾时不猜测。
+5. 未见牌池严格扣牌；任何非法牌号、点数超量或历史牌解码不完整，都禁止把该采样结果用于风险评分。
+6. 当余牌状态无效时，不用错误的地主紧急值和队友剩余张数触发保护/拦截策略；保留原生决策及可独立验证的局部策略。
+
+### Stage 9 验证边界
+- CI 增加 `runtime_state` 与 `pattern_generator` 单元测试，并更新 Cocos mock。
+- 原生 Nuh 的真实行为依赖 wxapkg 485 运行时，mock 测试只验证接口调用、候选合并和安全约束；必须在手机上检查真实调用、结果覆盖、候选生成时间和是否发生截断。
+- Stage 9 代码推送后，仍需等待 Actions 结果和 Redmi 真机新构建验证。当前不能根据候选数增加就推断胜率提升。
