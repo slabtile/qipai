@@ -1,5 +1,5 @@
 {
-  "schema": "ddz.ai_play_strategy.stage3_8.v1",
+  "schema": "ddz.ai_play_strategy.stage3_9.v1",
   "target": {
     "wxVersion": "8.0.81",
     "wxapkg": 485,
@@ -16,7 +16,8 @@
     "5": "hand_shape_and_split_cost_evaluation",
     "6": "deterministic_hidden_card_threat_sampling",
     "7": "bounded_beam_decomposition_search",
-    "8": "fixed_case_regression_and_deterministic_stress_calibration"
+    "8": "fixed_case_regression_and_deterministic_stress_calibration",
+    "9": "native_jg_nuh_full_candidate_merge_and_strict_108_card_state_validation"
   },
   "defaults": {
     "playAiEnabled": true,
@@ -26,7 +27,8 @@
     "playSearchDepth": 2,
     "playSearchWidth": 8,
     "playSearchNodeBudget": 120,
-    "playSearchFirstMoves": 10
+    "playSearchFirstMoves": 10,
+    "playCandidateLimit": 512
   },
   "safety": {
     "nativeCandidateGeneration": true,
@@ -34,14 +36,19 @@
     "preserveOriginalOutputOnError": true,
     "manualPlayUntouched": true,
     "serverTrustUntouched": true,
-    "otherModesUntouched": true
+    "otherModesUntouched": true,
+    "nativeJG_NuhCandidateGeneration": true,
+    "requireNativeLegalityValidation": true,
+    "strictDeckConservation": true
   },
   "validation": {
     "fixedHandUnitTests": "tests/test_play_evaluator.js",
     "boundedSearchTests": "tests/test_play_search.js",
     "cocosHookIntegrationTests": "tests/test_play_hook.js",
     "randomizedDeterministicStress": "tests/test_play_stress.js",
-    "realDeviceStatus": "pending"
+    "realDeviceStatus": "pending",
+    "runtimeStateValidation": "tests/test_runtime_state.js",
+    "nativePatternCollector": "tests/test_pattern_generator.js"
   },
   "performanceClaims": "none; node and sampling budgets are caps, not benchmark claims"
 }
