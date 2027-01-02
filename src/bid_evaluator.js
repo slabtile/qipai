@@ -28,6 +28,8 @@ const DEFAULT_CONFIG = Object.freeze({
   playSearchWidth: 8,
   playSearchNodeBudget: 120,
   playSearchFirstMoves: 10,
+  // Stage 9: include the native JG.Nuh enumeration plus original hints.
+  playCandidateLimit: 512,
   // wxapkg 485: the server flag setEnableClientTrustAI (g.S.Gaa.Wkc=1) makes T2c skip
   // w_() and stop the timer, so the client trust give never runs and plays are
   // server-side. When true, Wkc reads as 0 in four-player DDZ (pd 13/105) so the
