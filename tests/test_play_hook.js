@@ -522,6 +522,39 @@ function runPlay(options) {
   assert.strictEqual(DEFAULT_CONFIG.maxTurnEventAgeMs, 1500);
   assert.strictEqual(DEFAULT_CONFIG.logWriteDebounceMs, 120);
   assert.strictEqual(DEFAULT_CONFIG.statusWriteDebounceMs, 80);
+  assert.strictEqual(DEFAULT_CONFIG.playTeammateThreatSamples, 64);
+}
+
+// Stage 15: a sampled threat from the next landlord overrides blind teammate protection.
+{
+  const bomb = new CardSet([4, 4, 4, 4], 15, 2);
+  const teammateBomb = new CardSet([3, 3, 3, 3], 15, 1);
+  const f = runPlay({
+    isLead: false, hand: [4, 4, 4, 4, 9], lastGive: teammateBomb,
+    lastActor: 2, landlord: 1, responses: [bomb], catalog: [bomb], original: bomb,
+    remaining: [5, 20, 8, 24]
+  });
+  assert.strictEqual(f.record.landlordNextAfterSelf, true);
+  assert.strictEqual(f.record.teammateLead, true);
+  assert.strictEqual(f.record.teammateLeadThreatSampled, true);
+  assert.ok(f.record.teammateLeadThreatRisk > 0);
+  assert.strictEqual(f.record.teammateProtectionBypassed, true);
+  assert.strictEqual(f.result.Size(), 4);
+  assert.strictEqual(f.record.action, 'play');
+}
+
+{
+  const status = makeFixture({ turnChair: 0 });
+  let steps = 0;
+  while (status.timers.length && steps < 40) {
+    const fn = status.timers.shift(); fn(); steps++;
+  }
+  assert.ok(status.files[STATUS_PATH]);
+  const snapshot = JSON.parse(status.files[STATUS_PATH]);
+  assert.strictEqual(snapshot.cocos.turnListenerInstalled, true);
+  assert.strictEqual(snapshot.cocos.turnListenerBusAttached, true);
+  assert.strictEqual(Object.prototype.hasOwnProperty.call(snapshot.cocos, 'turnListenerBus'), false);
+  assert.strictEqual(snapshot.cocos.diag.statusWriteFailures || 0, 0);
 }
 
 // Stage 14: only a fresh current-turn event for local view-chair 0 may enter trustGive.

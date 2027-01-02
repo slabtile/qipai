@@ -1,5 +1,5 @@
 {
-  "schema": "ddz.ai_play_strategy.stage3_14.v1",
+  "schema": "ddz.ai_play_strategy.stage3_15.v1",
   "target": {
     "wxVersion": "8.0.81",
     "wxapkg": 485,
@@ -22,7 +22,8 @@
     "11": "disable_enemy_pressure_and_threat_sampling_when_landlord_role_unknown",
     "12": "first_lead_candidate_catalog_reuse_and_bounded_threat_sampling",
     "13": "authoritative_landlord_accessor_and_runtime_hook_state_recovery",
-    "14": "current_turn_event_guard_before_trust_give_and_fj; native_xg_remaining_counts_when_history_mismatches; debounced_runtime_persistence"
+    "14": "current_turn_event_guard_before_trust_give_and_fj; native_xg_remaining_counts_when_history_mismatches; debounced_runtime_persistence",
+    "15": "team protection yields only when the next landlord has sampled chance to beat the lead; repair cyclic status snapshot"
   },
   "defaults": {
     "playAiEnabled": true,
@@ -38,7 +39,8 @@
     "turnEventId": 2633,
     "maxTurnEventAgeMs": 1500,
     "logWriteDebounceMs": 120,
-    "statusWriteDebounceMs": 80
+    "statusWriteDebounceMs": 80,
+    "playTeammateThreatSamples": 64
   },
   "safety": {
     "nativeCandidateGeneration": true,
@@ -66,7 +68,11 @@
     "preventDuplicateTrustGiveWithinTurn": true,
     "nativeXgSeatCountsAuthoritativeWhenAllFourValid": true,
     "invalidHistoryDisablesUnseenSampling": true,
-    "nativeXgZeroOverridesStaleGB": true
+    "nativeXgZeroOverridesStaleGB": true,
+    "protectTeammateWhenLandlordNextCannotBeat": true,
+    "bypassTeammateProtectionWhenNextLandlordCanBeat": true,
+    "sampleTeammateLeadAgainstLandlordOnly": true,
+    "excludeCyclicTurnBusFromStatusSerialization": true
   },
   "validation": {
     "fixedHandUnitTests": "tests/test_play_evaluator.js",
@@ -82,7 +88,10 @@
     "runtimeTelemetryRecovery": "tests/test_runtime_hook.js",
     "turnGuardRegressionTests": "tests/test_play_hook.js",
     "remainingCountHistoryDriftTests": "tests/test_play_hook.js",
-    "debouncedRuntimePersistenceTests": "tests/test_runtime_hook.js"
+    "debouncedRuntimePersistenceTests": "tests/test_runtime_hook.js",
+    "teammateLeadLandlordThreatTests": "tests/test_play_evaluator.js",
+    "teammateLeadHookIntegrationTests": "tests/test_play_hook.js",
+    "statusSnapshotCycleTests": "tests/test_play_hook.js"
   },
   "performanceClaims": "opening-turn candidate/search work remains bounded; persistence is cached and debounced away from synchronous trustGive/fJ; device latency must be remeasured"
 }

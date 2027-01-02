@@ -388,7 +388,12 @@ var DDZAIPlayEvaluator = (function (root, factory) {
     // Exception: when the teammate itself has <= 2 cards (about to win) keep
     // protecting them even in the pressure zone.
     var teammateWinning = Number(ctx.teammateRemaining) >= 0 && Number(ctx.teammateRemaining) <= 2;
-    if (shouldProtectTeammate(ctx) && !ctx.urgent && (!ctx.pressure || teammateWinning)) {
+    // When the next player is the landlord and sampling says they can beat the
+    // teammate's lead, taking the trick is a defensive block, not teammate abuse.
+    var landlordCanTakeTeammateLead = ctx.landlordNextAfterSelf === true
+      && Number(ctx.teammateLeadThreatRisk) > 0;
+    if (shouldProtectTeammate(ctx) && !landlordCanTakeTeammateLead
+        && !ctx.urgent && (!ctx.pressure || teammateWinning)) {
       return { index: -1, pass: true, reason: 'protect_teammate', ranked: [], urgent: false };
     }
     // 2027-01-02 bomb discipline (user rule): do not answer a small lead with a

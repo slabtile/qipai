@@ -64,6 +64,32 @@ function candidate(numbers, type, strength) { return E.describeCandidate(numbers
 }
 
 {
+  const hand = counts([4, 4, 4, 4, 9]);
+  const response = candidate([4, 4, 4, 4], 15, 2);
+  const context = {
+    follow: true, lastActor: 2, selfSeat: 0, landlordSeat: 1,
+    teammateRemaining: 8, lastGiveIsBomb: true, urgent: false, pressure: false,
+    landlordNextAfterSelf: true
+  };
+  const safePass = E.choosePlay({
+    handCounts: hand, candidates: [response],
+    context: Object.assign({}, context, { teammateLeadThreatRisk: 0 })
+  });
+  assert.strictEqual(safePass.pass, true);
+  const defensiveBlock = E.choosePlay({
+    handCounts: hand, candidates: [response],
+    context: Object.assign({}, context, { teammateLeadThreatRisk: 0.125 })
+  });
+  assert.strictEqual(defensiveBlock.pass, false);
+  assert.strictEqual(defensiveBlock.index, 0);
+  const landlordNotNext = E.choosePlay({
+    handCounts: hand, candidates: [response],
+    context: Object.assign({}, context, { landlordNextAfterSelf: false, teammateLeadThreatRisk: 1 })
+  });
+  assert.strictEqual(landlordNotNext.pass, true);
+}
+
+{
   const deck = E.emptyCounts();
   for (let i = 1; i <= 13; i++) deck[i] = 8;
   deck[14] = 2; deck[15] = 2;
@@ -73,6 +99,11 @@ function candidate(numbers, type, strength) { return E.describeCandidate(numbers
   assert.strictEqual(a.risk, b.risk, 'sampling must be deterministic for reproducible calibration');
   assert.strictEqual(a.samples, 40);
   assert.ok(a.risk >= 0 && a.risk <= 1);
+  const fourBomb = candidate([3, 3, 3, 3], 15, 1);
+  const knownHigherBomb = E.emptyCounts();
+  knownHigherBomb[2] = 4;
+  const landlordThreat = E.estimateSampledThreat(fourBomb, knownHigherBomb, [4], 64, 6789);
+  assert.strictEqual(landlordThreat.risk, 1);
 }
 
 // eRule4P is a restricted native registry, not the generic three-player DDZ type set.

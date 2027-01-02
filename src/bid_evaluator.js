@@ -24,6 +24,8 @@ const DEFAULT_CONFIG = Object.freeze({
   playThreatSampling: true,
   playMonteCarloSamples: 12,
   playThreatCandidateLimit: 16,
+  // Stage 15: focused estimate before protecting a teammate lead.
+  playTeammateThreatSamples: 64,
   playSearchEnabled: true,
   playSearchDepth: 2,
   playSearchWidth: 8,
