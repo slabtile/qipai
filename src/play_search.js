@@ -70,6 +70,7 @@ var DDZAIPlaySearch = (function (root, factory) {
     var nodeBudget = Math.max(1, Math.min(1200, Math.floor(Number(cfg.nodes) || 160)));
     var width = Math.max(2, Math.min(24, Math.floor(Number(cfg.width) || 10)));
     var depth = Math.max(0, Math.min(4, Math.floor(Number(cfg.depth) || 2)));
+    var searchWeight = Number.isFinite(Number(cfg.weight)) ? Math.max(0, Math.min(1.5, Number(cfg.weight))) : 0.44;
     var base = candidates.map(function (candidate, index) {
       var quick = E.scoreCandidate(hand, candidate, input && input.context).score;
       return { index: index, candidate: candidate, quick: quick };
@@ -83,7 +84,7 @@ var DDZAIPlaySearch = (function (root, factory) {
       if (!remaining || E.total(remaining) === 0) { scores[item.index] = -10000; continue; }
       var result = lookahead(remaining, catalog, { depth: depth, width: width, nodes: nodeBudget - budgetState.nodes }, budgetState);
       budgetState.nodes += result.nodes;
-      var searchScore = result.score * 0.22;
+      var searchScore = result.score * searchWeight;
       bestByIndex[item.index] = searchScore;
       searched.push({ index: item.index, score: searchScore });
     }
@@ -101,6 +102,7 @@ var DDZAIPlaySearch = (function (root, factory) {
       nodeBudget: nodeBudget,
       width: width,
       depth: depth,
+      weight: searchWeight,
       ranked: base.slice(0, maxFirst).map(function (x) {
         return { index: x.index, quick: x.quick, search: scores[x.index] || 0, total: x.quick + (scores[x.index] || 0) };
       })

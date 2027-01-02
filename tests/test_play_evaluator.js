@@ -333,4 +333,62 @@ function candidate(numbers, type, strength) { return E.describeCandidate(numbers
   assert.strictEqual(r2.pass, false);
 }
 
+
+// Stage 17: the bomb-preservation filter must not be undone by later candidate policy.
+{
+  const hand = counts([10, 10, 10, 10, 8, 8, 9, 9, 9, 9, 7, 7, 7, 7]);
+  const splitPair = candidate([10, 10], 3, 8);
+  const safePair = candidate([8, 8], 3, 6);
+  const weakBomb = candidate([9, 9, 9, 9], 15, 7);
+  const strongBomb = candidate([10, 10, 10, 10], 15, 8);
+  const teamThreat = {
+    follow: true, playingMethod: 7, lastGiveIsBomb: false,
+    lastActor: 1, selfSeat: 0, landlordSeat: 2,
+    landlordNextAfterSelf: true, teammateLeadThreatRisk: 1,
+    urgent: false, pressure: false, teammateRemaining: 8
+  };
+  const safe = E.choosePlay({ handCounts: hand, candidates: [splitPair, safePair, weakBomb, strongBomb], context: teamThreat });
+  assert.strictEqual(safe.pass, false);
+  assert.strictEqual(safe.index, 1, 'use a safe non-bomb pair, never a split pair');
+  assert.ok(safe.bombSplitFilteredCandidates >= 1);
+
+  const emergency = E.choosePlay({ handCounts: hand, candidates: [splitPair, strongBomb, weakBomb], context: teamThreat });
+  assert.strictEqual(emergency.pass, false);
+  assert.strictEqual(emergency.index, 2, 'use the weakest intact bomb to defend a high-threat teammate lead');
+  assert.strictEqual(emergency.reason, 'defensive_teammate_bomb_block');
+  assert.strictEqual(emergency.bombResponseMode, 'defensive_teammate_bomb');
+
+  const noThreat = E.choosePlay({
+    handCounts: hand, candidates: [splitPair, strongBomb, weakBomb],
+    context: Object.assign({}, teamThreat, { teammateLeadThreatRisk: 0.25 })
+  });
+  assert.strictEqual(noThreat.pass, true);
+  assert.strictEqual(noThreat.reason, 'protect_teammate');
+}
+
+// Stage 17: bomb-on-bomb responses spend the minimum sufficient bomb.
+{
+  const hand = counts([9, 9, 9, 9, 2, 2, 2, 2, 8, 8, 8, 8, 8, 8]);
+  const weakFour = candidate([9, 9, 9, 9], 15, 7);
+  const strongFour = candidate([2, 2, 2, 2], 15, 13);
+  const longBomb = candidate([8, 8, 8, 8, 8, 8], 26, 6);
+  const result = E.choosePlay({
+    handCounts: hand, candidates: [longBomb, strongFour, weakFour],
+    context: { follow: true, playingMethod: 7, lastGiveIsBomb: true, urgent: false, pressure: false }
+  });
+  assert.strictEqual(result.pass, false);
+  assert.strictEqual(result.index, 2);
+  assert.strictEqual(result.bombResponseMode, 'weakest_sufficient_bomb');
+}
+
+// Stage 17: sampled risk detects higher registered composite patterns.
+{
+  const straight = candidate([3, 4, 5, 6, 7], 2, 5);
+  assert.strictEqual(E.estimateSampledThreat(straight, E.countsFromNumbers([4, 5, 6, 7, 8]), [5], 1, 17).risk, 1);
+  const triplePair = candidate([3, 3, 3, 4, 4], 8, 1);
+  assert.strictEqual(E.estimateSampledThreat(triplePair, E.countsFromNumbers([4, 4, 4, 5, 5]), [5], 1, 23).risk, 1);
+  const airplane = candidate([3, 3, 3, 4, 4, 4, 5, 5, 6, 6], 10, 2);
+  assert.strictEqual(E.estimateSampledThreat(airplane, E.countsFromNumbers([4, 4, 4, 5, 5, 5, 7, 7, 8, 8]), [10], 1, 29).risk, 1);
+}
+
 console.log('Play evaluator tests passed');

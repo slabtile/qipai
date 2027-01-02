@@ -763,4 +763,27 @@ function runPlay(options) {
   assert.strictEqual(E.isFourPlayerCandidateAllowed(E.describeCandidate([14, 14, 15, 15], 28, 15)), true);
 }
 
+
+// Stage 17: the smallest sufficient four-card bomb wins a bomb-on-bomb response.
+{
+  const weakFour = new CardSet([9, 9, 9, 9], 15, 7);
+  const strongFour = new CardSet([2, 2, 2, 2], 15, 13);
+  const longBomb = new CardSet([8, 8, 8, 8, 8, 8], 26, 6);
+  const f = runPlay({
+    isLead: false,
+    hand: [9, 9, 9, 9, 2, 2, 2, 2, 8, 8, 8, 8, 8, 8],
+    lastGive: new CardSet([3, 3, 3, 3], 15, 1),
+    lastActor: 1, landlord: 1,
+    responses: [longBomb, strongFour, weakFour],
+    catalog: [longBomb, strongFour, weakFour],
+    original: strongFour,
+    remaining: [14, 20, 8, 24]
+  });
+  assert.strictEqual(f.record.selectedSize, 4);
+  assert.strictEqual(f.record.selectedStrength, 7);
+  assert.strictEqual(f.result.Size(), 4);
+  assert.strictEqual(f.result.la(0).Number(), 9);
+  assert.strictEqual(f.record.bombResponseMode, 'weakest_sufficient_bomb');
+}
+
 console.log('Cocos trusted-play hook tests passed');

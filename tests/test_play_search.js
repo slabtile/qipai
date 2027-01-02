@@ -46,4 +46,19 @@ function counts(numbers) { return E.countsFromNumbers(numbers); }
   assert.ok(a.nodes <= opts.nodes);
 }
 
+
+// Stage 17: bounded search prices breaking an intact bomb and exposes its weight.
+{
+  const hand = counts([3, 3, 3, 3, 4, 5, 6, 7]);
+  const split = c([3], 1, 1);
+  const safe = c([4], 1, 2);
+  const catalog = [split, safe, c([3, 3, 3, 3], 15, 1), c([4, 5, 6, 7, 8], 2, 6)];
+  const result = S.rankCandidates({
+    handCounts: hand, candidates: [split, safe], catalog, context: { lead: true }
+  }, { depth: 2, width: 6, nodes: 90, firstMoves: 2 });
+  assert.ok(result.nodes <= 90);
+  assert.strictEqual(result.weight, 0.44);
+  assert.ok(result.scores.every(Number.isFinite));
+}
+
 console.log('Play search tests passed');

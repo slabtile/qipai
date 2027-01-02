@@ -1071,7 +1071,8 @@
         depth: Number(config.playSearchDepth) || 2,
         width: Number(config.playSearchWidth) || 8,
         nodes: Number(config.playSearchNodeBudget) || 120,
-        firstMoves: Number(config.playSearchFirstMoves) || 10
+        firstMoves: Number(config.playSearchFirstMoves) || 10,
+        weight: Number(config.playSearchWeight) || 0.44
       };
       var search = { scores: new Array(candidates.length).fill(0), nodes: 0, depth: 0 };
       var searchStartedAt = Date.now();
@@ -1099,12 +1100,15 @@
       record.landlordSeat = landlordSeat;
       record.landlordRemaining = landlordRemaining;
       record.teammateLead = teammateLead;
-      record.teammateProtectionBypassed = !!(teammateLead && landlordNextAfterSelf && teammateLeadThreatRisk > 0);
+      record.teammateProtectionBypassed = !!(teammateLead && landlordNextAfterSelf && teammateLeadThreatRisk >= 0.5);
       record.urgent = urgent;
       record.candidateCount = candidates.length;
       record.catalogCount = catalog.length;
       record.searchNodes = search.nodes || 0;
       record.searchDepth = search.depth || 0;
+      record.searchWeight = Number(search.weight) || 0.44;
+      record.bombResponseMode = decision.bombResponseMode || 'none';
+      record.defensiveBombOverride = !!decision.defensiveBombOverride;
       record.selectedIndex = decision.index;
       record.ranked = decision.ranked ? decision.ranked.slice(0, 8) : [];
       if (decision.pass) {
@@ -1481,7 +1485,7 @@
       'selectedSize','selectedType','selectedStrength','selectedRuleAllowed','originalRuleAllowed','urgent','pressure',
       'teammateLead','teammateLeadThreatRisk','teammateLeadThreatSamples','teammateLeadThreatSampled',
       'teammateLeadThreatReason','teammateProtectionBypassed','riskSamplingUsed','riskCandidatesEvaluated',
-      'nativeRejectedCandidates','nativeRejectedReasons','bombSplitFilteredCandidates','candidateSourceCounts',
+      'nativeRejectedCandidates','nativeRejectedReasons','bombSplitFilteredCandidates','bombResponseMode','defensiveBombOverride','searchWeight','candidateSourceCounts',
       'hookDurationMs','nativeMIcMs','searchDurationMs','riskSamplingMs','selectedSignature'];
     var out = {};
     for (var i = 0; i < keys.length; i++) if (record[keys[i]] !== undefined) out[keys[i]] = record[keys[i]];

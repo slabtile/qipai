@@ -93,10 +93,16 @@ paths = [
     "analysis/ai_enhance_4p/device_logs/2027-01-02_stage14_session/logcat.txt",
     "analysis/ai_enhance_4p/Stage16_Repair_Report.md",
     "analysis/ai_enhance_4p/LOCAL_AGENT_BUILD_STAGE16.md",
+    "analysis/ai_enhance_4p/Stage17_Repair_Report.md",
+    "analysis/ai_enhance_4p/LOCAL_AGENT_BUILD_STAGE17.md",
     "analysis/ai_enhance_4p/device_logs/2027-01-02_stage15_session/README.md",
     "analysis/ai_enhance_4p/device_logs/2027-01-02_stage15_session/DDZ_AI_Enhance_Config.json",
     "analysis/ai_enhance_4p/device_logs/2027-01-02_stage15_session/DDZ_AI_Enhance_Log.json",
     "analysis/ai_enhance_4p/device_logs/2027-01-02_stage15_session/DDZ_AI_Enhance_Status.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_stage16_session/README.md",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_stage16_session/DDZ_AI_Enhance_Config.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_stage16_session/DDZ_AI_Enhance_Log.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_stage16_session/DDZ_AI_Enhance_Status.json",
 ]
 rows = []
 for relative in paths:
@@ -204,6 +210,18 @@ report = f"""# 四人斗地主托管 AI 增强 v3 进度报告
 2. 覆盖地主/农民、队友领出、对手剩余 1–2 张、首出/跟牌、残局和连续多局。
 3. 对照原版 AI 与增强 AI 的相同发牌样本，统计队友误压率、无机会漏出率、拆炸弹率、平均剩余手牌和胜负结果。
 4. 检查 logcat、状态文件、CPU 时间及异常回退记录；未完成前不宣称实战强度或胜率提升。
+"""
+report = report.replace("工程范围加权进度：97%", "工程范围加权进度：98%")
+report += """
+
+## Stage 17：炸弹选择一致性与复杂牌型威胁估计
+
+- 修复 Stage16 炸弹过滤后又从原始候选回填，导致部分炸弹被拆开。
+- 对队友领出、地主紧接且采样威胁达到阈值的场景，优先安全普通牌；否则只允许完整炸弹防守。
+- 对炸弹应答优先选择最小充分炸弹，避免以长炸或更高强度炸弹覆盖较小炸弹。
+- 风险采样加入顺子、连对、三带二、飞机带对等已注册类型；分解搜索对拆完整炸弹增加代价。
+- Stage17 源码回归通过与否以本次 Actions 为准；新 APK 真机验收 pending。
+- **工程范围加权进度：98%。** 不代表实战胜率或真机完成率。
 """
 (OUT / "AI_Enhance_Progress_Report.md").write_text(report, encoding="utf-8")
 
