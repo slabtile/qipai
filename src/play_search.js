@@ -75,6 +75,7 @@
     }).filter(function (x) { return Number.isFinite(x.quick); }).sort(function (a, b) { return a.quick - b.quick; });
     var budgetState = { nodes: 0 };
     var bestByIndex = Object.create(null);
+    var searched = [];
     for (var i = 0; i < base.length && i < maxFirst && budgetState.nodes < nodeBudget; i++) {
       var item = base[i];
       var remaining = E.subtractCounts(hand, item.candidate.counts);
@@ -83,7 +84,15 @@
       budgetState.nodes += result.nodes;
       var searchScore = result.score * 0.22;
       bestByIndex[item.index] = searchScore;
-      scores[item.index] = Math.round(searchScore * 1000) / 1000;
+      searched.push({ index: item.index, score: searchScore });
+    }
+    var minSearch = searched.length ? Math.min.apply(Math, searched.map(function (x) { return x.score; })) : 0;
+    var maxSearch = searched.length ? Math.max.apply(Math, searched.map(function (x) { return x.score; })) : 0;
+    var unsearchedPenalty = searched.length ? Math.max(0.25, (maxSearch - minSearch) + 0.25) : 0;
+    for (var si = 0; si < scores.length; si++) {
+      scores[si] = bestByIndex[si] !== undefined
+        ? Math.round((bestByIndex[si] - minSearch) * 1000) / 1000
+        : unsearchedPenalty;
     }
     return {
       scores: scores,
@@ -92,7 +101,7 @@
       width: width,
       depth: depth,
       ranked: base.slice(0, maxFirst).map(function (x) {
-        return { index: x.index, quick: x.quick, search: bestByIndex[x.index] || 0, total: x.quick + (bestByIndex[x.index] || 0) };
+        return { index: x.index, quick: x.quick, search: scores[x.index] || 0, total: x.quick + (scores[x.index] || 0) };
       })
     };
   }
