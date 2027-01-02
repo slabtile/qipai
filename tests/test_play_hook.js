@@ -189,6 +189,20 @@ function runPlay(options) {
   });
   assert.strictEqual(urgentPlay.result.Size(), 2);
   assert.strictEqual(urgentPlay.record.urgent, true);
+
+  const landlordUrgent = runPlay({
+    isLead: false,
+    hand: [5, 5, 6],
+    lastGive: new CardSet([4, 4], 2, 2),
+    lastActor: 1,
+    landlord: 0,
+    responses: [pair],
+    catalog: [pair],
+    original: pair,
+    remaining: [3, 1, 4, 5]
+  });
+  assert.strictEqual(landlordUrgent.result.Size(), 2);
+  assert.strictEqual(landlordUrgent.record.urgent, true, 'a landlord must also block a farmer who is about to go out');
 }
 
 // Stage 5: preserve a four-card bomb instead of breaking it for a low single.
