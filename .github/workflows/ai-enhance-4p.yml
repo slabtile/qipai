@@ -1,10 +1,11 @@
 name: Validate DDZ four-player AI enhancement
 on:
   push:
-    branches: [ai-enhance-4p-stage1]
+    branches: [ai-enhance-4p-stage1, ai-enhance-4p-stage2]
     paths:
       - '.tmp/ai_enhance_4p_upload_bundle.part*'
       - '.tmp/ai_enhance_4p_trigger'
+      - '.github/workflows/ai-enhance-4p.yml'
       - 'src/**'
       - 'tools/**'
       - 'android/**'
@@ -37,10 +38,16 @@ jobs:
       - name: Validate JavaScript and bidding strategy
         run: |
           node --check src/bid_evaluator.js
+          node --check src/play_evaluator.js
+          node --check src/play_search.js
           node --check src/runtime_hook.js
           node --check src/ai_prelude.js
           node tests/test_bid_evaluator.js
+          node tests/test_play_evaluator.js
+          node tests/test_play_search.js
+          node tests/test_play_hook.js
           node tests/test_runtime_hook.js
+          bash tests/run_java_tests.sh
       - name: Validate calibration and shell script
         run: |
           python tools/calibrate_bid_thresholds.py --samples 300000 --seed 2401
