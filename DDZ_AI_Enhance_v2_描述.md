@@ -1,0 +1,172 @@
+# DDZ AI Enhance v2 描述文件（分支 ai-enhance-4p-stage2）
+
+> 本文件是 GitHub 仓库 `slabtile/qipai` 分支 `ai-enhance-4p-stage2` 的描述文件，记录 DDZ AI Enhance（LSPosed 模块）在微信 8.0.81 / wxapkg 485 上的 v2 诊断修复成果、进度、实现方式与随附的小程序分包代码。生成日期：2027-01-02（UTC+8）。
+
+## 0. 一句话概要
+
+对 `slabtile/qipai` 分支 `ai-enhance-4p-stage1` 的 v2 工作（真机诊断修复 + Cocos 叫分改写 + 炸弹门槛策略）的完整归档分支：在 stage1 最新提交 `9f9c22e` 基础上，新增 `device_packages/`（微信小游戏 wxapkg 485 的 41 个原始分包与解包结果、wxapkg 483 的旧 ModuleInGameBase）与本描述文件。
+
+## 1. 分支与提交
+
+| 项 | 值 |
+|---|---|
+| 仓库 | `https://github.com/slabtile/qipai.git` |
+| 新分支 | `ai-enhance-4p-stage2`（从 `ai-enhance-4p-stage1` @ `9f9c22e` 分出） |
+| stage1 关键提交 | `9f9c22e Fix DDZ AI runtime hook and add device diagnostics`；此前 `52d39dc`（v1 基线） |
+| 对应 Draft PR | `https://github.com/slabtile/qipai/pull/1`（保持 Draft，不合并） |
+| 本分支新增 | `device_packages/`（约 50.9 MB、267 文件）+ `DDZ_AI_Enhance_v2_描述.md` |
+
+## 2. 进度
+
+| 项 | 状态 |
+|---|---|
+| 注入链路（Java→V8→JS prelude） | ✅ 真机验证通过（`prelude_injected`，appbrand1） |
+| 485 Cocos 挂接（`GameGlobal.txHappy`） | ✅ 真机验证（`cocos_g_found` / `cocos_wph_wrapped` / `cocos_order_wrapped`） |
+| 叫分改写（`order(false)` → 叫 1 分） | ✅ 真机验证（2027-01-02 10:05 首次 `false→6`，随后按用户口径改为最高 1 分） |
+| 叫分门槛（炸弹规则） | ✅ 代码完成并真机记录到 1 次不达标保持不叫；需更多强牌样本 |
+| 出牌阶段托管 AI 增强 | ❌ 未做（仍是游戏原版托管 AI） |
+| 专项工程范围加权进度 | **约 80%**（非胜率/强度/成功率） |
+
+### 用户口径（2027-01-02 确定）
+
+- 托管叫分**最高只叫 1 分**（`maxBidOrder=4`），不叫 2/3 分。
+- 门槛：**持有 5 个炸弹**，或 **4 个炸弹且其中至少 1 个为多张炸（5/6/7/8 张同点）**；四王炸（2 小王+2 大王）计 1 个炸弹。
+- 他人已叫 1 分或更高（`currentMaxOrder >= 4`）→ 直接放弃。
+- 随机发牌模型下该门槛触发率约 `0.065%`（详见 `analysis/ai_enhance_4p/AI_Bid_Heuristic_Calibration.json` 的 `bomb_rule_trigger_rate`）。
+- 出牌阶段不动（原版 AI）；已知缺陷：队友出对子、手里只剩能压上的对子可一手走完时，原版 `mIc` 的"上家是队友"保守分支不会出（无对子分支、无"能一手走完"检查）。
+
+## 3. 实现方式
+
+### 3.1 Java 入口（`android/src/ddz/aienhance/DDZAIEnhanceEntry.java`）
+
+- 遍历微信类加载器定位 `com.eclipsesource.mmv8.V8`：`lpparam.classLoader`（PathClassLoader）→ context → **Activity.onCreate / Instrumentation.callApplicationOnCreate 回退**（小游戏实际跑在 appbrand1 Activity 的 `DelegateLastClassLoader` 加载的第二份 V8 上）。
+- Hook `V8.r(java.util.ArrayList, java.lang.String, ExecuteDetails)`；逐候选打印签名。
+- 每个 V8 实例在**首个脚本批次**（或命中 `ModuleInGameBase` 目标批次时）通过 7 参 `V8.t(String, String, int, String, String, int, ExecuteDetails)` 注入 JS prelude 一次；失败可重试（`WeakReference` 身份列表，禁止对 V8 调 `hashCode`——会触发原生 `_identityHash` SIGSEGV）。
+- 分级日志：`[DDZAI][BOOT|V8|BATCH|INJECT]`。
+
+### 3.2 JS prelude（`src/runtime_hook.js` + `src/bid_evaluator.js`，由 `tools/build_module.py` 生成 `src/ai_prelude.js` / `AIEnhancePrelude.java`）
+
+- 阶段状态机 + 状态文件 `DDZ_AI_Enhance_Status.json`（`stageHistory`、`cocos.*`）；存储就绪重试；配置损坏回退默认。
+- Cocos 挂接（wxapkg 485 的 `GameGlobal.txHappy`）：
+  - 记录 `g.S.Fh.WPh`（叫分发送，`CGa`）、`g.S.Fh.Ihg`（托管请求，`Jc`）、`g.S.Jb.CT`（托管状态）——仅观察；
+  - 包装 `g.S.qa.Ja().order`（并包 `qa.Ja` 以覆盖每局新逻辑对象 `g.Hy`）：参数为 `false`/`0`（托管"不叫"）、`trustType ∈ {1,9}`、`g.pG().Jh === 7`、4 人局时，用 `g.OH.instance.xg(0)`（回退 `g.S.Xb.xg(0)`）读 25 张手牌 → `Number()` 映射 `1=A,2=2,3..13=3..K,14=小王,15=大王`（`NumberToLevel` 1..13/14/15）→ 调用评分器 → 达标时把 `false` 改为 `4`（叫 1 分），走原 `order(4)` 链路（`WPh(4)` + `DX(0,4)`，与手动点"1 分"等价）。
+- 旧 Unity runtime 路径（module 58597 `ReqOrder`）保留，同样走新评分规则。
+- 每次决策写 `DDZ_AI_Enhance_Log.json`（`phase=cocos_order`，字段：`reason/score/bombCount/longBombCount/fourJokerBomb/totalBombCount/desiredOrder/originalArg/finalOrder/changed` 等）。
+
+### 3.3 构建与测试
+
+- 构建：Windows 11 + Git Bash、JDK 21（`-source 8 -target 8`，本机无 JDK17）、Android SDK Platform 35、Build Tools 36.0.0、官方 Xposed API `de.robv.android.xposed:api:82`（SHA-256 `f48c635f…`）、`bash android/build.sh` → `build/DDZ_AI_Enhance.apk`。
+- 测试：`node tests/test_bid_evaluator.js`（炸弹门槛）、`node tests/test_runtime_hook.js`（31 组：注入/重试/Cocos/门槛/放弃）、`bash tests/run_java_tests.sh`（45 项 Java 假 V8 功能测试，含"V8 不得 hashCode"回归防线）。
+- CI：`.github/workflows/ai-enhance-4p.yml`（仅 `ai-enhance-4p-stage1` 触发）。
+
+## 4. 项目源码结构（分支根目录）
+
+| 路径 | 说明 |
+|---|---|
+| `android/` | LSPosed 模块源码（`DDZAIEnhanceEntry.java`、生成的 `AIEnhancePrelude.java`、AndroidManifest、build.sh） |
+| `src/` | `bid_evaluator.js`（评分/炸弹门槛）、`runtime_hook.js`（prelude 主体）、`ai_prelude.js`（生成物） |
+| `tests/` | JS 测试、Java 假 V8 功能测试（`java_test/`）、Xposed/Android stub（`java_stubs/`） |
+| `tools/` | `build_module.py`、`finalize.py`、`calibrate_bid_thresholds.py`、`wxapkg/extract_wxapkg.py` 等 |
+| `docs/` | `INSTALLATION.md`、`DEVICE_DIAGNOSTICS.md`、`ORIGINAL_AI_ANALYSIS.md` 等 |
+| `analysis/ai_enhance_4p/` | 进度报告、校准 JSON、源索引、`DEVICE_VALIDATION_REPORT.md` |
+| `device_packages/` | **本分支新增**：wxapkg 485 全部分包与解包、wxapkg 483 ModuleInGameBase、清单与 sha256 |
+| `mini_game/` `recovery_stages/` `analysis/stage*` | v1 之前的历史还原资料（已有） |
+| `*.zip` `*.bin` `*.bundle` | 历史原始资源包（已有） |
+
+## 5. 小程序分包代码（device_packages/）
+
+### 5.1 统计
+
+- `wxapkg485/`：41 个原始分包，合计 20,995,990 字节；来源微信 8.0.81 / Android 13 设备 `appbrand/pkg/general/*_485.wxapkg`。
+- `wxapkg485_extracted/`：221 个成员（20.01 MB；45 个 .js 共 14.81 MB）；解包 0 错误（`tools/wxapkg/extract_wxapkg.py`）。
+- `wxapkg483_module_ingamebase/`：`_-1565087784_483.wxapkg`（4,431,155 字节）+ `extracted/game.js`（`/src/Unity/ModuleInGameBase/game.js`，4,431,090 字节，sha256 `a7bcc564…`）——旧 Unity 四人斗地主模块，含 `ReqOrder`；485 未加载该分包。
+- 清单：`wxapkg485_manifest.json`（221 条 `package/member/offset/size/sha256/output`）、`wxapkg485_sha256.csv`（41 条）、`wxapkg483_module_ingamebase/manifest.json`。
+
+### 5.2 wxapkg 485 分包清单（41 个，按大小降序）
+
+| 分包 | 成员数 | 字节 | 主 JS 成员 |
+|---|---:|---:|---|
+| `_-2091833040_485.wxapkg` | 90 | 3,701,021 | `/game.js (+89)` |
+| `_468376753_485.wxapkg` | 90 | 2,779,841 | `/game.js (+89)` |
+| `_63611552_485.wxapkg` | 3 | 2,775,631 | `/wasmcode/game.js (+2)` |
+| `_400978107_485.wxapkg` | 1 | 2,523,706 | `/src/Common/game.js` |
+| `_53256342_485.wxapkg` | 1 | 1,515,729 | `/src/MainCocos/game.js` |
+| `_1252569603_485.wxapkg` | 1 | 1,200,868 | `/src/GameBase/game.js` |
+| `_-885060785_485.wxapkg` | 1 | 1,175,166 | `/framework/game.js` |
+| `_-1621635973_485.wxapkg` | 1 | 820,027 | `/src/GameSvr/game.js` |
+| `_466078532_485.wxapkg` | 1 | 818,132 | `/src/OutGameUI/game.js` |
+| `_-620758693_485.wxapkg` | 1 | 386,481 | `/src/InGameUI/game.js` |
+| `_-1149524376_485.wxapkg` | 1 | 309,369 | `/src/Friend/game.js` |
+| `_2030090215_485.wxapkg` | 1 | 205,227 | `/src/XunBao/game.js` |
+| `_-1658550005_485.wxapkg` | 1 | 152,874 | `/src/SelectTabPlay/game.js` |
+| `_770383065_485.wxapkg` | 1 | 148,295 | `/src/Merged_Bag_BackFlow/game.js` |
+| `_-1660037836_485.wxapkg` | 1 | 147,561 | `/src/Merged_HeroCardSkinLink_GuideToAppLogin_SwapThreeCard_ThreeVSThree/game.js` |
+| `_18039217_485.wxapkg` | 1 | 144,587 | `/src/Merged_HongBaoShare_WSKActivity_CollapseEntry/game.js` |
+| `_-1387136830_485.wxapkg` | 1 | 138,650 | `/src/GuanDan/game.js` |
+| `_852740682_485.wxapkg` | 1 | 134,873 | `/src/ShopPanel2024/game.js` |
+| `_1934498235_485.wxapkg` | 1 | 128,989 | `/src/Merged_LuckyGoldenEgg_MouthlyCard_SelfSelectCard/game.js` |
+| `_532140684_485.wxapkg` | 1 | 128,512 | `/src/Merged_CPTrophy_BattlePass2026/game.js` |
+| `_1295955085_485.wxapkg` | 1 | 124,532 | `/src/Merged_Welfare_EndlessGift_Turnplate_Precious/game.js` |
+| `_1588684660_485.wxapkg` | 1 | 121,305 | `/src/Merged_ReloginBP_ZhenPinMiBao_MysteryShop_SelectCollectionScene_DailySign/game.js` |
+| `_-1386571365_485.wxapkg` | 1 | 118,139 | `/src/Merged_HongZhongMaJiang_GDY/game.js` |
+| `_-1117166294_485.wxapkg` | 1 | 114,422 | `/src/NewbieAndBackflow/game.js` |
+| `_1234607540_485.wxapkg` | 1 | 112,600 | `/src/BundledConfig/game.js` |
+| `_-631371710_485.wxapkg` | 1 | 110,840 | `/src/SNSFriend/game.js` |
+| `_1929568161_485.wxapkg` | 1 | 110,141 | `/src/Merged_DDZChallengeAct_PersonalInfo/game.js` |
+| `_119153555_485.wxapkg` | 1 | 106,469 | `/src/Merged_BeanBank_OneYuanGift_DaLiCardAct_HappyOrchard_Setting/game.js` |
+| `_-1186569014_485.wxapkg` | 1 | 103,695 | `/src/ShopPanel/game.js` |
+| `_2041422022_485.wxapkg` | 1 | 89,535 | `/src/Merged_NewPlayTraining_SocialTeam_GameCircle_DailySharing_PersonalInteractive/game.js` |
+| `_996840725_485.wxapkg` | 1 | 81,991 | `/src/DreamGold/game.js` |
+| `_-596235304_485.wxapkg` | 1 | 80,421 | `/src/ShareOp/game.js` |
+| `_-1008183479_485.wxapkg` | 1 | 79,042 | `/src/BuyBeans/game.js` |
+| `_1794491785_485.wxapkg` | 1 | 71,670 | `/src/Merged_ScreenShotShare_DailyGift_WishingWell_AdTreasure_FirstRecharge/game.js` |
+| `_-1754023504_485.wxapkg` | 1 | 54,984 | `/UnityBundleInfo.js` |
+| `_-1755822441_485.wxapkg` | 1 | 54,492 | `/src/Merged_CertainlyWinLottery_Feedback_LuckyCharm_CustomVideoAd_Bankrupt/game.js` |
+| `_1008350868_485.wxapkg` | 1 | 39,998 | `/src/Merged_PlayModelRule_GamePromotionActivity_GuideAHP_FourLandlord_RedeemPrizes/game.js` |
+| `_1107759958_485.wxapkg` | 1 | 31,025 | `/src/Merged_Theme_CooperationActivities_XunDengJianLi_AdAutoTransformToShare_ShakeCoupon/game.js` |
+| `_-278508434_485.wxapkg` | 1 | 20,411 | `/src/Merged_PrivacyCompliance_BombCard_SelectTeamMode_IncreaseGet_DouXian/game.js` |
+| `_185967705_485.wxapkg` | 1 | 16,544 | `/src/Merged_LianZha_ThreeKingdom_GuideDownList_DailyBeans_GoodReputation/game.js` |
+| `_-1938730031_485.wxapkg` | 1 | 2,417 | `/src/Merged_Mahjong8Act_GameDesk_RunFast_BeginnerGuide_TwoVTwo/game.js` |
+
+### 5.3 关键文件导读（与模块相关）
+
+| 分包 | 文件 | 内容 |
+|---|---|---|
+| `_400978107_485` | `/src/Common/game.js` | 485 四人斗地主+托管核心：`g.e3c.order()`、`g.S2c`（托管控制器 `local req trust`/`trustType`）、`g.T2c`（`playerOpDefault timer`/`trustGive()`→`w_()`→`mIc`）、叫分 UI（`tCk/Nsf/ACk/BCk/CCk/DCk`→`le.order(1/0/3/4/5/6)`）、牌集类 `g.Wo`（`Size()/la(i)`） |
+| `_-620758693_485` | `/src/InGameUI/game.js` | 网络请求：`WPh(a)`（叫分 `CGa`）、`Ihg(a)`（托管 `Jc`）、`l5e`、`Pg` 等；`g.S.Fh` 绑定类 |
+| `_1252569603_485` | `/src/GameBase/game.js` | 引擎/状态：`g.Hy`（每局逻辑实例）、`g.S.qa` 代理、`g.S.Jb`（`Uh().dD` trustType、`YQh()` 最高叫分）、`g.S.Xb`（`zx()`、`te()`、`Mh()`、`DX/Kca`）、`NumberToLevel` |
+| `_468376753_485` / `_-2091833040_485` | `/game.js`（主包） | 启动、`launcher.loadModule`/`require`、内嵌 `src/Unity/runtime.js`、`Bootstrap.js`、`ModuleJSAppRoot.js`、app-config（140 个 subPackages） |
+| `_-1621635973_485` | `/src/GameSvr/game.js` | 服务端消息与房间逻辑 |
+| `_63611552_485` | `/wasmcode/*`（br+js） | Unity WebGL wasm 块 |
+| `_-885060785_485` | `/framework/game.js` | Unity framework |
+| `_53256342_485` | `/src/MainCocos/game.js` | Cocos 主入口 |
+| `_-1754023504_485` | `/UnityBundleInfo.js` | `GameGlobal.unityResInfo` 资源索引 |
+
+### 5.4 关键 485 Cocos 逆向要点（摘要）
+
+- 叫分链路：`g.S.qa.Ja().order(a)` → `g.S.Fh.WPh(a)`（`CGa: typeof a==="boolean" ? (a?1:0) : a`）→ `g.S.Xb.DX(0,a)`；`order(3/4/5/6)`=手动 1/2/3 分与不叫，`order(false)`/`order(0)`=托管不叫（`T2c`→`kM[9]=Nsf`→`order(!1)`）。
+- `YQh()`=全场 `kxa` 最大（3=未叫，4/5/6=1/2/3 分）；trustType 1=ClientTrust、9=叫牌期本地托管、4=服务端托管。
+- `g.pG().Jh`=PlayingMethod（4 人斗地主=7，由 `g.n3c.initData(){g.lH(7)}` 设置）；`g.S.Xb.te()`=人数（4）。
+- 手牌：`g.OH.instance.xg(0)`（`g.Wo` 牌集）；`Number()`：1=A、2=2、3..13=3..K、14=小王、15=大王。
+- 两处 V8 类（PathClassLoader 与 DelegateLastClassLoader）；`V8.r` 批次不含 `src/Unity/Module*`（485 不加载 Unity 子包，`rt.m` 为空，旧 module 58597 不存在）。
+
+## 6. 真机验证摘要（2027-01-01 ~ 01-02，Redmi 23049RAD8C / Android 13 / LSPosed v2.2.1）
+
+- 修复 3 层 v1 根因：DelegateLastClassLoader 的第二份 V8；485 无 ModuleInGameBase 批次；`WeakHashMap` 对 V8 哈希致 `_identityHash` SIGSEGV。
+- `prelude_injected` 成功；`cocos_g_found → cocos_wph_wrapped → cocos_order_wrapped`；`order(false)` 决策 3 次命中托管过滤（trust=1、PlayingMethod=7、players=4）。
+- 2027-01-02 10:05 首次改写：`score=27.75 → finalOrder=6（3分）`；用户随后要求"最高 1 分 + 炸弹门槛"。
+- 10:51：新门槛下 `totalBombCount=2 → below_bid_threshold`，保持不叫（且 `currentMaxOrder=4` 已有人叫分 → 放弃）。
+- 已知原版托管出牌缺陷：`mIc` 对"上家是队友"只处理 `Sb() 1/3/5/7` 等分支、无对子分支、无"能一手走完"检查 → 队友出对子、自己能压完时不出（详见 `analysis/ai_enhance_4p/DEVICE_VALIDATION_REPORT.md`）。
+
+## 7. 校验
+
+- `wxapkg485_sha256.csv`（41 个 wxapkg 的 sha256）
+- `wxapkg485_manifest.json`（221 个成员 sha256）
+- `wxapkg483_module_ingamebase/manifest.json`（wxapkg sha256 `c6182cb0…`，game.js sha256 `a7bcc564…`）
+
+## 8. 已知限制与待办
+
+1. 出牌阶段托管 AI 未增强（原版 `mIc` 偏保守，含"能一手走完不识别"缺陷）。
+2. 炸弹门槛（约 0.065% 触发）需更多强牌样本验证。
+3. 手动叫牌 / 非目标玩法对照的正式样本未收集。
+4. 真机完整 logcat 与状态文件仅保留在本地 `F:\下载\DDZ\运行\DDZ_AI_Enhance_v2_diag\`，未上传。

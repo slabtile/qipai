@@ -1,0 +1,16 @@
+{
+  "packages": 1,
+  "members": 1,
+  "errors": [],
+  "entries": [
+    {
+      "member": "/src/Unity/ModuleInGameBase/game.js",
+      "package": "_-1565087784_483.wxapkg",
+      "sha256": "a7bcc564ac8de14c366c0f427a0e40f8b9d523fe0a65926c06b3eed797a8127e",
+      "size": 4431090,
+      "output": "wxapkg483_module_ingamebase/extracted/game.js"
+    }
+  ],
+  "wxapkg_sha256": "c6182cb033041666f935afac53d0402a7f4663178513ad15b6ba964bb083a396",
+  "wxapkg_size": 4431155
+}
