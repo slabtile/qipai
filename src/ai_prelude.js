@@ -25,6 +25,8 @@ const DEFAULT_CONFIG = Object.freeze({
   playThreatSampling: true,
   playMonteCarloSamples: 12,
   playThreatCandidateLimit: 16,
+  // Stage 15: focused estimate before protecting a teammate lead.
+  playTeammateThreatSamples: 64,
   playSearchEnabled: true,
   playSearchDepth: 2,
   playSearchWidth: 8,
@@ -564,7 +566,12 @@ var DDZAIPlayEvaluator = (function (root, factory) {
     // Exception: when the teammate itself has <= 2 cards (about to win) keep
     // protecting them even in the pressure zone.
     var teammateWinning = Number(ctx.teammateRemaining) >= 0 && Number(ctx.teammateRemaining) <= 2;
-    if (shouldProtectTeammate(ctx) && !ctx.urgent && (!ctx.pressure || teammateWinning)) {
+    // When the next player is the landlord and sampling says they can beat the
+    // teammate's lead, taking the trick is a defensive block, not teammate abuse.
+    var landlordCanTakeTeammateLead = ctx.landlordNextAfterSelf === true
+      && Number(ctx.teammateLeadThreatRisk) > 0;
+    if (shouldProtectTeammate(ctx) && !landlordCanTakeTeammateLead
+        && !ctx.urgent && (!ctx.pressure || teammateWinning)) {
       return { index: -1, pass: true, reason: 'protect_teammate', ranked: [], urgent: false };
     }
     // 2027-01-02 bomb discipline (user rule): do not answer a small lead with a
@@ -1965,6 +1972,14 @@ var DDZAIPlaySearch = (function (root, factory) {
       record.unseenReason = unseenInfo ? unseenInfo.reason : 'unavailable';
       record.unseenTotal = record.unseenValid ? Number(unseenInfo.unseenTotal) : -1;
       var unseen = record.unseenValid ? unseenInfo.counts : null;
+      var teammateLead = remainingValid && follow && landlordSeat >= 0 && landlordSeat !== 0
+        && lastActor >= 0 && lastActor !== 0 && lastActor !== landlordSeat;
+      // ProxyRound advances chair in seat order. Local chair 0 is followed by chair 1.
+      var landlordNextAfterSelf = roleKnown && landlordSeat === 1;
+      var teammateLeadThreatRisk = 0;
+      var teammateLeadThreatSamples = 0;
+      var teammateLeadThreatSampled = false;
+      var teammateLeadThreatReason = 'not_applicable';
       var opponentSizes = [];
       if (roleKnown) {
         for (var os = 1; os < 4; os++) {
@@ -1975,6 +1990,48 @@ var DDZAIPlaySearch = (function (root, factory) {
         }
       }
       record.opponentSeatCount = opponentSizes.length;
+      // Sample whether the next landlord can beat the teammate's lead.
+      // Invalid history or unsupported patterns fail closed to teammate protection.
+      if (teammateLead && landlordNextAfterSelf && unseen && landlordRemaining > 0 && lastGive) {
+        try {
+          var teammateLeadInfo = cocosCandidateInfo(g, lastGive, true);
+          var teammateLeadSampleable = teammateLeadInfo && (
+            teammateLeadInfo.size === 1 || teammateLeadInfo.size === 2
+            || teammateLeadInfo.size === 3 || teammateLeadInfo.isBomb
+          );
+          if (!teammateLeadSampleable) {
+            teammateLeadThreatReason = 'pattern_not_supported_by_sampler';
+          } else {
+            teammateLeadThreatSamples = Math.max(
+              1, Math.min(96, Math.max(sampleCount || 12,
+                Math.floor(Number(config.playTeammateThreatSamples) || 64)))
+            );
+            var teammateSeed = handNumbers.reduce(function (sum, value) {
+              return (sum * 33 + Number(value)) >>> 0;
+            }, 2401);
+            teammateSeed = (teammateSeed + landlordSeat * 104729
+              + lastGiveStrength * 65537 + Math.max(0, historyCount) * 8191) >>> 0;
+            var teammateThreat = DDZAIPlayEvaluator.estimateSampledThreat(
+              teammateLeadInfo, unseen, [landlordRemaining], teammateLeadThreatSamples, teammateSeed
+            );
+            teammateLeadThreatRisk = Number(teammateThreat && teammateThreat.risk) || 0;
+            teammateLeadThreatSampled = !!(teammateThreat && teammateThreat.samples > 0);
+            teammateLeadThreatReason = teammateThreat && teammateThreat.reason
+              ? teammateThreat.reason : (teammateLeadThreatSampled ? 'sampled' : 'sample_unavailable');
+          }
+        } catch (teammateThreatError) {
+          teammateLeadThreatReason = 'sample_error:' + errText(teammateThreatError);
+        }
+      } else if (teammateLead && landlordNextAfterSelf && !unseen) {
+        teammateLeadThreatReason = 'unseen_cards_invalid';
+      } else if (teammateLead && !landlordNextAfterSelf) {
+        teammateLeadThreatReason = 'landlord_not_next';
+      }
+      record.landlordNextAfterSelf = !!landlordNextAfterSelf;
+      record.teammateLeadThreatRisk = teammateLeadThreatRisk;
+      record.teammateLeadThreatSamples = teammateLeadThreatSamples;
+      record.teammateLeadThreatSampled = teammateLeadThreatSampled;
+      record.teammateLeadThreatReason = teammateLeadThreatReason;
       var risks = new Array(candidates.length).fill(0);
       var sampleCount = Math.max(0, Math.min(64, Number(config.playMonteCarloSamples) || 12));
       var riskLimit = Math.max(1, Math.min(64, Math.floor(Number(config.playThreatCandidateLimit) || 16)));
@@ -2022,12 +2079,8 @@ var DDZAIPlaySearch = (function (root, factory) {
         record.riskSamplingUsed = record.riskCandidatesEvaluated > 0;
       }
       record.riskSamplingMs = Date.now() - riskStartedAt;
-
-      var teammateLead = remainingValid && follow && landlordSeat >= 0 && landlordSeat !== 0
-        && lastActor >= 0 && lastActor !== 0 && lastActor !== landlordSeat;
-      // Farmer perspective: the other farmer (if any) is the teammate. When that
-      // teammate has <= 2 cards left they are about to win — keep protecting them
-      // even in the pressure zone.
+      // Keep protecting a near-empty teammate unless the next landlord can take
+      // over the trick based on the focused threat sample.
       var teammateRemaining = -1;
       if (remainingValid && landlordSeat > 0) {
         for (var ts = 1; ts < 4; ts++) {
@@ -2049,6 +2102,8 @@ var DDZAIPlaySearch = (function (root, factory) {
         landlordRemaining: landlordRemaining,
         enemyRemaining: enemyRemaining,
         teammateRemaining: teammateRemaining,
+        landlordNextAfterSelf: landlordNextAfterSelf,
+        teammateLeadThreatRisk: teammateLeadThreatRisk,
         lastGiveIsBomb: lastGiveIsBomb,
         lastGiveSize: lastGiveSize,
         lastGiveType: lastGiveType,
@@ -2087,6 +2142,7 @@ var DDZAIPlaySearch = (function (root, factory) {
       record.landlordSeat = landlordSeat;
       record.landlordRemaining = landlordRemaining;
       record.teammateLead = teammateLead;
+      record.teammateProtectionBypassed = !!(teammateLead && landlordNextAfterSelf && teammateLeadThreatRisk > 0);
       record.urgent = urgent;
       record.candidateCount = candidates.length;
       record.catalogCount = catalog.length;
@@ -2463,9 +2519,11 @@ var DDZAIPlaySearch = (function (root, factory) {
   function compactCocosDecision(record) {
     if (!record || typeof record !== 'object') return null;
     var keys = ['at','phase','action','reason','changed','turnChair','turnSeq','turnAgeMs','turnGuardAccepted','isLead','lastActor',
-      'landlordSeat','landlordRoleKnown','remainingValid','handSize','lastGiveSize','lastGiveType','lastGiveStrength',
-      'candidateCount','catalogCount','selectedSize','selectedType','selectedStrength','selectedRuleAllowed',
-      'originalRuleAllowed','urgent','pressure','teammateLead','riskSamplingUsed','riskCandidatesEvaluated',
+      'landlordSeat','landlordRemaining','landlordRoleKnown','landlordNextAfterSelf','remainingValid','handSize',
+      'lastGiveSize','lastGiveType','lastGiveStrength','lastGiveIsBomb','candidateCount','catalogCount',
+      'selectedSize','selectedType','selectedStrength','selectedRuleAllowed','originalRuleAllowed','urgent','pressure',
+      'teammateLead','teammateLeadThreatRisk','teammateLeadThreatSamples','teammateLeadThreatSampled',
+      'teammateLeadThreatReason','teammateProtectionBypassed','riskSamplingUsed','riskCandidatesEvaluated',
       'hookDurationMs','nativeMIcMs','searchDurationMs','riskSamplingMs','selectedSignature'];
     var out = {};
     for (var i = 0; i < keys.length; i++) if (record[keys[i]] !== undefined) out[keys[i]] = record[keys[i]];
@@ -2477,9 +2535,14 @@ var DDZAIPlaySearch = (function (root, factory) {
     var out = {};
     for (var key in source) {
       if (!Object.prototype.hasOwnProperty.call(source, key)) continue;
-      if (key === 'playDecisions' || key === 'orderDecisions' || key === 'wphCalls' || key === 'ihgCalls' || key === 'ctCalls' || key === 'lastState') continue;
+      if (key === 'playDecisions' || key === 'orderDecisions' || key === 'wphCalls'
+          || key === 'ihgCalls' || key === 'ctCalls' || key === 'lastState'
+          // The event bus owns listener context, which points back to cocos.
+          // Keeping the bus in Status creates a JSON serialization cycle.
+          || key === 'turnListenerBus' || key === 'turnListener') continue;
       out[key] = source[key];
     }
+    out.turnListenerBusAttached = !!source.turnListenerBus;
     out.playDecisions = (source.playDecisions || []).slice(-12).map(compactCocosDecision).filter(Boolean);
     out.orderDecisions = (source.orderDecisions || []).slice(-8).map(compactCocosDecision).filter(Boolean);
     out.wphCalls = (source.wphCalls || []).slice(-4);
@@ -2524,7 +2587,12 @@ var DDZAIPlaySearch = (function (root, factory) {
         cocos: compactCocosStatus(state.cocos)
       };
       fs.writeFileSync(statusPath, JSON.stringify(out, null, 2), 'utf8');
-    } catch (_) {}
+    } catch (statusErr) {
+      try {
+        cocos.diag.statusWriteFailures = (Number(cocos.diag.statusWriteFailures) || 0) + 1;
+        cocos.diag.lastStatusWriteError = errText(statusErr);
+      } catch (_) {}
+    }
   }
 
   function setStage(stage, extra) {
