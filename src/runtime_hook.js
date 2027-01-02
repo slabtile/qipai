@@ -389,7 +389,6 @@
       var history = proxy && Array.isArray(proxy.zw) ? proxy.zw : [];
       for (var h = 0; h < history.length; h++) {
         var record = history[h];
-        if (record && record.Xi === 0) continue;
         subtract(cocosSafeSetNumbers(record && record.Gh));
       }
     } catch (_) {}
@@ -679,7 +678,8 @@
 
     function cocosWrapLogicObject(g, ja) {
     try {
-      if (!ja || typeof ja.order !== 'function' || ja.order.__ddz_order_wrapped) return;
+      if (!ja || typeof ja.order !== 'function') return;
+      if (ja.order.__ddz_order_wrapped) { cocosWrapPlayProxy(g, ja); return; }
       var origOrder = ja.order;
       var wrapped = function(a) {
         var use = a;
