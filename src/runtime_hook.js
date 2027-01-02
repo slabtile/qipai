@@ -1,69 +1,581 @@
 /* Appended after bid_evaluator.js inside the AI prelude IIFE. */
 (function installDDZAIEnhance() {
   var G = (typeof GameGlobal !== 'undefined' && GameGlobal)
-    ? GameGlobal : ((typeof global !== 'undefined') ? global : this);
-  if (G.__ddz_ai_enhance && G.__ddz_ai_enhance.installed) return;
+    ? GameGlobal : ((typeof global !== 'undefined' && global) ? global : null);
+  if (!G) {
+    try { G = (typeof globalThis !== 'undefined') ? globalThis : null; } catch (_) { G = null; }
+  }
+  if (!G) return;
 
-  var state = G.__ddz_ai_enhance || { installed: false, hooked: false, factoryWrapped: false, error: null };
-  G.__ddz_ai_enhance = state;
+  function errText(e) {
+    try { return String(e).slice(0, 180); } catch (_) { return 'unknown_error'; }
+  }
+  function safeStringify(v) {
+    try { return JSON.stringify(v); } catch (_) { return ''; }
+  }
+  function safeConsole(msg) {
+    try {
+      if (typeof console !== 'undefined' && console && typeof console.log === 'function') {
+        console.log('[DDZAI][JS] ' + msg);
+      }
+    } catch (_) {}
+  }
+
+  var existing = null;
+  try { existing = G.__ddz_ai_enhance || null; } catch (_) {}
+  if (existing && existing.version === 'v2' && existing.preludeStarted) {
+    safeConsole('prelude_already_started');
+    return;
+  }
+
+  var state = (existing && typeof existing === 'object') ? existing : {};
+  state.version = 'v2';
+  state.preludeStarted = true;
+  state.storageReady = false;
+  state.storageError = null;
+  state.configCorrupt = false;
+  state.runtimeFound = false;
+  state.factoryWrapped = false;
+  state.serviceClassFound = false;
+  state.hooked = false;
+  state.lastStage = 'prelude_started';
+  state.lastError = null;
+  state.installed = true;
+  if (!Array.isArray(state.stageHistory)) state.stageHistory = [];
+  try { G.__ddz_ai_enhance = state; } catch (_) {}
+
   var config = Object.assign({}, DEFAULT_CONFIG);
   var fs = null;
   var basePath = null;
   var configPath = null;
   var logPath = null;
+  var statusPath = null;
   var runtimeRef = null;
+  var pendingRecords = [];
+  var storageAttempts = 0;
+  var STORAGE_MAX_ATTEMPTS = 25;
+  var RUNTIME_POLL_MAX = 300;
+  var MODULE_POLL_MAX = 300;
+  var MODULE_ID = 58597;
+  var selfWrappedClasses = [];
+
+  // wxapkg 485 Cocos probe: the in-game 4p DDZ + trust logic moved to the
+  // Cocos namespace (GameGlobal.txHappy). The probe records order/trust
+  // sends; the order hook raises a trusted pass (order(false)) to a scored bid.
+  var COCOS_LEVELS = {
+    normal: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+    smallJoker: 14,
+    bigJoker: 15,
+    two: 13,
+    ace: 12,
+    king: 11,
+    queen: 10
+  };
+  var cocos = {
+    gFound: false,
+    wphWrapped: false,
+    ihgWrapped: false,
+    ctWrapped: false,
+    jaWrapped: false,
+    orderWrapped: false,
+    orderWrapCount: 0,
+    wphCalls: [],
+    ihgCalls: [],
+    ctCalls: [],
+    orderDecisions: [],
+    lastState: null,
+    lastError: null,
+    dirty: 0
+  };
+  state.cocos = cocos;
+  var cocosGRef = null;
+  var cocosTicker = null;
+  var cocosRounds = 0;
+  var COCOS_MAX_ROUNDS = 7200;
+
+  // Engine card Number() -> CNewCard level (1..13 ranks, 14 small, 15 big).
+  function cocosNumberToLevel(n) {
+    switch (n) {
+      case 3: return 1;
+      case 4: return 2;
+      case 5: return 3;
+      case 6: return 4;
+      case 7: return 5;
+      case 8: return 6;
+      case 9: return 7;
+      case 10: return 8;
+      case 11: return 9;
+      case 12: return 10;
+      case 13: return 11;
+      case 1: return 12;
+      case 2: return 13;
+      case 14: return 14;
+      case 15: return 15;
+      default: return 0;
+    }
+  }
+
+  function cocosG() {
+    try {
+      var gg = (typeof GameGlobal !== 'undefined' && GameGlobal) ? GameGlobal : null;
+      if (gg && gg.txHappy && gg.txHappy.S) return gg.txHappy;
+      if (typeof window !== 'undefined' && window && window.txHappy && window.txHappy.S) return window.txHappy;
+    } catch (_) {}
+    return null;
+  }
+
+  function cocosSnapshot(g, note) {
+    var snap = { at: new Date().toISOString(), note: note || '' };
+    try {
+      var jb = g.S.Jb;
+      if (jb) {
+        try { if (typeof jb.Uh === 'function') snap.trustType = jb.Uh().dD; } catch (_) {}
+        try { if (typeof jb.YQh === 'function') snap.maxOrder = jb.YQh(); } catch (_) {}
+      }
+      var ja = (g.S.qa && typeof g.S.qa.Ja === 'function') ? g.S.qa.Ja() : null;
+      if (ja && typeof ja.Ui === 'function') {
+        try { snap.playingMethod = ja.Ui(); } catch (_) {}
+      }
+      var xb = g.S.Xb;
+      if (xb && typeof xb.zx === 'function') {
+        try {
+          var z0 = xb.zx(0);
+          if (z0) {
+            snap.gi = z0.Gi;
+            snap.cJ = z0.cJ;
+            snap.jk = (z0.jk === undefined ? 'undef' : z0.jk);
+          }
+        } catch (_) {}
+      }
+      var hand = null;
+      try { if (xb && typeof xb.xg === 'function') hand = xb.xg(0); } catch (_) {}
+      if (!hand || typeof hand.Size !== 'function') {
+        try { if (g.OH && g.OH.instance && typeof g.OH.instance.xg === 'function') hand = g.OH.instance.xg(0); } catch (_) {}
+      }
+      if (!hand || typeof hand.Size !== 'function') {
+        try {
+          if (ja && typeof ja.Ch === 'function' && typeof ja.ud === 'function') hand = ja.Ch().xg(0);
+        } catch (_) {}
+      }
+      if (hand && typeof hand.Size === 'function') {
+        var sz = 0;
+        try { sz = Number(hand.Size()); } catch (_) {}
+        snap.handSize = sz;
+        var cards = [];
+        for (var i = 0; i < sz && i < 30; i++) {
+          try {
+            var c = (typeof hand.la === 'function') ? hand.la(i) : (hand.Of ? hand.Of[i] : null);
+            if (c && typeof c.Number === 'function') cards.push(Number(c.Number()));
+          } catch (_) {}
+        }
+        snap.cards = cards;
+      }
+    } catch (e) { snap.error = errText(e); }
+    return snap;
+  }
+
+  function cocosWrap(g) {
+    try {
+      var fh = g.S && g.S.Fh;
+      if (fh && typeof fh.WPh === 'function' && !fh.WPh.__ddz_wrapped) {
+        var origWph = fh.WPh;
+        var wph = function(a) {
+          try {
+            var snap = cocosSnapshot(g, 'WPh');
+            snap.arg = (typeof a === 'boolean') ? ('bool:' + a) : (typeof a + ':' + String(a));
+            if (cocos.wphCalls.length < 40) cocos.wphCalls.push(snap);
+            cocos.lastState = snap;
+            cocos.dirty++;
+          } catch (_) {}
+          return origWph.apply(this, arguments);
+        };
+        try { wph.__ddz_wrapped = true; } catch (_) {}
+        try {
+          fh.WPh = wph;
+          cocos.wphWrapped = true;
+          cocos.dirty++;
+          setStage('cocos_wph_wrapped', {});
+        } catch (_) {}
+      }
+      if (fh && typeof fh.Ihg === 'function' && !fh.Ihg.__ddz_wrapped) {
+        var origIhg = fh.Ihg;
+        var ihg = function(a) {
+          try {
+            if (cocos.ihgCalls.length < 20) {
+              cocos.ihgCalls.push({ at: new Date().toISOString(), arg: String(a) });
+            }
+            cocos.dirty++;
+          } catch (_) {}
+          return origIhg.apply(this, arguments);
+        };
+        try { ihg.__ddz_wrapped = true; } catch (_) {}
+        try { fh.Ihg = ihg; cocos.ihgWrapped = true; cocos.dirty++; } catch (_) {}
+      }
+      var jb = g.S && g.S.Jb;
+      if (jb && typeof jb.CT === 'function' && !jb.CT.__ddz_wrapped) {
+        var origCt = jb.CT;
+        var ct = function(a, b) {
+          try {
+            if (cocos.ctCalls.length < 30) {
+              cocos.ctCalls.push({ at: new Date().toISOString(), chair: Number(a), trust: Number(b) });
+            }
+            cocos.dirty++;
+          } catch (_) {}
+          return origCt.apply(this, arguments);
+        };
+        try { ct.__ddz_wrapped = true; } catch (_) {}
+        try { jb.CT = ct; cocos.ctWrapped = true; cocos.dirty++; } catch (_) {}
+      }
+      cocosWrapLogic(g);
+    } catch (e) { cocos.lastError = errText(e); }
+  }
+
+  function cocosReadTrustType(g) {
+    try { return Number(g.S.Jb.Uh().dD); } catch (_) { return -1; }
+  }
+
+  function cocosReadPlayingMethod(g) {
+    try { return Number(g.pG().Jh); } catch (_) { return -1; }
+  }
+
+  function cocosDecide(g) {
+    var record = { at: new Date().toISOString(), phase: 'cocos_order', order: 3, reason: 'context_unavailable' };
+    try {
+      if (!config.enabled) { record.reason = 'disabled'; return record; }
+      var trustType = cocosReadTrustType(g);
+      record.trust = trustType;
+      if (trustType !== 1 && trustType !== 9) { record.reason = 'not_client_trust'; return record; }
+      var jh = cocosReadPlayingMethod(g);
+      record.playingMethod = jh;
+      if (jh !== Number(config.targetPlayingMethod)) { record.reason = 'wrong_playing_method'; return record; }
+      var players = -1;
+      try { players = Number(g.S.Xb.te()); } catch (_) {}
+      record.players = players;
+      if (players !== 4) { record.reason = 'not_four_player_mode'; return record; }
+      var hand = null;
+      try { if (g.S.Xb && typeof g.S.Xb.xg === 'function') hand = g.S.Xb.xg(0); } catch (_) {}
+      if (!hand || typeof hand.Size !== 'function') {
+        try { if (g.OH && g.OH.instance && typeof g.OH.instance.xg === 'function') hand = g.OH.instance.xg(0); } catch (_) {}
+      }
+      if (!hand || typeof hand.Size !== 'function') {
+        try {
+          var jaLogic = (g.S.qa && typeof g.S.qa.Ja === 'function') ? g.S.qa.Ja() : null;
+          if (jaLogic && typeof jaLogic.Ch === 'function' && typeof jaLogic.ud === 'function') hand = jaLogic.Ch().xg(0);
+        } catch (_) {}
+      }
+      if (!hand || typeof hand.Size !== 'function') { record.reason = 'hand_unavailable'; return record; }
+      var handSize = Number(hand.Size());
+      record.handSize = handSize;
+      if (!Number.isFinite(handSize) || handSize < Number(config.minHandSize) || handSize > Number(config.maxHandSize)) {
+        record.reason = 'invalid_hand'; return record;
+      }
+      var counts = new Array(16).fill(0);
+      for (var i = 0; i < handSize; i++) {
+        var card = null;
+        try { card = (typeof hand.la === 'function') ? hand.la(i) : (hand.Of ? hand.Of[i] : null); } catch (_) {}
+        if (!card || typeof card.Number !== 'function') continue;
+        var level = cocosNumberToLevel(Number(card.Number()));
+        if (level >= 1 && level <= 15) counts[level]++;
+      }
+      var currentMaxOrder = 3;
+      try {
+        var yq = Number(g.S.Jb.YQh());
+        if (Number.isFinite(yq) && yq > 3) currentMaxOrder = yq;
+      } catch (_) {}
+      record.currentMaxOrder = currentMaxOrder;
+      var decision = evaluateFourPlayerBid({
+        counts: counts,
+        levels: COCOS_LEVELS,
+        handSize: handSize,
+        currentMaxOrder: currentMaxOrder,
+        playingMethod: jh
+      }, config);
+      record.order = decision.order;
+      record.score = decision.score;
+      record.desiredOrder = decision.desiredOrder;
+      record.bombCount = decision.bombCount;
+      record.longBombCount = decision.longBombCount;
+      record.fourJokerBomb = decision.fourJokerBomb;
+      record.totalBombCount = decision.totalBombCount;
+      record.reason = decision.reason;
+      return record;
+    } catch (e) {
+      record.reason = 'evaluation_error';
+      record.error = errText(e);
+      return record;
+    }
+  }
+
+  function cocosWrapLogicObject(g, ja) {
+    try {
+      if (!ja || typeof ja.order !== 'function' || ja.order.__ddz_order_wrapped) return;
+      var origOrder = ja.order;
+      var wrapped = function(a) {
+        var use = a;
+        if (a === false || a === 0) {
+          var decision = null;
+          try { decision = cocosDecide(g); } catch (e) { decision = { order: 3, reason: 'evaluation_error', error: errText(e) }; }
+          try {
+            var wanted = decision ? Number(decision.order) : NaN;
+            if (Number.isFinite(wanted) && wanted > 3) use = wanted;
+          } catch (_) {}
+          try {
+            var rec = {};
+            if (decision) {
+              for (var k in decision) {
+                if (Object.prototype.hasOwnProperty.call(decision, k)) rec[k] = decision[k];
+              }
+            }
+            rec.at = new Date().toISOString();
+            rec.originalArg = (a === false) ? 'false' : String(a);
+            rec.finalOrder = (use === a) ? 3 : use;
+            rec.changed = (use !== a);
+            if (cocos.orderDecisions.length < 40) cocos.orderDecisions.push(rec);
+            cocos.lastState = rec;
+            appendLog(rec);
+            cocos.dirty++;
+            writeStatus();
+            if (rec.changed) safeConsole('cocos_order_changed false->' + use + ' score=' + rec.score + ' reason=' + rec.reason);
+          } catch (_) {}
+        }
+        if (use !== a) return origOrder.call(this, use);
+        return origOrder.apply(this, arguments);
+      };
+      try { wrapped.__ddz_order_wrapped = true; } catch (_) {}
+      try {
+        ja.order = wrapped;
+        cocos.orderWrapped = true;
+        cocos.orderWrapCount = (cocos.orderWrapCount || 0) + 1;
+        cocos.dirty++;
+        setStage('cocos_order_wrapped', {});
+      } catch (e) { cocos.lastError = 'order_wrap_assign_failed:' + errText(e); }
+    } catch (e) { cocos.lastError = 'order_wrap_error:' + errText(e); }
+  }
+
+  function cocosWrapLogic(g) {
+    try {
+      var qa = g.S && g.S.qa;
+      if (!qa || typeof qa.Ja !== 'function') return;
+      if (!qa.Ja.__ddz_ja_wrapped) {
+        var origJa = qa.Ja;
+        var wja = function() {
+          var j = origJa.apply(this, arguments);
+          try { cocosWrapLogicObject(g, j); } catch (_) {}
+          return j;
+        };
+        try { wja.__ddz_ja_wrapped = true; } catch (_) {}
+        try { qa.Ja = wja; cocos.jaWrapped = true; } catch (e) { cocos.lastError = 'ja_wrap_assign_failed:' + errText(e); }
+      }
+      try { cocosWrapLogicObject(g, qa.Ja()); } catch (_) {}
+    } catch (e) { cocos.lastError = 'logic_wrap_error:' + errText(e); }
+  }
+
+  function cocosTick() {
+    cocosTicker = null;
+    cocosRounds++;
+    try {
+      if (!cocosGRef) cocosGRef = cocosG();
+      if (cocosGRef) {
+        if (!cocos.gFound) {
+          cocos.gFound = true;
+          cocos.dirty++;
+          setStage('cocos_g_found', {});
+        }
+        cocosWrap(cocosGRef);
+        if (cocos.dirty > 0) {
+          cocos.dirty = 0;
+          writeStatus();
+        }
+      }
+    } catch (e) { cocos.lastError = errText(e); }
+    if (cocosRounds < COCOS_MAX_ROUNDS && typeof setTimeout === 'function') {
+      try { cocosTicker = setTimeout(cocosTick, 500); } catch (_) {}
+    }
+  }
+
+  function startCocosProbe() {
+    if (cocosTicker || typeof setTimeout !== 'function') return;
+    try { cocosTicker = setTimeout(cocosTick, 500); } catch (_) {}
+  }
+
+  function writeStatus() {
+    if (!fs || !statusPath) return;
+    try {
+      var out = {
+        schema: 'ddz.ai_enhance_status.v2',
+        at: new Date().toISOString(),
+        version: state.version,
+        preludeStarted: !!state.preludeStarted,
+        storageReady: !!state.storageReady,
+        storageError: state.storageError || null,
+        configCorrupt: !!state.configCorrupt,
+        runtimeFound: !!state.runtimeFound,
+        factoryWrapped: !!state.factoryWrapped,
+        serviceClassFound: !!state.serviceClassFound,
+        hooked: !!state.hooked,
+        lastStage: state.lastStage || null,
+        stageHistory: Array.isArray(state.stageHistory) ? state.stageHistory.slice(0, 40) : [],
+        lastError: state.lastError || null,
+        rtModuleCount: typeof state.rtModuleCount === 'number' ? state.rtModuleCount : null,
+        serviceClassName: state.serviceClassName || null,
+        reqOrderModuleId: typeof state.reqOrderModuleId === 'number' ? state.reqOrderModuleId : null,
+        moduleCount: typeof state.moduleCount === 'number' ? state.moduleCount : null,
+        scanRounds: typeof state.scanRounds === 'number' ? state.scanRounds : null,
+        discovered: state.discovered || null,
+        cocos: state.cocos || null
+      };
+      fs.writeFileSync(statusPath, JSON.stringify(out, null, 2), 'utf8');
+    } catch (_) {}
+  }
+
+  function setStage(stage, extra) {
+    state.lastStage = stage;
+    try {
+      state.stageHistory.push(stage);
+      if (state.stageHistory.length > 40) {
+        state.stageHistory = state.stageHistory.slice(state.stageHistory.length - 40);
+      }
+    } catch (_) {}
+    if (extra) {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) state[k] = extra[k];
+      }
+    }
+    safeConsole(stage + (extra ? ' ' + safeStringify(extra) : ''));
+    writeStatus();
+  }
 
   function getWx() {
-    try { return (typeof wx !== 'undefined' && wx) ? wx : G.wx; } catch (_) { return null; }
+    try { return (typeof wx !== 'undefined' && wx) ? wx : (G && G.wx ? G.wx : null); } catch (_) { return null; }
   }
+
   function initStorage() {
+    storageAttempts++;
     try {
       var w = getWx();
-      if (!w || !w.env || !w.env.USER_DATA_PATH || !w.getFileSystemManager) return;
+      if (!w || !w.env || !w.env.USER_DATA_PATH || typeof w.getFileSystemManager !== 'function') {
+        state.storageError = 'wx_fs_not_ready';
+        return false;
+      }
+      var manager = w.getFileSystemManager();
+      if (!manager || typeof manager.readFileSync !== 'function' || typeof manager.writeFileSync !== 'function') {
+        state.storageError = 'fs_manager_invalid';
+        return false;
+      }
       basePath = w.env.USER_DATA_PATH;
-      fs = w.getFileSystemManager();
+      fs = manager;
       configPath = basePath + '/DDZ_AI_Enhance_Config.json';
       logPath = basePath + '/DDZ_AI_Enhance_Log.json';
-      try {
-        var loaded = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-        if (loaded && typeof loaded === 'object') config = Object.assign({}, config, loaded);
-      } catch (_) {
-        try { fs.writeFileSync(configPath, JSON.stringify(config, null, 2), 'utf8'); } catch (_) {}
+      statusPath = basePath + '/DDZ_AI_Enhance_Status.json';
+      var raw = null;
+      var missing = false;
+      try { raw = fs.readFileSync(configPath, 'utf8'); } catch (readErr) { missing = true; }
+      if (missing) {
+        try { fs.writeFileSync(configPath, JSON.stringify(config, null, 2), 'utf8'); }
+        catch (writeErr) { state.storageError = 'write_config_failed:' + errText(writeErr); return false; }
+      } else {
+        var parsed = null;
+        var parsedOk = false;
+        try {
+          parsed = JSON.parse(raw);
+          parsedOk = !!(parsed && typeof parsed === 'object');
+        } catch (parseErr) {
+          state.configError = errText(parseErr);
+        }
+        if (parsedOk) {
+          config = Object.assign({}, DEFAULT_CONFIG, parsed);
+        } else {
+          state.configCorrupt = true;
+          config = Object.assign({}, DEFAULT_CONFIG);
+          safeConsole('config_corrupt_fallback_default ' + (state.configError || 'not_an_object'));
+        }
       }
-    } catch (e) { state.storageError = String(e); }
+      state.storageReady = true;
+      state.storageError = null;
+      state.storageAttempts = storageAttempts;
+      setStage('storage_ready', {});
+      flushPendingRecords();
+      return true;
+    } catch (e) {
+      state.storageError = 'storage_init_error:' + errText(e);
+      return false;
+    }
   }
+
+  function scheduleStorageRetry() {
+    if (state.storageReady) return;
+    if (storageAttempts >= STORAGE_MAX_ATTEMPTS) {
+      if (state.lastStage !== 'storage_unavailable') setStage('storage_unavailable', {});
+      return;
+    }
+    if (typeof setTimeout !== 'function') return;
+    var delay = storageAttempts < 5 ? 200 : 1000;
+    try {
+      setTimeout(function() {
+        if (initStorage()) return;
+        scheduleStorageRetry();
+      }, delay);
+    } catch (_) {}
+  }
+
   function appendLog(record) {
-    if (!fs || !logPath || !config.logDecisions) return;
+    try {
+      if (config && config.logDecisions === false) return;
+      if (!state.storageReady || !fs || !logPath) {
+        if (pendingRecords.length < 50) pendingRecords.push(record);
+        return;
+      }
+      writeRecord(record);
+    } catch (_) {}
+  }
+
+  function writeRecord(record) {
     try {
       var old = null;
-      try { old = JSON.parse(fs.readFileSync(logPath, 'utf8')); } catch (_) {}
+      try { old = JSON.parse(fs.readFileSync(logPath, 'utf8')); } catch (readErr) { old = null; }
       var records = old && Array.isArray(old.records) ? old.records : [];
       records.push(record);
       if (records.length > 200) records = records.slice(records.length - 200);
-      fs.writeFileSync(logPath, JSON.stringify({ schema: 'ddz.ai_enhance_log.v1', records: records }, null, 2), 'utf8');
-    } catch (_) {}
+      fs.writeFileSync(logPath, JSON.stringify({ schema: 'ddz.ai_enhance_log.v2', records: records }, null, 2), 'utf8');
+    } catch (writeErr) {
+      state.lastError = 'log_write_error:' + errText(writeErr);
+    }
   }
-  function moduleOf(rt, id) {
-    try { return rt(Number(id)); } catch (_) { return null; }
+
+  function flushPendingRecords() {
+    if (!state.storageReady) return;
+    while (pendingRecords.length > 0) {
+      var rec = pendingRecords.shift();
+      writeRecord(rec);
+    }
   }
+
+  function isValidRuntime(rt) {
+    try {
+      if (!rt) return false;
+      var t = typeof rt;
+      if (t !== 'function' && t !== 'object') return false;
+      return !!rt.m && typeof rt.m === 'object';
+    } catch (_) { return false; }
+  }
+
   function getRuntime() {
     try {
-      if (G.__stage222_p3 && G.__stage222_p3.rt && G.__stage222_p3.rt.m) return G.__stage222_p3.rt;
+      if (G.__stage222_p3 && G.__stage222_p3.rt && isValidRuntime(G.__stage222_p3.rt)) return G.__stage222_p3.rt;
     } catch (_) {}
     var req = null;
     try { if (typeof require === 'function') req = require; } catch (_) {}
     if (!req) { try { if (G && typeof G.require === 'function') req = G.require; } catch (_) {} }
     if (!req) return null;
-    try {
-      var rt = req('src/Unity/runtime.js');
-      if (rt && rt.m) return rt;
-    } catch (_) {}
-    try {
-      var rt2 = req('../runtime.js');
-      if (rt2 && rt2.m) return rt2;
-    } catch (_) {}
+    try { var rt = req('src/Unity/runtime.js'); if (isValidRuntime(rt)) return rt; } catch (_) {}
+    try { var rt2 = req('../runtime.js'); if (isValidRuntime(rt2)) return rt2; } catch (_) {}
     return null;
   }
+
+  function moduleOf(rt, id) {
+    try { return rt(Number(id)); } catch (_) { return null; }
+  }
+
   function makeLevels(base) {
     var normal = [];
     var first = Number(base.CARD_LEVEL_3);
@@ -82,20 +594,24 @@
       queen: Number(base.CARD_LEVEL_Q)
     };
   }
+
   function evaluateCurrentHand(rt) {
     var record = { at: new Date().toISOString(), order: 3, reason: 'context_unavailable' };
     try {
       if (!config.enabled) { record.reason = 'disabled'; return record; }
-      var playerModule = moduleOf(rt, 27744);
-      var cardModule = moduleOf(rt, 79572);
-      var baseModule = moduleOf(rt, 12432);
-      var algorithmModule = moduleOf(rt, 26701);
-      var roundModule = moduleOf(rt, 65512);
-      var trustModule = moduleOf(rt, 44288);
-      var modeModule = moduleOf(rt, 74918);
-      var sceneModule = moduleOf(rt, 10236);
-      if (!playerModule || !cardModule || !baseModule || !algorithmModule || !roundModule || !trustModule || !modeModule || !sceneModule) {
-        record.reason = 'required_module_missing'; return record;
+      var missing = [];
+      var playerModule = moduleOf(rt, 27744); if (!playerModule) missing.push(27744);
+      var cardModule = moduleOf(rt, 79572); if (!cardModule) missing.push(79572);
+      var baseModule = moduleOf(rt, 12432); if (!baseModule) missing.push(12432);
+      var algorithmModule = moduleOf(rt, 26701); if (!algorithmModule) missing.push(26701);
+      var roundModule = moduleOf(rt, 65512); if (!roundModule) missing.push(65512);
+      var trustModule = moduleOf(rt, 44288); if (!trustModule) missing.push(44288);
+      var modeModule = moduleOf(rt, 74918); if (!modeModule) missing.push(74918);
+      var sceneModule = moduleOf(rt, 10236); if (!sceneModule) missing.push(10236);
+      if (missing.length > 0) {
+        record.reason = 'required_module_missing';
+        record.missingModules = missing;
+        return record;
       }
       var playMode = Number(modeModule.F.GetPlayModeBySceneID(sceneModule.n.SceneID));
       var playingMethod = Number(algorithmModule.CCardTypeFactory.GetInstancePtr().GetPlayingMethod());
@@ -143,102 +659,357 @@
       record.bombCount = decision.bombCount;
       record.longBombCount = decision.longBombCount;
       record.fourJokerBomb = decision.fourJokerBomb;
+      record.totalBombCount = decision.totalBombCount;
       record.reason = decision.reason;
       return record;
     } catch (e) {
       record.reason = 'evaluation_error';
-      record.error = String(e).slice(0, 180);
+      record.error = errText(e);
       return record;
     }
   }
+
   function hookReqOrderClass(cls, rt) {
     try {
       if (typeof cls !== 'function' || !cls.prototype) return false;
       var proto = cls.prototype;
-      var original = proto.ReqOrder;
-      if (typeof original !== 'function' || original.__ddz_ai_enhance_wrapped) return false;
-      var wrapped = function(order) {
+      var original = null;
+      try { original = proto.ReqOrder; } catch (_) {}
+      if (typeof original !== 'function') {
+        if (!state.reqOrderMethodMissing) {
+          state.reqOrderMethodMissing = true;
+          var keys = [];
+          try { keys = Object.getOwnPropertyNames(proto).slice(0, 24); } catch (_) {}
+          setStage('req_order_method_missing', { protoKeys: keys });
+        }
+        return false;
+      }
+      if (original.__ddz_ai_enhance_wrapped) {
+        state.hooked = true;
+        var known = false;
+        for (var wi = 0; wi < selfWrappedClasses.length; wi++) {
+          if (selfWrappedClasses[wi] === cls) known = true;
+        }
+        if (!known && !state.alreadyInstalledLogged) {
+          state.alreadyInstalledLogged = true;
+          setStage('req_order_hook_already_installed', {});
+        }
+        return true;
+      }
+      var wrapped = function() {
         var args = Array.prototype.slice.call(arguments);
-        var requested = Number(args[0]);
-        if (requested === 3) {
-          var decision = evaluateCurrentHand(rt);
-          appendLog(decision);
-          if (decision.order > 3) args[0] = decision.order;
+        var originalOrder = args.length > 0 ? args[0] : undefined;
+        var finalOrder = originalOrder;
+        if (originalOrder === 3) {
+          var decision = null;
+          try {
+            decision = evaluateCurrentHand(rt);
+          } catch (evalErr) {
+            decision = { order: 3, reason: 'evaluation_error', error: errText(evalErr) };
+          }
+          try {
+            var wanted = decision ? Number(decision.order) : NaN;
+            if (Number.isFinite(wanted) && wanted > 3) {
+              args[0] = wanted;
+              finalOrder = wanted;
+            }
+          } catch (_) {}
+          try {
+            var record = {};
+            if (decision) {
+              for (var k in decision) {
+                if (Object.prototype.hasOwnProperty.call(decision, k)) record[k] = decision[k];
+              }
+            }
+            record.at = new Date().toISOString();
+            record.originalOrder = originalOrder;
+            record.finalOrder = finalOrder;
+            record.reason = (decision && decision.reason) ? decision.reason : 'no_decision';
+            appendLog(record);
+            safeConsole('req_order_decided originalOrder=' + originalOrder + ' finalOrder=' + finalOrder
+              + ' reason=' + record.reason
+              + (record.score !== undefined ? ' score=' + record.score : ''));
+          } catch (_) {}
         }
         return original.apply(this, args);
       };
       try { wrapped.__ddz_ai_enhance_wrapped = true; } catch (_) {}
-      try { proto.ReqOrder = wrapped; }
-      catch (e) {
-        try { Object.defineProperty(proto, 'ReqOrder', { value: wrapped, writable: true, configurable: true }); }
-        catch (_) { return false; }
+      var assigned = false;
+      try { proto.ReqOrder = wrapped; assigned = proto.ReqOrder === wrapped; } catch (_) { assigned = false; }
+      if (!assigned) {
+        try {
+          Object.defineProperty(proto, 'ReqOrder', { value: wrapped, writable: true, configurable: true });
+          assigned = proto.ReqOrder === wrapped;
+        } catch (_) { assigned = false; }
       }
+      if (!assigned) {
+        state.lastError = 'req_order_assign_failed';
+        return false;
+      }
+      selfWrappedClasses.push(cls);
       state.hooked = true;
-      state.hookClass = String(cls.name || '');
-      appendLog({ at: new Date().toISOString(), reason: 'hook_installed', hookClass: state.hookClass, moduleId: 58597 });
+      state.hookClass = '';
+      try { state.hookClass = String(cls.name || ''); } catch (_) {}
+      setStage('req_order_hook_installed', { hookClassName: state.hookClass });
+      appendLog({ at: new Date().toISOString(), reason: 'hook_installed', hookClassName: state.hookClass, moduleId: MODULE_ID });
       return true;
-    } catch (_) { return false; }
-  }
-  function installFactory(rt) {
-    try {
-      if (!rt || !rt.m) return false;
-      var originalFactory = rt.m[58597];
-      if (typeof originalFactory !== 'function') return false;
-      if (originalFactory.__ddz_ai_enhance_factory_wrapped) {
-        state.factoryWrapped = true;
-        return true;
-      }
-      var wrappedFactory = function(module, exports, req) {
-        var ret = originalFactory.apply(this, arguments);
-        try { if (exports && exports.w) hookReqOrderClass(exports.w, rt); } catch (_) {}
-        return ret;
-      };
-      try { wrappedFactory.__ddz_ai_enhance_factory_wrapped = true; } catch (_) {}
-      rt.m[58597] = wrappedFactory;
-      state.factoryWrapped = true;
-      // If the service module was already evaluated, attach to its cached export.
-      try {
-        if (typeof rt === 'function') {
-          var exp = rt(58597);
-          if (exp && exp.w) hookReqOrderClass(exp.w, rt);
-        }
-      } catch (_) {}
-      return true;
-    } catch (_) { return false; }
-  }
-  function installRuntime(rt) {
-    if (!rt || !rt.m) return false;
-    runtimeRef = rt;
-    state.runtimeFound = true;
-    installFactory(rt);
-    try {
-      if (typeof rt.C === 'function' && !rt.C.__ddz_ai_enhance_wrapped) {
-        var originalC = rt.C;
-        var wrappedC = function() {
-          var ret = originalC.apply(this, arguments);
-          try { installFactory(rt); } catch (_) {}
-          return ret;
-        };
-        wrappedC.__ddz_ai_enhance_wrapped = true;
-        rt.C = wrappedC;
-      }
-    } catch (_) {}
-    return state.hooked || state.factoryWrapped;
-  }
-  function pollRuntime(remaining) {
-    if (state.hooked || remaining <= 0) return;
-    try {
-      var rt = getRuntime();
-      if (rt) installRuntime(rt);
-      if (!state.hooked) setTimeout(function() { pollRuntime(remaining - 1); }, 100);
     } catch (e) {
-      state.error = String(e).slice(0, 180);
-      setTimeout(function() { pollRuntime(remaining - 1); }, 100);
+      state.lastError = 'hook_req_order_error:' + errText(e);
+      return false;
     }
   }
 
+  function tryHookFromExports(exp, rt) {
+    if (!exp) return false;
+    var cls = null;
+    try { cls = exp.w; } catch (getterErr) {
+      state.lastError = 'exports_w_getter_error:' + errText(getterErr);
+      return false;
+    }
+    if (typeof cls !== 'function') {
+      if (!state.exportsWMissing) {
+        state.exportsWMissing = true;
+        try { state.exportsKeys = Object.keys(exp).slice(0, 12); } catch (_) {}
+        setStage('exports_w_missing', {});
+      }
+      return false;
+    }
+    state.serviceClassFound = true;
+    var clsName = '';
+    try { clsName = String(cls.name || ''); } catch (_) {}
+    if (state.serviceClassName !== clsName) {
+      state.serviceClassName = clsName;
+      setStage('service_class_found', { serviceClassName: clsName });
+    }
+    return hookReqOrderClass(cls, rt);
+  }
+
+  function installFactory(rt) {
+    try {
+      if (!rt || !rt.m) return false;
+      var originalFactory = null;
+      try { originalFactory = rt.m[MODULE_ID]; } catch (_) {}
+      if (typeof originalFactory !== 'function') {
+        if (!state.moduleMissing) {
+          state.moduleMissing = true;
+          var mCount = 0;
+          try { mCount = Object.keys(rt.m).length; } catch (_) {}
+          setStage('module_58597_missing', { rtModuleCount: mCount });
+        }
+        return false;
+      }
+      if (!originalFactory.__ddz_ai_enhance_factory_wrapped) {
+        var wrappedFactory = function(module, exports, req) {
+          var ret = originalFactory.apply(this, arguments);
+          try {
+            var exp = (arguments.length > 1 && arguments[1]) ? arguments[1] : (module && module.exports);
+            tryHookFromExports(exp, rt);
+          } catch (e) {
+            state.lastError = 'factory_wrap_error:' + errText(e);
+          }
+          return ret;
+        };
+        try { wrappedFactory.__ddz_ai_enhance_factory_wrapped = true; } catch (_) {}
+        try {
+          rt.m[MODULE_ID] = wrappedFactory;
+        } catch (assignErr) {
+          state.lastError = 'factory_assign_failed:' + errText(assignErr);
+          return false;
+        }
+        state.factoryWrapped = true;
+        if (!state.factoryWrappedLogged) {
+          state.factoryWrappedLogged = true;
+          setStage('factory_wrapped', {});
+        }
+      } else {
+        state.factoryWrapped = true;
+      }
+      if (typeof rt === 'function') {
+        try {
+          var exp = rt(MODULE_ID);
+          if (exp) tryHookFromExports(exp, rt);
+        } catch (evalErr) {
+          if (!state.moduleEvalDeferredLogged) {
+            state.moduleEvalDeferredLogged = true;
+            safeConsole('module_58597_eval_deferred ' + errText(evalErr));
+          }
+        }
+      }
+      return true;
+    } catch (e) {
+      state.lastError = 'install_factory_error:' + errText(e);
+      return false;
+    }
+  }
+
+  var modulePollStarted = false;
+  var scanTicker = null;
+  var lastScanModuleCount = -1;
+  var scanRounds = 0;
+  var SCAN_MAX_ROUNDS = 1800;
+  var SCAN_MARKERS = [
+    ['reqOrderService', ['ReqOrder', 'SendGameSOMsg']],
+    ['maxOrderScore', ['GetPlayerMaxOrderScore']],
+    ['clientTrust', ['ClientTrust']],
+    ['is4PMode', ['Is4PMode']],
+    ['playerData', ['GetPlayerDataByViewChair']],
+    ['handCards', ['GetHandCards']],
+    ['levelConst3', ['CARD_LEVEL_3']],
+    ['levelNumber', ['LEVEL_NUMBER']],
+    ['cardTypeFactory', ['CCardTypeFactory']],
+    ['playModeByScene', ['GetPlayModeBySceneID']],
+    ['smallJoker', ['CARD_LEVEL_SMALLJOKER']],
+    ['getPlayingMethod', ['GetPlayingMethod']]
+  ];
+
+  function scanRuntimeModules(rt) {
+    try {
+      if (!rt || !rt.m) return;
+      var keys;
+      try { keys = Object.keys(rt.m || {}); } catch (_) { return; }
+      var mCount = keys.length;
+      if (mCount === lastScanModuleCount) return;
+      lastScanModuleCount = mCount;
+      scanRounds++;
+      var found = {};
+      for (var i = 0; i < keys.length; i++) {
+        var id = keys[i];
+        var f = null;
+        try { f = rt.m[id]; } catch (_) { continue; }
+        if (typeof f !== 'function') continue;
+        var src = '';
+        try { src = String(f); } catch (_) { continue; }
+        for (var k = 0; k < SCAN_MARKERS.length; k++) {
+          var marker = SCAN_MARKERS[k];
+          var name = marker[0];
+          if (found[name] && found[name].length >= 8) continue;
+          var needles = marker[1];
+          var all = true;
+          for (var n = 0; n < needles.length; n++) {
+            if (src.indexOf(needles[n]) < 0) { all = false; break; }
+          }
+          if (all) {
+            if (!found[name]) found[name] = [];
+            if (found[name].length < 8) found[name].push(Number(id));
+          }
+        }
+      }
+      state.discovered = found;
+      state.moduleCount = mCount;
+      state.scanRounds = scanRounds;
+      if (found.reqOrderService && found.reqOrderService.length > 0 && !state.hooked) {
+        for (var s = 0; s < found.reqOrderService.length; s++) {
+          var sid = found.reqOrderService[s];
+          try {
+            var exp = rt(sid);
+            var cls = exp && exp.w;
+            if (typeof cls === 'function' && cls.prototype && typeof cls.prototype.ReqOrder === 'function') {
+              state.reqOrderModuleId = sid;
+              setStage('module_discovered', { reqOrderModuleId: sid, moduleCount: mCount });
+              tryHookFromExports(exp, rt);
+              break;
+            }
+          } catch (_) {}
+        }
+      }
+      if (scanRounds <= 3 || scanRounds % 20 === 0) {
+        safeConsole('module_scan round=' + scanRounds + ' m=' + mCount + ' ' + safeStringify(found));
+      }
+      writeStatus();
+    } catch (e) {
+      state.lastError = 'module_scan_error:' + errText(e);
+    }
+  }
+
+  function startModuleScanner() {
+    if (scanTicker || typeof setTimeout !== 'function') return;
+    function tick() {
+      scanTicker = null;
+      if (runtimeRef) scanRuntimeModules(runtimeRef);
+      if (state.hooked) return;
+      if (scanRounds >= SCAN_MAX_ROUNDS) return;
+      try { scanTicker = setTimeout(tick, 1000); } catch (_) {}
+    }
+    try { scanTicker = setTimeout(tick, 1000); } catch (_) {}
+  }
+
+  function startModulePoll() {
+    if (modulePollStarted) return;
+    modulePollStarted = true;
+    if (typeof setTimeout !== 'function') return;
+    var attempts = 0;
+    function tick() {
+      attempts++;
+      if (state.hooked) return;
+      try { if (runtimeRef) installFactory(runtimeRef); } catch (e) { state.lastError = 'module_poll_error:' + errText(e); }
+      if (state.hooked) return;
+      if (attempts >= MODULE_POLL_MAX) {
+        if (!state.modulePollGaveUp) {
+          state.modulePollGaveUp = true;
+          setStage('module_poll_gave_up', { attempts: attempts });
+        }
+        return;
+      }
+      try { setTimeout(tick, 200); } catch (_) {}
+    }
+    try { setTimeout(tick, 200); } catch (_) {}
+  }
+
+  function installRuntime(rt) {
+    if (!isValidRuntime(rt)) return false;
+    runtimeRef = rt;
+    if (!state.runtimeFound) {
+      state.runtimeFound = true;
+      var mCount = 0;
+      var rtKeys = [];
+      try {
+        mCount = Object.keys(rt.m || {}).length;
+        rtKeys = Object.keys(rt).slice(0, 16);
+      } catch (_) {}
+      state.rtModuleCount = mCount;
+      setStage('runtime_found', { rtModuleCount: mCount, rtKeys: rtKeys });
+    }
+    installFactory(rt);
+    startModuleScanner();
+    if (state.hooked) return true;
+    startModulePoll();
+    return state.factoryWrapped;
+  }
+
+  function pollRuntime(remaining) {
+    if (state.hooked) return;
+    try {
+      if (runtimeRef) {
+        installFactory(runtimeRef);
+        if (state.hooked) return;
+      } else {
+        var rt = getRuntime();
+        if (rt) {
+          installRuntime(rt);
+          if (state.hooked) return;
+        }
+      }
+    } catch (e) {
+      state.lastError = 'poll_runtime_error:' + errText(e);
+    }
+    if (remaining <= 0) {
+      if (!state.runtimeFound && !state.runtimeNotFoundLogged) {
+        state.runtimeNotFoundLogged = true;
+        setStage('runtime_not_found', {});
+      }
+      return;
+    }
+    if (!state.runtimeFound && (remaining === RUNTIME_POLL_MAX || remaining % 50 === 0)) {
+      safeConsole('runtime_not_found attempt=' + (RUNTIME_POLL_MAX - remaining + 1));
+    }
+    if (typeof setTimeout === 'function') {
+      try { setTimeout(function() { pollRuntime(remaining - 1); }, 100); } catch (_) {}
+    }
+  }
+
+  setStage('prelude_started', {});
   initStorage();
-  state.installed = true;
-  state.config = config;
-  pollRuntime(300);
+  if (!state.storageReady) scheduleStorageRetry();
+  startCocosProbe();
+  pollRuntime(RUNTIME_POLL_MAX);
 })();

@@ -10,9 +10,14 @@ const DEFAULT_CONFIG = Object.freeze({
   targetPlayingMethod: 7,
   minHandSize: 20,
   maxHandSize: 30,
-  onePointThreshold: 18.5,
-  twoPointThreshold: 20.8,
-  threePointThreshold: 23.2,
+  // User policy (2027-01-02): trusted bidding never exceeds one point (order 4).
+  // If someone else already bid higher, the evaluator returns 3 (pass).
+  maxBidOrder: 4,
+  // User policy (2027-01-02): call one point only with overwhelming bomb power:
+  // at least 5 bombs, or 4 bombs where at least one is a multi-card bomb
+  // (5/6/7/8 cards of a kind). The four-joker bomb counts as one bomb.
+  bombBidMinBombs: 5,
+  bombBidLongBombMinBombs: 4,
   logDecisions: true
 });
 
@@ -115,12 +120,22 @@ function evaluateFourPlayerBid(input, config = {}) {
   result.bombCount = bombs;
   result.longBombCount = longBombs;
   result.fourJokerBomb = fourJokerBomb;
+  const totalBombs = bombs + (fourJokerBomb ? 1 : 0);
+  result.totalBombCount = totalBombs;
   result.reason = 'below_bid_threshold';
 
-  let desired = 3;
-  if (score >= Number(cfg.onePointThreshold)) desired = 4;
-  if (score >= Number(cfg.twoPointThreshold)) desired = 5;
-  if (score >= Number(cfg.threePointThreshold)) desired = 6;
+  // 2027-01-02 policy: the one-point bid is gated by bomb power only (score is
+  // kept for records). Five bombs qualify; four bombs qualify only when at
+  // least one of them is a multi-card bomb (5/6/7/8 cards of a kind).
+  const minBombs = Number(cfg.bombBidMinBombs);
+  const minBombsWithLong = Number(cfg.bombBidLongBombMinBombs);
+  const bombPower = (Number.isFinite(minBombs) && totalBombs >= minBombs)
+    || (Number.isFinite(minBombsWithLong) && totalBombs >= minBombsWithLong && longBombs >= 1);
+  let desired = bombPower ? 4 : 3;
+  const maxBidOrder = Number(cfg.maxBidOrder);
+  if (Number.isFinite(maxBidOrder) && maxBidOrder >= 3 && desired > maxBidOrder) {
+    desired = maxBidOrder;
+  }
   result.desiredOrder = desired;
 
   if (desired > currentMaxOrder) {

@@ -46,6 +46,7 @@ def main():
     rng = random.Random(args.seed)
     thresholds = (18.5, 20.8, 23.2)
     hits = [0, 0, 0]
+    bomb_hits = 0
     for _ in range(args.samples):
         hand = rng.sample(deck, args.hand_size)
         counts = [hand.count(rank) for rank in range(15)]
@@ -53,12 +54,20 @@ def main():
         for i, threshold in enumerate(thresholds):
             if value >= threshold:
                 hits[i] += 1
+        bombs = sum(1 for c in counts[:13] if c >= 4)
+        long_bombs = sum(1 for c in counts[:13] if c >= 5)
+        four_joker = counts[13] >= 2 and counts[14] >= 2
+        total_bombs = bombs + (1 if four_joker else 0)
+        if total_bombs >= 5 or (total_bombs >= 4 and long_bombs >= 1):
+            bomb_hits += 1
     result = {
         'model': 'two_decks_108_cards_25_card_prebid_hand',
         'samples': args.samples,
         'seed': args.seed,
         'thresholds': list(thresholds),
         'trigger_rates': [round(x / args.samples, 6) for x in hits],
+        'bomb_rule': '5 bombs, or 4 bombs with at least one 5..8-card bomb; four-joker bomb counts as one bomb',
+        'bomb_rule_trigger_rate': round(bomb_hits / args.samples, 6),
         'warning': 'trigger frequencies only; not win probabilities or real-match performance'
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))

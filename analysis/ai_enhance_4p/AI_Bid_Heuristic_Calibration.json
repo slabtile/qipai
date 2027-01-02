@@ -12,5 +12,7 @@
     0.040977,
     0.011247
   ],
+  "bomb_rule": "5 bombs, or 4 bombs with at least one 5..8-card bomb; four-joker bomb counts as one bomb",
+  "bomb_rule_trigger_rate": 0.00065,
   "warning": "trigger frequencies only; not win probabilities or real-match performance"
 }
