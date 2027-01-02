@@ -23,7 +23,8 @@ const DEFAULT_CONFIG = Object.freeze({
   // Outgoing-play strategy controls. Search and sampling are bounded and can be disabled independently.
   playAiEnabled: true,
   playThreatSampling: true,
-  playMonteCarloSamples: 24,
+  playMonteCarloSamples: 12,
+  playThreatCandidateLimit: 16,
   playSearchEnabled: true,
   playSearchDepth: 2,
   playSearchWidth: 8,
@@ -31,6 +32,11 @@ const DEFAULT_CONFIG = Object.freeze({
   playSearchFirstMoves: 10,
   // Stage 9: include the native JG.Nuh enumeration plus original hints.
   playCandidateLimit: 512,
+  // Stage 14: current-turn event guard and debounced persistence defaults.
+  turnEventId: 2633,
+  maxTurnEventAgeMs: 1500,
+  logWriteDebounceMs: 120,
+  statusWriteDebounceMs: 80,
   // wxapkg 485: the server flag setEnableClientTrustAI (g.S.Gaa.Wkc=1) makes T2c skip
   // w_() and stop the timer, so the client trust give never runs and plays are
   // server-side. When true, Wkc reads as 0 in four-player DDZ (pd 13/105) so the
@@ -1283,7 +1289,9 @@ var DDZAIPlaySearch = (function (root, factory) {
         cocos.dirty++;
         scheduleStatusWrite();
       };
-      bus.on(2633, listener, cocos);
+      var turnEventId = Math.max(1, Math.floor(Number(config.turnEventId) || 2633));
+      bus.on(turnEventId, listener, cocos);
+      cocos.diag.turnEventId = turnEventId;
       cocos.turnListenerBus = bus;
       cocos.turnListener = listener;
       cocos.turnListenerInstalled = true;
@@ -1305,7 +1313,7 @@ var DDZAIPlaySearch = (function (root, factory) {
     var reason = 'accepted';
     if (!cocos.turnListenerInstalled || !Number.isInteger(chair) || chair < 0 || chair > 3 || seq <= 0) reason = 'turn_unknown';
     else if (chair !== 0) reason = 'not_local_turn';
-    else if (age < 0 || age > 1500) reason = 'turn_stale';
+    else if (age < 0 || age > Math.max(500, Math.min(10000, Number(config.maxTurnEventAgeMs) || 1500))) reason = 'turn_stale';
     else if (lastAcceptedTurnSeq === seq) reason = 'duplicate_turn';
     return { ok: reason === 'accepted', reason: reason, chair: Number.isInteger(chair) ? chair : -1,
       seq: seq, at: at, ageMs: age };
@@ -1315,7 +1323,8 @@ var DDZAIPlaySearch = (function (root, factory) {
     var seqNow = Number(seq) || 0;
     var chair = Number(cocos.diag.currentTurnChair);
     var age = Date.now() - (Number(cocos.diag.currentTurnAt) || 0);
-    return seqNow > 0 && seqNow === Number(cocos.diag.currentTurnSeq) && chair === 0 && age >= 0 && age <= 1500;
+    var maxAge = Math.max(500, Math.min(10000, Number(config.maxTurnEventAgeMs) || 1500));
+    return seqNow > 0 && seqNow === Number(cocos.diag.currentTurnSeq) && chair === 0 && age >= 0 && age <= maxAge;
   }
 
   function cocosRecordTurnRejection(g, gate) {
@@ -2483,7 +2492,8 @@ var DDZAIPlaySearch = (function (root, factory) {
   function scheduleStatusWrite() {
     if (!fs || !statusPath || statusFlushTicker) return;
     if (typeof setTimeout !== 'function') { writeStatus(); return; }
-    try { statusFlushTicker = setTimeout(function() { statusFlushTicker = null; writeStatus(); }, 80); }
+    var delay = Math.max(20, Math.min(1000, Number(config.statusWriteDebounceMs) || 80));
+    try { statusFlushTicker = setTimeout(function() { statusFlushTicker = null; writeStatus(); }, delay); }
     catch (_) { writeStatus(); }
   }
 
@@ -2638,7 +2648,8 @@ var DDZAIPlaySearch = (function (root, factory) {
   function scheduleLogFlush() {
     if (logFlushTicker || !logDirty || !fs || !logPath) return;
     if (typeof setTimeout !== 'function') { flushLogRecords(); return; }
-    try { logFlushTicker = setTimeout(function() { logFlushTicker = null; flushLogRecords(); }, 120); }
+    var delay = Math.max(50, Math.min(2000, Number(config.logWriteDebounceMs) || 120));
+    try { logFlushTicker = setTimeout(function() { logFlushTicker = null; flushLogRecords(); }, delay); }
     catch (_) { flushLogRecords(); }
   }
 
