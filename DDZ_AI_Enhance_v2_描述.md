@@ -306,3 +306,16 @@ hkjCalls=null（g.S.Fh.HKj 未调用）；hBrCalls/hfJCalls 未调用
 - CI 增加 `runtime_state` 与 `pattern_generator` 单元测试，并更新 Cocos mock。
 - 原生 Nuh 的真实行为依赖 wxapkg 485 运行时，mock 测试只验证接口调用、候选合并和安全约束；必须在手机上检查真实调用、结果覆盖、候选生成时间和是否发生截断。
 - Stage 9 代码推送后，仍需等待 Actions 结果和 Redmi 真机新构建验证。当前不能根据候选数增加就推断胜率提升。
+
+
+## 16. Stage 10：四人规则误选修复（2027-01-02）
+
+三场真机日志定位到四人模式候选没有严格遵循原生 `eRule4P` 注册表。最终选择记录中有 5 次三带单/带单连续三张类（CardType 7），1 次双王炸（CardType 25）；候选预览中还有四带单/对子（CardType 13/14）。
+
+已在 `src/play_evaluator.js`、`src/runtime_hook.js` 增加白名单 `1,2,3,4,5,6,8,10,15,26,28`，并在候选、搜索 catalog、写回 output 三处执行规则检查。允许三带对子、飞机带对子及注册的四王炸；不允许三带单、双王炸、三王炸、炸弹带牌。无合法跟牌候选时清空非法输出，避免无效选牌动画。
+
+## 17. Stage 11：庄家未知时禁止推断敌方威胁（2027-01-02）
+
+庄家座位未知时，不再以其他座位最小余牌数判定敌方 urgent/pressure，也不运行按敌方座位抽样的风险预测；新增 `landlordRoleKnown`、`opponentSeatCount`、`riskSamplingUsed` 诊断字段和回归测试。
+
+Stage 10/11 GitHub Actions #59/#60 均通过。新版本仍需安装到目标手机复测；自动化测试通过不等于真机验收完成。

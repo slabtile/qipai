@@ -129,3 +129,16 @@
 - 手牌解码上限扩大到 33；候选上限默认 512；新增来源统计、耗时、重复、截断、错误和候选预览日志。
 - 新增 `tests/test_runtime_state.js` 与 `tests/test_pattern_generator.js`，更新 `tests/test_play_hook.js`、CI 测试入口和构建打包脚本。
 - **验证状态：** 源码已提交至 `ai-enhance-4p-stage2`；本节不代表 GitHub Actions 已通过，也不代表已在目标手机构建、安装或经过实战。必须等 Actions 和新一轮真机日志后才能关闭验收。
+
+
+## 9. Stage 9 三场实战日志复核与 Stage 10/11 修复（2027-01-02）
+
+日志目录：`analysis/ai_enhance_4p/device_logs/2027-01-02_stage9_session/`。
+
+实际日志累积统计发现 125 条 `cocos_play` 决策中有 6 条最终选择不符合四人模式注册表（5 条 CardType 7，1 条 CardType 25）；候选预览中还出现 CardType 13/14。另有 13 条地主座位未知的决策，其中 1 条错误触发 urgent/pressure。
+
+修复已推送至 `ai-enhance-4p-stage2`：
+- Stage 10：严格白名单 `1,2,3,4,5,6,8,10,15,26,28`，候选/搜索 catalog/最终 output 三处校验；无合法跟牌时清理非法输出。
+- Stage 11：庄家身份未知时关闭敌方余牌推断、urgent/pressure 和敌方风险采样。
+
+GitHub Actions #59 和 #60 均通过，包括完整 JS 测试、500 手牌压力测试、Java 测试及编译。**新 Stage 10/11 APK 尚未重新安装到目标手机，真机验收仍为 pending。**

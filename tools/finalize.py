@@ -62,6 +62,8 @@ paths = [
     "tests/java_test/appsrc_noexec/com/eclipsesource/mmv8/V8.java",
     ".github/workflows/ai-enhance-4p.yml",
     "analysis/ai_enhance_4p/AI_Enhance_Progress_Report.md",
+    "analysis/ai_enhance_4p/Stage10_11_Repair_Report.md",
+    "DDZ_AI_Enhance_v2_描述.md",
     "analysis/ai_enhance_4p/AI_Bid_Heuristic_Calibration.json",
     "analysis/ai_enhance_4p/AI_Original_Source_Evidence.csv",
     "analysis/ai_enhance_4p/DEVICE_VALIDATION_REPORT.md",
@@ -126,8 +128,7 @@ report = f"""# 四人斗地主托管 AI 增强 v3 进度报告
 - 新增 `tests/test_runtime_state.js` 与 `tests/test_pattern_generator.js`，并将其加入 CI。
 - **边界：** mock 单测只能确认接口编排和守护逻辑；原生 Nuh 在真实 wxapkg/V8 下的候选覆盖率、耗时和真机胜率仍待设备验证。
 
-## 安全边界
-
+## Stage 10 四人规则强约束\n\n- 四人 eRule4P 白名单为 CardType 1,2,3,4,5,6,8,10,15,26,28；候选、搜索 catalog、output 写回均过滤。\n- 禁止三带单、双王炸、三王炸和炸弹带牌；保留三带对子、飞机带对子及注册的四王炸。无合法跟牌时清除非法原始输出。\n\n## Stage 11 未知庄家保护\n\n- 庄家座位未知时 enemyRemaining=-1，关闭 urgent/pressure 和敌方威胁采样，不再把队友误判为敌方。\n\n## 安全边界\n
 - 只在 PlayingMethod=7、四人局、本地 ClientTrust（trustType 1/9）的自动 w_() 托管调用中修正出牌。
 - 原版 Otc.mIc 先执行；新层在其输出上进行比较和必要修正；后续继续走原版 fJ 及其网络发送流程。
 - 候选由原版 g.MH / g.Ltc 产生，并通过 g.sA / g.Jtc 验证；选中后再次校验。
@@ -171,7 +172,7 @@ report = f"""# 四人斗地主托管 AI 增强 v3 进度报告
 
 ## 专项进度估算
 
-**工程范围加权进度：91%。** 这是代码实现和自动化验证范围的估算，不代表运行时等价率、实战胜率或真机成功率。剩余工作主要是 Stage 9 新枚举器的真机覆盖/耗时验收、状态守恒边界复测、对抗搜索升级、目标手机多局对照和运行时负载确认。
+**工程范围加权进度：93%。** 这是代码实现和自动化验证范围的估算，不代表运行时等价率、实战胜率或真机成功率。剩余工作主要是 Stage 10/11 新版真机规则验收、原生候选覆盖/耗时验收、对抗搜索升级、目标手机多局对照和运行时负载确认。
 
 ## 待完成验收
 
