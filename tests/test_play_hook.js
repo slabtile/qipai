@@ -97,6 +97,7 @@ function makeFixture(options = {}) {
   }
   const history = Array.isArray(options.history) && options.history.length
     ? options.history : makeSyntheticHistory();
+  const nativeCalls = { jg: 0, mh: 0, ltc: 0 };
 
   class ProxyCard {
     constructor() {
@@ -131,7 +132,11 @@ function makeFixture(options = {}) {
         CT() {},
         Zb(chair) { return { kxa: chair === landlord ? 4 : 3 }; }
       },
-      Xb: { te: () => 4, spa: () => false },
+      Xb: {
+        te: () => 4, spa: () => false,
+        Dw: options.dw === undefined ? landlord : options.dw,
+        ghd() { return this.Dw; }
+      },
       qa: { Ja: () => logic }
     },
     OH: { get instance() { return proxy; } },
@@ -140,13 +145,14 @@ function makeFixture(options = {}) {
     Vx: NativeList,
     JG: function NativePatternGenerator() {
       this.Nuh = function (target, sourceHand, out) {
+        nativeCalls.jg++;
         const selected = target && target.Size() > 0 ? responses : catalog;
         for (const item of selected) out.Xa(cloneSet(item));
         return 0;
       };
     },
-    MH(arg, out) { for (const item of catalog) out.push(cloneSet(item)); return out.length > 0; },
-    Ltc(arg, out) { for (const item of responses) out.push(cloneSet(item)); },
+    MH(arg, out) { nativeCalls.mh++; for (const item of catalog) out.push(cloneSet(item)); return out.length > 0; },
+    Ltc(arg, out) { nativeCalls.ltc++; for (const item of responses) out.push(cloneSet(item)); },
     sA: isSubset,
     Jtc(candidate, target) {
       if (!target) return true;
@@ -180,7 +186,7 @@ function makeFixture(options = {}) {
   // First Cocos probe tick installs order + play hooks.
   const tick = timers.shift();
   if (tick) tick();
-  return { g, proxy, logic, hand, files, consoleLines, timers, state: GameGlobal.__ddz_ai_enhance };
+  return { g, proxy, logic, hand, files, consoleLines, timers, nativeCalls, state: GameGlobal.__ddz_ai_enhance };
 }
 
 function runPlay(options) {
@@ -407,19 +413,20 @@ function runPlay(options) {
   assert.strictEqual(rec.reason, 'best_evaluated_candidate');
   assert.strictEqual(rec.action, 'play');
 
-  // Without Dw and without bid data the landlord is unknown: never protect.
+  // A stale/high bidding score is not authoritative: Dw=-1 must stay unknown.
   const unknown = makeFixture({
     isLead: false,
     hand: [5, 5, 6],
     lastGive: new CardSet([4, 4], 3, 2),
     lastActor: 1,
     landlord: 2,
+    dw: -1,
     responses: [pair],
     catalog: [pair],
     original: pair,
     remaining: [3, 4, 6, 5]
   });
-  unknown.g.S.Jb.YQh = () => 0;
+  unknown.g.S.Jb.YQh = () => 4;
   unknown.logic.w_();
   const recUnknown = unknown.state.cocos.playDecisions[unknown.state.cocos.playDecisions.length - 1];
   assert.strictEqual(recUnknown.landlordSeat, -1);
@@ -448,6 +455,40 @@ function runPlay(options) {
   assert.strictEqual(unclassifiedRole.record.opponentSeatCount, 0);
   assert.strictEqual(unclassifiedRole.record.riskSamplingUsed, false);
   assert.strictEqual(unclassifiedRole.record.selectedType, 1, 'unknown role must not spend a bomb because a teammate may have one card left');
+}
+
+// Stage 12: Dw accessor works, but stale bidding scores never identify a landlord.
+{
+  const pair = new CardSet([5, 5], 3, 3);
+  const viaGetter = makeFixture({
+    isLead: false, hand: [5, 5, 6], lastGive: new CardSet([4, 4], 3, 2),
+    lastActor: 2, landlord: 2, dw: -1, responses: [pair], catalog: [pair],
+    original: pair, remaining: [3, 5, 6, 5]
+  });
+  delete viaGetter.g.S.Xb.Dw;
+  viaGetter.g.S.Xb.ghd = () => 2;
+  viaGetter.logic.w_();
+  assert.strictEqual(viaGetter.state.cocos.playDecisions.slice(-1)[0].landlordSeat, 2);
+}
+
+// Stage 12: first-lead catalog reuse and bounded sampling prevent unbounded opening-turn work.
+{
+  const hand = [], catalog = [];
+  for (let rank = 3; rank <= 13; rank++) {
+    hand.push(rank, rank, rank);
+    catalog.push(new CardSet([rank], 1, rank));
+    catalog.push(new CardSet([rank, rank], 3, rank));
+    catalog.push(new CardSet([rank, rank, rank], 5, rank));
+  }
+  const f = runPlay({ isLead: true, hand, landlord: 2, remaining: [33, 10, 10, 10], catalog, original: catalog[0] });
+  assert.strictEqual(f.record.catalogReusedPlayCandidates, true);
+  assert.strictEqual(f.record.catalogGenerationMs, 0);
+  assert.strictEqual(f.nativeCalls.jg, 1, 'lead path must not run native JG.Nuh twice');
+  assert.strictEqual(f.nativeCalls.mh, 2, 'lead path must not run native MH twice');
+  assert.ok(f.record.riskCandidatesEvaluated <= 16);
+  assert.ok(f.record.riskSamplingMs >= 0);
+  assert.ok(f.record.searchDurationMs >= 0);
+  assert.ok(f.record.hookDurationMs >= 0);
 }
 
 // Stage 10: apply the exact eRule4P CardType whitelist before scoring and output.
