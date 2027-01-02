@@ -52,6 +52,10 @@
   var statusPath = null;
   var runtimeRef = null;
   var pendingRecords = [];
+  var logRecordsCache = null;
+  var logFlushTicker = null;
+  var statusFlushTicker = null;
+  var logDirty = false;
   var storageAttempts = 0;
   // The first V8 batch can precede game wx/FS initialization; retry at low frequency.
   var STORAGE_MAX_ATTEMPTS = 360;
@@ -89,7 +93,13 @@
     wWrapped: false,
     playDecisions: [],
     playLastError: null,
+    turnListenerInstalled: false,
+    turnListenerBus: null,
+    turnListener: null,
     diag: { wCalls: 0, wContextSet: 0, wSkip: 0, mIcCalls: 0, mIcCtx: 0, mIcNoCtx: 0, mIcMismatch: 0, mIcBadOut: 0, wLast: null,
+            turnEvents: 0, currentTurnChair: -1, currentTurnAt: 0, currentTurnSeq: 0,
+            turnGuardAccepted: 0, turnGuardRejected: 0, turnGuardNonLocal: 0, turnGuardUnknown: 0,
+            turnGuardStale: 0, turnGuardDuplicate: 0, lastTurnGuard: null,
             brCalls: 0, fJCalls: 0, rSaCalls: 0, rbeCalls: 0, brLast: null, env: null, envJson: null },
     lastState: null,
     lastError: null,
@@ -100,6 +110,7 @@
   var cocosTicker = null;
   var cocosRounds = 0;
   var cocosPlayContext = null;
+  var lastAcceptedTurnSeq = 0;
   var COCOS_MAX_ROUNDS = 7200;
 
   // Engine card Number() -> CNewCard level (1..13 ranks, 14 small, 15 big).
@@ -189,8 +200,80 @@
     return snap;
   }
 
+  function cocosInstallTurnListener(g) {
+    try {
+      var bus = g && g.M;
+      if (!bus || typeof bus.on !== 'function') {
+        cocos.diag.turnListenerUnavailable = (cocos.diag.turnListenerUnavailable || 0) + 1;
+        return false;
+      }
+      if (cocos.turnListenerInstalled && cocos.turnListenerBus === bus) return true;
+      var listener = function(chair) {
+        var now = Date.now();
+        var seat = Number(chair);
+        cocos.diag.turnEvents++;
+        cocos.diag.currentTurnChair = Number.isInteger(seat) && seat >= 0 && seat < 4 ? seat : -1;
+        cocos.diag.currentTurnAt = now;
+        cocos.diag.currentTurnSeq = (Number(cocos.diag.currentTurnSeq) || 0) + 1;
+        cocos.diag.lastTurnEvent = { chair: cocos.diag.currentTurnChair, at: now, seq: cocos.diag.currentTurnSeq };
+        cocos.dirty++;
+        scheduleStatusWrite();
+      };
+      bus.on(2633, listener, cocos);
+      cocos.turnListenerBus = bus;
+      cocos.turnListener = listener;
+      cocos.turnListenerInstalled = true;
+      cocos.diag.turnListenerInstalled = true;
+      cocos.dirty++;
+      return true;
+    } catch (e) {
+      cocos.diag.turnListenerError = errText(e);
+      return false;
+    }
+  }
+
+  function cocosTurnGate() {
+    var now = Date.now();
+    var chair = Number(cocos.diag.currentTurnChair);
+    var at = Number(cocos.diag.currentTurnAt) || 0;
+    var seq = Number(cocos.diag.currentTurnSeq) || 0;
+    var age = at ? now - at : -1;
+    var reason = 'accepted';
+    if (!cocos.turnListenerInstalled || !Number.isInteger(chair) || chair < 0 || chair > 3 || seq <= 0) reason = 'turn_unknown';
+    else if (chair !== 0) reason = 'not_local_turn';
+    else if (age < 0 || age > 1500) reason = 'turn_stale';
+    else if (lastAcceptedTurnSeq === seq) reason = 'duplicate_turn';
+    return { ok: reason === 'accepted', reason: reason, chair: Number.isInteger(chair) ? chair : -1,
+      seq: seq, at: at, ageMs: age };
+  }
+
+  function cocosTurnStillCurrent(seq) {
+    var seqNow = Number(seq) || 0;
+    var chair = Number(cocos.diag.currentTurnChair);
+    var age = Date.now() - (Number(cocos.diag.currentTurnAt) || 0);
+    return seqNow > 0 && seqNow === Number(cocos.diag.currentTurnSeq) && chair === 0 && age >= 0 && age <= 1500;
+  }
+
+  function cocosRecordTurnRejection(g, gate) {
+    var diag = cocos.diag;
+    diag.turnGuardRejected++;
+    if (gate.reason === 'not_local_turn') diag.turnGuardNonLocal++;
+    else if (gate.reason === 'turn_unknown') diag.turnGuardUnknown++;
+    else if (gate.reason === 'turn_stale') diag.turnGuardStale++;
+    else if (gate.reason === 'duplicate_turn') diag.turnGuardDuplicate++;
+    diag.lastTurnGuard = { accepted: false, reason: gate.reason, chair: gate.chair, seq: gate.seq, ageMs: gate.ageMs };
+    appendLog({ at: new Date().toISOString(), phase: 'cocos_turn_guard', action: 'suppress', changed: false,
+      reason: gate.reason, trust: cocosReadTrustType(g), playingMethod: cocosReadPlayingMethod(g),
+      players: 4, turnChair: gate.chair, turnSeq: gate.seq, turnAgeMs: gate.ageMs,
+      originalTrustGiveCalled: false, nativeMIcCalled: false, nativeFJCalled: false });
+    cocos.dirty++;
+    scheduleStatusWrite();
+    safeConsole('cocos_turn_guard_suppressed reason=' + gate.reason + ' chair=' + gate.chair + ' seq=' + gate.seq);
+  }
+
   function cocosWrap(g) {
     try {
+      cocosInstallTurnListener(g);
       var fh = g.S && g.S.Fh;
       if (fh && typeof fh.WPh === 'function' && !fh.WPh.__ddz_wrapped) {
         var origWph = fh.WPh;
@@ -633,6 +716,10 @@
         } catch (_) {}
       }
       record.isLead = !!isLead;
+      record.turnChair = cocosPlayContext ? Number(cocosPlayContext.turnChair) : -1;
+      record.turnSeq = cocosPlayContext ? Number(cocosPlayContext.turnSeq) : 0;
+      record.turnAgeMs = cocosPlayContext ? Date.now() - Number(cocosPlayContext.turnAt || Date.now()) : -1;
+      record.turnGuardAccepted = !!(cocosPlayContext && cocosPlayContext.turnGuardAccepted);
       record.lastActor = lastActor;
       record.landlordSeat = landlordSeat;
       record.landlordRemaining = landlordRemaining;
@@ -988,7 +1075,7 @@
             cocos.diag.mIcErrors = (cocos.diag.mIcErrors || 0) + 1;
             cocos.diag.lastMIcAt = Date.now();
             cocos.dirty++;
-            writeStatus();
+            scheduleStatusWrite();
             throw nativeError;
           }
           var context = cocosPlayContext;
@@ -1004,7 +1091,8 @@
             cocos.diag.lastMIcNativeMs = cocos.diag.lastMIcAt - nativeStartedAt;
             cocos.diag.lastContextMatch = contextMatch;
           } catch (_) {}
-          if (contextMatch && output && typeof output.Clear === 'function') {
+          var turnStillCurrent = !!(context && context.turnGuardAccepted && cocosTurnStillCurrent(context.turnSeq));
+          if (contextMatch && turnStillCurrent && output && typeof output.Clear === 'function') {
             try { cocos.diag.mIcCtx++; } catch (_) {}
             var decisionStartedAt = Date.now();
             var decision = cocosDecidePlay(context.g, this, !!first, output);
@@ -1020,7 +1108,7 @@
               };
               cocos.dirty++;
               appendLog(decision);
-              writeStatus();
+              scheduleStatusWrite();
               if (decision.changed) safeConsole('cocos_play_changed action=' + decision.action + ' reason=' + decision.reason
                 + ' cards=' + decision.selectedSize + ' candidates=' + decision.candidateCount
                 + ' ms=' + decision.hookDurationMs);
@@ -1029,6 +1117,7 @@
             try {
               if (!context) cocos.diag.mIcNoCtx++;
               else if (!contextMatch) cocos.diag.mIcMismatch++;
+              else if (!turnStillCurrent) cocos.diag.mIcTurnChanged = (cocos.diag.mIcTurnChanged || 0) + 1;
               else cocos.diag.mIcBadOut++;
               cocos.diag.lastMIcContext = context ? {
                 proxyMatch: contextMatch, hasLogic: !!context.ja,
@@ -1036,7 +1125,7 @@
               } : null;
               if (cocos.diag.mIcCalls <= 3 || cocos.diag.mIcCalls % 10 === 0) {
                 cocos.dirty++;
-                writeStatus();
+                scheduleStatusWrite();
               }
             } catch (_) {}
           }
@@ -1055,26 +1144,41 @@
           var method = cocosReadPlayingMethod(g);
           var players = -1;
           try { players = Number(g.S.Xb.te()); } catch (_) {}
-          try {
-            cocos.diag.wCalls++;
-            cocos.diag.wLast = { at: Date.now(), trust: trust, method: method, players: players };
-          } catch (_) {}
+          var startedAt = Date.now();
+          try { cocos.diag.wCalls++; cocos.diag.wLast = { at: startedAt, trust: trust, method: method, players: players }; } catch (_) {}
           if ((trust === 1 || trust === 9) && method === 7 && players === 4) {
+            var turnGate = cocosTurnGate();
+            cocos.diag.lastTurnGuard = { accepted: !!turnGate.ok, reason: turnGate.reason, chair: turnGate.chair, seq: turnGate.seq, ageMs: turnGate.ageMs };
+            if (!turnGate.ok) {
+              cocosRecordTurnRejection(g, turnGate);
+              // Never invoke originalTrustGive: it continues through mIc -> fJ -> HKj.
+              cocosPlayContext = previous;
+              cocos.diag.lastWDurationMs = Date.now() - startedAt;
+              scheduleStatusWrite();
+              return undefined;
+            }
+            lastAcceptedTurnSeq = turnGate.seq;
             var activeProxy = this && this.Bd ? this.Bd : proxy;
-            cocosPlayContext = { g: g, ja: this, proxy: activeProxy, at: Date.now() };
+            cocosPlayContext = {
+              g: g, ja: this, proxy: activeProxy, at: startedAt,
+              turnChair: turnGate.chair, turnSeq: turnGate.seq, turnAt: turnGate.at,
+              turnGuardAccepted: true
+            };
             cocos.playHooked = true;
             cocos.wWrapped = true;
-            try { cocos.diag.wContextSet++; } catch (_) {}
+            cocos.diag.wContextSet++;
+            cocos.diag.turnGuardAccepted++;
+            cocos.diag.lastTurnGuard.accepted = true;
           } else {
-            try { cocos.diag.wSkip++; } catch (_) {}
+            cocos.diag.wSkip++;
           }
           try { return originalTrustGive.apply(this, arguments); }
           finally {
             cocosPlayContext = previous;
             try {
-              cocos.diag.lastWDurationMs = Date.now() - Number(cocos.diag.wLast && cocos.diag.wLast.at || Date.now());
+              cocos.diag.lastWDurationMs = Date.now() - startedAt;
               cocos.dirty++;
-              writeStatus();
+              scheduleStatusWrite();
             } catch (_) {}
           }
         };
@@ -1213,11 +1317,11 @@
         if (!cocos.gFound && cocos.diag.probeCalls % 10 === 0) cocos.dirty++;
         if (cocos.dirty > 0) {
           cocos.dirty = 0;
-          writeStatus();
+          scheduleStatusWrite();
         }
       } else if (cocos.diag.probeCalls % 10 === 0) {
         cocos.dirty++;
-        writeStatus();
+        scheduleStatusWrite();
       }
     } catch (e) { cocos.lastError = errText(e); }
     if (cocosRounds < COCOS_MAX_ROUNDS && typeof setTimeout === 'function') {
@@ -1229,6 +1333,42 @@
     if (cocosTicker || typeof setTimeout !== 'function') return;
     // Patch the server-trust flag before the first post-bidding client-trust tick.
     try { cocosTicker = setTimeout(cocosTick, 50); } catch (_) {}
+  }
+
+  function compactCocosDecision(record) {
+    if (!record || typeof record !== 'object') return null;
+    var keys = ['at','phase','action','reason','changed','turnChair','turnSeq','turnAgeMs','turnGuardAccepted','isLead','lastActor',
+      'landlordSeat','landlordRoleKnown','remainingValid','handSize','lastGiveSize','lastGiveType','lastGiveStrength',
+      'candidateCount','catalogCount','selectedSize','selectedType','selectedStrength','selectedRuleAllowed',
+      'originalRuleAllowed','urgent','pressure','teammateLead','riskSamplingUsed','riskCandidatesEvaluated',
+      'hookDurationMs','nativeMIcMs','searchDurationMs','riskSamplingMs','selectedSignature'];
+    var out = {};
+    for (var i = 0; i < keys.length; i++) if (record[keys[i]] !== undefined) out[keys[i]] = record[keys[i]];
+    return out;
+  }
+
+  function compactCocosStatus(source) {
+    if (!source || typeof source !== 'object') return source || null;
+    var out = {};
+    for (var key in source) {
+      if (!Object.prototype.hasOwnProperty.call(source, key)) continue;
+      if (key === 'playDecisions' || key === 'orderDecisions' || key === 'wphCalls' || key === 'ihgCalls' || key === 'ctCalls' || key === 'lastState') continue;
+      out[key] = source[key];
+    }
+    out.playDecisions = (source.playDecisions || []).slice(-12).map(compactCocosDecision).filter(Boolean);
+    out.orderDecisions = (source.orderDecisions || []).slice(-8).map(compactCocosDecision).filter(Boolean);
+    out.wphCalls = (source.wphCalls || []).slice(-4);
+    out.ihgCalls = (source.ihgCalls || []).slice(-6);
+    out.ctCalls = (source.ctCalls || []).slice(-8);
+    out.lastState = compactCocosDecision(source.lastState);
+    return out;
+  }
+
+  function scheduleStatusWrite() {
+    if (!fs || !statusPath || statusFlushTicker) return;
+    if (typeof setTimeout !== 'function') { writeStatus(); return; }
+    try { statusFlushTicker = setTimeout(function() { statusFlushTicker = null; writeStatus(); }, 80); }
+    catch (_) { writeStatus(); }
   }
 
   function writeStatus() {
@@ -1255,7 +1395,7 @@
         moduleCount: typeof state.moduleCount === 'number' ? state.moduleCount : null,
         scanRounds: typeof state.scanRounds === 'number' ? state.scanRounds : null,
         discovered: state.discovered || null,
-        cocos: state.cocos || null
+        cocos: compactCocosStatus(state.cocos)
       };
       fs.writeFileSync(statusPath, JSON.stringify(out, null, 2), 'utf8');
     } catch (_) {}
@@ -1309,6 +1449,13 @@
       configPath = basePath + '/DDZ_AI_Enhance_Config.json';
       logPath = basePath + '/DDZ_AI_Enhance_Log.json';
       statusPath = basePath + '/DDZ_AI_Enhance_Status.json';
+      if (logRecordsCache === null) {
+        logRecordsCache = [];
+        try {
+          var cachedLog = JSON.parse(fs.readFileSync(logPath, 'utf8'));
+          if (cachedLog && Array.isArray(cachedLog.records)) logRecordsCache = cachedLog.records.slice(-200);
+        } catch (_) {}
+      }
       var raw = null;
       var missing = false;
       try { raw = fs.readFileSync(configPath, 'utf8'); } catch (readErr) { missing = true; }
@@ -1372,17 +1519,29 @@
     } catch (_) {}
   }
 
+  function scheduleLogFlush() {
+    if (logFlushTicker || !logDirty || !fs || !logPath) return;
+    if (typeof setTimeout !== 'function') { flushLogRecords(); return; }
+    try { logFlushTicker = setTimeout(function() { logFlushTicker = null; flushLogRecords(); }, 120); }
+    catch (_) { flushLogRecords(); }
+  }
+
+  function flushLogRecords() {
+    if (!logDirty || !fs || !logPath || !Array.isArray(logRecordsCache)) return;
+    try {
+      fs.writeFileSync(logPath, JSON.stringify({ schema: 'ddz.ai_enhance_log.v2', records: logRecordsCache }, null, 2), 'utf8');
+      logDirty = false;
+    } catch (writeErr) { state.lastError = 'log_write_error:' + errText(writeErr); logDirty = true; }
+  }
+
   function writeRecord(record) {
     try {
-      var old = null;
-      try { old = JSON.parse(fs.readFileSync(logPath, 'utf8')); } catch (readErr) { old = null; }
-      var records = old && Array.isArray(old.records) ? old.records : [];
-      records.push(record);
-      if (records.length > 200) records = records.slice(records.length - 200);
-      fs.writeFileSync(logPath, JSON.stringify({ schema: 'ddz.ai_enhance_log.v2', records: records }, null, 2), 'utf8');
-    } catch (writeErr) {
-      state.lastError = 'log_write_error:' + errText(writeErr);
-    }
+      if (!Array.isArray(logRecordsCache)) logRecordsCache = [];
+      logRecordsCache.push(record);
+      if (logRecordsCache.length > 200) logRecordsCache = logRecordsCache.slice(logRecordsCache.length - 200);
+      logDirty = true;
+      scheduleLogFlush();
+    } catch (writeErr) { state.lastError = 'log_cache_error:' + errText(writeErr); }
   }
 
   function flushPendingRecords() {
