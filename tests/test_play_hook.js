@@ -19,6 +19,11 @@ function rankLevel(n) {
 }
 
 function CardSet(numbers, type, strength) {
+  if (numbers instanceof CardSet) {
+    type = type === undefined ? numbers.type : type;
+    strength = strength === undefined ? numbers.strength : strength;
+    numbers = numbers.cards.map((card) => card.Number());
+  }
   this.cards = Array.isArray(numbers) ? numbers.map((n) => ({ Number: () => n, Ra: () => rankLevel(n) })) : [];
   this.type = Number(type) || (this.cards.length === 1 ? 1 : this.cards.length === 2 ? 2 : 0);
   this.strength = Number(strength) || this.cards.reduce((m, c) => Math.max(m, c.Ra()), 0);
