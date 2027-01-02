@@ -1,5 +1,5 @@
 {
-  "schema": "ddz.ai_play_strategy.stage3_13.v1",
+  "schema": "ddz.ai_play_strategy.stage3_14.v1",
   "target": {
     "wxVersion": "8.0.81",
     "wxapkg": 485,
@@ -21,7 +21,8 @@
     "10": "enforce_native_eRule4P_card_type_registry_and_output_validation",
     "11": "disable_enemy_pressure_and_threat_sampling_when_landlord_role_unknown",
     "12": "first_lead_candidate_catalog_reuse_and_bounded_threat_sampling",
-    "13": "authoritative_landlord_accessor_and_runtime_hook_state_recovery"
+    "13": "authoritative_landlord_accessor_and_runtime_hook_state_recovery",
+    "14": "current_turn_event_guard_before_trust_give_and_fj; native_xg_remaining_counts_when_history_mismatches; debounced_runtime_persistence"
   },
   "defaults": {
     "playAiEnabled": true,
@@ -33,7 +34,11 @@
     "playSearchNodeBudget": 120,
     "playSearchFirstMoves": 10,
     "playCandidateLimit": 512,
-    "playThreatCandidateLimit": 16
+    "playThreatCandidateLimit": 16,
+    "turnEventId": 2633,
+    "maxTurnEventAgeMs": 1500,
+    "logWriteDebounceMs": 120,
+    "statusWriteDebounceMs": 80
   },
   "safety": {
     "nativeCandidateGeneration": true,
@@ -53,7 +58,15 @@
     "disableThreatSamplingWhenLandlordUnknown": true,
     "authoritativeLandlordFieldOnly": true,
     "boundedMonteCarloShortlist": true,
-    "reuseFirstLeadCatalog": true
+    "reuseFirstLeadCatalog": true,
+    "requireFreshCurrentTurnEvent": true,
+    "requireLocalViewChairZero": true,
+    "suppressOriginalTrustGiveOnTurnGuardFailure": true,
+    "recheckTurnBeforeFJSubmit": true,
+    "preventDuplicateTrustGiveWithinTurn": true,
+    "nativeXgSeatCountsAuthoritativeWhenAllFourValid": true,
+    "invalidHistoryDisablesUnseenSampling": true,
+    "nativeXgZeroOverridesStaleGB": true
   },
   "validation": {
     "fixedHandUnitTests": "tests/test_play_evaluator.js",
@@ -66,7 +79,10 @@
     "fourPlayerRuleWhitelistTests": "tests/test_play_evaluator.js",
     "unknownLandlordThreatTests": "tests/test_play_hook.js",
     "firstLeadPerformanceTests": "tests/test_play_hook.js",
-    "runtimeTelemetryRecovery": "tests/test_runtime_hook.js"
+    "runtimeTelemetryRecovery": "tests/test_runtime_hook.js",
+    "turnGuardRegressionTests": "tests/test_play_hook.js",
+    "remainingCountHistoryDriftTests": "tests/test_play_hook.js",
+    "debouncedRuntimePersistenceTests": "tests/test_runtime_hook.js"
   },
-  "performanceClaims": "bounded work targets reduced first-lead synchronous work; no device latency claim until new Status/Log evidence"
+  "performanceClaims": "opening-turn candidate/search work remains bounded; persistence is cached and debounced away from synchronous trustGive/fJ; device latency must be remeasured"
 }
