@@ -46,6 +46,7 @@ jobs:
           node tests/test_play_evaluator.js
           node tests/test_play_search.js
           node tests/test_play_hook.js
+          node tests/test_play_stress.js
           node tests/test_runtime_hook.js
           bash tests/run_java_tests.sh
       - name: Validate calibration and shell script
