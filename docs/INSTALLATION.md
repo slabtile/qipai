@@ -1,4 +1,4 @@
-# DDZ AI Enhance 安装与验证（v2）
+# DDZ AI Enhance 安装与验证（v3，Stage 3–8）
 
 ## 目标环境
 
@@ -41,15 +41,15 @@ adb install -r .\build\DDZ_AI_Enhance.apk
 
 然后在 LSPosed 管理器中启用 `DDZ AI Enhance`，作用域只选择微信。强制停止微信后重新启动小游戏。
 
-## v2 工作方式（wxapkg 485）
+## v3 工作方式（wxapkg 485）
 
 微信 8.0.81 的小游戏 JS 运行在 appbrand1 进程内、由 Activity 的 `DelegateLastClassLoader` 加载的第二份 `com.eclipsesource.mmv8.V8` 类上；wxapkg 485 的四人斗地主与托管逻辑已迁到 Cocos 层（`GameGlobal.txHappy`）。
 
 - Java 入口 `DDZAIEnhanceEntry`：在每个发现的微信类加载器（含 Activity/Instrumentation 发现的 `DelegateLastClassLoader`）中 Hook `V8.r(List, String, ExecuteDetails)`，每个 V8 实例在**首个脚本批次**通过 `V8.t(String,...,ExecuteDetails)` 注入一次 JS prelude（注入失败允许重试）。
-- JS prelude（`src/runtime_hook.js` + `src/bid_evaluator.js`）：
+- JS prelude（`src/bid_evaluator.js` + `src/play_evaluator.js` + `src/play_search.js` + `src/runtime_hook.js`）：
   - 挂接 `GameGlobal.txHappy`：包装 `g.S.Fh.WPh`（叫分请求）、`g.S.Fh.Ihg`（托管请求）、`g.S.Jb.CT`（托管状态变更）仅做记录；
   - 包装 `g.S.qa.Ja().order`（游戏逻辑的叫分入口）：当参数为 `false`/`0`（托管"不叫"）、`trustType` 为 1 或 9（本地 ClientTrust）、`g.pG().Jh === 7`（PlayingMethod 7）、4 人局时，按评分器决定是否改写为 **4（叫 1 分）**。
-- 旧 Unity runtime 路径（module 58597 `ReqOrder(3)`）的钩子保留，评分规则相同。
+- 旧 Unity runtime 路径（module 58597 `ReqOrder(3)`）的叫分钩子保留。485 Cocos 出牌增强不改写旧 Unity 出牌模块。
 
 ### 叫分策略（2027-01-02 用户口径）
 
@@ -57,7 +57,7 @@ adb install -r .\build\DDZ_AI_Enhance.apk
 - 只有炸弹牌力满足以下之一才叫 1 分：**持有 5 个炸弹**；或 **4 个炸弹且其中至少一个是多张炸（5/6/7/8 张同点）**。四王炸（两个小王+两个大王）计为 1 个炸弹。
 - 若其他玩家已叫 1 分或更高（`currentMaxOrder >= 4`），直接放弃（保持原版托管的"不叫"）。
 - 手动叫牌、非四人玩法、非托管（Trust 0/4 等）不受影响。
-- 出牌阶段的托管（`trustGive()` 等）仍是游戏原版 AI，本模块未改动。
+- 出牌阶段：只在 485 四人局本地 ClientTrust 的 `w_()` 中包装原生 `Otc.mIc`；原版先生成候选，新层评估修正后仍走原版 `fJ` 及网络发送。原生 `g.MH/g.Ltc` 生成候选，`g.sA/g.Jtc` 验证；异常时保留原版输出。
 
 ## 配置
 
@@ -66,7 +66,7 @@ adb install -r .\build\DDZ_AI_Enhance.apk
 
 - `DDZ_AI_Enhance_Config.json`：可关闭模块或调整规则；
 - `DDZ_AI_Enhance_Log.json`：最近最多 200 条决策记录；
-- `DDZ_AI_Enhance_Status.json`：v2 阶段状态与 Cocos 探针快照（`cocos.wphCalls` / `cocos.orderDecisions` 等）。
+- `DDZ_AI_Enhance_Status.json`：v3 阶段状态、Cocos 探针快照及出牌 Hook 状态（`cocos.mIcWrapped` / `cocos.wWrapped` / `cocos.playHooked` / `cocos.playDecisions` 等）。
 
 默认配置（`src/bid_evaluator.js` 的 `DEFAULT_CONFIG`）：
 
@@ -79,6 +79,14 @@ adb install -r .\build\DDZ_AI_Enhance.apk
   "maxBidOrder": 4,
   "bombBidMinBombs": 5,
   "bombBidLongBombMinBombs": 4,
+  "playAiEnabled": true,
+  "playThreatSampling": true,
+  "playMonteCarloSamples": 24,
+  "playSearchEnabled": true,
+  "playSearchDepth": 2,
+  "playSearchWidth": 8,
+  "playSearchNodeBudget": 120,
+  "playSearchFirstMoves": 10,
   "logDecisions": true
 }
 ```
@@ -98,6 +106,7 @@ adb install -r .\build\DDZ_AI_Enhance.apk
 
 ## 当前限制
 
-- 已在真机（微信 8.0.81 / wxapkg 485 / Android 13）验证注入链路、Cocos 钩子与叫分改写决策记录；`v2` 的最终“只叫 1 分 + 炸弹门槛”策略尚待真机牌局样本复核。
-- 出牌阶段的托管 AI 为游戏原版（未增强）。
-- 若日志没有 `prelude_injected`，说明微信版本/小游戏包结构的 V8 入口与当前适配不同，需要重新诊断。
+- v2 注入链路、Cocos 叫分挂接及历史叫分样本已有真机证据；v3 Stage 3–8 出牌增强还需要在目标 Redmi / 微信 8.0.81 上确认 cocos.playHooked=true 并跑完整牌局。
+- 搜索和牌型结构评分属于启发式，不是完整博弈求解器；不能把 24 次采样或 120 个搜索节点理解成胜率保证。
+- GitHub Actions 的单测及 Java stub 编译不等于 Android APK 真机构建/安装。必须以当前分支最新 CI 结果和手机实测为准。
+- 若日志没有 prelude_injected，说明微信版本/小游戏包结构的 V8 入口与当前适配不同，需要重新诊断。
