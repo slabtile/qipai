@@ -1,0 +1,47 @@
+{
+  "schema": "ddz.ai_play_strategy.stage3_8.v1",
+  "target": {
+    "wxVersion": "8.0.81",
+    "wxapkg": 485,
+    "playingMethod": 7,
+    "players": 4,
+    "trustTypes": [
+      1,
+      9
+    ]
+  },
+  "stages": {
+    "3": "immediate_finish_priority",
+    "4": "teammate_protection_and_urgent_landlord_intercept",
+    "5": "hand_shape_and_split_cost_evaluation",
+    "6": "deterministic_hidden_card_threat_sampling",
+    "7": "bounded_beam_decomposition_search",
+    "8": "fixed_case_regression_and_deterministic_stress_calibration"
+  },
+  "defaults": {
+    "playAiEnabled": true,
+    "playThreatSampling": true,
+    "playMonteCarloSamples": 24,
+    "playSearchEnabled": true,
+    "playSearchDepth": 2,
+    "playSearchWidth": 8,
+    "playSearchNodeBudget": 120,
+    "playSearchFirstMoves": 10
+  },
+  "safety": {
+    "nativeCandidateGeneration": true,
+    "nativeLegalityValidation": true,
+    "preserveOriginalOutputOnError": true,
+    "manualPlayUntouched": true,
+    "serverTrustUntouched": true,
+    "otherModesUntouched": true
+  },
+  "validation": {
+    "fixedHandUnitTests": "tests/test_play_evaluator.js",
+    "boundedSearchTests": "tests/test_play_search.js",
+    "cocosHookIntegrationTests": "tests/test_play_hook.js",
+    "randomizedDeterministicStress": "tests/test_play_stress.js",
+    "realDeviceStatus": "pending"
+  },
+  "performanceClaims": "none; node and sampling budgets are caps, not benchmark claims"
+}
