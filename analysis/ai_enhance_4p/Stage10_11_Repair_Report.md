@@ -92,3 +92,29 @@ GitHub Actions：
 ### 真机验收待新 APK
 
 本次变更需由本地 Agent 构建并安装后，确认 Status 更新时间、cocos.gFound、playHooked、mIcCtx/mIcNoCtx/mIcMismatch、每局 cocos.playDecisions 和 hookDurationMs。新 APK 三局日志返回前，不宣称真机延迟已彻底消除。
+
+
+## Stage 14：第三局轮次竞态与余牌状态修复（2027-01-02）
+
+### 三局日志检查
+
+- 本次日志有 174 条 `cocos_play`、49 次 `w_()` 与 49 次 `mIc()`；Status 保存了最近 40 条。模块运行状态与状态落盘已恢复。
+- 最新 49 条最终决策中未发现增强器最终选择了 Stage 10 白名单之外的牌型。原生输出 `originalRuleAllowed=false` 出现多次，增强器过滤后才选择合法牌型，不能把原生候选异常和增强器最终输出混为一谈。
+- 第三局 17 条决策：6 次出牌、11 次过牌，其中 8 条 `no_legal_4p_response_pass`。这些过牌对应对手长炸或队友已领出等情形，日志没有记录完整手牌，不能仅凭次数判定为漏牌。
+- 从 10:21:55 起，余牌校验持续返回 `remaining_exceeds_deck_total`；地主仍为 3 号位，但 `landlordRoleKnown=false`，因此压力判断被关闭。修复为四个有效 `xg()` 实时座位数量优先，历史不一致只关闭 unseen 采样。
+- 原 Status/Log 未记录当前轮次座位，所以它们不能证明第三局某一手实际越权。但原始 wxapkg 485 轮次处理存在 100ms 延迟回调不复核当前座位的路径；模块旧版的 `w_()` Hook 也未作轮次校验。这是必须封堵的竞态。
+
+### 修复内容
+
+- 事件 2633 监听记录当前视角座位、时间和单调递增轮次序号。
+- `w_()` 只接受 fresh/local-seat-0/未提交的轮次；unknown、非本机、过期和重复回调一律不调用原生 trustGive。
+- `fJ()` 提交前二次验证当前轮次；轮次中途切换则抑制最终 native submit。
+- 增加 `turnGuardAccepted/Rejected/NonLocal/Unknown/Stale/Duplicate/LateSubmitSuppressed` 诊断计数。
+- 四个 `xg()` 实时手牌数有效时优先保留阵营/紧急度信息；历史计数不一致仍使 `unseenValid=false`，禁止以坏历史做隐藏牌采样。
+- 日志缓存 200 条并延迟 120ms 合并写；状态 80ms 合并写，快照保留 12 条轻量决策摘要，避免同步重写数百 KB JSON。
+
+### 新版真机验收
+
+安装 Stage 14 后，检查 `turnEvents`、`currentTurnChair`、`currentTurnSeq`、`turnGuardAccepted` 及各拒绝计数。非本机/未知/过期/重复轮次必须保证 `originalTrustGiveCalled=false`、`nativeMIcCalled=false`、`nativeFJCalled=false`；中途切换必须增加 `turnGuardLateSubmitSuppressed` 且不得调用真正的原生提交函数。若未出现拦截计数，不等于发生异常，只代表该局没有触发防护分支。
+
+同时检查第三局 `remainingReason=native_xg_counts_authoritative_history_mismatch` 时，`remainingValid=true`、地主身份可识别；而 `unseenValid=false`、`riskSamplingUsed=false`。性能以新版真机测量为准。
