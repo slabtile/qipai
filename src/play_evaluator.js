@@ -172,18 +172,26 @@ var DDZAIPlayEvaluator = (function (root, factory) {
     var shape = scoreHandShape(after);
     var split = splitPenalty(before, after);
     var urgent = !!ctx.urgent;
+    var pressure = !!ctx.pressure || urgent;
     var resource = 0;
-    for (var i = 11; i <= 15; i++) resource += used[i] * (i >= 14 ? 0.92 : (i === 13 ? 0.62 : 0.28));
-    if (candidate && candidate.isBomb) {
-      resource += candidate.fourJokerBomb ? 4.4 : (size >= 5 ? 3.2 : 2.1);
+    for (var i = 11; i <= 15; i++) {
+      // 2027-01-02: raise high-card / joker cost — the device log showed a big
+      // joker chosen over a 2 to beat a single (waste); a 2 or small card must win.
+      var weight = i === 15 ? 2.2 : (i === 14 ? 1.7 : (i === 13 ? 0.85 : (i === 12 ? 0.45 : 0.32)));
+      resource += used[i] * weight;
     }
-    var urgencyScale = urgent ? 0.28 : 1;
+    if (candidate && candidate.isBomb) {
+      // Device test 2027-01-02: a 4-card bomb was picked over a single because
+      // the absolute post-play hand score favors big plays. Raise bomb cost so
+      // a bomb only pays off when the enemy is nearly out (pressure/urgent).
+      resource += candidate.fourJokerBomb ? 16 : (size >= 5 ? 12 : 9.5);
+    }
+    var urgencyScale = urgent ? 0.28 : (pressure ? 0.6 : 1);
     resource *= urgencyScale;
     var risk = Math.max(0, Math.min(1, Number(ctx.risk) || 0));
-    var riskWeight = urgent ? 2.4 : (ctx.follow ? 1.25 : 0.55);
+    var riskWeight = urgent ? 2.4 : (pressure ? 1.4 : (ctx.follow ? 1.25 : 0.55));
     var sizeReward = Math.min(size, 12) * (ctx.follow ? 0.12 : 0.18);
     var score = shape.score + split + resource + risk * riskWeight - sizeReward;
-    if (ctx.follow && candidate && candidate.isBomb && !urgent) score += 0.7;
     return {
       score: Math.round(score * 1000) / 1000,
       reason: 'evaluated',
@@ -199,6 +207,9 @@ var DDZAIPlayEvaluator = (function (root, factory) {
 
   function sameSide(a, b, landlordSeat) {
     if (!Number.isInteger(a) || !Number.isInteger(b) || !Number.isInteger(landlordSeat)) return null;
+    // Unknown landlord (-1 / out of range): never assume "same side" — that used
+    // to make every opponent look like a teammate and pass the whole game.
+    if (landlordSeat < 0 || landlordSeat > 3) return null;
     if (a === landlordSeat || b === landlordSeat) return a === b;
     return true;
   }
@@ -295,12 +306,35 @@ var DDZAIPlayEvaluator = (function (root, factory) {
       finishers.sort(function (a, b) { return Number(b.candidate.size) - Number(a.candidate.size); });
       return { index: finishers[0].index, pass: false, reason: 'immediate_finish', ranked: [], urgent: !!ctx.urgent };
     }
-    if (shouldProtectTeammate(ctx) && !ctx.urgent) {
+    // Teammate protection yields once the enemy is nearly out (urgent <=2 or
+    // pressure <=5): the score then picks the cheapest block instead of passing.
+    // Exception: when the teammate itself has <= 2 cards (about to win) keep
+    // protecting them even in the pressure zone.
+    var teammateWinning = Number(ctx.teammateRemaining) >= 0 && Number(ctx.teammateRemaining) <= 2;
+    if (shouldProtectTeammate(ctx) && !ctx.urgent && (!ctx.pressure || teammateWinning)) {
       return { index: -1, pass: true, reason: 'protect_teammate', ranked: [], urgent: false };
     }
+    // 2027-01-02 bomb discipline (user rule): do not answer a small lead with a
+    // bomb unless the enemy is nearly out (urgent/pressure), the target itself
+    // is a bomb, or we finish the hand (handled above). Otherwise pass one
+    // round and let the teammate or the next trick deal with it.
+    var bombAllowed = !!ctx.urgent || !!ctx.pressure || !!ctx.lastGiveIsBomb;
+    var allowed = valid;
+    if (!bombAllowed) {
+      var nonBomb = [];
+      for (var bf = 0; bf < valid.length; bf++) {
+        if (!valid[bf].candidate.isBomb) nonBomb.push(valid[bf]);
+      }
+      if (nonBomb.length !== valid.length) {
+        if (!nonBomb.length) {
+          return { index: -1, pass: true, reason: 'bomb_saved', ranked: [], urgent: false };
+        }
+        allowed = nonBomb;
+      }
+    }
     var ranked = [];
-    for (var j = 0; j < valid.length; j++) {
-      var item = valid[j];
+    for (var j = 0; j < allowed.length; j++) {
+      var item = allowed[j];
       var risk = input && input.risks ? Number(input.risks[item.index]) || 0 : 0;
       var scored = scoreCandidate(hand, item.candidate, Object.assign({}, ctx, { risk: risk }));
       var look = input && input.searchScores ? Number(input.searchScores[item.index]) || 0 : 0;

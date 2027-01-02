@@ -93,3 +93,30 @@
 
 - **Stage 3–8 真机验收：未通过（阻塞于挂接点，非策略代码错误）**。需要通过 `Wkc=1` 路径重新定位客户端是否有其它本地托管出牌入口；若本版托管完全由服务端执行，则客户端 hook 无法影响出牌。
 - 需要补：手动出牌 / 非目标玩法 / 服务端托管 对照样本，以及原版 vs 增强的牌局对照统计（当前尚无可比样本）。
+
+## 8. AI 出牌增强真机生效（2027-01-02，session 5–9）
+
+日志存档：`analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/`（s5–s9 的 Status/Log JSON + README）。
+
+### 8.1 Wkc 覆盖 — 客户端托管链路重新生效
+
+- 发现（session 1–4）：服务器下发 `setEnableClientTrustAI` → `g.S.Gaa.Wkc=1`；`T2c.yn` 在 `dD∈{1,9}` 时 100ms 后判断 `Wkc||lG()||v_c()`，`Wkc=1` → `q.stop()` 且不调 `w_()`；客户端零出牌请求（`hkjCalls` 无），出牌实际由服务端托管执行。
+- 修复：`forceClientTrustGive=true` 时给 `g.S.Gaa.Wkc` 定义访问器 —— 四人斗地主（`pd=13/105`）读为 0，其它模式保持真值；`T2c` 因而重新调用 `w_()`。
+- 实测（session 5）：`wkcForceHits=500`、`wCalls=18`、`mIcCalls=18`、`hkjCalls=18`、`playDecisions=18` —— 客户端托管出牌链路完整跑通。
+
+### 8.2 真机暴露并已修复的策略问题
+
+| 轮次 | 现象（日志证据） | 修复 |
+|---|---|---|
+| s5 | d0 用 4×6 炸弹压地主首出；d3 用 6×10 长炸 | 炸弹资源分 2.1/3.2/4.4 → 9.5/12/16；`choosePlay` 硬约束：非 urgent/pressure 且目标非炸弹 → 过滤炸弹，只剩炸弹则过牌（`bomb_saved`）；`pressure`(敌≤5) 时权重降档 |
+| s5 | `landlordRemaining` 多为 -1，`urgent` 不触发 | `cocosReadRemainingBySeat` 逐座位容错 + `GB()` 回退 + 108 张一致性校验 + `proxy.zw` 按座位累计（25−已出）兜底 |
+| s5/s6 | s6 整局 13 次 `protect_teammate` 全过 | 根因 `landlordSeat=-1`（系统自动分配地主时 `kxa=0`）→ `sameSide` 把所有人当队友；修复：`cocosReadLandlordSeat` 优先读 `g.S.Xb.Dw`，`sameSide` 未知地主返回 null |
+| s7 | d13 用大王压单张（原版会用 2） | 大牌/王资源分：K0.32/A0.45/2 0.85/小王1.7/大王2.2，pressure risk 权重 1.7→1.4（复现场景下 2 胜出） |
+| s8 | d7 `pressure=true`（地主仅 4 张）仍 `protect_teammate` 过牌 | pressure 区停用自动保护队友（改由评分选最便宜压制）；s9 追加：若队友剩余 ≤2 张（即将走完）仍保护 |
+| s8 | 候选池普遍 1–2 个（原生提示列表） | 调用 `g.MH({bxa,wG,nYb:true})` 尝试全量枚举（跟牌再用 `g.Jtc` 过滤）；候选去重、上限 80→160、记录 `rawCandidateCount` |
+
+### 8.3 真机生效后的剩余问题（见描述文件第 11 节）
+
+- `nYb=true` 未见扩容（s9：`rawCandidateCount == candidateCount`，2/1/7/3/2/3/9）→ 候选仍以原生提示为主。
+- `no_native_candidates` 回退原版（s9 d2/d7：要不起 long bomb 等）；`lastGiveStrength` 已记录便于核对。
+- 评分/风险阈值仍为启发式，缺大量真实样本校准；无原版 vs 增强的同等样本对照统计。

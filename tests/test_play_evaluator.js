@@ -75,4 +75,134 @@ function candidate(numbers, type, strength) { return E.describeCandidate(numbers
   assert.ok(a.risk >= 0 && a.risk <= 1);
 }
 
+// 2027-01-02 bomb discipline + role/threat context (user rules):
+// never answer a small lead with a bomb unless the enemy is nearly out,
+// the target itself is a bomb, or the move finishes the hand.
+{
+  const hand = counts([6, 6, 6, 6, 8, 9, 10, 11]);
+  const bomb = candidate([6, 6, 6, 6], 15, 4);
+  const single = candidate([8], 1, 6);
+  assert.strictEqual(bomb.isBomb, true);
+
+  const onlyBomb = E.choosePlay({
+    handCounts: hand,
+    candidates: [bomb],
+    context: { follow: true, lastActor: 2, selfSeat: 0, landlordSeat: 2, urgent: false, pressure: false, lastGiveIsBomb: false }
+  });
+  assert.strictEqual(onlyBomb.pass, true, 'only bomb available and no pressure -> pass the round');
+  assert.strictEqual(onlyBomb.reason, 'bomb_saved');
+
+  const mixed = E.choosePlay({
+    handCounts: hand,
+    candidates: [bomb, single],
+    context: { follow: true, lastActor: 2, selfSeat: 0, landlordSeat: 2, urgent: false, pressure: false, lastGiveIsBomb: false }
+  });
+  assert.strictEqual(mixed.pass, false);
+  assert.strictEqual(mixed.index, 1, 'the normal response is chosen, the bomb is filtered out');
+
+  const urgentBomb = E.choosePlay({
+    handCounts: hand,
+    candidates: [bomb, single],
+    context: { follow: true, lastActor: 2, selfSeat: 0, landlordSeat: 2, urgent: true, pressure: true }
+  });
+  assert.strictEqual(urgentBomb.pass, false, 'urgent (enemy <= 2) keeps the bomb available');
+  const urgentBombOnly = E.choosePlay({
+    handCounts: hand,
+    candidates: [bomb],
+    context: { follow: true, lastActor: 2, selfSeat: 0, landlordSeat: 2, urgent: true, pressure: true }
+  });
+  assert.strictEqual(urgentBombOnly.pass, false, 'urgent: a bomb-only hand may still intercept');
+  assert.strictEqual(urgentBombOnly.index, 0);
+
+  const pressureBomb = E.choosePlay({
+    handCounts: hand,
+    candidates: [bomb],
+    context: { follow: true, lastActor: 2, selfSeat: 0, landlordSeat: 2, urgent: false, pressure: true }
+  });
+  assert.strictEqual(pressureBomb.pass, false, 'pressure zone (enemy <= 5) allows the bomb');
+
+  const bombVsBomb = E.choosePlay({
+    handCounts: hand,
+    candidates: [bomb],
+    context: { follow: true, lastActor: 2, selfSeat: 0, landlordSeat: 2, urgent: false, pressure: false, lastGiveIsBomb: true }
+  });
+  assert.strictEqual(bombVsBomb.pass, false, 'answering an enemy bomb may use a bomb');
+
+  const bombScore = E.scoreCandidate(hand, bomb, { follow: true });
+  const singleScore = E.scoreCandidate(hand, single, { follow: true });
+  assert.ok(bombScore.resourcePenalty >= 9, 'bomb resource penalty must dominate');
+  assert.ok(bombScore.score > singleScore.score, 'a bomb response must cost more than a single response');
+}
+
+// 2027-01-02: an unknown landlord (-1) must never make every other seat look
+// like a teammate (device session 6 passed 13 times in a row because of this).
+{
+  assert.strictEqual(
+    E.shouldProtectTeammate({ follow: true, lastActor: 1, selfSeat: 0, landlordSeat: -1 }),
+    false,
+    'unknown landlord -> no teammate protection'
+  );
+  const hand = counts([5, 5, 6]);
+  const pair = candidate([5, 5], 2, 3);
+  const r = E.choosePlay({
+    handCounts: hand,
+    candidates: [pair],
+    context: { follow: true, lastActor: 1, selfSeat: 0, landlordSeat: -1, urgent: false, pressure: false }
+  });
+  assert.strictEqual(r.pass, false, 'unknown landlord -> respond instead of passing');
+  assert.strictEqual(r.index, 0);
+}
+
+// 2027-01-02: do not waste a big joker when a 2 beats the same single
+// (device session 7 decision 13 picked the joker over a 2).
+{
+  const hand = counts([10, 10, 11, 11, 12, 2, 14, 15, 3, 4, 5]);
+  const c2 = candidate([2], 1, 13);
+  const cj = candidate([15], 1, 15);
+  const r = E.choosePlay({
+    handCounts: hand,
+    candidates: [cj, c2],
+    risks: [0.0417, 0.458],
+    context: { follow: true, lastActor: 2, selfSeat: 0, landlordSeat: 2, urgent: false, pressure: true }
+  });
+  assert.strictEqual(r.pass, false);
+  assert.strictEqual(r.index, 1, 'prefer the 2 over the big joker when both beat the same single');
+}
+
+// 2027-01-02: when the enemy is nearly out (pressure), do not auto-pass for
+// the teammate — pick the cheapest block instead (device session 8 d7).
+{
+  const hand = counts([6, 6, 8, 9]);
+  const pair = candidate([6, 6], 2, 3);
+  const r = E.choosePlay({
+    handCounts: hand,
+    candidates: [pair],
+    context: { follow: true, lastActor: 1, selfSeat: 0, landlordSeat: 2, urgent: false, pressure: true }
+  });
+  assert.notStrictEqual(r.reason, 'protect_teammate');
+  assert.strictEqual(r.pass, false);
+  assert.strictEqual(r.index, 0);
+}
+
+// 2027-01-02: in the pressure zone a teammate with <= 2 cards left (about to
+// win) is still protected; a teammate who is far from out is not.
+{
+  const hand = counts([6, 6, 8, 9]);
+  const pair = candidate([6, 6], 2, 3);
+  const r = E.choosePlay({
+    handCounts: hand,
+    candidates: [pair],
+    context: { follow: true, lastActor: 1, selfSeat: 0, landlordSeat: 2, urgent: false, pressure: true, teammateRemaining: 2 }
+  });
+  assert.strictEqual(r.pass, true);
+  assert.strictEqual(r.reason, 'protect_teammate');
+  const r2 = E.choosePlay({
+    handCounts: hand,
+    candidates: [pair],
+    context: { follow: true, lastActor: 1, selfSeat: 0, landlordSeat: 2, urgent: false, pressure: true, teammateRemaining: 9 }
+  });
+  assert.notStrictEqual(r2.reason, 'protect_teammate');
+  assert.strictEqual(r2.pass, false);
+}
+
 console.log('Play evaluator tests passed');

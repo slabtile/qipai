@@ -1,0 +1,617 @@
+{
+  "schema": "ddz.ai_enhance_status.v2",
+  "at": "2027-01-02T05:56:14.388Z",
+  "version": "v3",
+  "preludeStarted": true,
+  "storageReady": true,
+  "storageError": null,
+  "configCorrupt": false,
+  "runtimeFound": true,
+  "factoryWrapped": false,
+  "serviceClassFound": false,
+  "hooked": false,
+  "lastStage": "module_poll_gave_up",
+  "stageHistory": [
+    "prelude_started",
+    "storage_ready",
+    "runtime_found",
+    "module_58597_missing",
+    "cocos_g_found",
+    "cocos_wph_wrapped",
+    "cocos_order_wrapped",
+    "cocos_play_hooked",
+    "module_poll_gave_up"
+  ],
+  "lastError": null,
+  "rtModuleCount": 0,
+  "serviceClassName": null,
+  "reqOrderModuleId": null,
+  "moduleCount": 0,
+  "scanRounds": 1,
+  "discovered": {},
+  "cocos": {
+    "gFound": true,
+    "wphWrapped": true,
+    "ihgWrapped": true,
+    "ctWrapped": true,
+    "jaWrapped": true,
+    "orderWrapped": true,
+    "orderWrapCount": 1,
+    "wphCalls": [
+      {
+        "at": "2027-01-02T05:52:09.697Z",
+        "note": "WPh",
+        "trustType": 9,
+        "maxOrder": 0,
+        "playingMethod": 4,
+        "gi": 9,
+        "cJ": 1798869142,
+        "jk": "undef",
+        "handSize": 25,
+        "cards": [
+          2,
+          2,
+          2,
+          13,
+          12,
+          11,
+          11,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          9,
+          9,
+          7,
+          7,
+          6,
+          6,
+          6,
+          6,
+          5,
+          3,
+          3,
+          3
+        ],
+        "arg": "bool:false"
+      }
+    ],
+    "ihgCalls": [
+      {
+        "at": "2027-01-02T05:52:00.840Z",
+        "arg": "false"
+      },
+      {
+        "at": "2027-01-02T05:52:09.686Z",
+        "arg": "true"
+      }
+    ],
+    "ctCalls": [
+      {
+        "at": "2027-01-02T05:52:00.843Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T05:52:00.956Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T05:52:01.046Z",
+        "chair": 0,
+        "trust": 0
+      },
+      {
+        "at": "2027-01-02T05:52:09.687Z",
+        "chair": 0,
+        "trust": 9
+      },
+      {
+        "at": "2027-01-02T05:52:09.725Z",
+        "chair": 0,
+        "trust": 1
+      },
+      {
+        "at": "2027-01-02T05:54:39.459Z",
+        "chair": 0,
+        "trust": 0
+      }
+    ],
+    "orderDecisions": [
+      {
+        "at": "2027-01-02T05:52:09.691Z",
+        "phase": "cocos_order",
+        "order": 3,
+        "reason": "below_bid_threshold",
+        "trust": 9,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "currentMaxOrder": 3,
+        "score": 15.65,
+        "desiredOrder": 3,
+        "bombCount": 2,
+        "longBombCount": 1,
+        "fourJokerBomb": false,
+        "totalBombCount": 2,
+        "originalArg": "false",
+        "finalOrder": 3,
+        "changed": false
+      }
+    ],
+    "playHooked": true,
+    "mIcWrapped": true,
+    "wWrapped": true,
+    "playDecisions": [
+      {
+        "at": "2027-01-02T05:52:33.230Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 25,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "teammateLead": false,
+        "urgent": false,
+        "candidateCount": 8,
+        "catalogCount": 8,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 6,
+        "ranked": [
+          {
+            "index": 6,
+            "score": 78.52,
+            "quickScore": 78.52,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 4
+          },
+          {
+            "index": 0,
+            "score": 83.592,
+            "quickScore": 83.416,
+            "lookaheadScore": 0.176,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 1,
+            "score": 83.872,
+            "quickScore": 83.696,
+            "lookaheadScore": 0.176,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 2,
+            "score": 87.446,
+            "quickScore": 87.02,
+            "lookaheadScore": 0.42600000000000016,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 5,
+            "score": 88.156,
+            "quickScore": 87.73,
+            "lookaheadScore": 0.42600000000000016,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 7,
+            "score": 96.355,
+            "quickScore": 95.929,
+            "lookaheadScore": 0.42600000000000016,
+            "risk": 0,
+            "size": 6
+          },
+          {
+            "index": 3,
+            "score": 96.519,
+            "quickScore": 96.093,
+            "lookaheadScore": 0.42600000000000016,
+            "risk": 0,
+            "size": 1
+          },
+          {
+            "index": 4,
+            "score": 96.519,
+            "quickScore": 96.093,
+            "lookaheadScore": 0.42600000000000016,
+            "risk": 0,
+            "size": 1
+          }
+        ],
+        "selectedSize": 4,
+        "selectedType": 15,
+        "selectedStrength": 4,
+        "selectedSignature": "0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0",
+        "action": "play"
+      },
+      {
+        "at": "2027-01-02T05:52:38.849Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 21,
+        "isLead": true,
+        "lastActor": -1,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "teammateLead": false,
+        "urgent": false,
+        "candidateCount": 1,
+        "catalogCount": 1,
+        "searchNodes": 0,
+        "searchDepth": 2,
+        "selectedIndex": 0,
+        "ranked": [
+          {
+            "index": 0,
+            "score": 55.08,
+            "quickScore": 55.08,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 5
+          }
+        ],
+        "selectedSize": 5,
+        "selectedType": 8,
+        "selectedStrength": 1,
+        "selectedSignature": "0,3,0,0,0,2,0,0,0,0,0,0,0,0,0,0",
+        "action": "play"
+      },
+      {
+        "at": "2027-01-02T05:52:51.284Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "protect_teammate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 16,
+        "isLead": false,
+        "lastActor": 2,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "teammateLead": true,
+        "urgent": false,
+        "candidateCount": 2,
+        "catalogCount": 2,
+        "searchNodes": 2,
+        "searchDepth": 2,
+        "selectedIndex": -1,
+        "ranked": [],
+        "selectedSize": 0,
+        "action": "pass"
+      },
+      {
+        "at": "2027-01-02T05:53:03.760Z",
+        "phase": "cocos_play",
+        "changed": true,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 16,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "teammateLead": false,
+        "urgent": false,
+        "candidateCount": 1,
+        "catalogCount": 1,
+        "searchNodes": 0,
+        "searchDepth": 2,
+        "selectedIndex": 0,
+        "ranked": [
+          {
+            "index": 0,
+            "score": 65.549,
+            "quickScore": 65.549,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 6
+          }
+        ],
+        "selectedSize": 6,
+        "selectedType": 26,
+        "selectedStrength": 8,
+        "selectedSignature": "0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0",
+        "action": "play"
+      },
+      {
+        "at": "2027-01-02T05:53:08.590Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 10,
+        "isLead": true,
+        "lastActor": -1,
+        "landlordSeat": 3,
+        "landlordRemaining": -1,
+        "teammateLead": false,
+        "urgent": false,
+        "candidateCount": 1,
+        "catalogCount": 1,
+        "searchNodes": 0,
+        "searchDepth": 2,
+        "selectedIndex": 0,
+        "ranked": [
+          {
+            "index": 0,
+            "score": 50.9,
+            "quickScore": 50.9,
+            "lookaheadScore": 0,
+            "risk": 0,
+            "size": 1
+          }
+        ],
+        "selectedSize": 1,
+        "selectedType": 1,
+        "selectedStrength": 3,
+        "selectedSignature": "0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0",
+        "action": "play"
+      },
+      {
+        "at": "2027-01-02T05:53:14.124Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_native_candidates",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9
+      },
+      {
+        "at": "2027-01-02T05:53:19.480Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_native_candidates",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9
+      },
+      {
+        "at": "2027-01-02T05:53:25.870Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_native_candidates",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9
+      },
+      {
+        "at": "2027-01-02T05:53:31.938Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_native_candidates",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9
+      },
+      {
+        "at": "2027-01-02T05:53:40.681Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_native_candidates",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9
+      },
+      {
+        "at": "2027-01-02T05:53:52.910Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_native_candidates",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9
+      },
+      {
+        "at": "2027-01-02T05:54:00.858Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_native_candidates",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9
+      },
+      {
+        "at": "2027-01-02T05:54:05.717Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_native_candidates",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9
+      },
+      {
+        "at": "2027-01-02T05:54:13.159Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_native_candidates",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9
+      },
+      {
+        "at": "2027-01-02T05:54:17.957Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_native_candidates",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9
+      },
+      {
+        "at": "2027-01-02T05:54:27.413Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_native_candidates",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9
+      },
+      {
+        "at": "2027-01-02T05:54:30.916Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "best_evaluated_candidate",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 9,
+        "isLead": false,
+        "lastActor": 3,
+        "landlordSeat": 3,
+        "landlordRemaining": 7,
+        "teammateLead": false,
+        "urgent": false,
+        "candidateCount": 5,
+        "catalogCount": 5,
+        "searchNodes": 120,
+        "searchDepth": 2,
+        "selectedIndex": 0,
+        "ranked": [
+          {
+            "index": 0,
+            "score": 41.738,
+            "quickScore": 41.738,
+            "lookaheadScore": 0,
+            "risk": 0.9583333333333334,
+            "size": 1
+          },
+          {
+            "index": 1,
+            "score": 42.018,
+            "quickScore": 42.018,
+            "lookaheadScore": 0,
+            "risk": 0.9583333333333334,
+            "size": 1
+          },
+          {
+            "index": 4,
+            "score": 52.728,
+            "quickScore": 52.502,
+            "lookaheadScore": 0.226,
+            "risk": 0.041666666666666664,
+            "size": 1
+          },
+          {
+            "index": 2,
+            "score": 53.226,
+            "quickScore": 52.99,
+            "lookaheadScore": 0.236,
+            "risk": 1,
+            "size": 1
+          },
+          {
+            "index": 3,
+            "score": 53.226,
+            "quickScore": 52.99,
+            "lookaheadScore": 0.236,
+            "risk": 1,
+            "size": 1
+          }
+        ],
+        "selectedSize": 1,
+        "selectedType": 1,
+        "selectedStrength": 10,
+        "selectedSignature": "0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0",
+        "action": "play"
+      },
+      {
+        "at": "2027-01-02T05:54:37.324Z",
+        "phase": "cocos_play",
+        "changed": false,
+        "reason": "no_native_candidates",
+        "trust": 1,
+        "playingMethod": 7,
+        "players": 4,
+        "handSize": 8
+      }
+    ],
+    "playLastError": null,
+    "diag": {
+      "wCalls": 18,
+      "wContextSet": 18,
+      "wSkip": 0,
+      "mIcCalls": 18,
+      "mIcCtx": 18,
+      "mIcNoCtx": 0,
+      "mIcMismatch": 0,
+      "mIcBadOut": 0,
+      "wLast": {
+        "at": 1798869277321,
+        "trust": 1,
+        "method": 7,
+        "players": 4
+      },
+      "brCalls": 0,
+      "fJCalls": 0,
+      "rSaCalls": 13,
+      "rbeCalls": 0,
+      "brLast": null,
+      "env": {
+        "dD": 0,
+        "ui": 8,
+        "wkc": 0,
+        "pd": 13,
+        "gi": -1,
+        "jk": "undef"
+      },
+      "envJson": "{\"dD\":0,\"ui\":8,\"wkc\":0,\"pd\":13,\"gi\":-1,\"jk\":\"undef\"}",
+      "wkcPatched": true,
+      "wkcReal": 0,
+      "wkcForceHits": 500,
+      "wkcWrites": 1,
+      "rSaStack": "Error\n    at g.n3c.wrapped [as rSa] (<anonymous>:1330:49)\n    at g.xL.pO (https://usr/src/Common/game.js:4777:329)\n    at g.xL.yn (https://usr/src/Common/game.js:4774:281)\n    at g.hna (https://usr/game.js:2210:37)\n    at Object.emit (https://usr/game.js:2466:365)\n    at g.ov.emit (https://usr/src/GameBase/game.js:1373:842)\n    at g.ov.MM (https://usr/src/Common/game.js:2850:312)\n    at g.ov.Xz (https://usr/src/Common/game.js:2851:185)\n    at m3c.<anonymous> (https://usr/src/Common/game.js:4026:405)\n    at g.Z6c.Zfa (https://usr/src/Common/game.js:4815:247)",
+      "hfJCalls": 18,
+      "hkjCalls": 18,
+      "hkjStack": "Error\n    at A5f.hkj [as HKj] (<anonymous>:856:34)\n    at m3c.fJ (https://usr/src/Common/game.js:4028:220)\n    at m3c.wrapped [as fJ] (<anonymous>:1333:21)\n    at m3c.w_ (https://usr/src/Common/game.js:4029:54)\n    at g.n3c.wrappedTrustGive [as w_] (<anonymous>:1406:42)\n    at https://usr/src/Common/game.js:3968:470\n    at Function.<anonymous> (https://usr/game.js:5541:19)\n    at h (https://lib/WAGameSubContext.js:1:151719)\n    at https://lib/WAGameSubContext.js:1:152162\n    at Function.<anonymous> (https://lib/WAGameSubContext.js:1:141572)",
+      "hkjFirst": {
+        "arg": "{\"type\":15,\"$Tc\":4,\"xi\":[45,45,32,19]}"
+      }
+    },
+    "lastState": {
+      "at": "2027-01-02T05:54:37.324Z",
+      "phase": "cocos_play",
+      "changed": false,
+      "reason": "no_native_candidates",
+      "trust": 1,
+      "playingMethod": 7,
+      "players": 4,
+      "handSize": 8
+    },
+    "lastError": null,
+    "dirty": 0
+  }
+}

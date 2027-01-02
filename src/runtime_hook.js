@@ -258,8 +258,52 @@
         try { hkj.__ddz_wrapped = true; } catch (_) {}
         try { fh.HKj = hkj; cocos.dirty++; } catch (_) {}
       }
+      cocosPatchWkc(g);
       cocosWrapLogic(g);
     } catch (e) { cocos.lastError = errText(e); }
+  }
+
+  function cocosReadPlayMode(g) {
+    try { return Number(g.Ff.getInstance().pd(g.tu)); } catch (_) { return -1; }
+  }
+
+  // wxapkg 485: server flag setEnableClientTrustAI lands in g.S.Gaa.Wkc=1. T2c.yn
+  // then does `Wkc || lG() || v_c() ? q.stop() : w_()`: the timer stops, the client
+  // trust give never runs and plays are executed server-side (no clientside HKj).
+  // For four-player DDZ (pd 13/105) make Wkc read as 0 so T2c takes w_() again
+  // and the wrapped client trust chain (w_ -> mIc -> cocosDecidePlay -> fJ) works.
+  function cocosPatchWkc(g) {
+    try {
+      if (config.forceClientTrustGive === false) return;
+      var gaa = g.S && g.S.Gaa;
+      if (!gaa || gaa.__ddz_wkc_patched) return;
+      var realValue = gaa.Wkc;
+      Object.defineProperty(gaa, 'Wkc', {
+        configurable: true,
+        enumerable: true,
+        get: function() {
+          try {
+            var pd = cocosReadPlayMode(g);
+            if (pd === 13 || pd === 105) {
+              cocos.diag.wkcForceHits = (cocos.diag.wkcForceHits || 0) + 1;
+              if (cocos.diag.wkcForceHits === 1 || cocos.diag.wkcForceHits % 100 === 0) cocos.dirty++;
+              return 0;
+            }
+          } catch (_) {}
+          return realValue;
+        },
+        set: function(v) {
+          realValue = v;
+          try { cocos.diag.wkcWrites = (cocos.diag.wkcWrites || 0) + 1; } catch (_) {}
+        }
+      });
+      gaa.__ddz_wkc_patched = true;
+      cocos.diag.wkcPatched = true;
+      cocos.diag.wkcReal = realValue;
+      cocos.dirty++;
+    } catch (e) {
+      cocos.diag.wkcPatchError = errText(e);
+    }
   }
 
   function cocosReadTrustType(g) {
@@ -375,6 +419,15 @@
   }
 
   function cocosReadLandlordSeat(g) {
+    // Primary source: g.S.Xb.Dw (the landlord view-chair used by the native mIc and
+    // UI). It also exists when everyone passed bidding and the table was auto-assigned.
+    try {
+      var xb = g.S && g.S.Xb;
+      if (xb && xb.Dw !== undefined && xb.Dw !== null) {
+        var dw = Number(xb.Dw);
+        if (Number.isInteger(dw) && dw >= 0 && dw < 4) return dw;
+      }
+    } catch (_) {}
     try {
       var jb = g.S && g.S.Jb;
       if (!jb || typeof jb.Zb !== 'function' || typeof jb.YQh !== 'function') return -1;
@@ -395,15 +448,74 @@
 
   function cocosReadRemainingBySeat(proxy) {
     var result = [-1, -1, -1, -1];
+    for (var i = 0; i < 4; i++) {
+      var n = NaN;
+      try {
+        if (proxy && typeof proxy.xg === 'function') {
+          var set = proxy.xg(i);
+          if (set && typeof set.Size === 'function') n = Number(set.Size());
+        }
+      } catch (_) {}
+      if (!(Number.isFinite(n) && n >= 0 && n <= 25)) {
+        try {
+          if (proxy && typeof proxy.GB === 'function') {
+            var gb = Number(proxy.GB(i));
+            if (Number.isFinite(gb) && gb >= 0 && gb <= 25) n = gb;
+          }
+        } catch (_) {}
+      }
+      if (Number.isFinite(n) && n >= 0 && n <= 25) result[i] = Math.floor(n);
+    }
+    // Cross-check against the 108-card deck: `GB()` reports 0 for unknown seats,
+    // so drop zero readings when the total does not add up.
     try {
-      if (!proxy || typeof proxy.xg !== 'function') return result;
-      for (var i = 0; i < 4; i++) {
-        var set = proxy.xg(i);
-        var n = set && typeof set.Size === 'function' ? Number(set.Size()) : NaN;
-        if (Number.isFinite(n) && n >= 0 && n <= 25) result[i] = Math.floor(n);
+      var played = 0;
+      var hist = (proxy && Array.isArray(proxy.zw)) ? proxy.zw : [];
+      for (var h = 0; h < hist.length; h++) {
+        var hs = hist[h] && hist[h].Gh;
+        if (hs && typeof hs.Size === 'function') played += Number(hs.Size()) || 0;
+      }
+      var known = 0;
+      for (var k = 1; k < 4; k++) if (result[k] >= 0) known += result[k];
+      if (result[0] >= 0 && result[0] + known + played !== 108) {
+        for (var z = 1; z < 4; z++) if (result[z] === 0) result[z] = -1;
+      }
+    } catch (_) {}
+    // Fallback: 25 cards per seat minus the cards that seat already played
+    // (proxy.zw records carry Xi = chair, Gh = played set) — covers the early
+    // turns where proxy.xg(seat) is not initialised yet.
+    try {
+      var playedBySeat = [0, 0, 0, 0];
+      var hist2 = (proxy && Array.isArray(proxy.zw)) ? proxy.zw : [];
+      for (var h2 = 0; h2 < hist2.length; h2++) {
+        var rec = hist2[h2];
+        if (!rec) continue;
+        var seatIdx = Number(rec.Xi);
+        var gh = rec.Gh;
+        if (Number.isInteger(seatIdx) && seatIdx >= 0 && seatIdx < 4 && gh && typeof gh.Size === 'function') {
+          playedBySeat[seatIdx] += Number(gh.Size()) || 0;
+        }
+      }
+      for (var q = 0; q < 4; q++) {
+        if (result[q] < 0) {
+          var est = 25 - playedBySeat[q];
+          if (est >= 0 && est <= 25) result[q] = est;
+        }
       }
     } catch (_) {}
     return result;
+  }
+
+  function cocosHistoryCount(proxy) {
+    try {
+      var hist = (proxy && Array.isArray(proxy.zw)) ? proxy.zw : [];
+      var played = 0;
+      for (var h = 0; h < hist.length; h++) {
+        var hs = hist[h] && hist[h].Gh;
+        if (hs && typeof hs.Size === 'function') played += Number(hs.Size()) || 0;
+      }
+      return played;
+    } catch (_) { return -1; }
   }
 
   function cocosBuildUnseenCounts(proxy, handNumbers) {
@@ -437,6 +549,9 @@
         if (typeof g.MH !== 'function' || typeof g.Wo !== 'function') return list;
         var source = new g.Wo(hand);
         g.MH({ bxa: source, wG: proxy.xg(0) }, list);
+        // Native ldb() passes nYb=true to ask g.MH for every playable pattern
+        // (the default call is the narrow hint list). Expand the candidate pool.
+        try { g.MH({ bxa: new g.Wo(hand), wG: proxy.xg(0), nYb: true }, list); } catch (_) {}
       } else {
         if (typeof g.Ltc !== 'function' || typeof g.Wo !== 'function' || !lastGive) return list;
         var sourceHand = new g.Wo(hand);
@@ -444,6 +559,17 @@
         var spa = context && typeof context.spa === 'function' ? !!context.spa() : false;
         var beneath = proxy.ns && typeof proxy.ns.Size === 'function' ? proxy.ns : new g.Wo();
         g.Ltc({ mSa: sourceHand, sae: lastGive, spa: spa, bcc: beneath }, list);
+        // Full native patterns from the hand, filtered with the engine's own
+        // g.Jtc comparison against the current top play.
+        try {
+          if (typeof g.MH === 'function' && typeof g.Jtc === 'function') {
+            var full = [];
+            g.MH({ bxa: new g.Wo(hand), wG: proxy.xg(0), nYb: true }, full);
+            for (var fi = 0; fi < full.length && fi < 400; fi++) {
+              try { if (g.Jtc(full[fi], lastGive, proxy.xg(0))) list.push(full[fi]); } catch (_) {}
+            }
+          }
+        } catch (_) {}
       }
     } catch (e) {
       cocos.playLastError = 'candidate_generation:' + errText(e);
@@ -456,6 +582,7 @@
     try {
       if (typeof g.MH !== 'function' || typeof g.Wo !== 'function') return list;
       g.MH({ bxa: new g.Wo(hand), wG: proxy.xg(0) }, list);
+      try { g.MH({ bxa: new g.Wo(hand), wG: proxy.xg(0), nYb: true }, list); } catch (_) {}
     } catch (e) {
       cocos.playLastError = 'catalog_generation:' + errText(e);
     }
@@ -514,25 +641,60 @@
       var landlordSeat = cocosReadLandlordSeat(g);
       var remainingBySeat = cocosReadRemainingBySeat(proxy);
       var landlordRemaining = landlordSeat >= 0 ? remainingBySeat[landlordSeat] : -1;
-      var urgent = false;
-      if (landlordSeat > 0) {
-        urgent = landlordRemaining >= 0 && landlordRemaining <= 2;
-      } else if (landlordSeat === 0) {
-        for (var threatSeat = 1; threatSeat < 4; threatSeat++) {
-          var threatCards = remainingBySeat[threatSeat];
-          if (threatCards >= 0 && threatCards <= 2) { urgent = true; break; }
-        }
+      // Role-aware enemy distance: a farmer only counts the landlord as enemy,
+      // the landlord counts all three farmers.
+      var enemyRemaining = -1;
+      for (var es = 1; es < 4; es++) {
+        if (landlordSeat > 0 && es !== landlordSeat) continue;
+        var er = remainingBySeat[es];
+        if (er >= 0 && (enemyRemaining < 0 || er < enemyRemaining)) enemyRemaining = er;
       }
+      var urgent = enemyRemaining >= 0 && enemyRemaining <= 2;
+      var pressure = enemyRemaining >= 0 && enemyRemaining <= 5;
+      var lastGiveSize = 0;
+      var lastGiveType = 0;
+      var lastGiveStrength = 0;
+      var lastGiveIsBomb = false;
+      if (lastGive) {
+        try { lastGiveSize = Number(lastGive.Size()) || 0; } catch (_) {}
+        try { lastGiveType = Number(lastGive.Sb()) || 0; } catch (_) {}
+        try { lastGiveStrength = Number(lastGive.bc()) || 0; } catch (_) {}
+        try {
+          var lgNumbers = cocosSafeSetNumbers(lastGive);
+          if (lgNumbers.length) {
+            lastGiveIsBomb = DDZAIPlayEvaluator.describeCandidate(lgNumbers, lastGiveType, 0).isBomb;
+          }
+        } catch (_) {}
+      }
+      record.isLead = !!isLead;
+      record.lastActor = lastActor;
+      record.landlordSeat = landlordSeat;
+      record.landlordRemaining = landlordRemaining;
+      record.enemyRemaining = enemyRemaining;
+      record.pressure = pressure;
+      record.urgent = urgent;
+      record.lastGiveSize = lastGiveSize;
+      record.lastGiveType = lastGiveType;
+      record.lastGiveStrength = lastGiveStrength;
+      record.lastGiveIsBomb = lastGiveIsBomb;
+      record.remainingBySeat = remainingBySeat.slice();
+      record.historyCount = cocosHistoryCount(proxy);
       var follow = !isLead;
       var candidatesRaw = cocosNativePlayCandidates(g, proxy, hand, !!isLead, lastGive);
       if (!Array.isArray(candidatesRaw)) candidatesRaw = [];
-      if (candidatesRaw.length > 80) candidatesRaw.length = 80;
+      record.rawCandidateCount = candidatesRaw.length;
+      if (candidatesRaw.length > 160) candidatesRaw.length = 160;
       var candidates = [];
+      var seenCandidateSigs = {};
       for (var i = 0; i < candidatesRaw.length; i++) {
         var nativeCandidate = candidatesRaw[i];
         if (!cocosIsNativeLegal(g, nativeCandidate, hand, !!isLead, lastGive)) continue;
         var info = cocosCandidateInfo(g, nativeCandidate);
-        if (info) candidates.push(info);
+        if (!info) continue;
+        var candidateSig = info.type + '|' + info.size + '|' + info.strength + '|' + info.counts.join(',');
+        if (seenCandidateSigs[candidateSig]) continue;
+        seenCandidateSigs[candidateSig] = true;
+        candidates.push(info);
       }
       // The original mIc result is already native-validated; keep it as a candidate
       // in case the native enumerator returns a narrower response list on this build.
@@ -544,7 +706,13 @@
               && candidates[oi].strength === original.strength
               && candidates[oi].counts.join(',') === original.counts.join(',')) { seenOriginal = true; break; }
         }
-        if (!seenOriginal && candidates.length < 80) candidates.push(original);
+        if (!seenOriginal && candidates.length < 160) candidates.push(original);
+      }
+      if (original) {
+        record.originalSize = original.size;
+        record.originalType = original.type;
+        record.originalStrength = original.strength;
+        record.originalSignature = original.counts.join(',');
       }
       if (!candidates.length) { record.reason = 'no_native_candidates'; return record; }
 
@@ -559,6 +727,7 @@
       if (!catalog.length) catalog = candidates.slice();
 
       var unseen = cocosBuildUnseenCounts(proxy, handNumbers);
+      record.unseenTotal = unseen ? DDZAIPlayEvaluator.total(unseen) : -1;
       var opponentSizes = [];
       for (var os = 1; os < 4; os++) {
         // Three farmers are one side: when self is a farmer, only the landlord
@@ -580,6 +749,18 @@
 
       var teammateLead = follow && landlordSeat >= 0 && landlordSeat !== 0
         && lastActor >= 0 && lastActor !== 0 && lastActor !== landlordSeat;
+      // Farmer perspective: the other farmer (if any) is the teammate. When that
+      // teammate has <= 2 cards left they are about to win — keep protecting them
+      // even in the pressure zone.
+      var teammateRemaining = -1;
+      if (landlordSeat > 0) {
+        for (var ts = 1; ts < 4; ts++) {
+          if (ts === landlordSeat) continue;
+          var tr = remainingBySeat[ts];
+          if (tr >= 0 && (teammateRemaining < 0 || tr < teammateRemaining)) teammateRemaining = tr;
+        }
+      }
+      record.teammateRemaining = teammateRemaining;
       var context = {
         follow: follow,
         lead: !!isLead,
@@ -587,7 +768,13 @@
         lastActor: lastActor,
         landlordSeat: landlordSeat,
         urgent: urgent,
+        pressure: pressure,
         landlordRemaining: landlordRemaining,
+        enemyRemaining: enemyRemaining,
+        teammateRemaining: teammateRemaining,
+        lastGiveIsBomb: lastGiveIsBomb,
+        lastGiveSize: lastGiveSize,
+        lastGiveType: lastGiveType,
         remainingBySeat: remainingBySeat
       };
       var searchOptions = {

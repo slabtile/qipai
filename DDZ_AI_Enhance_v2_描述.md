@@ -24,8 +24,8 @@
 | 485 Cocos 挂接（`GameGlobal.txHappy`） | ✅ 真机验证（`cocos_g_found` / `cocos_wph_wrapped` / `cocos_order_wrapped`） |
 | 叫分改写（`order(false)` → 叫 1 分） | ✅ 真机验证（2027-01-02 10:05 首次 `false→6`，随后按用户口径改为最高 1 分） |
 | 叫分门槛（炸弹规则） | ✅ 代码完成并真机记录到 1 次不达标保持不叫；需更多强牌样本 |
-| 出牌阶段托管 AI 增强（Stage 3–8） | ⚠️ 代码/自动化测试完成；**真机未生效**：485 `Wkc=1` 时 `T2c` 跳过 `w_()`（服务端托管出牌），`playDecisions=0` |
-| 专项工程范围加权进度 | **约 85%**（出牌增强真机挂接点失效，待重新定位；非胜率/强度/真机成功率） |
+| 出牌阶段托管 AI 增强（Stage 3–8） | ✅ **真机已生效**：`Wkc` 覆盖（四人斗地主读 0）→ `T2c → w_() → mIc → cocosDecidePlay → fJ/HKj`；session 5–9 迭代修复（炸弹纪律/地主识别/大牌成本/pressure 保护等） |
+| 专项工程范围加权进度 | **约 90%**（策略与链路已真机跑通；剩余为候选扩容与阈值校准；非胜率/强度/真机成功率） |
 
 ### 用户口径（2027-01-02 确定）
 
@@ -166,7 +166,7 @@
 
 ## 8. 已知限制与待办
 
-1. Stage 3–8 已实现并纳入 CI；仍需在 Redmi 真机验证 485 Cocos `w_()`→`mIc()` 运行时挂接、候选对象形状和原版回退。
+1. Stage 3–8 已在真机生效（s5–s9）；剩余问题见第 13 节（候选池偏窄、nYb 扩容未生效、阈值校准等）。
 2. 叫分炸弹门槛（约 0.065% 随机发牌触发）仍需更多真实强牌样本验证。
 3. 手动叫牌 / 非目标玩法对照的正式样本未收集。
 4. 真机完整 logcat 与状态文件仅保留在本地 `F:\下载\DDZ\运行\DDZ_AI_Enhance_v2_diag\`，未上传。
@@ -227,3 +227,60 @@ hkjCalls=null（g.S.Fh.HKj 未调用）；hBrCalls/hfJCalls 未调用
 - v3 Stage 3–8 策略层包在 `w_()`/`mIc()` 上，真机上**没有获得任何决策机会**；用户体感"托管不如原版"实际是在比较**服务端原版托管 AI**，不是 v3 策略输出。
 - 上一轮"显示托管却不出牌、重开托管恢复"与 `q.stop()` 停表 + `w_()` 不执行一致（原版 485 状态机行为，非 v3 策略错误）。
 - **Stage 3–8 真机验收：未通过（阻塞于挂接点）**。下一步需研究 `Wkc=1` 路径下客户端是否有其它本地托管出牌入口；若该版托管完全由服务端执行，则客户端 hook 无法影响出牌。
+
+
+## 11. AI 托管实现方法（真机生效版）
+
+### 11.1 注入与挂接链路
+
+- Java `DDZAIEnhanceEntry`：所有微信类加载器（lpparam/context/Activity/Instrumentation 回退）定位 `com.eclipsesource.mmv8.V8`，Hook `V8.r(ArrayList,String,ExecuteDetails)`；每个 V8 实例首个脚本批次用 7 参 `V8.t(...)` 注入 JS prelude（10–12 段 8000 字符 Java 字符串常量，避免常量池超限；V8 实例用 WeakReference 身份列表跟踪，禁止调 `hashCode`）。
+- JS prelude = `bid_evaluator.js` + `play_evaluator.js` + `play_search.js` + `runtime_hook.js`（`tools/build_module.py` 拼接生成 `src/ai_prelude.js` 与 `AIEnhancePrelude.java`）。
+- 485 Cocos 挂接（`GameGlobal.txHappy`）：
+  - 观察记录：`g.S.Fh.WPh`（叫分发送）、`g.S.Fh.Ihg`（托管开关）、`g.S.Jb.CT`（trust 状态）、`g.S.Fh.HKj`（4p 出牌请求）；
+  - **叫分**：包装 `g.S.qa.Ja().order` —— 托管"不叫"（`false`/`0`）时评估，满足炸弹门槛改叫 1 分（`maxBidOrder=4`：5 炸 或 4 炸含 5–8 张长炸，四王炸计 1 炸；他人已叫 ≥1 分 → 放弃）；
+  - **出牌**：包装 `g.S.qa.Ja().w_`（进入托管出牌时激活上下文）+ `Otc.prototype.mIc`（原版选牌后由 `cocosDecidePlay` 评估/改写 `output`）→ 原版 `fJ` 校验并发送。
+
+### 11.2 Wkc 覆盖 —— 让客户端托管 AI 真正被调用
+
+- 485 服务器下发 `setEnableClientTrustAI` → `g.S.Gaa.Wkc=1`；`T2c.yn` 在 `dD∈{1,9}` 时 100ms 后判断 `Wkc || lG() || v_c()`：`Wkc=1` 走 `q.stop()`（停倒计时）且**不调 `w_()`**，出牌实际由服务端托管（客户端零 `HKj` 请求）。
+- 修复：`forceClientTrustGive=true`（默认）时把 `g.S.Gaa.Wkc` 重定义为访问器 —— `g.Ff.getInstance().pd(g.tu)` 为 **13/105（四人斗地主）** 时读为 0，其它模式返回真值；`T2c` 于是重新调用 `w_()` → 原版 `mIc` → 策略层 → `fJ` → `HKj`。
+- 实测：`cocos.diag.wkcForceHits≈500`，`wCalls = mIcCalls = hkjCalls = playDecisions`（每局 5–18 次）。
+
+### 11.3 决策上下文（每手）
+
+- 手牌：`g.OH.instance.xg(0)`（`g.Wo` 牌集；`la(i).Number()` → 1=A、2=2、3..13=3..K、14=小王、15=大王）。
+- 桌面：`proxy.a4()`（需压的牌）、`proxy.h6e()`（最后出牌座位）、`proxy.zw`（出牌历史，含 `Xi/Gh`）。
+- 角色/残局：地主座位优先读 `g.S.Xb.Dw`（回退 `YQh()/kxa` 反推）；`remainingBySeat`（`xg`/`GB` + 108 张一致性校验 + `zw` 按座位兜底）；`enemyRemaining`（农民只看地主；地主看 3 农民的最小）；`teammateRemaining`；`urgent`（敌 ≤2）、`pressure`（敌 ≤5）。
+- 记牌/猜牌：未见牌池 `unseen` = 108 − 手牌 − 出牌历史；按敌方座位数 `opponentSizes` 做确定性采样（24 次/候选，上限 64）得每候选 `risk`。
+
+## 12. AI 出牌逻辑
+
+1. 前置校验：`trust∈{1,9}`、`PlayingMethod 7`、4 人、手牌解码一致（否则回退原版）。
+2. 候选池：原生 `g.MH`（首出）/`g.Ltc`（跟牌）提示列表 + `g.MH({bxa,wG,nYb:true})` 全量尝试（跟牌用 `g.Jtc` 过滤）；`g.sA` 校验；与 `mIc` 原结果合并去重，上限 160。
+3. 风险评估：`estimateSampledThreat`（未见牌池按敌方座位抽样，计算被压概率）。
+4. 有限搜索：`DDZAIPlaySearch.rankCandidates`（beam 同手牌分解，depth 2 / width 8 / nodes ≤120 / firstMoves 10）。
+5. `choosePlay` 决策顺序：
+   - `immediate_finish`：能一手出完 → 必胜优先；
+   - `protect_teammate`：上家是队友且非 urgent，且（非 pressure 或队友剩 ≤2 张）→ 过牌；
+   - **炸弹纪律**：非（urgent/pressure/目标为炸弹）时过滤所有炸弹；只剩炸弹 → 过牌 `bomb_saved`；
+   - 打分：`shape(出后手牌结构) + splitPenalty(拆牌代价) + resource(大牌/王/炸资源) + risk×riskWeight − sizeReward`；
+     - 资源权重：K0.32 / A0.45 / 2 0.85 / 小王1.7 / 大王2.2；炸 9.5 / 长炸 12 / 四王炸 16；urgent ×0.28 / pressure ×0.6；
+     - riskWeight：urgent 2.4 / pressure 1.4 / follow 1.25 / lead 0.55；
+     - `scoreHandShape`：预计手数×10 + 散牌脆弱度 + 炸弹小加成 − 顺子/连对/飞机潜力。
+   - 取 `score+searchScore` 最小；再次 `g.sA/g.Jtc` 校验 → `output.Clear(); output.cb(chosen.native)` → 原版 `fJ` 继续发送。
+6. 异常/无候选 → 保留原版 `mIc` 输出（安全回退）。
+
+## 13. 存在问题与后续优化
+
+1. **候选池仍偏窄**：`g.MH` 默认仅返回提示组（1–9 个）；`nYb:true` 未能扩容（s9 `rawCandidateCount == candidateCount`）→ 需继续逆向原生枚举器或自建牌型生成。
+2. `no_native_candidates` 回退原版（多为要不起，如长炸/炸弹；已记录 `lastGiveStrength` 便于核对）。
+3. 评分/资源/风险权重为启发式，缺大量真机样本校准；尚无"原版 vs 增强"同等样本对照统计（胜负、误压队友、拆炸弹率等）。
+4. 威胁采样为简化均匀采样，不含对手行为推断。
+5. `protect_teammate` 只按"上家是队友"判断，未实现顶牌抬门槛等高级配合。
+6. 搜索规模小（depth 2 / width 8 / nodes 120），仅对首选候选展开。
+7. 依赖 485 运行时字段（`Dw`、`zw`、`mIc`/`w_` 等），微信/小游戏更新后需重新适配。
+
+## 14. AI 生效后的真机对局日志（session 5–9）
+
+- 目录：`analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/`（s5–s9 的 Status/Log JSON + README）。
+- 修复轨迹：s5 炸弹纪律/余牌读取 → s6 地主识别（`Dw`）/未知地主不保护 → s7 大牌成本 → s8 pressure 停保护 + `nYb` 尝试 → s9 队友将赢仍保护（本轮）。

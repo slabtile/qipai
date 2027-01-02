@@ -27,7 +27,12 @@ const DEFAULT_CONFIG = Object.freeze({
   playSearchDepth: 2,
   playSearchWidth: 8,
   playSearchNodeBudget: 120,
-  playSearchFirstMoves: 10
+  playSearchFirstMoves: 10,
+  // wxapkg 485: the server flag setEnableClientTrustAI (g.S.Gaa.Wkc=1) makes T2c skip
+  // w_() and stop the timer, so the client trust give never runs and plays are
+  // server-side. When true, Wkc reads as 0 in four-player DDZ (pd 13/105) so the
+  // original client trust chain T2c -> w_() -> mIc -> fJ works again.
+  forceClientTrustGive: true
 });
 
 function finiteCount(counts, level) {

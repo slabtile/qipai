@@ -67,6 +67,17 @@ paths = [
     "analysis/ai_enhance_4p/device_logs/2027-01-02_stage3_8_session/DDZ_AI_Enhance_Log.json",
     "analysis/ai_enhance_4p/device_logs/2027-01-02_stage3_8_session/DDZ_AI_Enhance_Config.json",
     "analysis/ai_enhance_4p/device_logs/2027-01-02_stage3_8_session/ddzai_logcat_excerpt.txt",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/README.md",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s5_first_ai_play_Status.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s5_first_ai_play_Log.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s6_landlord_unknown_Status.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s6_landlord_unknown_Log.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s7_landlord_fix_Status.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s7_landlord_fix_Log.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s8_highcard_Status.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s8_highcard_Log.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s9_pool_Status.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s9_pool_Log.json",
 ]
 rows = []
 for relative in paths:
@@ -111,7 +122,7 @@ report = f"""# 四人斗地主托管 AI 增强 v3 进度报告
 - 手牌或上下文不可用、候选生成失败、选择异常或二次校验失败时，保留原版 mIc 输出。
 - 手动出牌、服务端托管、非四人玩法和旧 Unity ModuleInGameBase 路径不改动。
 
-## 真机测试（2027-01-02，session 1–4）
+## 真机测试（2027-01-02，session 1–9）
 
 - 真机：Redmi 23049RAD8C / Android 13 / LSPosed v2.2.1 / 微信 8.0.81 / wxapkg 485；日志见 `analysis/ai_enhance_4p/device_logs/2027-01-02_stage3_8_session/`。
 - 注入与 Cocos 挂接正常（`prelude_injected`、`cocos_order_wrapped`、`cocos_play_hooked`、`mIcWrapped=true`、`wWrapped=true`、`playHooked=true`）；叫分改写正常（`score=28.4 → order=4`）。
@@ -120,7 +131,14 @@ report = f"""# 四人斗地主托管 AI 增强 v3 进度报告
   `lG()` 对 `pd=13`（四人斗地主）为 false。客户端未发出任何出牌请求 → **本版托管出牌由服务端托管 AI 执行**。
 - 结论：v3 策略层（挂在 `w_()`/`mIc()`）真机未获得决策机会；"托管不如原版"实为服务端原版托管；
   "显示托管不出牌、重开恢复"与 `q.stop()` 停表 + `w_()` 不执行一致（原版 485 状态机行为）。
-- **Stage 3–8 真机验收：未通过（阻塞于挂接点，非策略代码错误）**。下一步需研究 `Wkc=1` 路径下客户端是否有其它本地托管出牌入口。
+- **Stage 3–8 真机验收（session 1–4）：未通过（阻塞于挂接点）；该阻塞已由 `forceClientTrustGive`（Wkc 覆盖）解除，见下节。
+
+## AI 出牌增强真机生效（2027-01-02，session 5–9）
+
+- `forceClientTrustGive`：四人斗地主（`pd` 13/105）下 `g.S.Gaa.Wkc` 读为 0 → `T2c` 重新调用 `w_()`。实测 `wkcForceHits≈500`、`wCalls = mIcCalls = hkjCalls = playDecisions`（5–18 次/局）。
+- 日志：`analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/`（s5–s9 的 Status/Log JSON + README）。
+- 真机暴露并已修复：炸弹乱用（资源分 9.5/12/16 + 非 urgent/pressure 过滤 + 只剩炸弹则 `bomb_saved` 过牌）；`landlordSeat=-1`（改读 `g.S.Xb.Dw`，未知地主不再当队友）；大牌/王成本（K0.32/A0.45/2 0.85/小王1.7/大王2.2）；`pressure` 区停用自动保护队友（队友剩 ≤2 张仍保护）；余牌读取兜底（`xg/GB`+108 校验+`zw` 按座位）。
+- 仍未解决：候选池窄（`nYb:true` 未扩容）、`no_native_candidates` 回退原版、阈值未校准、缺原版对照统计。
 
 ## 自动化验证
 
@@ -137,7 +155,7 @@ report = f"""# 四人斗地主托管 AI 增强 v3 进度报告
 
 ## 专项进度估算
 
-**工程范围加权进度：85%。** 这是代码实现和自动化验证范围的估算，不代表运行时等价率、实战胜率或真机成功率。剩余工作主要是目标手机实战验收、采集多种真实局面日志、调整策略权重及确认运行时负载。
+**工程范围加权进度：90%。** 这是代码实现和自动化验证范围的估算，不代表运行时等价率、实战胜率或真机成功率。剩余工作主要是目标手机实战验收、采集多种真实局面日志、调整策略权重及确认运行时负载。
 
 ## 待完成验收
 
@@ -151,6 +169,6 @@ report = f"""# 四人斗地主托管 AI 增强 v3 进度报告
 print(json.dumps({
     "indexed_files": len(rows),
     "bomb_rule_trigger_rate": bomb_rate,
-    "progress": "85%",
-    "device_validation": "blocked_wkc_server_trust",
+    "progress": "90%",
+    "device_validation": "ai_play_active_on_device",
 }, ensure_ascii=False, indent=2))

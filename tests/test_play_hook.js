@@ -114,6 +114,12 @@ function makeFixture(options = {}) {
       return candidate.Sb() === target.Sb() && candidate.Size() === target.Size() && candidate.bc() > target.bc();
     }
   };
+  if (options.wkc !== undefined) {
+    g.S.Gaa = { Wkc: options.wkc };
+    g.tu = 0;
+    g.Ff = { getInstance: () => ({ pd: () => (options.pd === undefined ? 13 : options.pd) }) };
+  }
+  if (options.dw !== undefined) g.S.Xb.Dw = options.dw;
   function fsManager() {
     return {
       readFileSync(p) { if (!(p in files)) throw new Error('ENOENT ' + p); return files[p]; },
@@ -260,6 +266,125 @@ function runPlay(options) {
   const result = f.logic.w_();
   assert.strictEqual(result.Size(), 2);
   assert.ok(f.state.cocos.playDecisions.length >= 1);
+}
+
+// 2027-01-02 fix: the wxapkg 485 server flag Wkc=1 makes T2c stop the timer
+// instead of calling w_(). In four-player DDZ (pd 13/105) the hook makes
+// g.S.Gaa.Wkc read as 0 so the original client trust chain runs again;
+// other play modes keep the real flag value.
+{
+  const f = makeFixture({ wkc: 1, pd: 13 });
+  assert.strictEqual(f.g.S.Gaa.Wkc, 0, 'pd=13 four-player DDZ: Wkc must read 0');
+  const f105 = makeFixture({ wkc: 1, pd: 105 });
+  assert.strictEqual(f105.g.S.Gaa.Wkc, 0, 'pd=105 four-player DDZ: Wkc must read 0');
+  const other = makeFixture({ wkc: 1, pd: 7 });
+  assert.strictEqual(other.g.S.Gaa.Wkc, 1, 'other play modes keep the real Wkc value');
+  const zero = makeFixture({ wkc: 0, pd: 13 });
+  assert.strictEqual(zero.g.S.Gaa.Wkc, 0);
+  const late = makeFixture({ wkc: 0, pd: 13 });
+  late.g.S.Gaa.Wkc = 1;
+  assert.strictEqual(late.g.S.Gaa.Wkc, 0, 'later server writes still read 0 in four-player DDZ');
+  const lateOther = makeFixture({ wkc: 0, pd: 7 });
+  lateOther.g.S.Gaa.Wkc = 1;
+  assert.strictEqual(lateOther.g.S.Gaa.Wkc, 1, 'other play modes reflect later writes');
+}
+
+// 2027-01-02 bomb discipline on the Cocos hook path (device session 5 case):
+// the landlord leads a small single; do not answer with a bomb when the enemy
+// is far from out; keep the bomb when the landlord is nearly out.
+{
+  const bomb = new CardSet([6, 6, 6, 6], 15, 4);
+  const single = new CardSet([8], 1, 6);
+  const f = runPlay({
+    isLead: false,
+    hand: [6, 6, 6, 6, 8, 9, 10, 11],
+    lastGive: new CardSet([5], 1, 3),
+    lastActor: 2,
+    landlord: 2,
+    responses: [bomb, single],
+    catalog: [bomb, single],
+    original: bomb,
+    remaining: [8, 9, 9, 9]
+  });
+  assert.strictEqual(f.record.urgent, false);
+  assert.strictEqual(f.record.pressure, false);
+  assert.strictEqual(f.record.selectedType, 1, 'must not bomb a small lead when the landlord is far from out');
+  assert.strictEqual(f.result.Size(), 1);
+  assert.strictEqual(f.result.la(0).Number(), 8);
+  assert.strictEqual(f.record.changed, true);
+
+  const saved = runPlay({
+    isLead: false,
+    hand: [6, 6, 6, 6, 8, 9, 10, 11],
+    lastGive: new CardSet([5], 1, 3),
+    lastActor: 2,
+    landlord: 2,
+    responses: [bomb],
+    catalog: [bomb],
+    original: bomb,
+    remaining: [8, 9, 9, 9]
+  });
+  assert.strictEqual(saved.result.Size(), 0, 'only bomb available -> pass the round');
+  assert.strictEqual(saved.record.reason, 'bomb_saved');
+  assert.strictEqual(saved.record.action, 'pass');
+
+  const urgentBomb = runPlay({
+    isLead: false,
+    hand: [6, 6, 6, 6, 8, 9, 10, 11],
+    lastGive: new CardSet([5], 1, 3),
+    lastActor: 2,
+    landlord: 2,
+    responses: [bomb],
+    catalog: [bomb],
+    original: bomb,
+    remaining: [8, 9, 1, 9]
+  });
+  assert.strictEqual(urgentBomb.record.urgent, true);
+  assert.strictEqual(urgentBomb.result.Size(), 4, 'urgent landlord (<=2 cards) keeps the bomb available');
+  assert.strictEqual(urgentBomb.record.selectedType, 15);
+}
+
+// 2027-01-02: landlord seat from g.S.Xb.Dw (also valid when everybody passed
+// the bidding and the table auto-assigned the landlord, kxa all zero).
+{
+  const pair = new CardSet([5, 5], 2, 3);
+  const f = makeFixture({
+    isLead: false,
+    hand: [5, 5, 6],
+    lastGive: new CardSet([4, 4], 2, 2),
+    lastActor: 2,
+    landlord: 2,
+    dw: 2,
+    responses: [pair],
+    catalog: [pair],
+    original: pair,
+    remaining: [3, 4, 6, 5]
+  });
+  f.g.S.Jb.YQh = () => 0;
+  f.logic.w_();
+  const rec = f.state.cocos.playDecisions[f.state.cocos.playDecisions.length - 1];
+  assert.strictEqual(rec.landlordSeat, 2, 'landlord seat must come from g.S.Xb.Dw when kxa is empty');
+  assert.strictEqual(rec.reason, 'best_evaluated_candidate');
+  assert.strictEqual(rec.action, 'play');
+
+  // Without Dw and without bid data the landlord is unknown: never protect.
+  const unknown = makeFixture({
+    isLead: false,
+    hand: [5, 5, 6],
+    lastGive: new CardSet([4, 4], 2, 2),
+    lastActor: 1,
+    landlord: 2,
+    responses: [pair],
+    catalog: [pair],
+    original: pair,
+    remaining: [3, 4, 6, 5]
+  });
+  unknown.g.S.Jb.YQh = () => 0;
+  unknown.logic.w_();
+  const recUnknown = unknown.state.cocos.playDecisions[unknown.state.cocos.playDecisions.length - 1];
+  assert.strictEqual(recUnknown.landlordSeat, -1);
+  assert.notStrictEqual(recUnknown.reason, 'protect_teammate', 'unknown landlord must not pass as teammate protection');
+  assert.strictEqual(recUnknown.action, 'play');
 }
 
 console.log('Cocos trusted-play hook tests passed');
