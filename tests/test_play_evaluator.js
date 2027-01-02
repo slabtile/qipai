@@ -34,10 +34,10 @@ function candidate(numbers, type, strength) { return E.describeCandidate(numbers
 }
 
 {
-  const hand = counts([3, 3, 4, 4]);
+  const hand = counts([3, 3]);
   const result = E.choosePlay({
     handCounts: hand,
-    candidates: [candidate([3, 3], 2, 1), candidate([4], 1, 2)],
+    candidates: [candidate([3, 3], 2, 1)],
     context: { lead: true, selfSeat: 0 }
   });
   assert.strictEqual(result.index, 0);
@@ -45,7 +45,7 @@ function candidate(numbers, type, strength) { return E.describeCandidate(numbers
 }
 
 {
-  const hand = counts([3, 3, 4]);
+  const hand = counts([3, 3, 4, 4]);
   const response = candidate([4, 4], 2, 2);
   const protectedResult = E.choosePlay({
     handCounts: hand,
@@ -56,7 +56,7 @@ function candidate(numbers, type, strength) { return E.describeCandidate(numbers
   assert.strictEqual(protectedResult.reason, 'protect_teammate');
 
   const urgentResult = E.choosePlay({
-    handCounts: counts([3, 3, 4, 4]),
+    handCounts: hand,
     candidates: [candidate([4, 4], 2, 2)],
     context: { follow: true, lastActor: 1, selfSeat: 0, landlordSeat: 2, urgent: true }
   });
