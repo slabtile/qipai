@@ -220,7 +220,7 @@ report += """
 - 对队友领出、地主紧接且采样威胁达到阈值的场景，优先安全普通牌；否则只允许完整炸弹防守。
 - 对炸弹应答优先选择最小充分炸弹，避免以长炸或更高强度炸弹覆盖较小炸弹。
 - 风险采样加入顺子、连对、三带二、飞机带对等已注册类型；分解搜索对拆完整炸弹增加代价。
-- Stage17 源码回归通过与否以本次 Actions 为准；新 APK 真机验收 pending。
+- Stage17 CI Run 53301961141 已通过并生成注入代码；文档更新 Run 53302182803 也成功；新 APK 真机验收 pending。
 - **工程范围加权进度：98%。** 不代表实战胜率或真机完成率。
 """
 (OUT / "AI_Enhance_Progress_Report.md").write_text(report, encoding="utf-8")
@@ -228,6 +228,6 @@ report += """
 print(json.dumps({
     "indexed_files": len(rows),
     "bomb_rule_trigger_rate": bomb_rate,
-    "progress": "97%",
-    "device_validation": "stage16_ci_passed_device_pending",
+    "progress": "98%",
+    "device_validation": "stage17_ci_passed_device_pending",
 }, ensure_ascii=False, indent=2))
