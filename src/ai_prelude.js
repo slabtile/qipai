@@ -19,7 +19,16 @@ const DEFAULT_CONFIG = Object.freeze({
   // (5/6/7/8 cards of a kind). The four-joker bomb counts as one bomb.
   bombBidMinBombs: 5,
   bombBidLongBombMinBombs: 4,
-  logDecisions: true
+  logDecisions: true,
+  // Outgoing-play strategy controls. Search and sampling are bounded and can be disabled independently.
+  playAiEnabled: true,
+  playThreatSampling: true,
+  playMonteCarloSamples: 24,
+  playSearchEnabled: true,
+  playSearchDepth: 2,
+  playSearchWidth: 8,
+  playSearchNodeBudget: 120,
+  playSearchFirstMoves: 10
 });
 
 function finiteCount(counts, level) {
@@ -152,6 +161,450 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = { DEFAULT_CONFIG, evaluateFourPlayerBid };
 }
 
+/* Four-player DDZ play strategy primitives. All card legality remains in the native Cocos engine. */
+var DDZAIPlayEvaluator = (function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.DDZAIPlayEvaluator = api;
+  return api;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof this !== 'undefined' ? this : null), function () {
+  'use strict';
+
+  function emptyCounts() { return new Array(16).fill(0); }
+
+  function numberToLevel(n) {
+    n = Number(n);
+    if (n === 3) return 1;
+    if (n === 4) return 2;
+    if (n >= 5 && n <= 13) return n - 2;
+    if (n === 1) return 12;
+    if (n === 2) return 13;
+    if (n === 14 || n === 15) return n;
+    return 0;
+  }
+
+  function total(counts) {
+    var n = 0;
+    for (var i = 1; i <= 15; i++) n += Math.max(0, Math.floor(Number(counts && counts[i]) || 0));
+    return n;
+  }
+
+  function countsFromNumbers(numbers) {
+    var out = emptyCounts();
+    if (!Array.isArray(numbers)) return out;
+    for (var i = 0; i < numbers.length; i++) {
+      var level = numberToLevel(numbers[i]);
+      if (level > 0 && level <= 15) out[level]++;
+    }
+    return out;
+  }
+
+  function normalizeCounts(counts) {
+    var out = emptyCounts();
+    for (var i = 1; i <= 15; i++) {
+      var n = Number(counts && counts[i]);
+      out[i] = Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+    }
+    return out;
+  }
+
+  function subtractCounts(hand, play) {
+    var a = normalizeCounts(hand);
+    var b = normalizeCounts(play);
+    for (var i = 1; i <= 15; i++) {
+      if (b[i] > a[i]) return null;
+      a[i] -= b[i];
+    }
+    return a;
+  }
+
+  function countRuns(counts, minCount, minLength) {
+    var value = 0;
+    var run = 0;
+    // The 2 and jokers are excluded from ordinary straights / pair runs.
+    for (var i = 1; i <= 12; i++) {
+      if (counts[i] >= minCount) run++;
+      else {
+        if (run >= minLength) value += run - minLength + 1;
+        run = 0;
+      }
+    }
+    if (run >= minLength) value += run - minLength + 1;
+    return value;
+  }
+
+  function fourJokerBomb(counts) {
+    return Number(counts[14]) >= 2 && Number(counts[15]) >= 2;
+  }
+
+  function scoreHandShape(rawCounts) {
+    var counts = normalizeCounts(rawCounts);
+    var cards = total(counts);
+    if (!cards) return { score: 0, estimatedTurns: 0, singles: 0, pairs: 0, triples: 0, bombs: 0, longBombs: 0 };
+    var singles = 0, pairs = 0, triples = 0, bombs = 0, longBombs = 0;
+    var turns = 0;
+    for (var i = 1; i <= 15; i++) {
+      var n = counts[i];
+      if (!n) continue;
+      if (n >= 4) {
+        bombs++;
+        if (n >= 5) longBombs++;
+        turns++;
+      } else if (n === 3) { triples++; turns++; }
+      else if (n === 2) { pairs++; turns++; }
+      else { singles++; turns++; }
+    }
+    var fourJokers = fourJokerBomb(counts);
+    if (fourJokers) {
+      // The two joker pairs form one special bomb instead of two pairs.
+      turns -= 1;
+      pairs = Math.max(0, pairs - 2);
+      bombs++;
+    }
+    var straightPotential = countRuns(counts, 1, 5);
+    var pairPotential = countRuns(counts, 2, 3);
+    var triplePotential = countRuns(counts, 3, 2);
+    var savings = straightPotential * 0.72 + pairPotential * 0.86 + triplePotential * 0.62;
+    var estimatedTurns = Math.max(0, turns - savings);
+    var fragility = singles * 0.42 + pairs * 0.12 + (counts[1] > 0 ? 0.1 : 0);
+    var score = estimatedTurns * 10 + fragility + bombs * 0.16 + longBombs * 0.12;
+    return {
+      score: Math.round(score * 1000) / 1000,
+      estimatedTurns: Math.round(estimatedTurns * 1000) / 1000,
+      singles: singles, pairs: pairs, triples: triples, bombs: bombs, longBombs: longBombs,
+      fourJokerBomb: fourJokers,
+      straightPotential: straightPotential,
+      pairPotential: pairPotential,
+      triplePotential: triplePotential,
+      cards: cards
+    };
+  }
+
+  function describeCandidate(numbers, type, strength) {
+    var counts = countsFromNumbers(numbers);
+    var size = total(counts);
+    var rank = Number(strength);
+    if (!Number.isFinite(rank) || rank <= 0) {
+      rank = 0;
+      for (var i = 1; i <= 15; i++) if (counts[i]) rank = Math.max(rank, i);
+    }
+    var maxSameRank = 0;
+    for (var j = 1; j <= 15; j++) maxSameRank = Math.max(maxSameRank, counts[j]);
+    var fourJokers = fourJokerBomb(counts);
+    return {
+      counts: counts,
+      size: size,
+      type: Number(type) || 0,
+      strength: rank,
+      maxSameRank: maxSameRank,
+      fourJokerBomb: fourJokers,
+      isBomb: maxSameRank >= 4 || fourJokers || Number(type) === 15 || Number(type) === 26 || Number(type) === 28,
+      cards: Array.isArray(numbers) ? numbers.slice() : []
+    };
+  }
+
+  function splitPenalty(before, after) {
+    var penalty = 0;
+    for (var i = 1; i <= 15; i++) {
+      var a = before[i], b = after[i];
+      if (a >= 4 && b > 0 && b < 4) penalty += 2.4 + (a >= 5 ? 0.35 : 0);
+      else if (a === 3 && b > 0 && b < 3) penalty += 0.75;
+      else if (a === 2 && b === 1) penalty += 0.48;
+    }
+    var beforePotential = countRuns(before, 1, 5) * 0.72
+      + countRuns(before, 2, 3) * 0.86 + countRuns(before, 3, 2) * 0.62;
+    var afterPotential = countRuns(after, 1, 5) * 0.72
+      + countRuns(after, 2, 3) * 0.86 + countRuns(after, 3, 2) * 0.62;
+    penalty += Math.max(0, beforePotential - afterPotential) * 0.55;
+    return penalty;
+  }
+
+  function scoreCandidate(handCounts, candidate, context) {
+    var ctx = context || {};
+    var before = normalizeCounts(handCounts);
+    var used = normalizeCounts(candidate && candidate.counts);
+    var after = subtractCounts(before, used);
+    var handSize = total(before);
+    var size = total(used);
+    if (!after || size <= 0 || size > handSize) {
+      return { score: Infinity, reason: 'invalid_candidate', remaining: null, splitPenalty: 0, resourcePenalty: 0, riskPenalty: 0 };
+    }
+    if (size === handSize) {
+      return { score: -10000, reason: 'immediate_finish', remaining: after, splitPenalty: 0, resourcePenalty: 0, riskPenalty: 0 };
+    }
+    var shape = scoreHandShape(after);
+    var split = splitPenalty(before, after);
+    var urgent = !!ctx.urgent;
+    var resource = 0;
+    for (var i = 11; i <= 15; i++) resource += used[i] * (i >= 14 ? 0.92 : (i === 13 ? 0.62 : 0.28));
+    if (candidate && candidate.isBomb) {
+      resource += candidate.fourJokerBomb ? 4.4 : (size >= 5 ? 3.2 : 2.1);
+    }
+    var urgencyScale = urgent ? 0.28 : 1;
+    resource *= urgencyScale;
+    var risk = Math.max(0, Math.min(1, Number(ctx.risk) || 0));
+    var riskWeight = urgent ? 2.4 : (ctx.follow ? 1.25 : 0.55);
+    var sizeReward = Math.min(size, 12) * (ctx.follow ? 0.12 : 0.18);
+    var score = shape.score + split + resource + risk * riskWeight - sizeReward;
+    if (ctx.follow && candidate && candidate.isBomb && !urgent) score += 0.7;
+    return {
+      score: Math.round(score * 1000) / 1000,
+      reason: 'evaluated',
+      remaining: after,
+      shape: shape,
+      splitPenalty: Math.round(split * 1000) / 1000,
+      resourcePenalty: Math.round(resource * 1000) / 1000,
+      riskPenalty: Math.round(risk * riskWeight * 1000) / 1000,
+      risk: risk,
+      sizeReward: sizeReward
+    };
+  }
+
+  function sameSide(a, b, landlordSeat) {
+    if (!Number.isInteger(a) || !Number.isInteger(b) || !Number.isInteger(landlordSeat)) return null;
+    if (a === landlordSeat || b === landlordSeat) return a === b;
+    return true;
+  }
+
+  function shouldProtectTeammate(context) {
+    var ctx = context || {};
+    if (!ctx.follow || !Number.isInteger(ctx.lastActor) || ctx.lastActor === ctx.selfSeat) return false;
+    return sameSide(ctx.selfSeat, ctx.lastActor, ctx.landlordSeat) === true;
+  }
+
+  function sampleCanBeat(candidate, enemyCounts) {
+    var c = candidate;
+    if (!c || !c.size) return false;
+    var isSimple = c.size === 1 || c.size === 2 || c.size === 3 || c.isBomb;
+    if (!isSimple) return false;
+    if (c.fourJokerBomb) return false;
+    var candidateRank = Number(c.strength) || 0;
+    var enemyBomb = false;
+    for (var r = 1; r <= 15; r++) if (enemyCounts[r] >= 4) enemyBomb = true;
+    if (enemyCounts[14] >= 2 && enemyCounts[15] >= 2) enemyBomb = true;
+    if (!c.isBomb && enemyBomb) return true;
+    if (c.isBomb) {
+      for (var b = 1; b <= 15; b++) {
+        if (enemyCounts[b] >= 4) {
+          var size = enemyCounts[b];
+          if (size > c.size || (size === c.size && b > candidateRank)) return true;
+        }
+      }
+      return false;
+    }
+    var need = c.size;
+    for (var i = candidateRank + 1; i <= 15; i++) if (enemyCounts[i] >= need) return true;
+    return false;
+  }
+
+  function estimateSampledThreat(candidate, unseenCounts, opponentSizes, sampleCount, seed) {
+    var deck = normalizeCounts(unseenCounts);
+    var sizes = Array.isArray(opponentSizes) ? opponentSizes.map(function (v) {
+      var n = Math.floor(Number(v));
+      return Number.isFinite(n) && n > 0 ? Math.min(n, 25) : 0;
+    }).filter(function (v) { return v > 0; }) : [];
+    var samples = Math.max(0, Math.min(128, Math.floor(Number(sampleCount) || 0)));
+    if (!samples || !sizes.length || !candidate || !candidate.size) return { risk: 0, samples: 0, beatSamples: 0 };
+    var deckTotal = total(deck);
+    var need = sizes.reduce(function (a, b) { return a + b; }, 0);
+    if (deckTotal < need) return { risk: 0, samples: 0, beatSamples: 0, reason: 'unknown_pool_too_small' };
+    var state = (Number(seed) >>> 0) || 0x9e3779b9;
+    function random(limit) {
+      state ^= state << 13; state >>>= 0;
+      state ^= state >>> 17; state >>>= 0;
+      state ^= state << 5; state >>>= 0;
+      return limit > 0 ? state % limit : 0;
+    }
+    var beatSamples = 0;
+    for (var s = 0; s < samples; s++) {
+      var pool = deck.slice();
+      var beaten = false;
+      for (var p = 0; p < sizes.length; p++) {
+        var enemy = emptyCounts();
+        for (var k = 0; k < sizes[p]; k++) {
+          var roll = random(total(pool));
+          var picked = 0;
+          for (var rank = 1; rank <= 15; rank++) {
+            roll -= pool[rank];
+            if (roll < 0) { picked = rank; break; }
+          }
+          if (!picked) break;
+          pool[picked]--;
+          enemy[picked]++;
+        }
+        if (sampleCanBeat(candidate, enemy)) { beaten = true; break; }
+      }
+      if (beaten) beatSamples++;
+    }
+    return { risk: beatSamples / samples, samples: samples, beatSamples: beatSamples, reason: 'sampled' };
+  }
+
+  function choosePlay(input, config) {
+    var cfg = config || {};
+    var hand = normalizeCounts(input && input.handCounts);
+    var handSize = total(hand);
+    var candidates = input && Array.isArray(input.candidates) ? input.candidates : [];
+    var ctx = input && input.context ? input.context : {};
+    if (!handSize || !candidates.length) return { index: -1, pass: false, reason: 'no_candidates', ranked: [] };
+    var valid = [];
+    for (var i = 0; i < candidates.length; i++) {
+      var c = candidates[i];
+      if (!c || !c.counts || total(c.counts) <= 0 || !subtractCounts(hand, c.counts)) continue;
+      valid.push({ index: i, candidate: c });
+    }
+    if (!valid.length) return { index: -1, pass: false, reason: 'no_valid_candidates', ranked: [] };
+    var finishers = valid.filter(function (x) { return total(x.candidate.counts) === handSize; });
+    if (finishers.length) {
+      finishers.sort(function (a, b) { return Number(b.candidate.size) - Number(a.candidate.size); });
+      return { index: finishers[0].index, pass: false, reason: 'immediate_finish', ranked: [], urgent: !!ctx.urgent };
+    }
+    if (shouldProtectTeammate(ctx) && !ctx.urgent) {
+      return { index: -1, pass: true, reason: 'protect_teammate', ranked: [], urgent: false };
+    }
+    var ranked = [];
+    for (var j = 0; j < valid.length; j++) {
+      var item = valid[j];
+      var risk = input && input.risks ? Number(input.risks[item.index]) || 0 : 0;
+      var scored = scoreCandidate(hand, item.candidate, Object.assign({}, ctx, { risk: risk }));
+      var look = input && input.searchScores ? Number(input.searchScores[item.index]) || 0 : 0;
+      ranked.push({ index: item.index, score: scored.score + look, quickScore: scored.score, lookaheadScore: look, risk: risk, size: item.candidate.size });
+    }
+    ranked.sort(function (a, b) {
+      if (a.score !== b.score) return a.score - b.score;
+      if (a.size !== b.size) return b.size - a.size;
+      return a.index - b.index;
+    });
+    return { index: ranked[0].index, pass: false, reason: 'best_evaluated_candidate', ranked: ranked, urgent: !!ctx.urgent };
+  }
+
+  return {
+    numberToLevel: numberToLevel,
+    emptyCounts: emptyCounts,
+    total: total,
+    countsFromNumbers: countsFromNumbers,
+    normalizeCounts: normalizeCounts,
+    subtractCounts: subtractCounts,
+    scoreHandShape: scoreHandShape,
+    describeCandidate: describeCandidate,
+    scoreCandidate: scoreCandidate,
+    estimateSampledThreat: estimateSampledThreat,
+    shouldProtectTeammate: shouldProtectTeammate,
+    choosePlay: choosePlay
+  };
+});
+
+/* Bounded same-hand decomposition search over native-validated candidate patterns. */
+var DDZAIPlaySearch = (function (root, factory) {
+  var evaluator = (typeof DDZAIPlayEvaluator !== 'undefined')
+    ? DDZAIPlayEvaluator
+    : (typeof require === 'function' ? require('./play_evaluator.js') : null);
+  var api = factory(evaluator);
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.DDZAIPlaySearch = api;
+  return api;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof this !== 'undefined' ? this : null), function (E) {
+  'use strict';
+
+  function key(counts) { return (counts || []).slice(1, 16).join(','); }
+
+  function fits(remaining, move) {
+    if (!move || !move.counts || !move.size) return false;
+    for (var i = 1; i <= 15; i++) if ((move.counts[i] || 0) > (remaining[i] || 0)) return false;
+    return true;
+  }
+
+  function applyMove(remaining, move) {
+    return E.subtractCounts(remaining, move.counts);
+  }
+
+  function lookahead(initialCounts, catalog, options, budgetState) {
+    var cfg = options || {};
+    var depthLimit = Math.max(0, Math.min(4, Math.floor(Number(cfg.depth) || 2)));
+    var width = Math.max(2, Math.min(24, Math.floor(Number(cfg.width) || 10)));
+    var nodesLimit = Math.max(1, Math.min(1000, Math.floor(Number(cfg.nodes) || 160)));
+    var beam = [{ counts: E.normalizeCounts(initialCounts), accumulated: 0, path: 0 }];
+    var best = E.scoreHandShape(initialCounts).score + 12;
+    var visited = Object.create(null);
+    var nodes = 0;
+    for (var depth = 0; depth < depthLimit && beam.length && nodes < nodesLimit; depth++) {
+      var expanded = [];
+      for (var b = 0; b < beam.length && nodes < nodesLimit; b++) {
+        var state = beam[b];
+        var stateKey = key(state.counts) + '|' + depth;
+        if (visited[stateKey]) continue;
+        visited[stateKey] = true;
+        var moves = [];
+        for (var m = 0; m < catalog.length; m++) if (fits(state.counts, catalog[m])) moves.push(catalog[m]);
+        moves.sort(function (a, b) { return b.size - a.size || (a.strength || 0) - (b.strength || 0); });
+        if (moves.length > 32) moves.length = 32;
+        for (var j = 0; j < moves.length && nodes < nodesLimit; j++) {
+          var next = applyMove(state.counts, moves[j]);
+          if (!next) continue;
+          nodes++;
+          var empty = E.total(next) === 0;
+          var nextCost = state.accumulated + 1.0 + Math.max(0, Number(moves[j].isBomb ? 0.8 : 0));
+          var shape = E.scoreHandShape(next).score;
+          var estimate = empty ? nextCost : nextCost + shape * 0.24;
+          if (estimate < best) best = estimate;
+          if (!empty) expanded.push({ counts: next, accumulated: nextCost, path: state.path + 1, estimate: estimate });
+        }
+      }
+      expanded.sort(function (a, b) { return a.estimate - b.estimate; });
+      beam = expanded.slice(0, width);
+    }
+    return { score: Math.round(best * 1000) / 1000, nodes: nodes, depth: depthLimit };
+  }
+
+  function rankCandidates(input, options) {
+    var cfg = options || {};
+    var hand = E.normalizeCounts(input && input.handCounts);
+    var candidates = input && Array.isArray(input.candidates) ? input.candidates : [];
+    var catalog = input && Array.isArray(input.catalog) ? input.catalog : candidates;
+    var scores = new Array(candidates.length).fill(0);
+    var maxFirst = Math.max(1, Math.min(16, Math.floor(Number(cfg.firstMoves) || 10)));
+    var nodeBudget = Math.max(1, Math.min(1200, Math.floor(Number(cfg.nodes) || 160)));
+    var width = Math.max(2, Math.min(24, Math.floor(Number(cfg.width) || 10)));
+    var depth = Math.max(0, Math.min(4, Math.floor(Number(cfg.depth) || 2)));
+    var base = candidates.map(function (candidate, index) {
+      var quick = E.scoreCandidate(hand, candidate, input && input.context).score;
+      return { index: index, candidate: candidate, quick: quick };
+    }).filter(function (x) { return Number.isFinite(x.quick); }).sort(function (a, b) { return a.quick - b.quick; });
+    var budgetState = { nodes: 0 };
+    var bestByIndex = Object.create(null);
+    var searched = [];
+    for (var i = 0; i < base.length && i < maxFirst && budgetState.nodes < nodeBudget; i++) {
+      var item = base[i];
+      var remaining = E.subtractCounts(hand, item.candidate.counts);
+      if (!remaining || E.total(remaining) === 0) { scores[item.index] = -10000; continue; }
+      var result = lookahead(remaining, catalog, { depth: depth, width: width, nodes: nodeBudget - budgetState.nodes }, budgetState);
+      budgetState.nodes += result.nodes;
+      var searchScore = result.score * 0.22;
+      bestByIndex[item.index] = searchScore;
+      searched.push({ index: item.index, score: searchScore });
+    }
+    var minSearch = searched.length ? Math.min.apply(Math, searched.map(function (x) { return x.score; })) : 0;
+    var maxSearch = searched.length ? Math.max.apply(Math, searched.map(function (x) { return x.score; })) : 0;
+    var unsearchedPenalty = searched.length ? Math.max(0.25, (maxSearch - minSearch) + 0.25) : 0;
+    for (var si = 0; si < scores.length; si++) {
+      scores[si] = bestByIndex[si] !== undefined
+        ? Math.round((bestByIndex[si] - minSearch) * 1000) / 1000
+        : unsearchedPenalty;
+    }
+    return {
+      scores: scores,
+      nodes: budgetState.nodes,
+      nodeBudget: nodeBudget,
+      width: width,
+      depth: depth,
+      ranked: base.slice(0, maxFirst).map(function (x) {
+        return { index: x.index, quick: x.quick, search: scores[x.index] || 0, total: x.quick + (scores[x.index] || 0) };
+      })
+    };
+  }
+
+  return { rankCandidates: rankCandidates, lookahead: lookahead };
+});
+
 /* Appended after bid_evaluator.js inside the AI prelude IIFE. */
 (function installDDZAIEnhance() {
   var G = (typeof GameGlobal !== 'undefined' && GameGlobal)
@@ -177,13 +630,13 @@ if (typeof module !== 'undefined' && module.exports) {
 
   var existing = null;
   try { existing = G.__ddz_ai_enhance || null; } catch (_) {}
-  if (existing && existing.version === 'v2' && existing.preludeStarted) {
+  if (existing && existing.version === 'v3' && existing.preludeStarted) {
     safeConsole('prelude_already_started');
     return;
   }
 
   var state = (existing && typeof existing === 'object') ? existing : {};
-  state.version = 'v2';
+  state.version = 'v3';
   state.preludeStarted = true;
   state.storageReady = false;
   state.storageError = null;
@@ -237,6 +690,11 @@ if (typeof module !== 'undefined' && module.exports) {
     ihgCalls: [],
     ctCalls: [],
     orderDecisions: [],
+    playHooked: false,
+    mIcWrapped: false,
+    wWrapped: false,
+    playDecisions: [],
+    playLastError: null,
     lastState: null,
     lastError: null,
     dirty: 0
@@ -245,6 +703,7 @@ if (typeof module !== 'undefined' && module.exports) {
   var cocosGRef = null;
   var cocosTicker = null;
   var cocosRounds = 0;
+  var cocosPlayContext = null;
   var COCOS_MAX_ROUNDS = 7200;
 
   // Engine card Number() -> CNewCard level (1..13 ranks, 14 small, 15 big).
@@ -460,9 +919,393 @@ if (typeof module !== 'undefined' && module.exports) {
     }
   }
 
-  function cocosWrapLogicObject(g, ja) {
+  function cocosSafeSetNumbers(set) {
+    var numbers = [];
     try {
-      if (!ja || typeof ja.order !== 'function' || ja.order.__ddz_order_wrapped) return;
+      if (!set || typeof set.Size !== 'function') return numbers;
+      var size = Math.max(0, Math.min(30, Number(set.Size()) || 0));
+      for (var i = 0; i < size; i++) {
+        var card = null;
+        try { card = typeof set.la === 'function' ? set.la(i) : (set.Of ? set.Of[i] : null); } catch (_) {}
+        if (!card) continue;
+        var number = 0;
+        try { number = typeof card.Number === 'function' ? Number(card.Number()) : Number(card.number); } catch (_) {}
+        if (Number.isFinite(number) && number > 0) numbers.push(number);
+      }
+    } catch (_) {}
+    return numbers;
+  }
+
+  function cocosCandidateInfo(g, set) {
+    var numbers = cocosSafeSetNumbers(set);
+    if (!numbers.length || !DDZAIPlayEvaluator) return null;
+    var type = 0, strength = 0;
+    try { if (set && typeof set.Sb === 'function') type = Number(set.Sb()); } catch (_) {}
+    try { if (set && typeof set.bc === 'function') strength = Number(set.bc()); } catch (_) {}
+    var info = DDZAIPlayEvaluator.describeCandidate(numbers, type, strength);
+    // Never retain the mutable output buffer itself: it will be cleared before
+    // copying the selected move back into it.
+    info.native = null;
+    try {
+      var copy = (g && typeof g.Wo === 'function') ? new g.Wo(set) : null;
+      if (copy && copy !== set && typeof copy.Size === 'function' && Number(copy.Size()) === numbers.length) {
+        info.native = copy;
+      }
+    } catch (_) {}
+    return info;
+  }
+
+  function cocosReadLandlordSeat(g) {
+    try {
+      var jb = g.S && g.S.Jb;
+      if (!jb || typeof jb.Zb !== 'function' || typeof jb.YQh !== 'function') return -1;
+      var max = Number(jb.YQh());
+      if (!Number.isFinite(max) || max < 4) return -1;
+      var found = -1;
+      for (var i = 0; i < 4; i++) {
+        var player = jb.Zb(i);
+        var order = player ? Number(player.kxa) : NaN;
+        if (Number.isFinite(order) && order === max) {
+          if (found !== -1) return -1;
+          found = i;
+        }
+      }
+      return found;
+    } catch (_) { return -1; }
+  }
+
+  function cocosReadRemainingBySeat(proxy) {
+    var result = [-1, -1, -1, -1];
+    try {
+      if (!proxy || typeof proxy.xg !== 'function') return result;
+      for (var i = 0; i < 4; i++) {
+        var set = proxy.xg(i);
+        var n = set && typeof set.Size === 'function' ? Number(set.Size()) : NaN;
+        if (Number.isFinite(n) && n >= 0 && n <= 25) result[i] = Math.floor(n);
+      }
+    } catch (_) {}
+    return result;
+  }
+
+  function cocosBuildUnseenCounts(proxy, handNumbers) {
+    var E = DDZAIPlayEvaluator;
+    var unseen = E.emptyCounts();
+    for (var i = 1; i <= 13; i++) unseen[i] = 8;
+    unseen[14] = 2;
+    unseen[15] = 2;
+    function subtract(numbers) {
+      for (var j = 0; j < numbers.length; j++) {
+        var level = E.numberToLevel(numbers[j]);
+        if (level > 0 && unseen[level] > 0) unseen[level]--;
+      }
+    }
+    subtract(handNumbers);
+    try {
+      var history = proxy && Array.isArray(proxy.zw) ? proxy.zw : [];
+      for (var h = 0; h < history.length; h++) {
+        var record = history[h];
+        subtract(cocosSafeSetNumbers(record && record.Gh));
+      }
+    } catch (_) {}
+    for (var r = 1; r <= 15; r++) if (unseen[r] < 0) return null;
+    return unseen;
+  }
+
+  function cocosNativePlayCandidates(g, proxy, hand, isLead, lastGive) {
+    var list = [];
+    try {
+      if (isLead) {
+        if (typeof g.MH !== 'function' || typeof g.Wo !== 'function') return list;
+        var source = new g.Wo(hand);
+        g.MH({ bxa: source, wG: proxy.xg(0) }, list);
+      } else {
+        if (typeof g.Ltc !== 'function' || typeof g.Wo !== 'function' || !lastGive) return list;
+        var sourceHand = new g.Wo(hand);
+        var context = g.S && g.S.Xb;
+        var spa = context && typeof context.spa === 'function' ? !!context.spa() : false;
+        var beneath = proxy.ns && typeof proxy.ns.Size === 'function' ? proxy.ns : new g.Wo();
+        g.Ltc({ mSa: sourceHand, sae: lastGive, spa: spa, bcc: beneath }, list);
+      }
+    } catch (e) {
+      cocos.playLastError = 'candidate_generation:' + errText(e);
+    }
+    return list;
+  }
+
+  function cocosNativeCatalog(g, proxy, hand) {
+    var list = [];
+    try {
+      if (typeof g.MH !== 'function' || typeof g.Wo !== 'function') return list;
+      g.MH({ bxa: new g.Wo(hand), wG: proxy.xg(0) }, list);
+    } catch (e) {
+      cocos.playLastError = 'catalog_generation:' + errText(e);
+    }
+    return list;
+  }
+
+  function cocosIsNativeLegal(g, candidate, hand, isLead, lastGive) {
+    try {
+      if (!candidate || !hand || typeof g.sA !== 'function' || !g.sA(candidate, hand)) return false;
+      if (!isLead && lastGive && typeof g.Jtc === 'function' && !g.Jtc(candidate, lastGive, hand)) return false;
+      return true;
+    } catch (_) { return false; }
+  }
+
+  function cocosDecidePlay(g, proxy, isLead, output) {
+    var record = {
+      at: new Date().toISOString(),
+      phase: 'cocos_play',
+      changed: false,
+      reason: 'context_unavailable'
+    };
+    try {
+      if (!config.enabled || config.playAiEnabled === false) { record.reason = 'disabled'; return record; }
+      var trust = cocosReadTrustType(g);
+      record.trust = trust;
+      if (trust !== 1 && trust !== 9) { record.reason = 'not_client_trust'; return record; }
+      var method = cocosReadPlayingMethod(g);
+      record.playingMethod = method;
+      if (method !== 7) { record.reason = 'wrong_playing_method'; return record; }
+      var players = -1;
+      try { players = Number(g.S.Xb.te()); } catch (_) {}
+      record.players = players;
+      if (players !== 4) { record.reason = 'not_four_player_mode'; return record; }
+      var hand = null;
+      try { hand = proxy && typeof proxy.xg === 'function' ? proxy.xg(0) : null; } catch (_) {}
+      if (!hand || typeof hand.Size !== 'function' || typeof hand.la !== 'function') {
+        record.reason = 'hand_unavailable'; return record;
+      }
+      var handSize = Number(hand.Size());
+      record.handSize = handSize;
+      if (!Number.isFinite(handSize) || handSize < 1 || handSize > 25) {
+        record.reason = 'invalid_hand'; return record;
+      }
+      var handNumbers = cocosSafeSetNumbers(hand);
+      if (handNumbers.length !== handSize) { record.reason = 'hand_decode_mismatch'; return record; }
+      var handCounts = DDZAIPlayEvaluator.countsFromNumbers(handNumbers);
+      var lastGive = null;
+      var lastActor = -1;
+      if (!isLead) {
+        try { lastGive = typeof proxy.a4 === 'function' ? proxy.a4() : null; } catch (_) {}
+        try { lastActor = typeof proxy.h6e === 'function' ? Number(proxy.h6e()) : -1; } catch (_) {}
+        if (!lastGive || typeof lastGive.Size !== 'function' || Number(lastGive.Size()) <= 0) {
+          record.reason = 'last_play_unavailable'; return record;
+        }
+      }
+      var landlordSeat = cocosReadLandlordSeat(g);
+      var remainingBySeat = cocosReadRemainingBySeat(proxy);
+      var landlordRemaining = landlordSeat >= 0 ? remainingBySeat[landlordSeat] : -1;
+      var urgent = false;
+      if (landlordSeat > 0) {
+        urgent = landlordRemaining >= 0 && landlordRemaining <= 2;
+      } else if (landlordSeat === 0) {
+        for (var threatSeat = 1; threatSeat < 4; threatSeat++) {
+          var threatCards = remainingBySeat[threatSeat];
+          if (threatCards >= 0 && threatCards <= 2) { urgent = true; break; }
+        }
+      }
+      var follow = !isLead;
+      var candidatesRaw = cocosNativePlayCandidates(g, proxy, hand, !!isLead, lastGive);
+      if (!Array.isArray(candidatesRaw)) candidatesRaw = [];
+      if (candidatesRaw.length > 80) candidatesRaw.length = 80;
+      var candidates = [];
+      for (var i = 0; i < candidatesRaw.length; i++) {
+        var nativeCandidate = candidatesRaw[i];
+        if (!cocosIsNativeLegal(g, nativeCandidate, hand, !!isLead, lastGive)) continue;
+        var info = cocosCandidateInfo(g, nativeCandidate);
+        if (info) candidates.push(info);
+      }
+      // The original mIc result is already native-validated; keep it as a candidate
+      // in case the native enumerator returns a narrower response list on this build.
+      var original = cocosCandidateInfo(g, output);
+      if (original && cocosIsNativeLegal(g, output, hand, !!isLead, lastGive)) {
+        var seenOriginal = false;
+        for (var oi = 0; oi < candidates.length; oi++) {
+          if (candidates[oi].size === original.size && candidates[oi].type === original.type
+              && candidates[oi].strength === original.strength
+              && candidates[oi].counts.join(',') === original.counts.join(',')) { seenOriginal = true; break; }
+        }
+        if (!seenOriginal && candidates.length < 80) candidates.push(original);
+      }
+      if (!candidates.length) { record.reason = 'no_native_candidates'; return record; }
+
+      var catalogRaw = cocosNativeCatalog(g, proxy, hand);
+      if (!Array.isArray(catalogRaw)) catalogRaw = [];
+      if (catalogRaw.length > 160) catalogRaw.length = 160;
+      var catalog = [];
+      for (var ci = 0; ci < catalogRaw.length; ci++) {
+        var catalogInfo = cocosCandidateInfo(g, catalogRaw[ci]);
+        if (catalogInfo && DDZAIPlayEvaluator.subtractCounts(handCounts, catalogInfo.counts)) catalog.push(catalogInfo);
+      }
+      if (!catalog.length) catalog = candidates.slice();
+
+      var unseen = cocosBuildUnseenCounts(proxy, handNumbers);
+      var opponentSizes = [];
+      for (var os = 1; os < 4; os++) {
+        // Three farmers are one side: when self is a farmer, only the landlord
+        // is an unknown opponent; when self is landlord, all farmers are enemies.
+        if (landlordSeat > 0 && os !== landlordSeat) continue;
+        if (remainingBySeat[os] > 0) opponentSizes.push(remainingBySeat[os]);
+      }
+      var risks = new Array(candidates.length).fill(0);
+      var sampleCount = Math.max(0, Math.min(64, Number(config.playMonteCarloSamples) || 24));
+      if (unseen && opponentSizes.length && config.playThreatSampling !== false) {
+        for (var ri = 0; ri < candidates.length; ri++) {
+          var seed = handNumbers.reduce(function (sum, v) { return (sum * 33 + Number(v)) >>> 0; }, 2401)
+            + ri * 7919 + Number(candidates[ri].type || 0);
+          risks[ri] = DDZAIPlayEvaluator.estimateSampledThreat(
+            candidates[ri], unseen, opponentSizes, sampleCount, seed
+          ).risk;
+        }
+      }
+
+      var teammateLead = follow && landlordSeat >= 0 && landlordSeat !== 0
+        && lastActor >= 0 && lastActor !== 0 && lastActor !== landlordSeat;
+      var context = {
+        follow: follow,
+        lead: !!isLead,
+        selfSeat: 0,
+        lastActor: lastActor,
+        landlordSeat: landlordSeat,
+        urgent: urgent,
+        landlordRemaining: landlordRemaining,
+        remainingBySeat: remainingBySeat
+      };
+      var searchOptions = {
+        depth: Number(config.playSearchDepth) || 2,
+        width: Number(config.playSearchWidth) || 8,
+        nodes: Number(config.playSearchNodeBudget) || 120,
+        firstMoves: Number(config.playSearchFirstMoves) || 10
+      };
+      var search = { scores: new Array(candidates.length).fill(0), nodes: 0, depth: 0 };
+      try {
+        if (config.playSearchEnabled !== false && typeof DDZAIPlaySearch !== 'undefined') {
+          search = DDZAIPlaySearch.rankCandidates({
+            handCounts: handCounts, candidates: candidates, catalog: catalog, context: context
+          }, searchOptions);
+        }
+      } catch (searchError) {
+        record.searchError = errText(searchError);
+      }
+      var decision = DDZAIPlayEvaluator.choosePlay({
+        handCounts: handCounts,
+        candidates: candidates,
+        risks: risks,
+        searchScores: search.scores,
+        context: context
+      }, config);
+      record.reason = decision.reason;
+      record.isLead = !!isLead;
+      record.lastActor = lastActor;
+      record.landlordSeat = landlordSeat;
+      record.landlordRemaining = landlordRemaining;
+      record.teammateLead = teammateLead;
+      record.urgent = urgent;
+      record.candidateCount = candidates.length;
+      record.catalogCount = catalog.length;
+      record.searchNodes = search.nodes || 0;
+      record.searchDepth = search.depth || 0;
+      record.selectedIndex = decision.index;
+      record.ranked = decision.ranked ? decision.ranked.slice(0, 8) : [];
+      if (decision.pass) {
+        output.Clear();
+        record.changed = true;
+        record.selectedSize = 0;
+        record.action = 'pass';
+      } else if (decision.index >= 0 && decision.index < candidates.length) {
+        var chosen = candidates[decision.index];
+        if (!chosen || !chosen.native || !cocosIsNativeLegal(g, chosen.native, hand, !!isLead, lastGive)) {
+          record.reason = 'selected_candidate_revalidation_failed';
+          return record;
+        }
+        var originalSignature = original ? original.counts.join(',') : '';
+        var chosenSignature = chosen.counts.join(',');
+        record.changed = originalSignature !== chosenSignature || (original && original.size !== chosen.size);
+        output.Clear();
+        output.cb(chosen.native);
+        record.selectedSize = chosen.size;
+        record.selectedType = chosen.type;
+        record.selectedStrength = chosen.strength;
+        record.selectedSignature = chosenSignature;
+        record.action = 'play';
+      } else {
+        record.reason = 'no_selection';
+        return record;
+      }
+      return record;
+    } catch (e) {
+      record.reason = 'play_evaluation_error';
+      record.error = errText(e);
+      return record;
+    }
+  }
+
+  function cocosWrapPlayProxy(g, ja) {
+    try {
+      var proxy = null;
+      try { proxy = g.OH && g.OH.instance ? g.OH.instance : (ja && typeof ja.Ch === 'function' ? ja.Ch() : null); } catch (_) {}
+      if (!proxy) return;
+      var proto = null;
+      try { proto = Object.getPrototypeOf(proxy); } catch (_) {}
+      var target = proto && typeof proto.mIc === 'function' ? proto : proxy;
+      if (!target || typeof target.mIc !== 'function') return;
+      if (!target.mIc.__ddz_play_wrapped) {
+        var originalMIc = target.mIc;
+        var wrappedMIc = function(first, output) {
+          var result = originalMIc.apply(this, arguments);
+          var context = cocosPlayContext;
+          if (context && context.proxy === this && output && typeof output.Clear === 'function') {
+            var decision = cocosDecidePlay(context.g, this, !!first, output);
+            try {
+              if (cocos.playDecisions.length < 40) cocos.playDecisions.push(decision);
+              cocos.lastState = decision;
+              cocos.dirty++;
+              appendLog(decision);
+              writeStatus();
+              if (decision.changed) safeConsole('cocos_play_changed action=' + decision.action + ' reason=' + decision.reason
+                + ' cards=' + decision.selectedSize + ' candidates=' + decision.candidateCount);
+            } catch (_) {}
+          }
+          return result;
+        };
+        wrappedMIc.__ddz_play_wrapped = true;
+        target.mIc = wrappedMIc;
+        cocos.mIcWrapped = true;
+        cocos.dirty++;
+      }
+      if (ja && typeof ja.w_ === 'function' && !ja.w_.__ddz_play_wrapped) {
+        var originalTrustGive = ja.w_;
+        var wrappedTrustGive = function() {
+          var previous = cocosPlayContext;
+          var trust = cocosReadTrustType(g);
+          var method = cocosReadPlayingMethod(g);
+          var players = -1;
+          try { players = Number(g.S.Xb.te()); } catch (_) {}
+          if ((trust === 1 || trust === 9) && method === 7 && players === 4) {
+            var activeProxy = this && this.Bd ? this.Bd : proxy;
+            cocosPlayContext = { g: g, ja: this, proxy: activeProxy, at: Date.now() };
+            cocos.playHooked = true;
+            cocos.wWrapped = true;
+          }
+          try { return originalTrustGive.apply(this, arguments); }
+          finally { cocosPlayContext = previous; }
+        };
+        wrappedTrustGive.__ddz_play_wrapped = true;
+        ja.w_ = wrappedTrustGive;
+        cocos.wWrapped = true;
+        cocos.playHooked = !!cocos.mIcWrapped;
+        cocos.dirty++;
+        setStage('cocos_play_hooked', { playHooked: !!cocos.playHooked, mIcWrapped: !!cocos.mIcWrapped });
+      }
+    } catch (e) {
+      cocos.playLastError = 'play_hook_error:' + errText(e);
+    }
+  }
+
+    function cocosWrapLogicObject(g, ja) {
+    try {
+      if (!ja || typeof ja.order !== 'function') return;
+      if (ja.order.__ddz_order_wrapped) { cocosWrapPlayProxy(g, ja); return; }
       var origOrder = ja.order;
       var wrapped = function(a) {
         var use = a;
@@ -503,6 +1346,7 @@ if (typeof module !== 'undefined' && module.exports) {
         cocos.dirty++;
         setStage('cocos_order_wrapped', {});
       } catch (e) { cocos.lastError = 'order_wrap_assign_failed:' + errText(e); }
+      cocosWrapPlayProxy(g, ja);
     } catch (e) { cocos.lastError = 'order_wrap_error:' + errText(e); }
   }
 
