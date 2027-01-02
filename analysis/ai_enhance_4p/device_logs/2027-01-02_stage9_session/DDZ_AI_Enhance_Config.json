@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "targetPlayingMethod": 7,
+  "minHandSize": 20,
+  "maxHandSize": 30,
+  "onePointThreshold": 18.5,
+  "twoPointThreshold": 20.8,
+  "threePointThreshold": 23.2,
+  "logDecisions": true
+}
