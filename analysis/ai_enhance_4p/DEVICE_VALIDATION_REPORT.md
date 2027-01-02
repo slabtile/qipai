@@ -120,3 +120,12 @@
 - `nYb=true` 未见扩容（s9：`rawCandidateCount == candidateCount`，2/1/7/3/2/3/9）→ 候选仍以原生提示为主。
 - `no_native_candidates` 回退原版（s9 d2/d7：要不起 long bomb 等）；`lastGiveStrength` 已记录便于核对。
 - 评分/风险阈值仍为启发式，缺大量真实样本校准；无原版 vs 增强的同等样本对照统计。
+
+
+## 9. Stage 9 代码优化（2027-01-02，待自动化与真机验证）
+
+- 新增原生模式候选采集器：复用 wxapkg 485 原版 `Otc.mIc()` 内使用的 `new g.JG().Nuh(target, hand, out)`，并合并 `MH/Ltc` 提示与原版决策。仍由 `g.sA/g.Jtc` 做原生合法性检查。
+- 新增严格双副牌状态验证：未见牌池按 108 张牌数扣除；座位剩余牌数 + 已出牌数守恒；多座位未知或牌数不一致时禁用依赖该状态的风险/队友判断，而不是使用 25 张固定推断。
+- 手牌解码上限扩大到 33；候选上限默认 512；新增来源统计、耗时、重复、截断、错误和候选预览日志。
+- 新增 `tests/test_runtime_state.js` 与 `tests/test_pattern_generator.js`，更新 `tests/test_play_hook.js`、CI 测试入口和构建打包脚本。
+- **验证状态：** 源码已提交至 `ai-enhance-4p-stage2`；本节不代表 GitHub Actions 已通过，也不代表已在目标手机构建、安装或经过实战。必须等 Actions 和新一轮真机日志后才能关闭验收。
