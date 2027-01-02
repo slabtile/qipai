@@ -637,7 +637,11 @@
       at: new Date().toISOString(),
       phase: 'cocos_play',
       changed: false,
-      reason: 'context_unavailable'
+      reason: 'context_unavailable',
+      turnChair: cocosPlayContext ? Number(cocosPlayContext.turnChair) : -1,
+      turnSeq: cocosPlayContext ? Number(cocosPlayContext.turnSeq) : 0,
+      turnAgeMs: cocosPlayContext ? Date.now() - Number(cocosPlayContext.turnAt || Date.now()) : -1,
+      turnGuardAccepted: !!(cocosPlayContext && cocosPlayContext.turnGuardAccepted)
     };
     try {
       if (!config.enabled || config.playAiEnabled === false) { record.reason = 'disabled'; return record; }
