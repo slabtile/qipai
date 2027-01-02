@@ -1667,16 +1667,21 @@ var DDZAIPlaySearch = (function (root, factory) {
       var landlordRemaining = remainingValid && landlordSeat >= 0 ? remainingBySeat[landlordSeat] : -1;
       // Never derive pressure or teammate state from guessed 25-card baselines.
       // The landlord may hold up to 33 cards after the bottom cards are assigned.
+      // Threat/urgency can only be attributed to an opposing side when the
+      // landlord seat is known. With landlordSeat=-1, the other seats may include
+      // teammates; never infer an enemy from their minimum remaining-card count.
+      var roleKnown = remainingValid && landlordSeat >= 0 && landlordSeat < 4;
       var enemyRemaining = -1;
-      if (remainingValid) {
+      if (roleKnown) {
         for (var es = 1; es < 4; es++) {
           if (landlordSeat > 0 && es !== landlordSeat) continue;
           var er = remainingBySeat[es];
           if (er >= 0 && (enemyRemaining < 0 || er < enemyRemaining)) enemyRemaining = er;
         }
       }
-      var urgent = remainingValid && enemyRemaining >= 0 && enemyRemaining <= 2;
-      var pressure = remainingValid && enemyRemaining >= 0 && enemyRemaining <= 5;
+      var urgent = roleKnown && enemyRemaining >= 0 && enemyRemaining <= 2;
+      var pressure = roleKnown && enemyRemaining >= 0 && enemyRemaining <= 5;
+      record.landlordRoleKnown = roleKnown;
       record.remainingValid = remainingValid;
       record.remainingReason = remainingInfo.reason;
       record.remainingInferredSeat = remainingInfo.inferredSeat;
@@ -1838,7 +1843,7 @@ var DDZAIPlaySearch = (function (root, factory) {
       record.unseenTotal = record.unseenValid ? Number(unseenInfo.unseenTotal) : -1;
       var unseen = record.unseenValid ? unseenInfo.counts : null;
       var opponentSizes = [];
-      if (remainingValid) {
+      if (roleKnown) {
         for (var os = 1; os < 4; os++) {
           // Three farmers are one side: a farmer samples only the landlord;
           // the landlord samples all three farmers.
@@ -1846,9 +1851,12 @@ var DDZAIPlaySearch = (function (root, factory) {
           if (remainingBySeat[os] > 0) opponentSizes.push(remainingBySeat[os]);
         }
       }
+      record.opponentSeatCount = opponentSizes.length;
       var risks = new Array(candidates.length).fill(0);
       var sampleCount = Math.max(0, Math.min(64, Number(config.playMonteCarloSamples) || 24));
-      if (unseen && remainingValid && opponentSizes.length && config.playThreatSampling !== false) {
+      record.riskSamplingUsed = false;
+      if (unseen && roleKnown && opponentSizes.length && config.playThreatSampling !== false) {
+        record.riskSamplingUsed = true;
         for (var ri = 0; ri < candidates.length; ri++) {
           var seed = handNumbers.reduce(function (sum, v) { return (sum * 33 + Number(v)) >>> 0; }, 2401)
             + ri * 7919 + Number(candidates[ri].type || 0);
