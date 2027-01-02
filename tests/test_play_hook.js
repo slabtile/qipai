@@ -192,11 +192,11 @@ function runPlay(options) {
 
 // Stage 3: a legal response that empties the whole hand takes priority.
 {
-  const finisher = new CardSet([5, 5], 2, 3);
+  const finisher = new CardSet([5, 5], 3, 3);
   const f = runPlay({
     isLead: false,
     hand: [5, 5],
-    lastGive: new CardSet([4, 4], 2, 2),
+    lastGive: new CardSet([4, 4], 3, 2),
     lastActor: 2,
     landlord: 2,
     responses: [finisher],
@@ -212,11 +212,11 @@ function runPlay(options) {
 
 // Stage 4: do not take a trick away from a farmer teammate unless the landlord is close to going out.
 {
-  const pair = new CardSet([5, 5], 2, 3);
+  const pair = new CardSet([5, 5], 3, 3);
   const protectedPlay = runPlay({
     isLead: false,
     hand: [5, 5, 6],
-    lastGive: new CardSet([4, 4], 2, 2),
+    lastGive: new CardSet([4, 4], 3, 2),
     lastActor: 1,
     landlord: 2,
     responses: [pair],
@@ -230,7 +230,7 @@ function runPlay(options) {
   const urgentPlay = runPlay({
     isLead: false,
     hand: [5, 5, 6],
-    lastGive: new CardSet([4, 4], 2, 2),
+    lastGive: new CardSet([4, 4], 3, 2),
     lastActor: 1,
     landlord: 2,
     responses: [pair],
@@ -244,7 +244,7 @@ function runPlay(options) {
   const landlordUrgent = runPlay({
     isLead: false,
     hand: [5, 5, 6],
-    lastGive: new CardSet([4, 4], 2, 2),
+    lastGive: new CardSet([4, 4], 3, 2),
     lastActor: 1,
     landlord: 0,
     responses: [pair],
@@ -280,7 +280,7 @@ function runPlay(options) {
     isLead: true,
     hand: [3, 3, 4, 4, 5, 6, 7, 8, 9],
     landlord: 2,
-    catalog: [c1, c2, new CardSet([3, 3], 2, 1), new CardSet([4, 4], 2, 2)],
+    catalog: [c1, c2, new CardSet([3, 3], 3, 1), new CardSet([4, 4], 3, 2)],
     original: c1,
     remaining: [9, 6, 6, 6]
   });
@@ -290,11 +290,11 @@ function runPlay(options) {
 
 // Stage 8: when the native response enumerator fails, the original, native-validated mIc choice remains.
 {
-  const original = new CardSet([5, 5], 2, 3);
+  const original = new CardSet([5, 5], 3, 3);
   const f = makeFixture({
     isLead: false,
     hand: [5, 5, 6],
-    lastGive: new CardSet([4, 4], 2, 2),
+    lastGive: new CardSet([4, 4], 3, 2),
     lastActor: 2,
     landlord: 2,
     responses: [],
@@ -387,11 +387,11 @@ function runPlay(options) {
 // 2027-01-02: landlord seat from g.S.Xb.Dw (also valid when everybody passed
 // the bidding and the table auto-assigned the landlord, kxa all zero).
 {
-  const pair = new CardSet([5, 5], 2, 3);
+  const pair = new CardSet([5, 5], 3, 3);
   const f = makeFixture({
     isLead: false,
     hand: [5, 5, 6],
-    lastGive: new CardSet([4, 4], 2, 2),
+    lastGive: new CardSet([4, 4], 3, 2),
     lastActor: 2,
     landlord: 2,
     dw: 2,
@@ -411,7 +411,7 @@ function runPlay(options) {
   const unknown = makeFixture({
     isLead: false,
     hand: [5, 5, 6],
-    lastGive: new CardSet([4, 4], 2, 2),
+    lastGive: new CardSet([4, 4], 3, 2),
     lastActor: 1,
     landlord: 2,
     responses: [pair],
