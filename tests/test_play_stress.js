@@ -35,10 +35,9 @@ function makeCandidate(counts) {
 let cases = 0;
 for (let iteration = 0; iteration < 500; iteration++) {
   const deck = [];
-  for (let rank = 3; rank <= 15; rank++) {
-    const copies = rank >= 14 ? 2 : 8;
-    for (let copy = 0; copy < copies; copy++) deck.push(rank);
-  }
+  for (const rank of [1, 2]) for (let copy = 0; copy < 8; copy++) deck.push(rank);
+  for (let rank = 3; rank <= 13; rank++) for (let copy = 0; copy < 8; copy++) deck.push(rank);
+  for (const rank of [14, 15]) for (let copy = 0; copy < 2; copy++) deck.push(rank);
   const dealt = shuffle(deck).slice(0, 25);
   const hand = E.countsFromNumbers(dealt);
   const candidates = [];
