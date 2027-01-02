@@ -1,0 +1,330 @@
+/* Four-player DDZ play strategy primitives. All card legality remains in the native Cocos engine. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.DDZAIPlayEvaluator = api;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof this !== 'undefined' ? this : null), function () {
+  'use strict';
+
+  function emptyCounts() { return new Array(16).fill(0); }
+
+  function numberToLevel(n) {
+    n = Number(n);
+    if (n === 3) return 1;
+    if (n === 4) return 2;
+    if (n >= 5 && n <= 13) return n - 2;
+    if (n === 1) return 12;
+    if (n === 2) return 13;
+    if (n === 14 || n === 15) return n;
+    return 0;
+  }
+
+  function total(counts) {
+    var n = 0;
+    for (var i = 1; i <= 15; i++) n += Math.max(0, Math.floor(Number(counts && counts[i]) || 0));
+    return n;
+  }
+
+  function countsFromNumbers(numbers) {
+    var out = emptyCounts();
+    if (!Array.isArray(numbers)) return out;
+    for (var i = 0; i < numbers.length; i++) {
+      var level = numberToLevel(numbers[i]);
+      if (level > 0 && level <= 15) out[level]++;
+    }
+    return out;
+  }
+
+  function normalizeCounts(counts) {
+    var out = emptyCounts();
+    for (var i = 1; i <= 15; i++) {
+      var n = Number(counts && counts[i]);
+      out[i] = Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+    }
+    return out;
+  }
+
+  function subtractCounts(hand, play) {
+    var a = normalizeCounts(hand);
+    var b = normalizeCounts(play);
+    for (var i = 1; i <= 15; i++) {
+      if (b[i] > a[i]) return null;
+      a[i] -= b[i];
+    }
+    return a;
+  }
+
+  function countRuns(counts, minCount, minLength) {
+    var value = 0;
+    var run = 0;
+    // The 2 and jokers are excluded from ordinary straights / pair runs.
+    for (var i = 1; i <= 12; i++) {
+      if (counts[i] >= minCount) run++;
+      else {
+        if (run >= minLength) value += run - minLength + 1;
+        run = 0;
+      }
+    }
+    if (run >= minLength) value += run - minLength + 1;
+    return value;
+  }
+
+  function fourJokerBomb(counts) {
+    return Number(counts[14]) >= 2 && Number(counts[15]) >= 2;
+  }
+
+  function scoreHandShape(rawCounts) {
+    var counts = normalizeCounts(rawCounts);
+    var cards = total(counts);
+    if (!cards) return { score: 0, estimatedTurns: 0, singles: 0, pairs: 0, triples: 0, bombs: 0, longBombs: 0 };
+    var singles = 0, pairs = 0, triples = 0, bombs = 0, longBombs = 0;
+    var turns = 0;
+    for (var i = 1; i <= 15; i++) {
+      var n = counts[i];
+      if (!n) continue;
+      if (n >= 4) {
+        bombs++;
+        if (n >= 5) longBombs++;
+        turns++;
+      } else if (n === 3) { triples++; turns++; }
+      else if (n === 2) { pairs++; turns++; }
+      else { singles++; turns++; }
+    }
+    var fourJokers = fourJokerBomb(counts);
+    if (fourJokers) {
+      // The two joker pairs form one special bomb instead of two pairs.
+      turns -= 1;
+      pairs = Math.max(0, pairs - 2);
+      bombs++;
+    }
+    var straightPotential = countRuns(counts, 1, 5);
+    var pairPotential = countRuns(counts, 2, 3);
+    var triplePotential = countRuns(counts, 3, 2);
+    var savings = straightPotential * 0.72 + pairPotential * 0.86 + triplePotential * 0.62;
+    var estimatedTurns = Math.max(0, turns - savings);
+    var fragility = singles * 0.42 + pairs * 0.12 + (counts[1] > 0 ? 0.1 : 0);
+    var score = estimatedTurns * 10 + fragility + bombs * 0.16 + longBombs * 0.12;
+    return {
+      score: Math.round(score * 1000) / 1000,
+      estimatedTurns: Math.round(estimatedTurns * 1000) / 1000,
+      singles: singles, pairs: pairs, triples: triples, bombs: bombs, longBombs: longBombs,
+      fourJokerBomb: fourJokers,
+      straightPotential: straightPotential,
+      pairPotential: pairPotential,
+      triplePotential: triplePotential,
+      cards: cards
+    };
+  }
+
+  function describeCandidate(numbers, type, strength) {
+    var counts = countsFromNumbers(numbers);
+    var size = total(counts);
+    var rank = Number(strength);
+    if (!Number.isFinite(rank) || rank <= 0) {
+      rank = 0;
+      for (var i = 1; i <= 15; i++) if (counts[i]) rank = Math.max(rank, i);
+    }
+    var maxSameRank = 0;
+    for (var j = 1; j <= 15; j++) maxSameRank = Math.max(maxSameRank, counts[j]);
+    var fourJokers = fourJokerBomb(counts);
+    return {
+      counts: counts,
+      size: size,
+      type: Number(type) || 0,
+      strength: rank,
+      maxSameRank: maxSameRank,
+      fourJokerBomb: fourJokers,
+      isBomb: maxSameRank >= 4 || fourJokers || Number(type) === 15 || Number(type) === 26 || Number(type) === 28,
+      cards: Array.isArray(numbers) ? numbers.slice() : []
+    };
+  }
+
+  function splitPenalty(before, after) {
+    var penalty = 0;
+    for (var i = 1; i <= 15; i++) {
+      var a = before[i], b = after[i];
+      if (a >= 4 && b > 0 && b < 4) penalty += 2.4 + (a >= 5 ? 0.35 : 0);
+      else if (a === 3 && b > 0 && b < 3) penalty += 0.75;
+      else if (a === 2 && b === 1) penalty += 0.48;
+    }
+    var beforePotential = countRuns(before, 1, 5) * 0.72
+      + countRuns(before, 2, 3) * 0.86 + countRuns(before, 3, 2) * 0.62;
+    var afterPotential = countRuns(after, 1, 5) * 0.72
+      + countRuns(after, 2, 3) * 0.86 + countRuns(after, 3, 2) * 0.62;
+    penalty += Math.max(0, beforePotential - afterPotential) * 0.55;
+    return penalty;
+  }
+
+  function scoreCandidate(handCounts, candidate, context) {
+    var ctx = context || {};
+    var before = normalizeCounts(handCounts);
+    var used = normalizeCounts(candidate && candidate.counts);
+    var after = subtractCounts(before, used);
+    var handSize = total(before);
+    var size = total(used);
+    if (!after || size <= 0 || size > handSize) {
+      return { score: Infinity, reason: 'invalid_candidate', remaining: null, splitPenalty: 0, resourcePenalty: 0, riskPenalty: 0 };
+    }
+    if (size === handSize) {
+      return { score: -10000, reason: 'immediate_finish', remaining: after, splitPenalty: 0, resourcePenalty: 0, riskPenalty: 0 };
+    }
+    var shape = scoreHandShape(after);
+    var split = splitPenalty(before, after);
+    var urgent = !!ctx.urgent;
+    var resource = 0;
+    for (var i = 11; i <= 15; i++) resource += used[i] * (i >= 14 ? 0.92 : (i === 13 ? 0.62 : 0.28));
+    if (candidate && candidate.isBomb) {
+      resource += candidate.fourJokerBomb ? 4.4 : (size >= 5 ? 3.2 : 2.1);
+    }
+    var urgencyScale = urgent ? 0.28 : 1;
+    resource *= urgencyScale;
+    var risk = Math.max(0, Math.min(1, Number(ctx.risk) || 0));
+    var riskWeight = urgent ? 2.4 : (ctx.follow ? 1.25 : 0.55);
+    var sizeReward = Math.min(size, 12) * (ctx.follow ? 0.12 : 0.18);
+    var score = shape.score + split + resource + risk * riskWeight - sizeReward;
+    if (ctx.follow && candidate && candidate.isBomb && !urgent) score += 0.7;
+    return {
+      score: Math.round(score * 1000) / 1000,
+      reason: 'evaluated',
+      remaining: after,
+      shape: shape,
+      splitPenalty: Math.round(split * 1000) / 1000,
+      resourcePenalty: Math.round(resource * 1000) / 1000,
+      riskPenalty: Math.round(risk * riskWeight * 1000) / 1000,
+      risk: risk,
+      sizeReward: sizeReward
+    };
+  }
+
+  function sameSide(a, b, landlordSeat) {
+    if (!Number.isInteger(a) || !Number.isInteger(b) || !Number.isInteger(landlordSeat)) return null;
+    if (a === landlordSeat || b === landlordSeat) return a === b;
+    return true;
+  }
+
+  function shouldProtectTeammate(context) {
+    var ctx = context || {};
+    if (!ctx.follow || !Number.isInteger(ctx.lastActor) || ctx.lastActor === ctx.selfSeat) return false;
+    return sameSide(ctx.selfSeat, ctx.lastActor, ctx.landlordSeat) === true;
+  }
+
+  function sampleCanBeat(candidate, enemyCounts) {
+    var c = candidate;
+    if (!c || !c.size) return false;
+    var isSimple = c.size === 1 || c.size === 2 || c.size === 3 || c.isBomb;
+    if (!isSimple) return false;
+    if (c.fourJokerBomb) return false;
+    var candidateRank = Number(c.strength) || 0;
+    var enemyBomb = false;
+    for (var r = 1; r <= 15; r++) if (enemyCounts[r] >= 4) enemyBomb = true;
+    if (enemyCounts[14] >= 2 && enemyCounts[15] >= 2) enemyBomb = true;
+    if (!c.isBomb && enemyBomb) return true;
+    if (c.isBomb) {
+      for (var b = 1; b <= 15; b++) {
+        if (enemyCounts[b] >= 4) {
+          var size = enemyCounts[b];
+          if (size > c.size || (size === c.size && b > candidateRank)) return true;
+        }
+      }
+      return false;
+    }
+    var need = c.size;
+    for (var i = candidateRank + 1; i <= 15; i++) if (enemyCounts[i] >= need) return true;
+    return false;
+  }
+
+  function estimateSampledThreat(candidate, unseenCounts, opponentSizes, sampleCount, seed) {
+    var deck = normalizeCounts(unseenCounts);
+    var sizes = Array.isArray(opponentSizes) ? opponentSizes.map(function (v) {
+      var n = Math.floor(Number(v));
+      return Number.isFinite(n) && n > 0 ? Math.min(n, 25) : 0;
+    }).filter(function (v) { return v > 0; }) : [];
+    var samples = Math.max(0, Math.min(128, Math.floor(Number(sampleCount) || 0)));
+    if (!samples || !sizes.length || !candidate || !candidate.size) return { risk: 0, samples: 0, beatSamples: 0 };
+    var deckTotal = total(deck);
+    var need = sizes.reduce(function (a, b) { return a + b; }, 0);
+    if (deckTotal < need) return { risk: 0, samples: 0, beatSamples: 0, reason: 'unknown_pool_too_small' };
+    var state = (Number(seed) >>> 0) || 0x9e3779b9;
+    function random(limit) {
+      state ^= state << 13; state >>>= 0;
+      state ^= state >>> 17; state >>>= 0;
+      state ^= state << 5; state >>>= 0;
+      return limit > 0 ? state % limit : 0;
+    }
+    var beatSamples = 0;
+    for (var s = 0; s < samples; s++) {
+      var pool = deck.slice();
+      var beaten = false;
+      for (var p = 0; p < sizes.length; p++) {
+        var enemy = emptyCounts();
+        for (var k = 0; k < sizes[p]; k++) {
+          var roll = random(total(pool));
+          var picked = 0;
+          for (var rank = 1; rank <= 15; rank++) {
+            roll -= pool[rank];
+            if (roll < 0) { picked = rank; break; }
+          }
+          if (!picked) break;
+          pool[picked]--;
+          enemy[picked]++;
+        }
+        if (sampleCanBeat(candidate, enemy)) { beaten = true; break; }
+      }
+      if (beaten) beatSamples++;
+    }
+    return { risk: beatSamples / samples, samples: samples, beatSamples: beatSamples, reason: 'sampled' };
+  }
+
+  function choosePlay(input, config) {
+    var cfg = config || {};
+    var hand = normalizeCounts(input && input.handCounts);
+    var handSize = total(hand);
+    var candidates = input && Array.isArray(input.candidates) ? input.candidates : [];
+    var ctx = input && input.context ? input.context : {};
+    if (!handSize || !candidates.length) return { index: -1, pass: false, reason: 'no_candidates', ranked: [] };
+    var valid = [];
+    for (var i = 0; i < candidates.length; i++) {
+      var c = candidates[i];
+      if (!c || !c.counts || total(c.counts) <= 0 || !subtractCounts(hand, c.counts)) continue;
+      valid.push({ index: i, candidate: c });
+    }
+    if (!valid.length) return { index: -1, pass: false, reason: 'no_valid_candidates', ranked: [] };
+    var finishers = valid.filter(function (x) { return total(x.candidate.counts) === handSize; });
+    if (finishers.length) {
+      finishers.sort(function (a, b) { return Number(b.candidate.size) - Number(a.candidate.size); });
+      return { index: finishers[0].index, pass: false, reason: 'immediate_finish', ranked: [], urgent: !!ctx.urgent };
+    }
+    if (shouldProtectTeammate(ctx) && !ctx.urgent) {
+      return { index: -1, pass: true, reason: 'protect_teammate', ranked: [], urgent: false };
+    }
+    var ranked = [];
+    for (var j = 0; j < valid.length; j++) {
+      var item = valid[j];
+      var risk = input && input.risks ? Number(input.risks[item.index]) || 0 : 0;
+      var scored = scoreCandidate(hand, item.candidate, Object.assign({}, ctx, { risk: risk }));
+      var look = input && input.searchScores ? Number(input.searchScores[item.index]) || 0 : 0;
+      ranked.push({ index: item.index, score: scored.score + look, quickScore: scored.score, lookaheadScore: look, risk: risk, size: item.candidate.size });
+    }
+    ranked.sort(function (a, b) {
+      if (a.score !== b.score) return a.score - b.score;
+      if (a.size !== b.size) return b.size - a.size;
+      return a.index - b.index;
+    });
+    return { index: ranked[0].index, pass: false, reason: 'best_evaluated_candidate', ranked: ranked, urgent: !!ctx.urgent };
+  }
+
+  return {
+    numberToLevel: numberToLevel,
+    emptyCounts: emptyCounts,
+    total: total,
+    countsFromNumbers: countsFromNumbers,
+    normalizeCounts: normalizeCounts,
+    subtractCounts: subtractCounts,
+    scoreHandShape: scoreHandShape,
+    describeCandidate: describeCandidate,
+    scoreCandidate: scoreCandidate,
+    estimateSampledThreat: estimateSampledThreat,
+    shouldProtectTeammate: shouldProtectTeammate,
+    choosePlay: choosePlay
+  };
+});
