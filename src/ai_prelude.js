@@ -394,14 +394,33 @@ var DDZAIPlayEvaluator = (function (root, factory) {
     };
   }
 
-  function splitPenalty(before, after) {
+  function bombSplitLossCount(beforeCounts, afterCounts) {
+    var before = normalizeCounts(beforeCounts);
+    var after = normalizeCounts(afterCounts);
+    var losses = 0;
+    for (var i = 1; i <= 15; i++) {
+      var intactBefore = Math.floor(before[i] / 4);
+      var intactAfter = Math.floor(after[i] / 4);
+      if (intactBefore > intactAfter) losses += intactBefore - intactAfter;
+    }
+    // A four-joker bomb consists of two small and two big jokers.
+    var hadFourJokerBomb = before[14] >= 2 && before[15] >= 2;
+    var keepsFourJokerBomb = after[14] >= 2 && after[15] >= 2;
+    if (hadFourJokerBomb && !keepsFourJokerBomb) losses++;
+    return losses;
+  }
+
+  function splitPenalty(before, after, includeBombLosses) {
     var penalty = 0;
     for (var i = 1; i <= 15; i++) {
       var a = before[i], b = after[i];
-      if (a >= 4 && b > 0 && b < 4) penalty += 2.4 + (a >= 5 ? 0.35 : 0);
-      else if (a === 3 && b > 0 && b < 3) penalty += 0.75;
-      else if (a === 2 && b === 1) penalty += 0.48;
+      if (a < 4) {
+        if (a === 3 && b > 0 && b < 3) penalty += 0.75;
+        else if (a === 2 && b === 1) penalty += 0.48;
+      }
     }
+    // Structural bomb loss is intentionally more expensive than small tempo gains.
+    if (includeBombLosses !== false) penalty += bombSplitLossCount(before, after) * 18;
     var beforePotential = countRuns(before, 1, 5) * 0.72
       + countRuns(before, 2, 3) * 0.86 + countRuns(before, 3, 2) * 0.62;
     var afterPotential = countRuns(after, 1, 5) * 0.72
@@ -424,7 +443,9 @@ var DDZAIPlayEvaluator = (function (root, factory) {
       return { score: -10000, reason: 'immediate_finish', remaining: after, splitPenalty: 0, resourcePenalty: 0, riskPenalty: 0 };
     }
     var shape = scoreHandShape(after);
-    var split = splitPenalty(before, after);
+    var candidateIsBomb = !!(candidate && candidate.isBomb);
+    var split = splitPenalty(before, after, !candidateIsBomb);
+    var bombSplitLosses = candidateIsBomb ? 0 : bombSplitLossCount(before, after);
     var urgent = !!ctx.urgent;
     var pressure = !!ctx.pressure || urgent;
     var resource = 0;
@@ -452,6 +473,7 @@ var DDZAIPlayEvaluator = (function (root, factory) {
       remaining: after,
       shape: shape,
       splitPenalty: Math.round(split * 1000) / 1000,
+      bombSplitLosses: bombSplitLosses,
       resourcePenalty: Math.round(resource * 1000) / 1000,
       riskPenalty: Math.round(risk * riskWeight * 1000) / 1000,
       risk: risk,
@@ -578,8 +600,33 @@ var DDZAIPlayEvaluator = (function (root, factory) {
     // bomb unless the enemy is nearly out (urgent/pressure), the target itself
     // is a bomb, or we finish the hand (handled above). Otherwise pass one
     // round and let the teammate or the next trick deal with it.
-    var bombAllowed = !!ctx.urgent || !!ctx.pressure || !!ctx.lastGiveIsBomb;
+    // Preserve an existing four-of-a-kind rather than using two of its cards
+    // to win an ordinary pair/single trick. Immediate finish was already handled.
+    var preserveBombs = !ctx.urgent && !ctx.pressure && !ctx.lastGiveIsBomb
+      && ctx.preserveBombs !== false;
     var allowed = valid;
+    var bombSplitFiltered = 0;
+    if (preserveBombs) {
+      var intactBombResponses = [];
+      for (var bs = 0; bs < valid.length; bs++) {
+        var afterBombFilter = subtractCounts(hand, valid[bs].candidate.counts);
+        if (!afterBombFilter || (!valid[bs].candidate.isBomb
+            && bombSplitLossCount(hand, afterBombFilter) > 0)) {
+          bombSplitFiltered++;
+        } else {
+          intactBombResponses.push(valid[bs]);
+        }
+      }
+      if (intactBombResponses.length > 0) {
+        allowed = intactBombResponses;
+      } else if (bombSplitFiltered > 0) {
+        return {
+          index: -1, pass: true, reason: 'bomb_split_saved', ranked: [], urgent: false,
+          bombSplitFilteredCandidates: bombSplitFiltered
+        };
+      }
+    }
+    var bombAllowed = !!ctx.urgent || !!ctx.pressure || !!ctx.lastGiveIsBomb;
     if (!bombAllowed) {
       var nonBomb = [];
       for (var bf = 0; bf < valid.length; bf++) {
@@ -587,7 +634,8 @@ var DDZAIPlayEvaluator = (function (root, factory) {
       }
       if (nonBomb.length !== valid.length) {
         if (!nonBomb.length) {
-          return { index: -1, pass: true, reason: 'bomb_saved', ranked: [], urgent: false };
+          return { index: -1, pass: true, reason: 'bomb_saved', ranked: [], urgent: false,
+            bombSplitFilteredCandidates: bombSplitFiltered };
         }
         allowed = nonBomb;
       }
@@ -605,7 +653,11 @@ var DDZAIPlayEvaluator = (function (root, factory) {
       if (a.size !== b.size) return b.size - a.size;
       return a.index - b.index;
     });
-    return { index: ranked[0].index, pass: false, reason: 'best_evaluated_candidate', ranked: ranked, urgent: !!ctx.urgent };
+    return {
+      index: ranked[0].index, pass: false, reason: 'best_evaluated_candidate',
+      ranked: ranked, urgent: !!ctx.urgent,
+      bombSplitFilteredCandidates: bombSplitFiltered
+    };
   }
 
   return {
@@ -620,6 +672,7 @@ var DDZAIPlayEvaluator = (function (root, factory) {
     scoreHandShape: scoreHandShape,
     describeCandidate: describeCandidate,
     scoreCandidate: scoreCandidate,
+    bombSplitLossCount: bombSplitLossCount,
     estimateSampledThreat: estimateSampledThreat,
     shouldProtectTeammate: shouldProtectTeammate,
     choosePlay: choosePlay
@@ -948,12 +1001,15 @@ var DDZAIPatternGenerator = (function (root, factory) {
         }
       } catch (e) { metrics.errors.push('native_Ltc:' + String(e).slice(0, 120)); }
       try {
-        if (typeof g.MH === 'function') {
-          var expandedFollow = [];
-          g.MH({ bxa: new g.Wo(hand), wG: hand, nYb: true }, expandedFollow);
-          add('native_MH_follow_full', expandedFollow);
+        if (typeof g.MH === 'function' && lastGive) {
+          // wxapkg 485 Otc.ldb(a,b,e) passes the current target as bxa and
+          // the local hand as wG. Passing the whole hand as bxa can omit legal
+          // same-shape follow responses (including higher pairs).
+          var expandedFollowTarget = [];
+          g.MH({ bxa: new g.Wo(lastGive), wG: hand, nYb: true }, expandedFollowTarget);
+          add('native_MH_follow_target', expandedFollowTarget);
         }
-      } catch (e) { metrics.errors.push('native_MH_follow_full:' + String(e).slice(0, 120)); }
+      } catch (e) { metrics.errors.push('native_MH_follow_target:' + String(e).slice(0, 120)); }
     }
 
     metrics.elapsedMs = Date.now() - started;
@@ -1720,15 +1776,23 @@ var DDZAIPlaySearch = (function (root, factory) {
     }
   }
 
-  function cocosIsNativeLegal(g, candidate, hand, isLead, lastGive, knownInfo) {
+  function cocosNativeRejectReason(g, candidate, hand, isLead, lastGive, knownInfo) {
     try {
-      if (!candidate || !hand || typeof g.sA !== 'function') return false;
+      if (!candidate || !hand || typeof g.sA !== 'function') return 'native_subset_checker_unavailable';
       var info = knownInfo || cocosCandidateInfo(g, candidate);
-      if (!info || !DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(info)) return false;
-      if (!g.sA(candidate, hand)) return false;
-      if (!isLead && lastGive && typeof g.Jtc === 'function' && !g.Jtc(candidate, lastGive, hand)) return false;
-      return true;
-    } catch (_) { return false; }
+      if (!info) return 'candidate_decode_failed';
+      if (!DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(info)) return 'unregistered_card_type';
+      if (!g.sA(candidate, hand)) return 'candidate_not_in_hand';
+      if (!isLead && lastGive && typeof g.Jtc === 'function'
+          && !g.Jtc(candidate, lastGive, hand)) return 'native_response_rejected';
+      return '';
+    } catch (nativeCheckError) {
+      return 'native_check_error:' + errText(nativeCheckError).slice(0, 96);
+    }
+  }
+
+  function cocosIsNativeLegal(g, candidate, hand, isLead, lastGive, knownInfo) {
+    return cocosNativeRejectReason(g, candidate, hand, isLead, lastGive, knownInfo) === '';
   }
 
   function cocosDecidePlay(g, proxy, isLead, output) {
@@ -1850,22 +1914,45 @@ var DDZAIPlaySearch = (function (root, factory) {
       var seenCandidateSigs = Object.create(null);
       var ruleRejectedTypes = Object.create(null);
       var nativeRejectedCount = 0;
+      var nativeRejectedReasons = Object.create(null);
+      var nativeRejectedSamples = [];
       function noteRuleRejected(info) {
         record.ruleRejectedCandidates = (Number(record.ruleRejectedCandidates) || 0) + 1;
         var rejectedType = info ? String(Number(info.type) || 0) : 'unknown';
         ruleRejectedTypes[rejectedType] = (ruleRejectedTypes[rejectedType] || 0) + 1;
       }
+      function noteNativeRejected(reason, info, rawEntry) {
+        nativeRejectedCount++;
+        nativeRejectedReasons[reason] = (nativeRejectedReasons[reason] || 0) + 1;
+        if (nativeRejectedSamples.length >= 16) return;
+        var rawSize = 0;
+        try {
+          var rawSet = rawEntry && rawEntry.set ? rawEntry.set : rawEntry;
+          rawSize = rawSet && typeof rawSet.Size === 'function' ? Number(rawSet.Size()) || 0 : 0;
+        } catch (_) {}
+        nativeRejectedSamples.push({
+          reason: reason,
+          size: info ? info.size : rawSize,
+          type: info ? info.type : 0,
+          strength: info ? info.strength : 0,
+          signature: info ? info.counts.join(',') : '',
+          sources: rawEntry && Array.isArray(rawEntry.sources)
+            ? rawEntry.sources.slice(0, 4)
+            : (rawEntry && rawEntry.source ? [String(rawEntry.source)] : [])
+        });
+      }
       for (var i = 0; i < candidatesRaw.length; i++) {
         var rawEntry = candidatesRaw[i];
         var nativeCandidate = rawEntry && rawEntry.set ? rawEntry.set : rawEntry;
         var info = cocosCandidateInfo(g, nativeCandidate, true);
-        if (!info) { nativeRejectedCount++; continue; }
+        if (!info) { noteNativeRejected('candidate_decode_failed', null, rawEntry); continue; }
         if (!DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(info)) {
           noteRuleRejected(info);
           continue;
         }
-        if (!cocosIsNativeLegal(g, nativeCandidate, hand, !!isLead, lastGive, info)) {
-          nativeRejectedCount++;
+        var nativeRejectReason = cocosNativeRejectReason(g, nativeCandidate, hand, !!isLead, lastGive, info);
+        if (nativeRejectReason) {
+          noteNativeRejected(nativeRejectReason, info, rawEntry);
           continue;
         }
         var candidateSig = info.size + '|' + info.counts.join(',');
@@ -1884,6 +1971,8 @@ var DDZAIPlaySearch = (function (root, factory) {
       }
       record.ruleRejectedTypes = ruleRejectedTypes;
       record.nativeRejectedCandidates = nativeRejectedCount;
+      record.nativeRejectedReasons = nativeRejectedReasons;
+      record.nativeRejectedSamples = nativeRejectedSamples;
       // Keep the original mIc result only if it passes the 4P registry, hand
       // subset validation and native response comparator.
       var original = cocosCandidateInfo(g, output);
@@ -2137,6 +2226,7 @@ var DDZAIPlaySearch = (function (root, factory) {
         context: context
       }, config);
       record.reason = decision.reason;
+      record.bombSplitFilteredCandidates = Number(decision.bombSplitFilteredCandidates) || 0;
       record.isLead = !!isLead;
       record.lastActor = lastActor;
       record.landlordSeat = landlordSeat;
@@ -2524,6 +2614,7 @@ var DDZAIPlaySearch = (function (root, factory) {
       'selectedSize','selectedType','selectedStrength','selectedRuleAllowed','originalRuleAllowed','urgent','pressure',
       'teammateLead','teammateLeadThreatRisk','teammateLeadThreatSamples','teammateLeadThreatSampled',
       'teammateLeadThreatReason','teammateProtectionBypassed','riskSamplingUsed','riskCandidatesEvaluated',
+      'nativeRejectedCandidates','nativeRejectedReasons','bombSplitFilteredCandidates','candidateSourceCounts',
       'hookDurationMs','nativeMIcMs','searchDurationMs','riskSamplingMs','selectedSignature'];
     var out = {};
     for (var i = 0; i < keys.length; i++) if (record[keys[i]] !== undefined) out[keys[i]] = record[keys[i]];
