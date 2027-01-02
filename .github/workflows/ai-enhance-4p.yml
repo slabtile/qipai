@@ -1,5 +1,6 @@
 name: Validate DDZ four-player AI enhancement
 on:
+  workflow_dispatch:
   push:
     branches: [ai-enhance-4p-stage1, ai-enhance-4p-stage2]
     paths:
