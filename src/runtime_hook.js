@@ -53,7 +53,8 @@
   var runtimeRef = null;
   var pendingRecords = [];
   var storageAttempts = 0;
-  var STORAGE_MAX_ATTEMPTS = 25;
+  // The first V8 batch can precede game wx/FS initialization; retry at low frequency.
+  var STORAGE_MAX_ATTEMPTS = 360;
   var RUNTIME_POLL_MAX = 300;
   var MODULE_POLL_MAX = 300;
   var MODULE_ID = 58597;
@@ -124,11 +125,17 @@
   }
 
   function cocosG() {
-    try {
-      var gg = (typeof GameGlobal !== 'undefined' && GameGlobal) ? GameGlobal : null;
-      if (gg && gg.txHappy && gg.txHappy.S) return gg.txHappy;
-      if (typeof window !== 'undefined' && window && window.txHappy && window.txHappy.S) return window.txHappy;
-    } catch (_) {}
+    // First-batch injection may execute in a worker with a different global root.
+    var roots = [];
+    try { if (typeof GameGlobal !== 'undefined' && GameGlobal) roots.push(GameGlobal); } catch (_) {}
+    try { if (G) roots.push(G); } catch (_) {}
+    try { if (typeof global !== 'undefined' && global) roots.push(global); } catch (_) {}
+    try { if (typeof window !== 'undefined' && window) roots.push(window); } catch (_) {}
+    try { if (G && G.window) roots.push(G.window); } catch (_) {}
+    try { if (G && G.GameGlobal) roots.push(G.GameGlobal); } catch (_) {}
+    for (var i = 0; i < roots.length; i++) {
+      try { if (roots[i] && roots[i].txHappy && roots[i].txHappy.S) return roots[i].txHappy; } catch (_) {}
+    }
     return null;
   }
 
@@ -399,50 +406,38 @@
     return numbers;
   }
 
-  function cocosCandidateInfo(g, set) {
+  function cocosCandidateInfo(g, set, alreadyOwned) {
     var numbers = cocosSafeSetNumbers(set);
     if (!numbers.length || !DDZAIPlayEvaluator) return null;
     var type = 0, strength = 0;
     try { if (set && typeof set.Sb === 'function') type = Number(set.Sb()); } catch (_) {}
     try { if (set && typeof set.bc === 'function') strength = Number(set.bc()); } catch (_) {}
     var info = DDZAIPlayEvaluator.describeCandidate(numbers, type, strength);
-    // Never retain the mutable output buffer itself: it will be cleared before
-    // copying the selected move back into it.
+    // PatternGenerator already returns owned copies; only clone mutable mIc output.
     info.native = null;
-    try {
-      var copy = (g && typeof g.Wo === 'function') ? new g.Wo(set) : null;
-      if (copy && copy !== set && typeof copy.Size === 'function' && Number(copy.Size()) === numbers.length) {
-        info.native = copy;
-      }
-    } catch (_) {}
+    if (alreadyOwned) {
+      info.native = set;
+    } else {
+      try {
+        var copy = (g && typeof g.Wo === 'function') ? new g.Wo(set) : null;
+        if (copy && copy !== set && typeof copy.Size === 'function' && Number(copy.Size()) === numbers.length) info.native = copy;
+      } catch (_) {}
+    }
     return info;
   }
 
   function cocosReadLandlordSeat(g) {
-    // Primary source: g.S.Xb.Dw (the landlord view-chair used by the native mIc and
-    // UI). It also exists when everyone passed bidding and the table was auto-assigned.
+    // wxapkg 485: Dw is set by H5b/HandlerOrderResult; ghd() is its getter.
+    // kxa/YQh are bidding scores only and must never identify the landlord.
     try {
       var xb = g.S && g.S.Xb;
-      if (xb && xb.Dw !== undefined && xb.Dw !== null) {
-        var dw = Number(xb.Dw);
-        if (Number.isInteger(dw) && dw >= 0 && dw < 4) return dw;
+      if (!xb) return -1;
+      var dw = NaN;
+      try { if (xb.Dw !== undefined && xb.Dw !== null) dw = Number(xb.Dw); } catch (_) {}
+      if ((!Number.isInteger(dw) || dw < 0 || dw > 3) && typeof xb.ghd === 'function') {
+        try { dw = Number(xb.ghd()); } catch (_) {}
       }
-    } catch (_) {}
-    try {
-      var jb = g.S && g.S.Jb;
-      if (!jb || typeof jb.Zb !== 'function' || typeof jb.YQh !== 'function') return -1;
-      var max = Number(jb.YQh());
-      if (!Number.isFinite(max) || max < 4) return -1;
-      var found = -1;
-      for (var i = 0; i < 4; i++) {
-        var player = jb.Zb(i);
-        var order = player ? Number(player.kxa) : NaN;
-        if (Number.isFinite(order) && order === max) {
-          if (found !== -1) return -1;
-          found = i;
-        }
-      }
-      return found;
+      return Number.isInteger(dw) && dw >= 0 && dw < 4 ? dw : -1;
     } catch (_) { return -1; }
   }
 
@@ -673,7 +668,7 @@
       for (var i = 0; i < candidatesRaw.length; i++) {
         var rawEntry = candidatesRaw[i];
         var nativeCandidate = rawEntry && rawEntry.set ? rawEntry.set : rawEntry;
-        var info = cocosCandidateInfo(g, nativeCandidate);
+        var info = cocosCandidateInfo(g, nativeCandidate, true);
         if (!info) { nativeRejectedCount++; continue; }
         if (!DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(info)) {
           noteRuleRejected(info);
@@ -746,30 +741,39 @@
         return record;
       }
 
-      var catalogResult = config.playSearchEnabled !== false
-        ? cocosNativeCatalog(g, proxy, hand)
-        : { candidates: [], metrics: { sourceCounts: {} } };
-      var catalogRaw = catalogResult && Array.isArray(catalogResult.candidates) ? catalogResult.candidates : [];
-      record.catalogSourceCounts = catalogResult && catalogResult.metrics ? catalogResult.metrics.sourceCounts || {} : {};
-      record.catalogGenerationMs = catalogResult && catalogResult.metrics ? Number(catalogResult.metrics.elapsedMs) || 0 : 0;
       var catalog = [];
-      var catalogSigs = Object.create(null);
       record.catalogRuleRejectedCount = 0;
-      for (var ci = 0; ci < catalogRaw.length && ci < 512; ci++) {
-        var catalogEntry = catalogRaw[ci];
-        var catalogSet = catalogEntry && catalogEntry.set ? catalogEntry.set : catalogEntry;
-        var catalogInfo = cocosCandidateInfo(g, catalogSet);
-        if (!catalogInfo || !DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(catalogInfo)) {
-          record.catalogRuleRejectedCount++;
-          continue;
-        }
-        if (DDZAIPlayEvaluator.subtractCounts(handCounts, catalogInfo.counts)) {
-          var catalogSig = catalogInfo.size + '|' + catalogInfo.counts.join(',');
-          if (!catalogSigs[catalogSig]) {
-            catalogSigs[catalogSig] = true;
-            catalog.push(catalogInfo);
+      if (isLead) {
+        // Lead collection already ran JG.Nuh + MH; reuse it instead of repeating native enumeration.
+        catalog = candidates.slice();
+        record.catalogReusedPlayCandidates = true;
+        record.catalogSourceCounts = { reusedPlayCandidates: catalog.length };
+        record.catalogGenerationMs = 0;
+      } else if (config.playSearchEnabled !== false) {
+        var catalogResult = cocosNativeCatalog(g, proxy, hand);
+        var catalogRaw = catalogResult && Array.isArray(catalogResult.candidates) ? catalogResult.candidates : [];
+        record.catalogSourceCounts = catalogResult && catalogResult.metrics ? catalogResult.metrics.sourceCounts || {} : {};
+        record.catalogGenerationMs = catalogResult && catalogResult.metrics ? Number(catalogResult.metrics.elapsedMs) || 0 : 0;
+        var catalogSigs = Object.create(null);
+        for (var ci = 0; ci < catalogRaw.length && ci < 512; ci++) {
+          var catalogEntry = catalogRaw[ci];
+          var catalogSet = catalogEntry && catalogEntry.set ? catalogEntry.set : catalogEntry;
+          var catalogInfo = cocosCandidateInfo(g, catalogSet, true);
+          if (!catalogInfo || !DDZAIPlayEvaluator.isFourPlayerCandidateAllowed(catalogInfo)) {
+            record.catalogRuleRejectedCount++;
+            continue;
+          }
+          if (DDZAIPlayEvaluator.subtractCounts(handCounts, catalogInfo.counts)) {
+            var catalogSig = catalogInfo.size + '|' + catalogInfo.counts.join(',');
+            if (!catalogSigs[catalogSig]) {
+              catalogSigs[catalogSig] = true;
+              catalog.push(catalogInfo);
+            }
           }
         }
+      } else {
+        record.catalogSourceCounts = {};
+        record.catalogGenerationMs = 0;
       }
       if (!catalog.length) catalog = candidates.slice();
 
@@ -789,18 +793,52 @@
       }
       record.opponentSeatCount = opponentSizes.length;
       var risks = new Array(candidates.length).fill(0);
-      var sampleCount = Math.max(0, Math.min(64, Number(config.playMonteCarloSamples) || 24));
+      var sampleCount = Math.max(0, Math.min(64, Number(config.playMonteCarloSamples) || 12));
+      var riskLimit = Math.max(1, Math.min(64, Math.floor(Number(config.playThreatCandidateLimit) || 16)));
       record.riskSamplingUsed = false;
+      record.riskCandidatesEvaluated = 0;
+      record.riskCandidateLimit = riskLimit;
+      record.riskSampleCount = sampleCount;
+      var riskStartedAt = Date.now();
       if (unseen && roleKnown && opponentSizes.length && config.playThreatSampling !== false) {
-        record.riskSamplingUsed = true;
+        var riskPriority = [];
+        var enemyCardTotal = opponentSizes.reduce(function (sum, value) { return sum + value; }, 0);
+        var unseenTotal = unseen.reduce(function (sum, value) { return sum + (Number(value) || 0); }, 0);
+        var seedBase = handNumbers.reduce(function (sum, v) { return (sum * 33 + Number(v)) >>> 0; }, 2401);
         for (var ri = 0; ri < candidates.length; ri++) {
-          var seed = handNumbers.reduce(function (sum, v) { return (sum * 33 + Number(v)) >>> 0; }, 2401)
-            + ri * 7919 + Number(candidates[ri].type || 0);
-          risks[ri] = DDZAIPlayEvaluator.estimateSampledThreat(
-            candidates[ri], unseen, opponentSizes, sampleCount, seed
-          ).risk;
+          var candidate = candidates[ri];
+          var prior = 0;
+          if (candidate && candidate.size <= 3 && !candidate.isBomb && unseenTotal > 0) {
+            var rank = Math.max(0, Math.min(15, Math.floor(Number(candidate.strength) || 0)));
+            var higher = 0;
+            for (var hr = rank + 1; hr <= 15; hr++) higher += Number(unseen[hr]) || 0;
+            var p = Math.max(0, Math.min(0.98, higher / unseenTotal));
+            var need = Math.max(1, Math.min(3, Number(candidate.size) || 1));
+            var chance = 1 - Math.pow(1 - Math.pow(p, need), Math.max(1, enemyCardTotal));
+            prior = Math.max(0, Math.min(0.75, chance * (need === 1 ? 0.55 : 0.28)));
+          } else {
+            prior = candidate && candidate.isBomb ? 0.04 : 0.02;
+          }
+          risks[ri] = prior;
+          var quick = DDZAIPlayEvaluator.scoreCandidate(handCounts, candidate, {
+            follow: follow, lead: !!isLead, playingMethod: method,
+            urgent: urgent, pressure: pressure, lastGiveIsBomb: lastGiveIsBomb
+          });
+          riskPriority.push({ index: ri, score: quick && Number.isFinite(quick.score) ? quick.score : Infinity });
         }
+        riskPriority.sort(function (a, b) { return a.score - b.score || a.index - b.index; });
+        var riskCount = Math.min(riskLimit, riskPriority.length);
+        for (var rs = 0; rs < riskCount; rs++) {
+          var riskIndex = riskPriority[rs].index;
+          var seed = seedBase + riskIndex * 7919 + Number(candidates[riskIndex].type || 0);
+          risks[riskIndex] = DDZAIPlayEvaluator.estimateSampledThreat(
+            candidates[riskIndex], unseen, opponentSizes, sampleCount, seed
+          ).risk;
+          record.riskCandidatesEvaluated++;
+        }
+        record.riskSamplingUsed = record.riskCandidatesEvaluated > 0;
       }
+      record.riskSamplingMs = Date.now() - riskStartedAt;
 
       var teammateLead = remainingValid && follow && landlordSeat >= 0 && landlordSeat !== 0
         && lastActor >= 0 && lastActor !== 0 && lastActor !== landlordSeat;
@@ -842,6 +880,7 @@
         firstMoves: Number(config.playSearchFirstMoves) || 10
       };
       var search = { scores: new Array(candidates.length).fill(0), nodes: 0, depth: 0 };
+      var searchStartedAt = Date.now();
       try {
         if (config.playSearchEnabled !== false && typeof DDZAIPlaySearch !== 'undefined') {
           search = DDZAIPlaySearch.rankCandidates({
@@ -851,6 +890,7 @@
       } catch (searchError) {
         record.searchError = errText(searchError);
       }
+      record.searchDurationMs = Date.now() - searchStartedAt;
       var decision = DDZAIPlayEvaluator.choosePlay({
         handCounts: handCounts,
         candidates: candidates,
@@ -940,27 +980,61 @@
       if (!target.mIc.__ddz_play_wrapped) {
         var originalMIc = target.mIc;
         var wrappedMIc = function(first, output) {
-          var result = originalMIc.apply(this, arguments);
+          var nativeStartedAt = Date.now();
+          var result;
+          try { result = originalMIc.apply(this, arguments); }
+          catch (nativeError) {
+            cocos.playLastError = 'native_mIc_error:' + errText(nativeError);
+            cocos.diag.mIcErrors = (cocos.diag.mIcErrors || 0) + 1;
+            cocos.diag.lastMIcAt = Date.now();
+            cocos.dirty++;
+            writeStatus();
+            throw nativeError;
+          }
           var context = cocosPlayContext;
-          try { cocos.diag.mIcCalls++; } catch (_) {}
-          if (context && context.proxy === this && output && typeof output.Clear === 'function') {
+          var contextMatch = !!(context && (context.proxy === this
+            || (context.ja && context.ja.Bd === this)
+            || (context.g && context.g.OH && context.g.OH.instance === this)));
+          if (!contextMatch && context && context.proxy && this) {
+            try { contextMatch = Object.getPrototypeOf(context.proxy) === Object.getPrototypeOf(this); } catch (_) {}
+          }
+          try {
+            cocos.diag.mIcCalls++;
+            cocos.diag.lastMIcAt = Date.now();
+            cocos.diag.lastMIcNativeMs = cocos.diag.lastMIcAt - nativeStartedAt;
+            cocos.diag.lastContextMatch = contextMatch;
+          } catch (_) {}
+          if (contextMatch && output && typeof output.Clear === 'function') {
             try { cocos.diag.mIcCtx++; } catch (_) {}
+            var decisionStartedAt = Date.now();
             var decision = cocosDecidePlay(context.g, this, !!first, output);
+            decision.hookDurationMs = Date.now() - decisionStartedAt;
+            decision.nativeMIcMs = cocos.diag.lastMIcNativeMs;
             try {
-              if (cocos.playDecisions.length < 40) cocos.playDecisions.push(decision);
+              if (cocos.playDecisions.length >= 40) cocos.playDecisions.shift();
+              cocos.playDecisions.push(decision);
               cocos.lastState = decision;
+              cocos.diag.lastDecision = {
+                at: decision.at, action: decision.action || null, reason: decision.reason || null,
+                hookDurationMs: decision.hookDurationMs, candidateCount: decision.candidateCount || 0
+              };
               cocos.dirty++;
               appendLog(decision);
               writeStatus();
               if (decision.changed) safeConsole('cocos_play_changed action=' + decision.action + ' reason=' + decision.reason
-                + ' cards=' + decision.selectedSize + ' candidates=' + decision.candidateCount);
+                + ' cards=' + decision.selectedSize + ' candidates=' + decision.candidateCount
+                + ' ms=' + decision.hookDurationMs);
             } catch (_) {}
           } else {
             try {
               if (!context) cocos.diag.mIcNoCtx++;
-              else if (context.proxy !== this) cocos.diag.mIcMismatch++;
+              else if (!contextMatch) cocos.diag.mIcMismatch++;
               else cocos.diag.mIcBadOut++;
-              if (cocos.diag.mIcCalls <= 3 || cocos.diag.mIcCalls % 30 === 0) {
+              cocos.diag.lastMIcContext = context ? {
+                proxyMatch: contextMatch, hasLogic: !!context.ja,
+                hasOutput: !!output, outputClear: !!(output && typeof output.Clear === 'function')
+              } : null;
+              if (cocos.diag.mIcCalls <= 3 || cocos.diag.mIcCalls % 10 === 0) {
                 cocos.dirty++;
                 writeStatus();
               }
@@ -995,7 +1069,14 @@
             try { cocos.diag.wSkip++; } catch (_) {}
           }
           try { return originalTrustGive.apply(this, arguments); }
-          finally { cocosPlayContext = previous; }
+          finally {
+            cocosPlayContext = previous;
+            try {
+              cocos.diag.lastWDurationMs = Date.now() - Number(cocos.diag.wLast && cocos.diag.wLast.at || Date.now());
+              cocos.dirty++;
+              writeStatus();
+            } catch (_) {}
+          }
         };
         wrappedTrustGive.__ddz_play_wrapped = true;
         ja.w_ = wrappedTrustGive;
@@ -1095,6 +1176,8 @@
     cocosTicker = null;
     cocosRounds++;
     try {
+      cocos.diag.probeCalls = (cocos.diag.probeCalls || 0) + 1;
+      cocos.diag.lastProbeAt = Date.now();
       if (!cocosGRef) cocosGRef = cocosG();
       if (cocosGRef) {
         if (!cocos.gFound) {
@@ -1127,20 +1210,25 @@
             cocos.dirty++;
           }
         } catch (_) {}
+        if (!cocos.gFound && cocos.diag.probeCalls % 10 === 0) cocos.dirty++;
         if (cocos.dirty > 0) {
           cocos.dirty = 0;
           writeStatus();
         }
+      } else if (cocos.diag.probeCalls % 10 === 0) {
+        cocos.dirty++;
+        writeStatus();
       }
     } catch (e) { cocos.lastError = errText(e); }
     if (cocosRounds < COCOS_MAX_ROUNDS && typeof setTimeout === 'function') {
-      try { cocosTicker = setTimeout(cocosTick, 500); } catch (_) {}
+      try { cocosTicker = setTimeout(cocosTick, cocos.gFound ? 500 : 100); } catch (_) {}
     }
   }
 
   function startCocosProbe() {
     if (cocosTicker || typeof setTimeout !== 'function') return;
-    try { cocosTicker = setTimeout(cocosTick, 500); } catch (_) {}
+    // Patch the server-trust flag before the first post-bidding client-trust tick.
+    try { cocosTicker = setTimeout(cocosTick, 50); } catch (_) {}
   }
 
   function writeStatus() {
@@ -1191,7 +1279,16 @@
   }
 
   function getWx() {
-    try { return (typeof wx !== 'undefined' && wx) ? wx : (G && G.wx ? G.wx : null); } catch (_) { return null; }
+    var roots = [];
+    try { if (typeof wx !== 'undefined' && wx) roots.push(wx); } catch (_) {}
+    try { if (G && G.wx) roots.push(G.wx); } catch (_) {}
+    try { if (G && G.GameGlobal && G.GameGlobal.wx) roots.push(G.GameGlobal.wx); } catch (_) {}
+    try { if (G && G.window && G.window.wx) roots.push(G.window.wx); } catch (_) {}
+    try { if (typeof GameGlobal !== 'undefined' && GameGlobal && GameGlobal.wx) roots.push(GameGlobal.wx); } catch (_) {}
+    for (var i = 0; i < roots.length; i++) {
+      try { if (roots[i] && roots[i].env && roots[i].env.USER_DATA_PATH && typeof roots[i].getFileSystemManager === 'function') return roots[i]; } catch (_) {}
+    }
+    return null;
   }
 
   function initStorage() {
@@ -1238,6 +1335,7 @@
       state.storageReady = true;
       state.storageError = null;
       state.storageAttempts = storageAttempts;
+      state.storageReadyAt = new Date().toISOString();
       setStage('storage_ready', {});
       flushPendingRecords();
       return true;
@@ -1254,7 +1352,7 @@
       return;
     }
     if (typeof setTimeout !== 'function') return;
-    var delay = storageAttempts < 5 ? 200 : 1000;
+    var delay = storageAttempts < 5 ? 200 : (storageAttempts < 20 ? 500 : 2000);
     try {
       setTimeout(function() {
         if (initStorage()) return;
