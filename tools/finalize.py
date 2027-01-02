@@ -84,6 +84,13 @@ paths = [
     "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s8_highcard_Log.json",
     "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s9_pool_Status.json",
     "analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/s9_pool_Log.json",
+    "analysis/ai_enhance_4p/Stage15_Repair_Report.md",
+    "analysis/ai_enhance_4p/LOCAL_AGENT_BUILD_STAGE15.md",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_stage14_session/README.md",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_stage14_session/DDZ_AI_Enhance_Config.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_stage14_session/DDZ_AI_Enhance_Log.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_stage14_session/DDZ_AI_Enhance_Status.json",
+    "analysis/ai_enhance_4p/device_logs/2027-01-02_stage14_session/logcat.txt",
 ]
 rows = []
 for relative in paths:
