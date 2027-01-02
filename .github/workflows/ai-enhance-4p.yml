@@ -39,11 +39,15 @@ jobs:
         run: |
           node --check src/bid_evaluator.js
           node --check src/play_evaluator.js
+          node --check src/runtime_state.js
+          node --check src/pattern_generator.js
           node --check src/play_search.js
           node --check src/runtime_hook.js
           node --check src/ai_prelude.js
           node tests/test_bid_evaluator.js
           node tests/test_play_evaluator.js
+          node tests/test_runtime_state.js
+          node tests/test_pattern_generator.js
           node tests/test_play_search.js
           node tests/test_play_hook.js
           node tests/test_play_stress.js
