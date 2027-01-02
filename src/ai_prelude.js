@@ -29,6 +29,8 @@ const DEFAULT_CONFIG = Object.freeze({
   playSearchWidth: 8,
   playSearchNodeBudget: 120,
   playSearchFirstMoves: 10,
+  // Stage 9: include the native JG.Nuh enumeration plus original hints.
+  playCandidateLimit: 512,
   // wxapkg 485: the server flag setEnableClientTrustAI (g.S.Gaa.Wkc=1) makes T2c skip
   // w_() and stop the timer, so the client trust give never runs and plays are
   // server-side. When true, Wkc reads as 0 in four-player DDZ (pd 13/105) so the
@@ -532,6 +534,343 @@ var DDZAIPlayEvaluator = (function (root, factory) {
   };
 });
 
+/* Runtime state validation for four-player, two-deck DDZ. */
+var DDZAIRuntimeState = (function (root, factory) {
+  var evaluator = (typeof DDZAIPlayEvaluator !== 'undefined')
+    ? DDZAIPlayEvaluator
+    : (typeof require === 'function' ? require('./play_evaluator.js') : null);
+  var api = factory(evaluator);
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.DDZAIRuntimeState = api;
+  return api;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof this !== 'undefined' ? this : null), function (E) {
+  'use strict';
+
+  var DECK_SIZE = 108;
+  var MAX_CARDS_PER_SEAT = 33;
+
+  function deckCounts() {
+    var out = E.emptyCounts();
+    for (var i = 1; i <= 13; i++) out[i] = 8;
+    out[14] = 2;
+    out[15] = 2;
+    return out;
+  }
+
+  function buildUnseenCounts(handNumbers, historyNumberLists) {
+    var unseen = deckCounts();
+    var seenCards = 0;
+    var invalid = null;
+
+    function subtractList(numbers, source) {
+      if (!Array.isArray(numbers)) {
+        invalid = invalid || { reason: 'invalid_card_list', source: source };
+        return;
+      }
+      for (var i = 0; i < numbers.length; i++) {
+        var level = E.numberToLevel(numbers[i]);
+        if (!(level >= 1 && level <= 15)) {
+          invalid = invalid || { reason: 'invalid_card_number', source: source, index: i };
+          continue;
+        }
+        if (unseen[level] <= 0) {
+          invalid = invalid || { reason: 'deck_count_exceeded', source: source, level: level };
+          continue;
+        }
+        unseen[level]--;
+        seenCards++;
+      }
+    }
+
+    subtractList(handNumbers, 'hand');
+    if (!Array.isArray(historyNumberLists)) {
+      invalid = invalid || { reason: 'invalid_history' };
+    } else {
+      for (var h = 0; h < historyNumberLists.length; h++) {
+        subtractList(historyNumberLists[h], 'history_' + h);
+      }
+    }
+
+    if (invalid) {
+      return {
+        valid: false,
+        reason: invalid.reason,
+        detail: invalid,
+        counts: null,
+        seenCards: seenCards,
+        unseenTotal: -1
+      };
+    }
+    return {
+      valid: true,
+      reason: 'ok',
+      detail: null,
+      counts: unseen,
+      seenCards: seenCards,
+      unseenTotal: E.total(unseen)
+    };
+  }
+
+  function reconcileRemainingBySeat(rawEntries, playedCount, options) {
+    var cfg = options || {};
+    var deckSize = Math.floor(Number(cfg.deckSize) || DECK_SIZE);
+    var maxPerSeat = Math.floor(Number(cfg.maxPerSeat) || MAX_CARDS_PER_SEAT);
+    var played = Number(playedCount);
+    if (!Array.isArray(rawEntries) || rawEntries.length !== 4) {
+      return { valid: false, reason: 'invalid_seat_entries', counts: [-1, -1, -1, -1], inferredSeat: -1, targetTotal: -1 };
+    }
+    if (!Number.isInteger(played) || played < 0 || played > deckSize) {
+      return { valid: false, reason: 'invalid_played_count', counts: [-1, -1, -1, -1], inferredSeat: -1, targetTotal: -1 };
+    }
+
+    var target = deckSize - played;
+    var counts = [-1, -1, -1, -1];
+    var sources = [];
+    var unknown = [];
+    var suspectZero = [];
+    var sum = 0;
+    for (var i = 0; i < 4; i++) {
+      var item = rawEntries[i];
+      var value = item && typeof item === 'object' ? Number(item.value) : Number(item);
+      var source = item && typeof item === 'object' ? String(item.source || 'unknown') : 'unknown';
+      sources.push(source);
+      if (Number.isInteger(value) && value >= 0 && value <= maxPerSeat) {
+        counts[i] = value;
+        sum += value;
+        if (value === 0 && source === 'gb') suspectZero.push(i);
+      } else {
+        unknown.push(i);
+      }
+    }
+
+    if (sum === target && unknown.length === 0) {
+      return { valid: true, reason: 'deck_total_match', counts: counts, inferredSeat: -1, targetTotal: target, playedCount: played, sources: sources };
+    }
+    if (sum > target) {
+      return { valid: false, reason: 'remaining_exceeds_deck_total', counts: counts, inferredSeat: -1, targetTotal: target, observedTotal: sum, playedCount: played, sources: sources };
+    }
+
+    // GB() can return 0 before a seat's hand object is initialized. Treat exactly
+    // one such zero as unknown only when the 108-card conservation check fails.
+    var unresolved = unknown.slice();
+    if (target > sum && suspectZero.length === 1 && unresolved.indexOf(suspectZero[0]) < 0) {
+      unresolved.push(suspectZero[0]);
+      sum -= counts[suspectZero[0]];
+      counts[suspectZero[0]] = -1;
+    }
+    if (unresolved.length === 1) {
+      var missingSeat = unresolved[0];
+      var residual = target - sum;
+      if (Number.isInteger(residual) && residual >= 0 && residual <= maxPerSeat) {
+        counts[missingSeat] = residual;
+        return {
+          valid: true,
+          reason: 'single_seat_residual_inferred',
+          counts: counts,
+          inferredSeat: missingSeat,
+          targetTotal: target,
+          observedTotal: sum,
+          playedCount: played,
+          sources: sources
+        };
+      }
+    }
+
+    return {
+      valid: false,
+      reason: unresolved.length > 1 ? 'multiple_seats_unknown' : 'deck_total_mismatch',
+      counts: counts,
+      inferredSeat: -1,
+      targetTotal: target,
+      observedTotal: sum,
+      playedCount: played,
+      sources: sources
+    };
+  }
+
+  return {
+    deckCounts: deckCounts,
+    buildUnseenCounts: buildUnseenCounts,
+    reconcileRemainingBySeat: reconcileRemainingBySeat,
+    DECK_SIZE: DECK_SIZE,
+    MAX_CARDS_PER_SEAT: MAX_CARDS_PER_SEAT
+  };
+});
+
+/* Candidate collector based on wxapkg 485 native helpers.
+ * JG.Nuh is the same native enumeration path used inside Otc.mIc; legality is
+ * still checked by cocosIsNativeLegal before a candidate can be selected. */
+var DDZAIPatternGenerator = (function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.DDZAIPatternGenerator = api;
+  return api;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof this !== 'undefined' ? this : null), function () {
+  'use strict';
+
+  function safeNumbers(set) {
+    var out = [];
+    try {
+      if (!set || typeof set.Size !== 'function' || typeof set.la !== 'function') return out;
+      var size = Number(set.Size());
+      if (!Number.isInteger(size) || size < 1 || size > 40) return out;
+      for (var i = 0; i < size; i++) {
+        var card = set.la(i);
+        if (!card || typeof card.Number !== 'function') return [];
+        var n = Number(card.Number());
+        if (!Number.isFinite(n) || n <= 0) return [];
+        out.push(n);
+      }
+    } catch (_) { return []; }
+    return out;
+  }
+
+  function copyNative(g, set) {
+    try {
+      if (!g || typeof g.Wo !== 'function' || !set) return null;
+      var copy = new g.Wo(set);
+      if (!copy || typeof copy.Size !== 'function' || Number(copy.Size()) !== Number(set.Size())) return null;
+      return copy;
+    } catch (_) { return null; }
+  }
+
+  function readCollection(collection) {
+    var out = [];
+    try {
+      if (Array.isArray(collection)) return collection.slice();
+      if (!collection) return out;
+      if (typeof collection.size === 'function' && typeof collection.la === 'function') {
+        var count = Math.max(0, Math.min(2048, Number(collection.size()) || 0));
+        for (var i = 0; i < count; i++) out.push(collection.la(i));
+        return out;
+      }
+      if (typeof collection.toArray === 'function') return collection.toArray();
+    } catch (_) {}
+    return out;
+  }
+
+  function collect(g, proxy, hand, isLead, lastGive, original, maxCandidates) {
+    var started = Date.now();
+    var limit = Math.max(32, Math.min(1024, Math.floor(Number(maxCandidates) || 512)));
+    var candidates = [];
+    var signatures = Object.create(null);
+    var metrics = {
+      sourceCounts: Object.create(null),
+      uniqueBySource: Object.create(null),
+      duplicateCount: 0,
+      truncatedCount: 0,
+      errors: [],
+      nuhPrefixCount: -1,
+      elapsedMs: 0
+    };
+
+    function add(source, values) {
+      values = Array.isArray(values) ? values : readCollection(values);
+      metrics.sourceCounts[source] = values.length;
+      metrics.uniqueBySource[source] = 0;
+      for (var i = 0; i < values.length; i++) {
+        var nativeSet = values[i];
+        var numbers = safeNumbers(nativeSet);
+        if (!numbers.length) continue;
+        var copy = copyNative(g, nativeSet);
+        if (!copy) {
+          metrics.errors.push(source + ':copy_failed');
+          continue;
+        }
+        numbers.sort(function (a, b) { return a - b; });
+        var signature = numbers.join(',');
+        var existing = signatures[signature];
+        if (existing) {
+          if (existing.sources.indexOf(source) < 0) existing.sources.push(source);
+          metrics.duplicateCount++;
+          continue;
+        }
+        if (candidates.length >= limit) {
+          metrics.truncatedCount++;
+          continue;
+        }
+        var entry = { set: copy, source: source, sources: [source], signature: signature };
+        signatures[signature] = entry;
+        candidates.push(entry);
+        metrics.uniqueBySource[source]++;
+      }
+    }
+
+    if (!g || typeof g.Wo !== 'function' || !hand) {
+      metrics.errors.push('native_engine_unavailable');
+      metrics.elapsedMs = Date.now() - started;
+      return { candidates: candidates, metrics: metrics };
+    }
+
+    // Preserve the exact mIc result as the highest-priority fallback candidate.
+    if (original && typeof original.Size === 'function' && Number(original.Size()) > 0) {
+      add('native_mIc', [original]);
+    }
+
+    // The recovered Otc.mIc calls new JG().Nuh(lastGive, hand, Vx) when it needs
+    // a broader search. Reuse that native enumerator instead of guessing card IDs
+    // or reimplementing game-specific plane/wings/bomb comparison rules.
+    try {
+      if (typeof g.JG === 'function' && typeof g.Vx === 'function') {
+        var target = isLead ? new g.Wo() : (lastGive ? new g.Wo(lastGive) : new g.Wo());
+        var sourceHand = new g.Wo(hand);
+        var buffer = new g.Vx(false, g.Wo);
+        var generator = new g.JG();
+        metrics.nuhPrefixCount = Number(generator.Nuh(target, sourceHand, buffer));
+        add('native_JG_Nuh', readCollection(buffer));
+        try { if (typeof buffer.dispose === 'function') buffer.dispose(); } catch (_) {}
+        try { if (typeof generator.dispose === 'function') generator.dispose(); } catch (_) {}
+      } else {
+        metrics.errors.push('native_JG_Nuh_unavailable');
+      }
+    } catch (e) {
+      metrics.errors.push('native_JG_Nuh:' + String(e).slice(0, 120));
+    }
+
+    var handCopy = null;
+    try { handCopy = new g.Wo(hand); } catch (_) {}
+    if (isLead) {
+      try {
+        if (typeof g.MH === 'function') {
+          var leadHints = [];
+          g.MH({ bxa: handCopy || hand, wG: hand, nYb: false }, leadHints);
+          add('native_MH_lead', leadHints);
+        }
+      } catch (e) { metrics.errors.push('native_MH_lead:' + String(e).slice(0, 120)); }
+      try {
+        if (typeof g.MH === 'function') {
+          var expandedLead = [];
+          g.MH({ bxa: new g.Wo(hand), wG: hand, nYb: true }, expandedLead);
+          add('native_MH_lead_full', expandedLead);
+        }
+      } catch (e) { metrics.errors.push('native_MH_lead_full:' + String(e).slice(0, 120)); }
+    } else {
+      try {
+        if (typeof g.Ltc === 'function' && lastGive) {
+          var responses = [];
+          var context = g.S && g.S.Xb;
+          var spa = context && typeof context.spa === 'function' ? !!context.spa() : false;
+          var beneath = proxy && proxy.ns && typeof proxy.ns.Size === 'function' ? proxy.ns : new g.Wo();
+          g.Ltc({ mSa: handCopy || new g.Wo(hand), sae: lastGive, spa: spa, bcc: beneath }, responses);
+          add('native_Ltc', responses);
+        }
+      } catch (e) { metrics.errors.push('native_Ltc:' + String(e).slice(0, 120)); }
+      try {
+        if (typeof g.MH === 'function') {
+          var expandedFollow = [];
+          g.MH({ bxa: new g.Wo(hand), wG: hand, nYb: true }, expandedFollow);
+          add('native_MH_follow_full', expandedFollow);
+        }
+      } catch (e) { metrics.errors.push('native_MH_follow_full:' + String(e).slice(0, 120)); }
+    }
+
+    metrics.elapsedMs = Date.now() - started;
+    return { candidates: candidates, metrics: metrics };
+  }
+
+  return { collect: collect, safeNumbers: safeNumbers };
+});
+
 /* Bounded same-hand decomposition search over native-validated candidate patterns. */
 var DDZAIPlaySearch = (function (root, factory) {
   var evaluator = (typeof DDZAIPlayEvaluator !== 'undefined')
@@ -1032,7 +1371,7 @@ var DDZAIPlaySearch = (function (root, factory) {
     var numbers = [];
     try {
       if (!set || typeof set.Size !== 'function') return numbers;
-      var size = Math.max(0, Math.min(30, Number(set.Size()) || 0));
+      var size = Math.max(0, Math.min(36, Number(set.Size()) || 0));
       for (var i = 0; i < size; i++) {
         var card = null;
         try { card = typeof set.la === 'function' ? set.la(i) : (set.Of ? set.Of[i] : null); } catch (_) {}
@@ -1093,63 +1432,34 @@ var DDZAIPlaySearch = (function (root, factory) {
   }
 
   function cocosReadRemainingBySeat(proxy) {
-    var result = [-1, -1, -1, -1];
+    var entries = [];
     for (var i = 0; i < 4; i++) {
-      var n = NaN;
+      var value = NaN;
+      var source = 'unknown';
       try {
         if (proxy && typeof proxy.xg === 'function') {
           var set = proxy.xg(i);
-          if (set && typeof set.Size === 'function') n = Number(set.Size());
+          if (set && typeof set.Size === 'function') {
+            value = Number(set.Size());
+            source = 'xg';
+          }
         }
       } catch (_) {}
-      if (!(Number.isFinite(n) && n >= 0 && n <= 25)) {
+      if (!(Number.isInteger(value) && value >= 0 && value <= 33)) {
+        value = NaN;
         try {
           if (proxy && typeof proxy.GB === 'function') {
-            var gb = Number(proxy.GB(i));
-            if (Number.isFinite(gb) && gb >= 0 && gb <= 25) n = gb;
+            value = Number(proxy.GB(i));
+            source = 'gb';
           }
         } catch (_) {}
       }
-      if (Number.isFinite(n) && n >= 0 && n <= 25) result[i] = Math.floor(n);
+      entries.push({ value: value, source: source });
     }
-    // Cross-check against the 108-card deck: `GB()` reports 0 for unknown seats,
-    // so drop zero readings when the total does not add up.
-    try {
-      var played = 0;
-      var hist = (proxy && Array.isArray(proxy.zw)) ? proxy.zw : [];
-      for (var h = 0; h < hist.length; h++) {
-        var hs = hist[h] && hist[h].Gh;
-        if (hs && typeof hs.Size === 'function') played += Number(hs.Size()) || 0;
-      }
-      var known = 0;
-      for (var k = 1; k < 4; k++) if (result[k] >= 0) known += result[k];
-      if (result[0] >= 0 && result[0] + known + played !== 108) {
-        for (var z = 1; z < 4; z++) if (result[z] === 0) result[z] = -1;
-      }
-    } catch (_) {}
-    // Fallback: 25 cards per seat minus the cards that seat already played
-    // (proxy.zw records carry Xi = chair, Gh = played set) — covers the early
-    // turns where proxy.xg(seat) is not initialised yet.
-    try {
-      var playedBySeat = [0, 0, 0, 0];
-      var hist2 = (proxy && Array.isArray(proxy.zw)) ? proxy.zw : [];
-      for (var h2 = 0; h2 < hist2.length; h2++) {
-        var rec = hist2[h2];
-        if (!rec) continue;
-        var seatIdx = Number(rec.Xi);
-        var gh = rec.Gh;
-        if (Number.isInteger(seatIdx) && seatIdx >= 0 && seatIdx < 4 && gh && typeof gh.Size === 'function') {
-          playedBySeat[seatIdx] += Number(gh.Size()) || 0;
-        }
-      }
-      for (var q = 0; q < 4; q++) {
-        if (result[q] < 0) {
-          var est = 25 - playedBySeat[q];
-          if (est >= 0 && est <= 25) result[q] = est;
-        }
-      }
-    } catch (_) {}
-    return result;
+    return DDZAIRuntimeState.reconcileRemainingBySeat(entries, cocosHistoryCount(proxy), {
+      deckSize: 108,
+      maxPerSeat: 33
+    });
   }
 
   function cocosHistoryCount(proxy) {
@@ -1165,74 +1475,55 @@ var DDZAIPlaySearch = (function (root, factory) {
   }
 
   function cocosBuildUnseenCounts(proxy, handNumbers) {
-    var E = DDZAIPlayEvaluator;
-    var unseen = E.emptyCounts();
-    for (var i = 1; i <= 13; i++) unseen[i] = 8;
-    unseen[14] = 2;
-    unseen[15] = 2;
-    function subtract(numbers) {
-      for (var j = 0; j < numbers.length; j++) {
-        var level = E.numberToLevel(numbers[j]);
-        if (level > 0 && unseen[level] > 0) unseen[level]--;
-      }
-    }
-    subtract(handNumbers);
+    var historyNumbers = [];
     try {
       var history = proxy && Array.isArray(proxy.zw) ? proxy.zw : [];
       for (var h = 0; h < history.length; h++) {
         var record = history[h];
-        subtract(cocosSafeSetNumbers(record && record.Gh));
-      }
-    } catch (_) {}
-    for (var r = 1; r <= 15; r++) if (unseen[r] < 0) return null;
-    return unseen;
-  }
-
-  function cocosNativePlayCandidates(g, proxy, hand, isLead, lastGive) {
-    var list = [];
-    try {
-      if (isLead) {
-        if (typeof g.MH !== 'function' || typeof g.Wo !== 'function') return list;
-        var source = new g.Wo(hand);
-        g.MH({ bxa: source, wG: proxy.xg(0) }, list);
-        // Native ldb() passes nYb=true to ask g.MH for every playable pattern
-        // (the default call is the narrow hint list). Expand the candidate pool.
-        try { g.MH({ bxa: new g.Wo(hand), wG: proxy.xg(0), nYb: true }, list); } catch (_) {}
-      } else {
-        if (typeof g.Ltc !== 'function' || typeof g.Wo !== 'function' || !lastGive) return list;
-        var sourceHand = new g.Wo(hand);
-        var context = g.S && g.S.Xb;
-        var spa = context && typeof context.spa === 'function' ? !!context.spa() : false;
-        var beneath = proxy.ns && typeof proxy.ns.Size === 'function' ? proxy.ns : new g.Wo();
-        g.Ltc({ mSa: sourceHand, sae: lastGive, spa: spa, bcc: beneath }, list);
-        // Full native patterns from the hand, filtered with the engine's own
-        // g.Jtc comparison against the current top play.
-        try {
-          if (typeof g.MH === 'function' && typeof g.Jtc === 'function') {
-            var full = [];
-            g.MH({ bxa: new g.Wo(hand), wG: proxy.xg(0), nYb: true }, full);
-            for (var fi = 0; fi < full.length && fi < 400; fi++) {
-              try { if (g.Jtc(full[fi], lastGive, proxy.xg(0))) list.push(full[fi]); } catch (_) {}
-            }
-          }
-        } catch (_) {}
+        var set = record && record.Gh;
+        if (!set || typeof set.Size !== 'function') {
+          return { valid: false, reason: 'history_set_unavailable', counts: null, unseenTotal: -1 };
+        }
+        var numbers = cocosSafeSetNumbers(set);
+        if (numbers.length !== Number(set.Size())) {
+          return { valid: false, reason: 'history_card_decode_mismatch', counts: null, unseenTotal: -1 };
+        }
+        historyNumbers.push(numbers);
       }
     } catch (e) {
-      cocos.playLastError = 'candidate_generation:' + errText(e);
+      return { valid: false, reason: 'history_read_error:' + errText(e), counts: null, unseenTotal: -1 };
     }
-    return list;
+    return DDZAIRuntimeState.buildUnseenCounts(handNumbers, historyNumbers);
+  }
+
+  function cocosNativePlayCandidates(g, proxy, hand, isLead, lastGive, original) {
+    try {
+      if (typeof DDZAIPatternGenerator === 'undefined' || !DDZAIPatternGenerator) {
+        return { candidates: [], metrics: { errors: ['pattern_generator_unavailable'], sourceCounts: {} } };
+      }
+      return DDZAIPatternGenerator.collect(
+        g, proxy, hand, !!isLead, lastGive, original,
+        Number(config.playCandidateLimit) || 512
+      );
+    } catch (e) {
+      cocos.playLastError = 'candidate_generation:' + errText(e);
+      return { candidates: [], metrics: { errors: [errText(e)], sourceCounts: {} } };
+    }
   }
 
   function cocosNativeCatalog(g, proxy, hand) {
-    var list = [];
     try {
-      if (typeof g.MH !== 'function' || typeof g.Wo !== 'function') return list;
-      g.MH({ bxa: new g.Wo(hand), wG: proxy.xg(0) }, list);
-      try { g.MH({ bxa: new g.Wo(hand), wG: proxy.xg(0), nYb: true }, list); } catch (_) {}
+      if (typeof DDZAIPatternGenerator === 'undefined' || !DDZAIPatternGenerator) {
+        return { candidates: [], metrics: { errors: ['pattern_generator_unavailable'], sourceCounts: {} } };
+      }
+      return DDZAIPatternGenerator.collect(
+        g, proxy, hand, true, null, null,
+        Number(config.playCandidateLimit) || 512
+      );
     } catch (e) {
       cocos.playLastError = 'catalog_generation:' + errText(e);
+      return { candidates: [], metrics: { errors: [errText(e)], sourceCounts: {} } };
     }
-    return list;
   }
 
   function cocosIsNativeLegal(g, candidate, hand, isLead, lastGive) {
@@ -1269,7 +1560,7 @@ var DDZAIPlaySearch = (function (root, factory) {
       }
       var handSize = Number(hand.Size());
       record.handSize = handSize;
-      if (!Number.isFinite(handSize) || handSize < 1 || handSize > 25) {
+      if (!Number.isFinite(handSize) || handSize < 1 || handSize > 33) {
         record.reason = 'invalid_hand'; return record;
       }
       var handNumbers = cocosSafeSetNumbers(hand);
@@ -1285,18 +1576,27 @@ var DDZAIPlaySearch = (function (root, factory) {
         }
       }
       var landlordSeat = cocosReadLandlordSeat(g);
-      var remainingBySeat = cocosReadRemainingBySeat(proxy);
-      var landlordRemaining = landlordSeat >= 0 ? remainingBySeat[landlordSeat] : -1;
-      // Role-aware enemy distance: a farmer only counts the landlord as enemy,
-      // the landlord counts all three farmers.
+      var historyCount = cocosHistoryCount(proxy);
+      var remainingInfo = cocosReadRemainingBySeat(proxy);
+      var remainingBySeat = remainingInfo.counts;
+      var remainingValid = !!remainingInfo.valid;
+      var landlordRemaining = remainingValid && landlordSeat >= 0 ? remainingBySeat[landlordSeat] : -1;
+      // Never derive pressure or teammate state from guessed 25-card baselines.
+      // The landlord may hold up to 33 cards after the bottom cards are assigned.
       var enemyRemaining = -1;
-      for (var es = 1; es < 4; es++) {
-        if (landlordSeat > 0 && es !== landlordSeat) continue;
-        var er = remainingBySeat[es];
-        if (er >= 0 && (enemyRemaining < 0 || er < enemyRemaining)) enemyRemaining = er;
+      if (remainingValid) {
+        for (var es = 1; es < 4; es++) {
+          if (landlordSeat > 0 && es !== landlordSeat) continue;
+          var er = remainingBySeat[es];
+          if (er >= 0 && (enemyRemaining < 0 || er < enemyRemaining)) enemyRemaining = er;
+        }
       }
-      var urgent = enemyRemaining >= 0 && enemyRemaining <= 2;
-      var pressure = enemyRemaining >= 0 && enemyRemaining <= 5;
+      var urgent = remainingValid && enemyRemaining >= 0 && enemyRemaining <= 2;
+      var pressure = remainingValid && enemyRemaining >= 0 && enemyRemaining <= 5;
+      record.remainingValid = remainingValid;
+      record.remainingReason = remainingInfo.reason;
+      record.remainingInferredSeat = remainingInfo.inferredSeat;
+      record.remainingTargetTotal = remainingInfo.targetTotal;
       var lastGiveSize = 0;
       var lastGiveType = 0;
       var lastGiveStrength = 0;
@@ -1324,35 +1624,54 @@ var DDZAIPlaySearch = (function (root, factory) {
       record.lastGiveStrength = lastGiveStrength;
       record.lastGiveIsBomb = lastGiveIsBomb;
       record.remainingBySeat = remainingBySeat.slice();
-      record.historyCount = cocosHistoryCount(proxy);
+      record.historyCount = historyCount;
       var follow = !isLead;
-      var candidatesRaw = cocosNativePlayCandidates(g, proxy, hand, !!isLead, lastGive);
-      if (!Array.isArray(candidatesRaw)) candidatesRaw = [];
+      var candidateGeneration = cocosNativePlayCandidates(g, proxy, hand, !!isLead, lastGive, output);
+      var candidatesRaw = candidateGeneration && Array.isArray(candidateGeneration.candidates)
+        ? candidateGeneration.candidates : [];
+      var generationMetrics = candidateGeneration && candidateGeneration.metrics ? candidateGeneration.metrics : {};
       record.rawCandidateCount = candidatesRaw.length;
-      if (candidatesRaw.length > 160) candidatesRaw.length = 160;
+      record.candidateSourceCounts = generationMetrics.sourceCounts || {};
+      record.candidateDuplicateCount = Number(generationMetrics.duplicateCount) || 0;
+      record.candidateTruncatedCount = Number(generationMetrics.truncatedCount) || 0;
+      record.candidateGenerationMs = Number(generationMetrics.elapsedMs) || 0;
+      record.candidateGenerationErrors = Array.isArray(generationMetrics.errors) ? generationMetrics.errors.slice(0, 8) : [];
       var candidates = [];
-      var seenCandidateSigs = {};
+      var seenCandidateSigs = Object.create(null);
       for (var i = 0; i < candidatesRaw.length; i++) {
-        var nativeCandidate = candidatesRaw[i];
+        var rawEntry = candidatesRaw[i];
+        var nativeCandidate = rawEntry && rawEntry.set ? rawEntry.set : rawEntry;
         if (!cocosIsNativeLegal(g, nativeCandidate, hand, !!isLead, lastGive)) continue;
         var info = cocosCandidateInfo(g, nativeCandidate);
         if (!info) continue;
-        var candidateSig = info.type + '|' + info.size + '|' + info.strength + '|' + info.counts.join(',');
-        if (seenCandidateSigs[candidateSig]) continue;
-        seenCandidateSigs[candidateSig] = true;
+        var candidateSig = info.size + '|' + info.counts.join(',');
+        var sources = rawEntry && Array.isArray(rawEntry.sources) ? rawEntry.sources.slice()
+          : [rawEntry && rawEntry.source ? String(rawEntry.source) : 'native_unknown'];
+        if (seenCandidateSigs[candidateSig]) {
+          var previous = seenCandidateSigs[candidateSig];
+          for (var ps = 0; ps < sources.length; ps++) {
+            if (previous.sources.indexOf(sources[ps]) < 0) previous.sources.push(sources[ps]);
+          }
+          continue;
+        }
+        info.sources = sources;
+        seenCandidateSigs[candidateSig] = info;
         candidates.push(info);
       }
-      // The original mIc result is already native-validated; keep it as a candidate
-      // in case the native enumerator returns a narrower response list on this build.
+      // Keep the original result separately for diagnostics and as an absolute
+      // safety fallback if a future collector implementation omits it.
       var original = cocosCandidateInfo(g, output);
       if (original && cocosIsNativeLegal(g, output, hand, !!isLead, lastGive)) {
-        var seenOriginal = false;
-        for (var oi = 0; oi < candidates.length; oi++) {
-          if (candidates[oi].size === original.size && candidates[oi].type === original.type
-              && candidates[oi].strength === original.strength
-              && candidates[oi].counts.join(',') === original.counts.join(',')) { seenOriginal = true; break; }
+        var originalSig = original.size + '|' + original.counts.join(',');
+        if (seenCandidateSigs[originalSig]) {
+          if (seenCandidateSigs[originalSig].sources.indexOf('native_mIc') < 0) {
+            seenCandidateSigs[originalSig].sources.push('native_mIc');
+          }
+        } else if (candidates.length < 512) {
+          original.sources = ['native_mIc'];
+          seenCandidateSigs[originalSig] = original;
+          candidates.push(original);
         }
-        if (!seenOriginal && candidates.length < 160) candidates.push(original);
       }
       if (original) {
         record.originalSize = original.size;
@@ -1362,28 +1681,45 @@ var DDZAIPlaySearch = (function (root, factory) {
       }
       if (!candidates.length) { record.reason = 'no_native_candidates'; return record; }
 
-      var catalogRaw = cocosNativeCatalog(g, proxy, hand);
-      if (!Array.isArray(catalogRaw)) catalogRaw = [];
-      if (catalogRaw.length > 160) catalogRaw.length = 160;
+      var catalogResult = config.playSearchEnabled !== false
+        ? cocosNativeCatalog(g, proxy, hand)
+        : { candidates: [], metrics: { sourceCounts: {} } };
+      var catalogRaw = catalogResult && Array.isArray(catalogResult.candidates) ? catalogResult.candidates : [];
+      record.catalogSourceCounts = catalogResult && catalogResult.metrics ? catalogResult.metrics.sourceCounts || {} : {};
+      record.catalogGenerationMs = catalogResult && catalogResult.metrics ? Number(catalogResult.metrics.elapsedMs) || 0 : 0;
       var catalog = [];
-      for (var ci = 0; ci < catalogRaw.length; ci++) {
-        var catalogInfo = cocosCandidateInfo(g, catalogRaw[ci]);
-        if (catalogInfo && DDZAIPlayEvaluator.subtractCounts(handCounts, catalogInfo.counts)) catalog.push(catalogInfo);
+      var catalogSigs = Object.create(null);
+      for (var ci = 0; ci < catalogRaw.length && ci < 512; ci++) {
+        var catalogEntry = catalogRaw[ci];
+        var catalogSet = catalogEntry && catalogEntry.set ? catalogEntry.set : catalogEntry;
+        var catalogInfo = cocosCandidateInfo(g, catalogSet);
+        if (catalogInfo && DDZAIPlayEvaluator.subtractCounts(handCounts, catalogInfo.counts)) {
+          var catalogSig = catalogInfo.size + '|' + catalogInfo.counts.join(',');
+          if (!catalogSigs[catalogSig]) {
+            catalogSigs[catalogSig] = true;
+            catalog.push(catalogInfo);
+          }
+        }
       }
       if (!catalog.length) catalog = candidates.slice();
 
-      var unseen = cocosBuildUnseenCounts(proxy, handNumbers);
-      record.unseenTotal = unseen ? DDZAIPlayEvaluator.total(unseen) : -1;
+      var unseenInfo = cocosBuildUnseenCounts(proxy, handNumbers);
+      record.unseenValid = !!(unseenInfo && unseenInfo.valid);
+      record.unseenReason = unseenInfo ? unseenInfo.reason : 'unavailable';
+      record.unseenTotal = record.unseenValid ? Number(unseenInfo.unseenTotal) : -1;
+      var unseen = record.unseenValid ? unseenInfo.counts : null;
       var opponentSizes = [];
-      for (var os = 1; os < 4; os++) {
-        // Three farmers are one side: when self is a farmer, only the landlord
-        // is an unknown opponent; when self is landlord, all farmers are enemies.
-        if (landlordSeat > 0 && os !== landlordSeat) continue;
-        if (remainingBySeat[os] > 0) opponentSizes.push(remainingBySeat[os]);
+      if (remainingValid) {
+        for (var os = 1; os < 4; os++) {
+          // Three farmers are one side: a farmer samples only the landlord;
+          // the landlord samples all three farmers.
+          if (landlordSeat > 0 && os !== landlordSeat) continue;
+          if (remainingBySeat[os] > 0) opponentSizes.push(remainingBySeat[os]);
+        }
       }
       var risks = new Array(candidates.length).fill(0);
       var sampleCount = Math.max(0, Math.min(64, Number(config.playMonteCarloSamples) || 24));
-      if (unseen && opponentSizes.length && config.playThreatSampling !== false) {
+      if (unseen && remainingValid && opponentSizes.length && config.playThreatSampling !== false) {
         for (var ri = 0; ri < candidates.length; ri++) {
           var seed = handNumbers.reduce(function (sum, v) { return (sum * 33 + Number(v)) >>> 0; }, 2401)
             + ri * 7919 + Number(candidates[ri].type || 0);
@@ -1393,13 +1729,13 @@ var DDZAIPlaySearch = (function (root, factory) {
         }
       }
 
-      var teammateLead = follow && landlordSeat >= 0 && landlordSeat !== 0
+      var teammateLead = remainingValid && follow && landlordSeat >= 0 && landlordSeat !== 0
         && lastActor >= 0 && lastActor !== 0 && lastActor !== landlordSeat;
       // Farmer perspective: the other farmer (if any) is the teammate. When that
       // teammate has <= 2 cards left they are about to win — keep protecting them
       // even in the pressure zone.
       var teammateRemaining = -1;
-      if (landlordSeat > 0) {
+      if (remainingValid && landlordSeat > 0) {
         for (var ts = 1; ts < 4; ts++) {
           if (ts === landlordSeat) continue;
           var tr = remainingBySeat[ts];
@@ -1412,7 +1748,7 @@ var DDZAIPlaySearch = (function (root, factory) {
         lead: !!isLead,
         selfSeat: 0,
         lastActor: lastActor,
-        landlordSeat: landlordSeat,
+        landlordSeat: remainingValid ? landlordSeat : -1,
         urgent: urgent,
         pressure: pressure,
         landlordRemaining: landlordRemaining,
@@ -1421,7 +1757,9 @@ var DDZAIPlaySearch = (function (root, factory) {
         lastGiveIsBomb: lastGiveIsBomb,
         lastGiveSize: lastGiveSize,
         lastGiveType: lastGiveType,
-        remainingBySeat: remainingBySeat
+        remainingBySeat: remainingBySeat,
+        remainingValid: remainingValid,
+        unseenValid: record.unseenValid
       };
       var searchOptions = {
         depth: Number(config.playSearchDepth) || 2,
