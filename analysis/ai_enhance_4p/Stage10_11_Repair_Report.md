@@ -71,3 +71,24 @@ GitHub Actions：
 5. 检查真实四王炸、三带对子、飞机带对子等允许牌型，防止白名单误杀。
 
 目前没有 Stage 10/11 新版真机日志，因此不宣称动画问题已在手机上最终消除，也不宣称出牌胜率已提升。
+
+
+## Stage 12/13：首轮响应延迟、状态丢失与地主判定修复（2027-01-02）
+
+### 三局新日志核对结果
+
+- Java 层在 appbrand V8 进程里执行了 prelude_injected；日志有 26 行注入回报（LSPosed 与 Android Log 的镜像重复），但没有任何 [DDZAI][JS] 行。
+- 三局的状态/决策 JSON 修改时间仍停留在上一轮 16:25/16:26；本轮没有有效 cocos_play 决策样本，首先需要恢复 Cocos root 发现和状态落盘。
+- wxapkg 485 逆向材料确认 Dw/ghd() 是地主字段；kxa/YQh() 仅代表叫分分值，旧 fallback 已移除。
+
+### 实现
+
+- Cocos root 增加 G/global/window/GameGlobal 多根发现；初次探测 50ms，等待游戏对象时 100ms 重试，发现后恢复 500ms。
+- wx/FS 不可用时不再约 20 秒后停止；改为低频退避重试。
+- 首出复用已过滤候选，不重复运行第二轮 JG.Nuh/MH；避免对 PatternGenerator 所有权副本再次 clone。
+- Monte-Carlo 风险采样仅覆盖快速评分 shortlist（默认 16 个候选 × 12 次），其他候选采用廉价风险先验。
+- mIc 原型实例匹配容错、native error/no-context/mismatch 诊断以及首轮候选/采样/搜索/Hook 耗时已加入。
+
+### 真机验收待新 APK
+
+本次变更需由本地 Agent 构建并安装后，确认 Status 更新时间、cocos.gFound、playHooked、mIcCtx/mIcNoCtx/mIcMismatch、每局 cocos.playDecisions 和 hookDurationMs。新 APK 三局日志返回前，不宣称真机延迟已彻底消除。
