@@ -425,6 +425,29 @@ function runPlay(options) {
   assert.strictEqual(recUnknown.landlordSeat, -1);
   assert.notStrictEqual(recUnknown.reason, 'protect_teammate', 'unknown landlord must not pass as teammate protection');
   assert.strictEqual(recUnknown.action, 'play');
+
+  // Unknown landlord: never treat the smallest other seat as an enemy or sample
+  // the mixed/unknown side assignment as an opponent.
+  const urgentBomb = new CardSet([6, 6, 6, 6], 15, 4);
+  const cheapSingle = new CardSet([8], 1, 6);
+  const unclassifiedRole = runPlay({
+    isLead: false,
+    hand: [6, 6, 6, 6, 8],
+    lastGive: new CardSet([5], 1, 3),
+    lastActor: 2,
+    landlord: -1,
+    responses: [urgentBomb, cheapSingle],
+    catalog: [urgentBomb, cheapSingle],
+    original: urgentBomb,
+    remaining: [5, 1, 6, 6]
+  });
+  assert.strictEqual(unclassifiedRole.record.landlordRoleKnown, false);
+  assert.strictEqual(unclassifiedRole.record.enemyRemaining, -1);
+  assert.strictEqual(unclassifiedRole.record.urgent, false);
+  assert.strictEqual(unclassifiedRole.record.pressure, false);
+  assert.strictEqual(unclassifiedRole.record.opponentSeatCount, 0);
+  assert.strictEqual(unclassifiedRole.record.riskSamplingUsed, false);
+  assert.strictEqual(unclassifiedRole.record.selectedType, 1, 'unknown role must not spend a bomb because a teammate may have one card left');
 }
 
 // Stage 10: apply the exact eRule4P CardType whitelist before scoring and output.
