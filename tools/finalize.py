@@ -172,7 +172,7 @@ report = f"""# 四人斗地主托管 AI 增强 v3 进度报告
 
 ## 专项进度估算
 
-**工程范围加权进度：93%。** 这是代码实现和自动化验证范围的估算，不代表运行时等价率、实战胜率或真机成功率。剩余工作主要是 Stage 10/11 新版真机规则验收、原生候选覆盖/耗时验收、对抗搜索升级、目标手机多局对照和运行时负载确认。
+**工程范围加权进度：94%。** 这是代码实现和自动化验证范围的估算，不代表运行时等价率、实战胜率或真机成功率。剩余工作主要是 Stage 12/13 新版真机诊断与首轮耗时验收、原生候选覆盖/耗时验收、对抗搜索升级、目标手机多局对照和运行时负载确认。
 
 ## 待完成验收
 
@@ -186,6 +186,6 @@ report = f"""# 四人斗地主托管 AI 增强 v3 进度报告
 print(json.dumps({
     "indexed_files": len(rows),
     "bomb_rule_trigger_rate": bomb_rate,
-    "progress": "90%",
+    "progress": "94%",
     "device_validation": "ai_play_active_on_device",
 }, ensure_ascii=False, indent=2))
