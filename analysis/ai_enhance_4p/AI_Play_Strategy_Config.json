@@ -1,5 +1,5 @@
 {
-  "schema": "ddz.ai_play_strategy.stage3_11.v1",
+  "schema": "ddz.ai_play_strategy.stage3_13.v1",
   "target": {
     "wxVersion": "8.0.81",
     "wxapkg": 485,
@@ -19,18 +19,21 @@
     "8": "fixed_case_regression_and_deterministic_stress_calibration",
     "9": "native_jg_nuh_full_candidate_merge_and_strict_108_card_state_validation",
     "10": "enforce_native_eRule4P_card_type_registry_and_output_validation",
-    "11": "disable_enemy_pressure_and_threat_sampling_when_landlord_role_unknown"
+    "11": "disable_enemy_pressure_and_threat_sampling_when_landlord_role_unknown",
+    "12": "first_lead_candidate_catalog_reuse_and_bounded_threat_sampling",
+    "13": "authoritative_landlord_accessor_and_runtime_hook_state_recovery"
   },
   "defaults": {
     "playAiEnabled": true,
     "playThreatSampling": true,
-    "playMonteCarloSamples": 24,
+    "playMonteCarloSamples": 12,
     "playSearchEnabled": true,
     "playSearchDepth": 2,
     "playSearchWidth": 8,
     "playSearchNodeBudget": 120,
     "playSearchFirstMoves": 10,
-    "playCandidateLimit": 512
+    "playCandidateLimit": 512,
+    "playThreatCandidateLimit": 16
   },
   "safety": {
     "nativeCandidateGeneration": true,
@@ -47,7 +50,10 @@
     "filterSearchCatalogByFourPlayerRules": true,
     "clearIllegalOutputWhenNoLegalResponse": true,
     "requireKnownLandlordForEnemyPressure": true,
-    "disableThreatSamplingWhenLandlordUnknown": true
+    "disableThreatSamplingWhenLandlordUnknown": true,
+    "authoritativeLandlordFieldOnly": true,
+    "boundedMonteCarloShortlist": true,
+    "reuseFirstLeadCatalog": true
   },
   "validation": {
     "fixedHandUnitTests": "tests/test_play_evaluator.js",
@@ -58,7 +64,9 @@
     "runtimeStateValidation": "tests/test_runtime_state.js",
     "nativePatternCollector": "tests/test_pattern_generator.js",
     "fourPlayerRuleWhitelistTests": "tests/test_play_evaluator.js",
-    "unknownLandlordThreatTests": "tests/test_play_hook.js"
+    "unknownLandlordThreatTests": "tests/test_play_hook.js",
+    "firstLeadPerformanceTests": "tests/test_play_hook.js",
+    "runtimeTelemetryRecovery": "tests/test_runtime_hook.js"
   },
-  "performanceClaims": "none; node and sampling budgets are caps, not benchmark claims"
+  "performanceClaims": "bounded work targets reduced first-lead synchronous work; no device latency claim until new Status/Log evidence"
 }
