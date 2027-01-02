@@ -338,8 +338,13 @@
     var info = DDZAIPlayEvaluator.describeCandidate(numbers, type, strength);
     // Never retain the mutable output buffer itself: it will be cleared before
     // copying the selected move back into it.
-    try { info.native = (g && typeof g.Wo === 'function') ? new g.Wo(set) : set; }
-    catch (_) { info.native = set; }
+    info.native = null;
+    try {
+      var copy = (g && typeof g.Wo === 'function') ? new g.Wo(set) : null;
+      if (copy && copy !== set && typeof copy.Size === 'function' && Number(copy.Size()) === numbers.length) {
+        info.native = copy;
+      }
+    } catch (_) {}
     return info;
   }
 
