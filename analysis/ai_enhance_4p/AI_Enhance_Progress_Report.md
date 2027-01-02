@@ -6,14 +6,22 @@
 - 保留既定叫分策略：托管最高叫 1 分；5 个炸弹，或 4 个炸弹且至少一个 5–8 张长炸时才考虑叫 1 分；四王炸计一个炸弹；已有玩家叫 1 分或更高则放弃。
 - 当前随机发牌模型中的叫分门槛触发频率为 0.00065。该数字是样本触发频率，不是胜率。
 
-## Stage 3–8 出牌增强实现
+## Stage 3–8 出牌策略基础
 
 - Stage 3：优先识别合法的一手走完候选，避免队友保护分支错过立即获胜。
-- Stage 4：识别地主/农民阵营；跟队友牌时默认不抢出牌权。地主剩余不超过 2 张，或地主托管且任一农民剩余不超过 2 张时，启用紧急拦截。
+- Stage 4：识别地主/农民阵营；跟队友牌时默认不抢出牌权。紧急拦截需依赖经守恒校验的剩余牌数。
 - Stage 5：增加整手牌结构评分，估计炸弹、长炸、对子、三张、单张和连续结构的拆牌成本。
-- Stage 6：按双副牌张数从当前手牌和出牌历史扣减未知牌池，以固定种子进行有限采样，估计简单牌型与炸弹的受压风险；农民只把地主作为敌方，地主把三名农民作为敌方。
-- Stage 7：增加 beam-style 同手牌分解搜索。默认深度 2、宽度 8、节点预算 120、最多搜索 10 个首选候选；所有候选仍来自原生引擎。
+- Stage 6：按双副牌张数从当前手牌和出牌历史扣减未知牌池，以固定种子进行有限采样；牌池不可信时关闭风险评分。
+- Stage 7：增加 beam-style 同手牌分解搜索。默认深度 2、宽度 8、节点预算 120、最多搜索 10 个首选候选。
 - Stage 8：新增固定牌局、策略单测、Cocos hook 集成测试和 500 手牌确定性压力测试。
+
+## Stage 9 原生候选与状态校验
+
+- 新增 `src/pattern_generator.js`，复用 wxapkg 485 原版 `Otc.mIc` 使用的 `new g.JG().Nuh(target, hand, out)`，并合并 `MH/Ltc` 与原版输出；保留来源、去重、截断、生成耗时和异常指标。
+- 新增 `src/runtime_state.js`，严格验证双副牌剩余牌池和座位余牌总量；座位余牌 + 已出牌历史必须守恒为 108。多座位未知或状态矛盾时，禁止用推测值触发 urgent/pressure/队友保护。
+- 手牌大小上限由 25 调整为 33；默认原生候选上限 512。所有进入评分的候选仍通过原生 `g.sA/g.Jtc`，提交前再次复核。
+- 新增 `tests/test_runtime_state.js` 与 `tests/test_pattern_generator.js`，并将其加入 CI。
+- **边界：** mock 单测只能确认接口编排和守护逻辑；原生 Nuh 在真实 wxapkg/V8 下的候选覆盖率、耗时和真机胜率仍待设备验证。
 
 ## 安全边界
 
@@ -23,7 +31,7 @@
 - 手牌或上下文不可用、候选生成失败、选择异常或二次校验失败时，保留原版 mIc 输出。
 - 手动出牌、服务端托管、非四人玩法和旧 Unity ModuleInGameBase 路径不改动。
 
-## 真机测试（2027-01-02，session 1–9）
+## 真机测试（2027-01-02，session 1–9；Stage 9 之后的重新验证待完成）
 
 - 真机：Redmi 23049RAD8C / Android 13 / LSPosed v2.2.1 / 微信 8.0.81 / wxapkg 485；日志见 `analysis/ai_enhance_4p/device_logs/2027-01-02_stage3_8_session/`。
 - 注入与 Cocos 挂接正常（`prelude_injected`、`cocos_order_wrapped`、`cocos_play_hooked`、`mIcWrapped=true`、`wWrapped=true`、`playHooked=true`）；叫分改写正常（`score=28.4 → order=4`）。
@@ -39,13 +47,17 @@
 - `forceClientTrustGive`：四人斗地主（`pd` 13/105）下 `g.S.Gaa.Wkc` 读为 0 → `T2c` 重新调用 `w_()`。实测 `wkcForceHits≈500`、`wCalls = mIcCalls = hkjCalls = playDecisions`（5–18 次/局）。
 - 日志：`analysis/ai_enhance_4p/device_logs/2027-01-02_ai_play_sessions/`（s5–s9 的 Status/Log JSON + README）。
 - 真机暴露并已修复：炸弹乱用（资源分 9.5/12/16 + 非 urgent/pressure 过滤 + 只剩炸弹则 `bomb_saved` 过牌）；`landlordSeat=-1`（改读 `g.S.Xb.Dw`，未知地主不再当队友）；大牌/王成本（K0.32/A0.45/2 0.85/小王1.7/大王2.2）；`pressure` 区停用自动保护队友（队友剩 ≤2 张仍保护）；余牌读取兜底（`xg/GB`+108 校验+`zw` 按座位）。
-- 仍未解决：候选池窄（`nYb:true` 未扩容）、`no_native_candidates` 回退原版、阈值未校准、缺原版对照统计。
+- Stage 9 已将原生 `JG.Nuh` 纳入候选来源，预期改善提示候选偏窄；是否真实扩容、是否降低 `no_native_candidates`，必须以新构建的真机日志确认。
+- 隐藏牌行为模型和四人对抗搜索仍属于后续阶段；当前搜索仍是同手牌拆解有限搜索。
+- 评分/风险阈值仍为启发式，缺原版 vs 增强 AI 同等发牌对照统计。
 
 ## 自动化验证
 
 本报告由 GitHub Actions 的最终生成步骤产出；只有此前的 Node 语法/单测、Cocos hook 集成、500 手牌压力测试和 Java 假 V8 编译/回归步骤全部成功，工作流才会执行到这里：
 - tests/test_bid_evaluator.js
 - tests/test_play_evaluator.js
+- tests/test_runtime_state.js
+- tests/test_pattern_generator.js
 - tests/test_play_search.js
 - tests/test_play_hook.js
 - tests/test_play_stress.js
@@ -56,7 +68,7 @@
 
 ## 专项进度估算
 
-**工程范围加权进度：90%。** 这是代码实现和自动化验证范围的估算，不代表运行时等价率、实战胜率或真机成功率。剩余工作主要是目标手机实战验收、采集多种真实局面日志、调整策略权重及确认运行时负载。
+**工程范围加权进度：91%。** 这是代码实现和自动化验证范围的估算，不代表运行时等价率、实战胜率或真机成功率。剩余工作主要是 Stage 9 新枚举器的真机覆盖/耗时验收、状态守恒边界复测、对抗搜索升级、目标手机多局对照和运行时负载确认。
 
 ## 待完成验收
 
