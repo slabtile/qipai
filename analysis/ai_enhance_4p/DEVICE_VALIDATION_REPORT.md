@@ -149,3 +149,20 @@ GitHub Actions #59 和 #60 均通过，包括完整 JS 测试、500 手牌压力
 三局日志确认 Java V8 hook/注入发生，但无 [DDZAI][JS] 决策输出且状态 JSON 未更新；逆向证据确认 Dw/ghd() 是可信地主字段、kxa/YQh() 不能回退。
 
 Stage 12/13 实现多全局根发现、wx/FS 长重试、50ms 首探测和 100ms 等待态轮询、首出 catalog 复用、候选副本 clone 减少、Monte-Carlo shortlist 限额、地主源修正和 Hook 匹配/耗时诊断。设备验收仍 pending，必须由新 APK Status/Log 证明。
+
+
+## 11. Stage 14：三局实战复核与修复（2027-01-02）
+
+### 可由旧日志确认
+
+- 174 条 play 决策、49 次受信任 `w_()`/native `mIc()`；Status/Log 已更新。三局最终增强器选择未发现白名单违规。
+- 第三局后半段 `remaining_exceeds_deck_total` 连续出现，导致地主角色仍有值但角色状态被判无效，urgent/pressure 被关闭。
+- 旧日志没有逐手的当前轮次座位/轮次序号，不能用它直接断言某条已提交的牌确实发生在非本机回合。
+
+### 代码改动
+
+- 依据原版 T2c 的事件 2633 和 100ms 延迟 `w_()` 路径，增加本机座位 0 的轮次门禁、事件新鲜度 1500ms、同轮防重复，以及 `fJ()` 提交前二次核验。
+- 四个 `xg()` 有效时以原生实时手牌数维持 seat remaining；历史计数偏差只禁用 unseen 推断；空 `xg()` 不再被过期 GB 值覆盖。
+- Log 采用 200 条缓存 + 120ms 合并写，Status 采用 80ms 合并写和 12 条轻量决策摘要。
+
+真机仍 pending：只有新的 turn guard/status/log 记录和实测轮次行为可以确认装机效果；CI 不代替真机验收。
