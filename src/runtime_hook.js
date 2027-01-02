@@ -1189,6 +1189,35 @@
         cocos.dirty++;
         setStage('cocos_play_hooked', { playHooked: !!cocos.playHooked, mIcWrapped: !!cocos.mIcWrapped });
       }
+      if (ja && typeof ja.fJ === 'function' && !ja.fJ.__ddz_turn_guard_wrapped) {
+        var originalReqGive = ja.fJ;
+        var guardedReqGive = function() {
+          var context = cocosPlayContext;
+          if (context && context.turnGuardAccepted && !cocosTurnStillCurrent(context.turnSeq)) {
+            cocos.diag.turnGuardLateSubmitSuppressed = (cocos.diag.turnGuardLateSubmitSuppressed || 0) + 1;
+            cocos.diag.lastTurnGuard = {
+              accepted: false, reason: 'turn_changed_before_fJ',
+              chair: Number(cocos.diag.currentTurnChair), seq: Number(cocos.diag.currentTurnSeq),
+              contextSeq: Number(context.turnSeq),
+              ageMs: Date.now() - Number(cocos.diag.currentTurnAt || 0)
+            };
+            appendLog({
+              at: new Date().toISOString(), phase: 'cocos_turn_guard',
+              action: 'suppress_native_submit', changed: false, reason: 'turn_changed_before_fJ',
+              turnChair: Number(cocos.diag.currentTurnChair), turnSeq: Number(cocos.diag.currentTurnSeq),
+              contextTurnSeq: Number(context.turnSeq), originalTrustGiveCalled: true,
+              nativeMIcCalled: true, nativeFJCalled: false
+            });
+            cocos.dirty++;
+            scheduleStatusWrite();
+            return undefined;
+          }
+          return originalReqGive.apply(this, arguments);
+        };
+        try { guardedReqGive.__ddz_turn_guard_wrapped = true; } catch (_) {}
+        try { ja.fJ = guardedReqGive; cocos.fJTurnGuardWrapped = ja.fJ === guardedReqGive; }
+        catch (e) { cocos.playLastError = 'fJ_turn_guard_assign_failed:' + errText(e); }
+      }
       cocosWrapCounter(ja, 'Br', 'brCalls');
       cocosWrapCounter(ja, 'fJ', 'fJCalls');
       cocosWrapCounter(ja, 'rSa', 'rSaCalls');
