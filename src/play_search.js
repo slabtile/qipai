@@ -1,11 +1,12 @@
 /* Bounded same-hand decomposition search over native-validated candidate patterns. */
-(function (root, factory) {
+var DDZAIPlaySearch = (function (root, factory) {
   var evaluator = (typeof DDZAIPlayEvaluator !== 'undefined')
     ? DDZAIPlayEvaluator
     : (typeof require === 'function' ? require('./play_evaluator.js') : null);
   var api = factory(evaluator);
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.DDZAIPlaySearch = api;
+  return api;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof this !== 'undefined' ? this : null), function (E) {
   'use strict';
 
