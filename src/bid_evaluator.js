@@ -22,7 +22,8 @@ const DEFAULT_CONFIG = Object.freeze({
   // Outgoing-play strategy controls. Search and sampling are bounded and can be disabled independently.
   playAiEnabled: true,
   playThreatSampling: true,
-  playMonteCarloSamples: 24,
+  playMonteCarloSamples: 12,
+  playThreatCandidateLimit: 16,
   playSearchEnabled: true,
   playSearchDepth: 2,
   playSearchWidth: 8,
@@ -30,6 +31,11 @@ const DEFAULT_CONFIG = Object.freeze({
   playSearchFirstMoves: 10,
   // Stage 9: include the native JG.Nuh enumeration plus original hints.
   playCandidateLimit: 512,
+  // Stage 14: current-turn event guard and debounced persistence defaults.
+  turnEventId: 2633,
+  maxTurnEventAgeMs: 1500,
+  logWriteDebounceMs: 120,
+  statusWriteDebounceMs: 80,
   // wxapkg 485: the server flag setEnableClientTrustAI (g.S.Gaa.Wkc=1) makes T2c skip
   // w_() and stop the timer, so the client trust give never runs and plays are
   // server-side. When true, Wkc reads as 0 in four-player DDZ (pd 13/105) so the
