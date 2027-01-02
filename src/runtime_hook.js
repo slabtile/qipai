@@ -219,7 +219,9 @@
         cocos.dirty++;
         scheduleStatusWrite();
       };
-      bus.on(2633, listener, cocos);
+      var turnEventId = Math.max(1, Math.floor(Number(config.turnEventId) || 2633));
+      bus.on(turnEventId, listener, cocos);
+      cocos.diag.turnEventId = turnEventId;
       cocos.turnListenerBus = bus;
       cocos.turnListener = listener;
       cocos.turnListenerInstalled = true;
@@ -241,7 +243,7 @@
     var reason = 'accepted';
     if (!cocos.turnListenerInstalled || !Number.isInteger(chair) || chair < 0 || chair > 3 || seq <= 0) reason = 'turn_unknown';
     else if (chair !== 0) reason = 'not_local_turn';
-    else if (age < 0 || age > 1500) reason = 'turn_stale';
+    else if (age < 0 || age > Math.max(500, Math.min(10000, Number(config.maxTurnEventAgeMs) || 1500))) reason = 'turn_stale';
     else if (lastAcceptedTurnSeq === seq) reason = 'duplicate_turn';
     return { ok: reason === 'accepted', reason: reason, chair: Number.isInteger(chair) ? chair : -1,
       seq: seq, at: at, ageMs: age };
@@ -251,7 +253,8 @@
     var seqNow = Number(seq) || 0;
     var chair = Number(cocos.diag.currentTurnChair);
     var age = Date.now() - (Number(cocos.diag.currentTurnAt) || 0);
-    return seqNow > 0 && seqNow === Number(cocos.diag.currentTurnSeq) && chair === 0 && age >= 0 && age <= 1500;
+    var maxAge = Math.max(500, Math.min(10000, Number(config.maxTurnEventAgeMs) || 1500));
+    return seqNow > 0 && seqNow === Number(cocos.diag.currentTurnSeq) && chair === 0 && age >= 0 && age <= maxAge;
   }
 
   function cocosRecordTurnRejection(g, gate) {
@@ -1419,7 +1422,8 @@
   function scheduleStatusWrite() {
     if (!fs || !statusPath || statusFlushTicker) return;
     if (typeof setTimeout !== 'function') { writeStatus(); return; }
-    try { statusFlushTicker = setTimeout(function() { statusFlushTicker = null; writeStatus(); }, 80); }
+    var delay = Math.max(20, Math.min(1000, Number(config.statusWriteDebounceMs) || 80));
+    try { statusFlushTicker = setTimeout(function() { statusFlushTicker = null; writeStatus(); }, delay); }
     catch (_) { writeStatus(); }
   }
 
@@ -1574,7 +1578,8 @@
   function scheduleLogFlush() {
     if (logFlushTicker || !logDirty || !fs || !logPath) return;
     if (typeof setTimeout !== 'function') { flushLogRecords(); return; }
-    try { logFlushTicker = setTimeout(function() { logFlushTicker = null; flushLogRecords(); }, 120); }
+    var delay = Math.max(50, Math.min(2000, Number(config.logWriteDebounceMs) || 120));
+    try { logFlushTicker = setTimeout(function() { logFlushTicker = null; flushLogRecords(); }, delay); }
     catch (_) { flushLogRecords(); }
   }
 
