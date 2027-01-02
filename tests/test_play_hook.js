@@ -51,6 +51,15 @@ function isSubset(candidate, hand) {
 }
 function cloneSet(set) { return new CardSet(set.cards.map((x) => x.Number()), set.Sb(), set.bc()); }
 
+class NativeList {
+  constructor() { this.items = []; }
+  size() { return this.items.length; }
+  la(index) { return this.items[index]; }
+  Xa(value) { this.items.push(value); }
+  clear() { this.items.length = 0; }
+  dispose() {}
+}
+
 function makeFixture(options = {}) {
   const timers = [];
   const files = Object.create(null);
@@ -65,10 +74,33 @@ function makeFixture(options = {}) {
   const responses = (options.responses || []).map(cloneSet);
   const original = options.original ? cloneSet(options.original) : (responses[0] ? cloneSet(responses[0]) : (catalog[0] ? cloneSet(catalog[0]) : new CardSet([])));
   const remaining = options.remaining || [hand.Size(), 5, 5, 5];
+  function makeSyntheticHistory() {
+    const fullDeck = [];
+    const ranks = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 1, 2];
+    for (const rank of ranks) for (let i = 0; i < 8; i++) fullDeck.push(rank);
+    for (let i = 0; i < 2; i++) fullDeck.push(14, 15);
+    const handValues = hand.cards.map((card) => card.Number());
+    for (const value of handValues) {
+      const index = fullDeck.indexOf(value);
+      if (index < 0) return [];
+      fullDeck.splice(index, 1);
+    }
+    const others = remaining.slice(1).reduce((sum, value) => sum + Math.max(0, Number(value) || 0), 0);
+    const playedCount = 108 - hand.Size() - others;
+    if (playedCount < 0 || playedCount > fullDeck.length) return [];
+    const played = fullDeck.slice(0, playedCount);
+    const records = [];
+    for (let offset = 0, seat = 0; offset < played.length; offset += 25, seat++) {
+      records.push({ Xi: seat % 4, Gh: new CardSet(played.slice(offset, offset + 25), 0, 0) });
+    }
+    return records;
+  }
+  const history = Array.isArray(options.history) && options.history.length
+    ? options.history : makeSyntheticHistory();
 
   class ProxyCard {
     constructor() {
-      this.zw = options.history || [];
+      this.zw = history;
       this.ns = new CardSet([]);
     }
     xg(chair) {
@@ -105,6 +137,14 @@ function makeFixture(options = {}) {
     OH: { get instance() { return proxy; } },
     pG: () => ({ Jh: 7 }),
     Wo: CardSet,
+    Vx: NativeList,
+    JG: function NativePatternGenerator() {
+      this.Nuh = function (target, sourceHand, out) {
+        const selected = target && target.Size() > 0 ? responses : catalog;
+        for (const item of selected) out.Xa(cloneSet(item));
+        return 0;
+      };
+    },
     MH(arg, out) { for (const item of catalog) out.push(cloneSet(item)); return out.length > 0; },
     Ltc(arg, out) { for (const item of responses) out.push(cloneSet(item)); },
     sA: isSubset,
